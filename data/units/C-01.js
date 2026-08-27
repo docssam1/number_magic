@@ -21,6 +21,14 @@ window.NM_UNITS['C-01'] = {
   },
 
   discover:{
+    story:{
+      hook:{ ko:'지구의 무게는 5,980,000,000,000,000,000,000,000 kg이에요. 0이 몇 개인지 세어 봤나요?',
+        en:'Earth weighs 5,980,000,000,000,000,000,000,000 kg. Did you count the zeros?',
+        zh:'地球的质量是5,980,000,000,000,000,000,000,000公斤。数过有几个0吗？' },
+      history:{ ko:'5.98 × 10²⁴ kg — 한 줄이면 끝이에요. 0을 하나 더 쓰거나 빠뜨리면 열 배가 틀리니, 큰 수일수록 거듭제곱으로 적는 편이 안전해요. 휴대폰 저장 용량 1TB가 10¹² 바이트인 것도 같은 표기법입니다.',
+        en:'5.98 × 10²⁴ kg — one short line. One extra or missing zero is a tenfold error, so the bigger the number the safer powers become. The 1 TB on a phone is the same notation: 10¹² bytes.',
+        zh:'5.98 × 10²⁴公斤——一行就够了。多写或漏写一个0就差十倍，数越大用乘方写越安全。手机的1TB是10¹²字节，用的也是同一套记法。' }
+    },
     title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
     stages:[
       { tag:{ko:'① 거듭제곱이란?',en:'1) What are powers?',zh:'① 什么是幂？'},
@@ -52,7 +60,9 @@ window.NM_UNITS['C-01'] = {
               zh:'一个数乘以自身叫做<b>完全平方数</b>。1²=1，2²=4，3²=9，4²=16，5²=25……相邻平方数的差总是奇数：4-1=3，9-4=5，16-9=7，25-16=9！'},
         mathSteps:['1²=1, 2²=4, 3²=9','차이: 3, 5, 7, 9…','연속 홀수!'],
         result:{ko:'제곱수의 차이가 연속 홀수! 수학의 아름다운 패턴이에요.',en:'Differences between squares are consecutive odd numbers — a beautiful pattern in maths!',zh:'平方数之差是连续奇数——数学中的美丽规律！'},
-        book:null }
+        book:{ko:'고급 과정에서는 이 패턴을 공식으로 써요: ★²=(★−1)²+(★−1)+★. 옆 제곱수만 알면 못 외운 제곱수도 바로 구할 수 있어요. 1로 끝나는 수(61²=60²+60+61)도 같은 원리예요.',
+              en:'The advanced course turns this pattern into a formula: n²=(n−1)²+(n−1)+n — know one neighbouring square and any square you haven\'t memorised follows instantly. Numbers ending in 1 (61²=60²+60+61) use the same idea.',
+              zh:'高级课程把这个规律写成公式：★²=(★−1)²+(★−1)+★——只要知道相邻的平方数，没背过的平方数也能立刻求出。尾数是1的数（61²=60²+60+61）也是同样的原理。'} }
     ],
     rule:{ ko:'① aⁿ = a를 n번 곱함  ② 10ⁿ = 1 뒤에 0이 n개  ③ 제곱수 차이 = 연속 홀수',
       en:'① aⁿ = a multiplied n times  ② 10ⁿ = 1 with n zeros  ③ Differences between squares = consecutive odd numbers',
