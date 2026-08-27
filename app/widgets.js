@@ -6,6 +6,21 @@ function esc(s){
   return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 }
 
+/* it.e / problem.emoji 등에 담긴 문자열을 그린다.
+   'animal:kind' 형태면 NM_ANIMALS(animal-art.js, widgets.js보다 먼저 로드)의
+   SVG로, 그 외엔 기존처럼 이모지 문자 그대로. 비동물 이모지 경로는 절대 안 건드림.
+   반환값은 innerHTML로 삽입 가능한 HTML 문자열(플레인 이모지도 안전하게 escape). */
+function art(e){
+  if(typeof e==='string'&&e.indexOf('animal:')===0){
+    var kind=e.slice(7);
+    if(window.NM_ANIMALS&&typeof window.NM_ANIMALS.svg==='function'){
+      var svg=window.NM_ANIMALS.svg(kind);
+      if(svg) return '<span class="nm-art-animal">'+svg+'</span>';
+    }
+  }
+  return esc(e);
+}
+
 function renderKaTeX(tex){
   if(window.katex){
     try{ return katex.renderToString(tex,{throwOnError:false,displayMode:false}); }
@@ -17,14 +32,19 @@ function renderKaTeX(tex){
 function buildNumpad(container, cb, opts){
   opts=opts||{};
   container.innerHTML='';
-  const keys=opts.decimal
+  const keys=opts.decimal&&opts.negative
+    ?['1','2','3','4','5','6','7','8','9','.','-','0','del','ok']
+    :opts.decimal
     ?['1','2','3','4','5','6','7','8','9','.','0','del','ok']
+    :opts.negative
+    ?['1','2','3','4','5','6','7','8','9','-','0','del','ok']
     :['1','2','3','4','5','6','7','8','9','del','0','ok'];
-  if(opts.decimal)container.classList.add('dec');else container.classList.remove('dec');
+  /* 소수·음수 어느 쪽이든 4열 레이아웃(기존 .dec CSS 재사용 — 13~14키가 3열에 안 맞음) */
+  if(opts.decimal||opts.negative)container.classList.add('dec');else container.classList.remove('dec');
   keys.forEach(k=>{
     const b=document.createElement('button');
-    b.className='nm-key'+(k==='ok'?' ok':k==='del'?' del':k==='.'?' dot':'');
-    b.textContent=k==='del'?'←':k==='ok'?'✓':k;
+    b.className='nm-key'+(k==='ok'?' ok':k==='del'?' del':k==='.'?' dot':k==='-'?' neg':'');
+    b.textContent=k==='del'?'←':k==='ok'?'✓':k==='-'?'−':k;
     b.addEventListener('pointerup',e=>{e.stopPropagation();cb(k);});
     container.appendChild(b);
   });
@@ -43,13 +63,67 @@ function numpadState(screenEl, maxLen){
   return {
     handle(val){
       if(val==='del'){ inp=inp.slice(0,-1); }
+      else if(val==='-'){ inp=inp===''?'-':(inp==='-'?'':inp); /* 선두 - 1회만: 빈칸→'-', '-'→취소 */ }
       else if(val==='.'&&inp.includes('.')){ /* 소수점 중복 방지 */ }
-      else if(inp.length<(maxLen||4)){ inp+=val; }
+      else if(inp.replace('-','').length<(maxLen||4)){ inp+=val; }
       if(screenEl) screenEl.textContent=inp||' ';
       return inp;
     },
     get(){ return inp; },
     clear(){ inp=''; if(screenEl) screenEl.textContent=' '; }
+  };
+}
+
+/* ── 다칸 답(배열 answer) 화면 HTML — 가로 나열(shape 없음) 또는 분수 모양 ──
+   shape:'fraction' → 분자 박스(0) / 가로줄 / 분모 박스(1), 채움 순서 분자→분모.
+   shape:'mixed'    → 자연수 박스(0) 왼쪽 + 분수 스택(분자 1 / 가로줄 / 분모 2) 오른쪽.
+   shape 없음(undefined) → 기존 콤마 나열("77, 41").
+   widgets.js(multiPadState)·main.js(multiScreenHtml) 양쪽이 이 한 함수를 공유해
+   두 렌더 경로의 모양이 갈라지지 않게 한다. */
+function multiBoxesHtml(vals, focus, shape){
+  const box=i=>`<span class="nm-ans-box${i===focus?' cur':''}" data-i="${i}">${vals[i]!==''?esc(vals[i]):'?'}</span>`;
+  if(shape==='fraction'){
+    return `<span class="nm-frac">${box(0)}<span class="nm-frac-bar"></span>${box(1)}</span>`;
+  }
+  if(shape==='mixed'){
+    return `<span class="nm-mixed">${box(0)}<span class="nm-frac">${box(1)}<span class="nm-frac-bar"></span>${box(2)}</span></span>`;
+  }
+  return vals.map((_,i)=>box(i)).join('<span class="nm-ans-sep">,</span>');
+}
+
+/* ── 다칸 답(배열 answer) 공용 상태 — numpad 화면에 답칸 N개, 탭으로 포커스 이동 ──
+   answerArr: 정답 배열(길이 N). shape: problem.answerShape('fraction'|'mixed'|undefined).
+   screenEl에 칸을 렌더링, buildNumpad 콜백에서 handle(val) 호출.
+   ok 판정은 호출부가 isFull()/equals()로 확인. */
+function multiPadState(screenEl, answerArr, shape){
+  const n=answerArr.length;
+  let vals=new Array(n).fill('');
+  let focus=0;
+  function paint(){
+    if(!screenEl)return;
+    screenEl.classList.add('nm-multi');
+    screenEl.classList.toggle('nm-multi-shape', !!shape);
+    screenEl.innerHTML=multiBoxesHtml(vals,focus,shape);
+    screenEl.querySelectorAll('.nm-ans-box').forEach(b=>{
+      b.addEventListener('pointerup',e=>{e.stopPropagation();focus=+b.dataset.i;paint();});
+    });
+  }
+  paint();
+  return {
+    handle(val){
+      let cur=vals[focus];
+      if(val==='del'){ cur=''; }
+      else if(val==='-'){ cur=cur===''?'-':(cur==='-'?'':cur); }
+      else if(val==='.'){ if(!cur.includes('.'))cur+='.'; }
+      else if(cur.replace('-','').length<6){ cur+=val; }
+      vals[focus]=cur;
+      paint();
+    },
+    isFull(){ return vals.every(v=>v!==''&&v!=='-'); },
+    values(){ return vals.slice(); },
+    equals(){ return vals.length===n&&vals.every((v,i)=>parseFloat(v)===answerArr[i]); },
+    clear(){ vals=new Array(n).fill('');focus=0;paint(); },
+    shake(){ shake(screenEl); }
   };
 }
 
@@ -81,6 +155,9 @@ function render(problem, container, onAnswer){
     case 'crossSum':     return renderCrossSum(problem,container,onAnswer);
     case 'sortBasket':   return renderSortBasket(problem,container,onAnswer);
     case 'tallyBuild':   return renderTallyBuild(problem,container,onAnswer);
+    case 'numline':      return renderNumline(problem,container,onAnswer);
+    case 'base10':       return renderBase10(problem,container,onAnswer);
+    case 'compareSteps': return renderCompareSteps(problem,container,onAnswer);
     default:             return renderFallback(problem,container,onAnswer);
   }
 }
@@ -457,7 +534,7 @@ function renderSteps(problem, container, onAnswer){
         return;
       }
       ns.handle(val);
-    },{decimal:decStep});
+    },{decimal:decStep,negative:s.blank<0||!!s.negative||!!problem.negative});
   }
 
   show();
@@ -511,7 +588,7 @@ function renderVertical(problem, container, onAnswer){
     }
     ns.handle(val);
     root.querySelector('#wvAns').textContent=ns.get()||'?';
-  },{decimal:problem.answer!=null&&!Number.isInteger(problem.answer)});
+  },{decimal:problem.answer!=null&&!Number.isInteger(problem.answer),negative:!!problem.negative});
 }
 
 /* ─────────────────────────────────────────
@@ -545,7 +622,7 @@ function renderMissing(problem, container, onAnswer){
       return;
     }
     ns.handle(val);
-  },{decimal:problem.answer!=null&&!Number.isInteger(problem.answer)});
+  },{decimal:problem.answer!=null&&!Number.isInteger(problem.answer),negative:!!problem.negative});
 }
 
 /* ─────────────────────────────────────────
@@ -692,7 +769,7 @@ function renderTapCount(problem, container, onAnswer){
       const el=document.createElement('button');
       const ord=marked.indexOf(it.id);
       el.className='nm-tc-item'+(ord>=0?' on':'');
-      el.innerHTML=`<span class="nm-tc-emoji">${it.e}</span>`+
+      el.innerHTML=`<span class="nm-tc-emoji">${art(it.e)}</span>`+
         (ord>=0?`<span class="nm-tc-ord">${(ord+1)*step}</span>`:'');
       el.addEventListener('pointerup',e=>{
         e.stopPropagation();
@@ -740,7 +817,7 @@ function renderTapMake(problem, container, onAnswer){
   const root=document.createElement('div');
   root.className='nm-tm-wrap';
   root.innerHTML=`
-    <div class="nm-tm-goal"><span class="nm-tm-goal-em">${em}</span><span class="nm-tm-goal-x">×</span><span class="nm-tm-goal-n">${target}</span></div>
+    <div class="nm-tm-goal"><span class="nm-tm-goal-em">${art(em)}</span><span class="nm-tm-goal-x">×</span><span class="nm-tm-goal-n">${target}</span></div>
     <div class="nm-tm-board"></div>
     <div class="nm-tm-counter"><span class="nm-tm-cnt">0</span></div>
     <button class="nm-tm-done">✔</button>`;
@@ -751,12 +828,13 @@ function renderTapMake(problem, container, onAnswer){
 
   board.addEventListener('pointerup',e=>{
     e.stopPropagation();
-    if(e.target.classList.contains('nm-tm-stamp')){   /* 스탬프 탭 = 지우기 */
-      e.target.remove();stamps--;cnt.textContent=stamps;return;
+    const hitStamp=e.target.closest('.nm-tm-stamp');   /* 스탬프(또는 그 안 SVG) 탭 = 지우기 */
+    if(hitStamp&&board.contains(hitStamp)){
+      hitStamp.remove();stamps--;cnt.textContent=stamps;return;
     }
     if(stamps>=12)return;                              /* 판이 꽉 참 */
     const s=document.createElement('span');
-    s.className='nm-tm-stamp';s.textContent=em;
+    s.className='nm-tm-stamp';s.innerHTML=art(em);
     board.appendChild(s);stamps++;cnt.textContent=stamps;
   });
 
@@ -783,7 +861,7 @@ function renderNumberBond(problem, container, onAnswer){
   let fill=0, lock=false;
 
   /* 알려진 원 내용: 이모지 나열 + 숫자 (0이면 숫자만) */
-  const known=n=>`<div class="nm-nb-dots">${em.repeat(n)}</div><div class="nm-nb-num">${n}</div>`;
+  const known=n=>`<div class="nm-nb-dots">${art(em).repeat(n)}</div><div class="nm-nb-num">${n}</div>`;
   const askHtml=`<div class="nm-nb-dots" id="nbAskDots"></div><div class="nm-nb-num ask" id="nbAskNum">?</div>`;
 
   const top   = dir==='join' ? askHtml : known(problem.whole);
@@ -813,12 +891,13 @@ function renderNumberBond(problem, container, onAnswer){
 
   askNode.addEventListener('pointerup',e=>{
     e.stopPropagation();
-    if(e.target.classList.contains('nm-nb-fill')){   /* 채운 이모지 탭 = 지우기 */
-      e.target.remove();fill--;askNum.textContent=fill;return;
+    const hitFill=e.target.closest('.nm-nb-fill');   /* 채운 이모지(또는 그 안 SVG) 탭 = 지우기 */
+    if(hitFill&&askDots.contains(hitFill)){
+      hitFill.remove();fill--;askNum.textContent=fill;return;
     }
     if(fill>=9)return;
     const s=document.createElement('span');
-    s.className='nm-nb-fill';s.textContent=em;
+    s.className='nm-nb-fill';s.innerHTML=art(em);
     askDots.appendChild(s);fill++;askNum.textContent=fill;
   });
 
@@ -1153,7 +1232,8 @@ function renderGridPaint(problem, container, onAnswer){
     const a=document.createElement('span');a.className='nm-gp-arrow';a.textContent='👉';line.appendChild(a);
   }
   const row=document.createElement('div');
-  row.className='nm-gp-row';
+  // 서수(single) 모드는 "왼쪽에서 몇째"가 의미를 가지므로 절대 줄바꿈되면 안 됨 → 한 줄 고정
+  row.className='nm-gp-row'+(mode==='single'?' oneline':'');
   line.appendChild(row);
   if(mode==='single' && problem.dir==='right'){
     const a=document.createElement('span');a.className='nm-gp-arrow flip';a.textContent='👈';line.appendChild(a);
@@ -1253,7 +1333,7 @@ function renderStoryCard(problem, container, onAnswer){
       if(i===problem.mark){
         const em=document.createElement('div');
         em.className='nm-sc-stairq-em';
-        em.textContent=problem.emoji||'🐿️';
+        em.innerHTML=art(problem.emoji||'🐿️');
         col.appendChild(em);
       }
       const bar=document.createElement('div');
@@ -1267,7 +1347,7 @@ function renderStoryCard(problem, container, onAnswer){
     chars.forEach((em,i)=>{
       const c=document.createElement('button');
       c.className='nm-sc-char';
-      c.textContent=em;
+      c.innerHTML=art(em);
       if(interaction==='tap'){
         c.addEventListener('pointerup',e=>{
           e.stopPropagation();
@@ -1338,7 +1418,7 @@ function renderBalanceScale(problem, container, onAnswer){
   const pans=root.querySelectorAll('.nm-bs-pan');
   const counts=[left,right];
   pans.forEach((pan,i)=>{
-    pan.querySelector('.nm-bs-items').textContent=em.repeat(counts[i]);
+    pan.querySelector('.nm-bs-items').innerHTML=art(em).repeat(counts[i]);
     pan.addEventListener('pointerup',e=>{
       e.stopPropagation();
       if(lock)return;
@@ -1470,8 +1550,8 @@ function renderSortBasket(problem, container, onAnswer){
   root.innerHTML=`
     <div class="nm-sb-scatter"></div>
     <div class="nm-sb-baskets">
-      <div class="nm-sb-basket" data-side="0"><span class="nm-sb-basket-em">${problem.basketA.emoji}</span><span class="nm-sb-basket-cnt">0</span></div>
-      <div class="nm-sb-basket" data-side="1"><span class="nm-sb-basket-em">${problem.basketB.emoji}</span><span class="nm-sb-basket-cnt">0</span></div>
+      <div class="nm-sb-basket" data-side="0"><span class="nm-sb-basket-em">${art(problem.basketA.emoji)}</span><span class="nm-sb-basket-cnt">0</span></div>
+      <div class="nm-sb-basket" data-side="1"><span class="nm-sb-basket-em">${art(problem.basketB.emoji)}</span><span class="nm-sb-basket-cnt">0</span></div>
     </div>
     <div class="nm-sb-choices"></div>`;
   container.appendChild(root);
@@ -1485,7 +1565,7 @@ function renderSortBasket(problem, container, onAnswer){
   items.forEach(it=>{
     const chip=document.createElement('button');
     chip.className='nm-sb-chip';
-    chip.textContent=it.e;
+    chip.innerHTML=art(it.e);
     chip.addEventListener('pointerup',e=>{
       e.stopPropagation();
       chip.remove();
@@ -1615,6 +1695,253 @@ function renderTallyBuild(problem, container, onAnswer){
 }
 
 /* ─────────────────────────────────────────
+   NUMLINE  widget:'numline'  (§4 다함식 위젯 1/3, 2026-08-27 Phase 3)
+   problem.numline = {start, step, seq, blank}
+   수직선 위에 seq의 마디를 점으로 찍고, 마디 사이를 점프 아치(SVG)로 잇는다.
+   blank 위치는 '?'로 가려두고, 넘패드로 답을 입력한다.
+───────────────────────────────────────── */
+function renderNumline(problem, container, onAnswer){
+  const cfg = problem.numline || {};
+  const seq = cfg.seq || [0,0];
+  const blank = cfg.blank!=null ? cfg.blank : seq.length-1;
+  const answer = problem.answer;
+  const NS='http://www.w3.org/2000/svg';
+  const W=320, H=132, padX=26, baseY=90;
+  const minV=Math.min(...seq), maxV=Math.max(...seq);
+  const span=Math.max(1, maxV-minV);
+  const px = v => padX + (v-minV)/span*(W-padX*2);
+
+  const lang0=(window.S&&window.S.lang)||'ko';
+  const hint0 = lang0==='en' ? 'Fill in the blank!' : lang0==='zh' ? '填出空格里的数！' : '빈 칸을 채워요!';
+  const root=document.createElement('div');
+  root.className='nm-w-numline';
+  root.innerHTML=`
+    <div class="nm-nl-hint">${esc(hint0)}</div>
+    <svg class="nm-nl-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <line x1="${padX}" y1="${baseY}" x2="${W-padX}" y2="${baseY}" class="nm-nl-line"/>
+      <g id="nlArcs"></g>
+      <g id="nlDots"></g>
+    </svg>
+    <div class="nm-numpad-screen" id="nlScreen">&nbsp;</div>
+    <div class="nm-numpad" id="nlPad"></div>
+  `;
+  container.appendChild(root);
+
+  const arcs=root.querySelector('#nlArcs');
+  const dots=root.querySelector('#nlDots');
+
+  /* 점프 아치 먼저(점보다 아래 레이어) — 마디마다 살짝 지연시켜 순서대로 튀어나오게 */
+  for(let i=0;i<seq.length-1;i++){
+    const x1=px(seq[i]), x2=px(seq[i+1]);
+    const mx=(x1+x2)/2, my=baseY-34;
+    const path=document.createElementNS(NS,'path');
+    path.setAttribute('d',`M${x1} ${baseY} Q${mx} ${my} ${x2} ${baseY}`);
+    path.setAttribute('class','nm-nl-arc');
+    path.style.animationDelay=(i*0.28)+'s';
+    arcs.appendChild(path);
+    const stepLbl=document.createElementNS(NS,'text');
+    stepLbl.setAttribute('x',mx); stepLbl.setAttribute('y',my-6);
+    stepLbl.setAttribute('class','nm-nl-step');
+    stepLbl.style.animationDelay=(i*0.28)+'s';
+    stepLbl.textContent='+'+(seq[i+1]-seq[i]);
+    arcs.appendChild(stepLbl);
+  }
+
+  const dotEls=[];
+  seq.forEach((v,i)=>{
+    const g=document.createElementNS(NS,'g');
+    g.setAttribute('class','nm-nl-dot'+(i===blank?' nm-nl-blank':''));
+    const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',px(v)); c.setAttribute('cy',baseY); c.setAttribute('r',7);
+    const lbl=document.createElementNS(NS,'text');
+    lbl.setAttribute('x',px(v)); lbl.setAttribute('y',baseY+22);
+    lbl.setAttribute('class','nm-nl-lbl');
+    lbl.textContent = i===blank ? '?' : v;
+    g.appendChild(c); g.appendChild(lbl);
+    dots.appendChild(g);
+    dotEls.push(g);
+  });
+
+  const screen=root.querySelector('#nlScreen');
+  const ns=numpadState(screen,4);
+  let submitted=false;
+  buildNumpad(root.querySelector('#nlPad'), val=>{
+    if(submitted)return;
+    if(val==='ok'){
+      const inp=ns.get();
+      if(!inp)return;
+      if(parseFloat(inp)===answer){
+        submitted=true;
+        const blankDot=dotEls[blank];
+        if(blankDot){ blankDot.querySelector('text').textContent=String(answer); blankDot.classList.add('found'); }
+        setTimeout(()=>onAnswer(answer),500);
+      } else {
+        shake(screen); ns.clear();
+      }
+      return;
+    }
+    ns.handle(val);
+  },{decimal:false,negative:false});
+}
+
+/* ─────────────────────────────────────────
+   BASE10  widget:'base10'  (§4 다함식 위젯 2/3, 2026-08-27 Phase 3)
+   problem.base10 = {h,tens,ones,mode:'read'} — 읽기(백판/십막대/낱개 → 수)
+                  = {a:{tens,ones}, b:{tens,ones}, mode:'add'} — 두 수 더하기
+───────────────────────────────────────── */
+function b10FlatHtml(){
+  const cell=4, n=10, size=cell*n;
+  let inner='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++) inner+=`<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}"/>`;
+  return `<svg class="nm-b10-flat" viewBox="0 0 ${size} ${size}">${inner}</svg>`;
+}
+function b10RodHtml(){
+  const cell=4, n=10;
+  let inner='';
+  for(let i=0;i<n;i++) inner+=`<rect x="0" y="${i*cell}" width="${cell}" height="${cell}"/>`;
+  return `<svg class="nm-b10-rod" viewBox="0 0 ${cell} ${cell*n}">${inner}</svg>`;
+}
+function b10CubeHtml(){
+  return `<svg class="nm-b10-cube" viewBox="0 0 4 4"><rect x="0" y="0" width="4" height="4"/></svg>`;
+}
+function b10GroupHtml(g){
+  const h=g.h||0, tens=g.tens||0, ones=g.ones||0;
+  let html='<div class="nm-b10-row">';
+  for(let i=0;i<h;i++)    html+=b10FlatHtml();
+  for(let i=0;i<tens;i++) html+=b10RodHtml();
+  for(let i=0;i<ones;i++) html+=b10CubeHtml();
+  html+='</div>';
+  return html;
+}
+function renderBase10(problem, container, onAnswer){
+  const cfg = problem.base10 || {};
+  const mode = cfg.mode || 'read';
+  const answer = problem.answer;
+  const lang=(window.S&&window.S.lang)||'ko';
+  const t3=(ko,en,zh)=>lang==='en'?en:lang==='zh'?zh:ko;
+
+  const stageHtml = mode==='add'
+    ? `<div class="nm-b10-stage nm-b10-two">
+        <div class="nm-b10-group">${b10GroupHtml(cfg.a||{})}</div>
+        <span class="nm-b10-plus">+</span>
+        <div class="nm-b10-group">${b10GroupHtml(cfg.b||{})}</div>
+      </div>`
+    : `<div class="nm-b10-stage"><div class="nm-b10-group">${b10GroupHtml(cfg)}</div></div>`;
+
+  const root=document.createElement('div');
+  root.className='nm-w-base10';
+  root.innerHTML=`
+    <div class="nm-b10-hint">${mode==='add' ? t3('두 그림을 더하면 얼마일까요?','What is the total of both groups?','两组加起来一共是多少？') : t3('그림이 나타내는 수는 얼마일까요?','What number do the blocks show?','积木表示的数是多少？')}</div>
+    ${stageHtml}
+    <div class="nm-numpad-screen" id="b10Screen">&nbsp;</div>
+    <div class="nm-numpad" id="b10Pad"></div>
+  `;
+  container.appendChild(root);
+
+  const screen=root.querySelector('#b10Screen');
+  const ns=numpadState(screen,4);
+  let submitted=false;
+  buildNumpad(root.querySelector('#b10Pad'), val=>{
+    if(submitted)return;
+    if(val==='ok'){
+      const inp=ns.get();
+      if(!inp)return;
+      if(parseFloat(inp)===answer){
+        submitted=true;
+        root.classList.add('nm-b10-ok');
+        setTimeout(()=>onAnswer(answer),400);
+      } else {
+        shake(screen); ns.clear();
+      }
+      return;
+    }
+    ns.handle(val);
+  },{decimal:false,negative:false});
+}
+
+/* ─────────────────────────────────────────
+   COMPARESTEPS  widget:'compareSteps'  (§4 다함식 위젯 3/3, 2026-08-27 Phase 3)
+   problem.compareSteps = {
+     a,
+     left:  { n, steps:[{tex,blank}] },                     // 예: 24+10
+     right: { n, delta, steps:[{tex,blank},{tex,blank}] }    // 예: 24+10(이어받음) → ±delta
+   }
+   왼쪽 열을 먼저 풀어야 오른쪽 열이 열리고, 오른쪽의 1단계는 왼쪽 답을 그대로
+   이어받아 보여준 뒤(입력 없이) 2단계(±delta)만 채우게 한다.
+───────────────────────────────────────── */
+function renderCompareSteps(problem, container, onAnswer){
+  const cfg = problem.compareSteps || {a:0,left:{steps:[]},right:{steps:[]}};
+  const left = cfg.left, right = cfg.right;
+  const lang=(window.S&&window.S.lang)||'ko';
+  const t3=(ko,en,zh)=>lang==='en'?en:lang==='zh'?zh:ko;
+
+  let leftDone=false, leftVal=null, rightDone=false;
+
+  const root=document.createElement('div');
+  root.className='nm-w-cmp';
+  container.appendChild(root);
+
+  function adjHint(){
+    if(right.delta==null)return '';
+    return right.delta<0
+      ? t3(`10 더하고 ${Math.abs(right.delta)} 빼기`,`Add 10, then subtract ${Math.abs(right.delta)}`,`加10再减${Math.abs(right.delta)}`)
+      : t3(`10 더하고 ${right.delta} 더하기`,`Add 10, then add ${right.delta}`,`加10再加${right.delta}`);
+  }
+
+  function paint(){
+    root.innerHTML=`
+      <div class="nm-cmp-cols">
+        <div class="nm-cmp-col nm-cmp-left${leftDone?' done':''}">
+          <div class="nm-cmp-h">${cfg.a} + ${left.n}</div>
+          <div class="nm-cmp-eq">${renderKaTeX(left.steps[0].tex+' = '+(leftDone?leftVal:'\\square'))}</div>
+          ${leftDone?'':`<div class="nm-numpad-screen" id="cmpLScreen">&nbsp;</div><div class="nm-numpad" id="cmpLPad"></div>`}
+        </div>
+        <div class="nm-cmp-arrow${leftDone?' ok':''}">${leftDone?'✓':'→'}</div>
+        <div class="nm-cmp-col nm-cmp-right${!leftDone?' locked':''}${rightDone?' done':''}">
+          <div class="nm-cmp-h">${cfg.a} + ${right.n}</div>
+          ${!leftDone
+            ? `<div class="nm-cmp-lock">🔒 ${t3('왼쪽을 먼저!','Left side first!','先算左边！')}</div>`
+            : `<div class="nm-cmp-eq nm-cmp-step0">${renderKaTeX(right.steps[0].tex+' = '+leftVal)}</div>
+               <div class="nm-cmp-hint">💡 ${esc(adjHint())}</div>
+               <div class="nm-cmp-eq">${renderKaTeX(right.steps[1].tex+' = '+(rightDone?right.steps[1].blank:'\\square'))}</div>
+               ${rightDone?'':`<div class="nm-numpad-screen" id="cmpRScreen">&nbsp;</div><div class="nm-numpad" id="cmpRPad"></div>`}`
+          }
+        </div>
+      </div>
+    `;
+    if(!leftDone){
+      const screen=root.querySelector('#cmpLScreen');
+      const ns=numpadState(screen,4);
+      buildNumpad(root.querySelector('#cmpLPad'), val=>{
+        if(val==='ok'){
+          const inp=ns.get(); if(!inp)return;
+          if(parseFloat(inp)===left.steps[0].blank){
+            leftVal=left.steps[0].blank; leftDone=true; paint();
+          } else { shake(screen); ns.clear(); }
+          return;
+        }
+        ns.handle(val);
+      },{decimal:false,negative:false});
+    } else if(!rightDone){
+      const screen=root.querySelector('#cmpRScreen');
+      const ns=numpadState(screen,4);
+      buildNumpad(root.querySelector('#cmpRPad'), val=>{
+        if(val==='ok'){
+          const inp=ns.get(); if(!inp)return;
+          if(parseFloat(inp)===right.steps[1].blank){
+            rightDone=true; paint();
+            setTimeout(()=>onAnswer(problem.answer),500);
+          } else { shake(screen); ns.clear(); }
+          return;
+        }
+        ns.handle(val);
+      },{decimal:false,negative:false});
+    }
+  }
+  paint();
+}
+
+/* ─────────────────────────────────────────
    FALLBACK — tex display + numpad
    Used for 'numpad' or any unknown widget type.
 ───────────────────────────────────────── */
@@ -1637,9 +1964,26 @@ function renderFallback(problem, container, onAnswer){
   container.appendChild(root);
 
   const screen=root.querySelector('#wfScreen');
-  const ns=numpadState(screen,4);
+  const isMulti=Array.isArray(problem.answer);
   let submitted=false;
 
+  if(isMulti){
+    const mp=multiPadState(screen,problem.answer,problem.answerShape);
+    const decAny=problem.answer.some(a=>!Number.isInteger(a));
+    buildNumpad(root.querySelector('#wfPad'),val=>{
+      if(submitted)return;
+      if(val==='ok'){
+        if(!mp.isFull())return;
+        submitted=true;
+        onAnswer(mp.values().map(Number)); // 원본 numpad 위젯들과 동일하게 '사용자 입력값'을 그대로 넘긴다 — 채점은 호출부 책임
+        return;
+      }
+      mp.handle(val);
+    },{decimal:decAny,negative:!!problem.negative});
+    return;
+  }
+
+  const ns=numpadState(screen,4);
   buildNumpad(root.querySelector('#wfPad'),val=>{
     if(submitted)return;
     if(val==='ok'){
@@ -1650,7 +1994,7 @@ function renderFallback(problem, container, onAnswer){
       return;
     }
     ns.handle(val);
-  },{decimal:problem.answer!=null&&!Number.isInteger(problem.answer)});
+  },{decimal:problem.answer!=null&&!Number.isInteger(problem.answer),negative:!!problem.negative});
 }
 
 /* ─────────────────────────────────────────
@@ -1679,6 +2023,11 @@ window.NM_WIDGETS={
   renderCrossSum,
   renderSortBasket,
   renderTallyBuild,
+  renderNumline,
+  renderBase10,
+  renderCompareSteps,
+  // 다칸 답 화면 HTML — main.js의 multiScreenHtml()이 재사용(분수 모양 렌더 공유)
+  multiBoxesHtml,
   // expose helpers for testing
   _buildNumpad:buildNumpad,
   _shake:shake

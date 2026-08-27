@@ -9,6 +9,22 @@
 
 const {R, pick, shuffle} = NM_RNG;
 
+/* 같은 덧셈/보수 사실이라도 등식을 여러 형태로 보여주는 헬퍼.
+   k(아는 부분) + need(빈칸) = target 이라는 같은 사실을 8가지 식으로 표현해
+   문항 노출 다양성을 크게 늘린다 (NS2·NS3·NS4 공용). */
+function _bondForms(k, need, target) {
+  return [
+    `${k} + \\square = ${target}`,
+    `\\square + ${k} = ${target}`,
+    `${target} = ${k} + \\square`,
+    `${target} = \\square + ${k}`,
+    `${target} - ${k} = \\square`,
+    `${target} - \\square = ${k}`,
+    `\\square = ${target} - ${k}`,
+    `${k} = ${target} - \\square`
+  ];
+}
+
 /* ── 자릿값 이름 헬퍼 ── */
 const PLACE_KO  = ['일','십','백','천','만'];
 const PLACE_EN  = ['ones','tens','hundreds','thousands','ten-thousands'];
@@ -17,6 +33,32 @@ const PLACE_ZH  = ['个位','十位','百位','千位','万位'];
 /* ── NS1 자릿값 읽기 ── */
 NM_TGEN['ns1_placeValue'] = function(params, rng){
   params = params || {};
+
+  /* ── §4 다함식 위젯: 십진블록 읽기 (widget:'base10', mode:'read') ──
+     백판(hundred flat)·십막대(ten rod)·낱개(ones cube) 그림을 보고 수를 읽는다.
+     2·3자리를 섞어 낸다(백판 0~9개, 항상 0이 아닌 수가 되도록 재추첨). */
+  if(params.mode === 'base10'){
+    let h, tens, ones;
+    do{
+      h    = R(rng, 0, 6);
+      tens = R(rng, 0, 9);
+      ones = R(rng, 0, 9);
+    } while(h===0 && tens===0 && ones===0);
+    const n = h*100 + tens*10 + ones;
+    return {
+      prompt: {
+        ko: '십진블록이 나타내는 수는 얼마일까요?',
+        en: 'What number do the base-10 blocks show?',
+        zh: '这些十进制方块表示的数是多少？'
+      },
+      tex: `${h?h+'00 + ':''}${tens*10} + ${ones} = \\square`,
+      answer: n,
+      answerType: 'number',
+      widget: 'base10',
+      base10: { h, tens, ones, mode: 'read' }
+    };
+  }
+
   const max = params.max || 999;
 
   /* 자릿수 범위 결정 */
@@ -58,73 +100,81 @@ NM_TGEN['ns2_split'] = function(params, rng){
   const a = R(rng, 1, n - 1);
   const b = n - a;
 
-  /* 절반 확률로 □+b=n vs a+□=n */
-  const blankFirst = rng() < 0.5;
-  const tex = blankFirst
-    ? `\\square + ${b} = ${n}`
-    : `${a} + \\square = ${n}`;
-  const answerVal = blankFirst ? a : b;
-  const knownPart = blankFirst ? b : a;
+  /* 어느 쪽을 아는 부분으로 보여줄지 + 등식을 8가지 형태 중 하나로 표현 */
+  const knownIsA = rng() < 0.5;
+  const k    = knownIsA ? a : b;
+  const need = knownIsA ? b : a;
+  const tex  = pick(rng, _bondForms(k, need, n));
 
   return {
     prompt: {
-      ko: `${n}을 ${knownPart}과 얼마로 가를까요?`,
-      en: `Split ${n}: ${knownPart} and how much?`,
-      zh: `把${n}分成${knownPart}和多少？`
+      ko: `${n}을 ${k}과 얼마로 가를까요?`,
+      en: `Split ${n}: ${k} and how much?`,
+      zh: `把${n}分成${k}和多少？`
     },
     tex,
-    answer: answerVal,
+    answer: need,
     answerType: 'number',
     widget: 'cubes',
     cubes: { piles: [a, b], moveTo: n }
   };
 };
 
-/* ── NS3 보수 5·10 ── */
+/* ── NS3 보수 5·10 ──
+   params.target은 "이 레벨에서 다룰 최대 목표수"로 해석한다 — 실제 문항은
+   2~target 사이의 여러 부분목표(subTarget)를 오가며 만들어 문항 다양성을 늘린다
+   (보수 5·10은 조합 수가 본질적으로 적어 target을 고정값으로만 쓰면 20문항
+   안에서 반복이 심하다). */
 NM_TGEN['ns3_comp510'] = function(params, rng){
   params = params || {};
   const target = params.target || 10;
-  /* k는 1 이상, target-1 이하 */
-  const k = R(rng, 1, target - 1);
-  const need = target - k;
+  /* 목표수 근방(±2)까지 살짝 넓혀 20문항 안 중복을 더 낮춘다 */
+  const subTarget = R(rng, 2, target + 2);
+  const k = R(rng, 1, subTarget - 1);
+  const need = subTarget - k;
+  const tex = pick(rng, _bondForms(k, need, subTarget));
 
   return {
     prompt: {
-      ko: `${k}에서 ${target}을 만들려면 얼마가 더 필요해요?`,
-      en: `You have ${k}. How many more to make ${target}?`,
-      zh: `有${k}个，还需要几个才能凑成${target}？`
+      ko: `${k}에서 ${subTarget}을 만들려면 얼마가 더 필요해요?`,
+      en: `You have ${k}. How many more to make ${subTarget}?`,
+      zh: `有${k}个，还需要几个才能凑成${subTarget}？`
     },
-    tex: `${k} + \\square = ${target}`,
+    tex,
     answer: need,
     answerType: 'steps',
-    steps: [{ tex: `${k} + \\square = ${target}`, blank: need }],
+    steps: [{ tex: `${k} + \\square = ${subTarget}`, blank: need }],
     widget: 'tenframe',
-    cubes: { piles: [k, need], moveTo: target }
+    cubes: { piles: [k, need], moveTo: subTarget }
   };
 };
 
-/* ── NS4 보수 100·1000 ── */
+/* ── NS4 보수 100·1000 ──
+   NS3와 같은 이유로 target을 "최대 목표수"로 해석해, step의 배수인 여러
+   부분목표(subTarget) 사이를 오가며 문항을 만든다. */
 NM_TGEN['ns4_comp100'] = function(params, rng){
   params = params || {};
   const target = params.target || 100;
   const step   = params.step   || 10;
 
-  /* a: step의 배수이면서 target 미만 */
-  const multCount = Math.floor(target / step) - 1; /* 1 ~ multCount */
-  const mult = R(rng, 1, multCount);
+  const maxMult   = Math.floor(target / step);        /* subTarget = subMult*step */
+  const subMult   = R(rng, 2, maxMult);
+  const subTarget = subMult * step;
+  const mult      = R(rng, 1, subMult - 1);
   const a = mult * step;
-  const b = target - a;
+  const b = subTarget - a;
+  const tex = pick(rng, _bondForms(a, b, subTarget));
 
   return {
     prompt: {
-      ko: `${a}에 얼마를 더하면 ${target}이 될까요?`,
-      en: `What do you add to ${a} to get ${target}?`,
-      zh: `${a}加多少等于${target}？`
+      ko: `${a}에 얼마를 더하면 ${subTarget}이 될까요?`,
+      en: `What do you add to ${a} to get ${subTarget}?`,
+      zh: `${a}加多少等于${subTarget}？`
     },
-    tex: `${a} + \\square = ${target}`,
+    tex,
     answer: b,
     answerType: 'steps',
-    steps: [{ tex: `${a} + \\square = ${target}`, blank: b }],
+    steps: [{ tex: `${a} + \\square = ${subTarget}`, blank: b }],
     widget: 'steps'
   };
 };
@@ -138,32 +188,49 @@ NM_TGEN['ns5_twin'] = function(params, rng){
   const n = R(rng, min, max);
   /* near-double 변형 (~30% 확률) */
   const variant = rng();
-  let tex, answer, promptKo, promptEn, promptZh;
+  let m, answer, promptKo, promptEn, promptZh;
 
   if(variant < 0.33 && n > min){
     /* near-double: n + (n-1) */
-    const m = n - 1;
-    tex = `${n} + ${m} = \\square`;
+    m = n - 1;
     answer = n + m;
     promptKo = `${n} 더하기 ${m}은 얼마일까요?`;
     promptEn = `What is ${n} + ${m}?`;
     promptZh = `${n}加${m}等于多少？`;
   } else if(variant < 0.66 && n < max){
     /* near-double: n + (n+1) */
-    const m = n + 1;
-    tex = `${n} + ${m} = \\square`;
+    m = n + 1;
     answer = n + m;
     promptKo = `${n} 더하기 ${m}은 얼마일까요?`;
     promptEn = `What is ${n} + ${m}?`;
     promptZh = `${n}加${m}等于多少？`;
   } else {
     /* pure double */
-    tex = `${n} + ${n} = \\square`;
+    m = n;
     answer = 2 * n;
     promptKo = `${n}의 두 배는 얼마일까요?`;
     promptEn = `What is double ${n}?`;
     promptZh = `${n}的两倍是多少？`;
   }
+
+  /* 같은 (n,m) 조합이라도 더하는 순서·등식 방향을 섞어 문항 다양성을 늘린다.
+     순수 두 배(m===n)일 때는 덧셈·곱셈 두 표현이 모두 자연스러우므로
+     ×2 표기도 후보에 넣어 형태를 더 늘린다. */
+  const forms = [
+    `${n} + ${m} = \\square`,
+    `${m} + ${n} = \\square`,
+    `\\square = ${n} + ${m}`,
+    `\\square = ${m} + ${n}`
+  ];
+  if (m === n) {
+    forms.push(
+      `${n} \\times 2 = \\square`,
+      `2 \\times ${n} = \\square`,
+      `\\square = ${n} \\times 2`,
+      `\\square = 2 \\times ${n}`
+    );
+  }
+  const tex = pick(rng, forms);
 
   return {
     prompt: { ko: promptKo, en: promptEn, zh: promptZh },
@@ -171,7 +238,7 @@ NM_TGEN['ns5_twin'] = function(params, rng){
     answer,
     answerType: 'number',
     widget: 'cubes',
-    cubes: { piles: [n, n], moveTo: answer }
+    cubes: { piles: [n, m], moveTo: answer }
   };
 };
 
@@ -271,6 +338,31 @@ NM_TGEN['ad2_addCarry1d'] = function(params, rng){
 /* ── AD3 두 자리+한 자리 ── */
 NM_TGEN['ad3_add2d1d'] = function(params, rng){
   params = params || {};
+
+  /* ── §4 다함식 위젯: 십진블록 더하기 (widget:'base10', mode:'add') ──
+     항상 올림(carry)이 있는 조합만 뽑는다 — 낱개 10개가 새 십막대 하나로
+     묶이는 장면이 이 위젯의 핵심이라, 올림 없는 문제는 그림의 재미가 없다. */
+  if(params.mode === 'base10'){
+    const tens = R(rng, 1, 8);
+    const ones_a = R(rng, 1, 9);
+    let b;
+    do { b = R(rng, 1, 9); } while(ones_a + b < 10);
+    const A = tens*10 + ones_a;
+    const sum = A + b;
+    return {
+      prompt: {
+        ko: `${A} + ${b}, 십진블록을 다 더하면 얼마일까요?`,
+        en: `Add ${A} + ${b} using the base-10 blocks!`,
+        zh: `用十进制方块计算${A}+${b}等于多少？`
+      },
+      tex: `${A} + ${b} = \\square`,
+      answer: sum,
+      answerType: 'number',
+      widget: 'base10',
+      base10: { a:{tens, ones:ones_a}, b:{tens:0, ones:b}, mode:'add' }
+    };
+  }
+
   const carry      = params.carry      || false;
   const threeDigit = params.threeDigit || false;
 
@@ -361,6 +453,32 @@ NM_TGEN['ad3_add2d1d'] = function(params, rng){
 /* ── AD4 몇십·몇백 덧뺄 ── */
 NM_TGEN['ad4_addTens'] = function(params, rng){
   params = params || {};
+
+  /* ── §4 다함식 위젯: 수직선 점프 (widget:'numline') ──
+     +n씩(2,3,5,9,10,11 중 하나) 폴짝폴짝 뛰며 빈 칸을 채운다 — 두 자리 범위
+     (시작 1~40, 3~4번 점프)까지 다다르도록 잡아 유아 nl2_seq(1~20)보다 넓힌다. */
+  if(params.mode === 'numline'){
+    const step  = pick(rng, [2,3,5,9,10,11]);
+    const hops  = R(rng, 3, 4);              /* 화살표(점프) 수 — 마디는 hops+1개 */
+    const start = R(rng, 1, 40);
+    const seq = [start];
+    for(let i=1;i<=hops;i++) seq.push(seq[i-1] + step);
+    const blank = R(rng, 1, hops);           /* 첫 마디(출발점)는 항상 보여준다 */
+    const seqTex = seq.map((v,i)=> i===blank ? '\\square' : v).join('\\,\\to\\,');
+    return {
+      prompt: {
+        ko: `+${step}씩 폴짝폴짝! 빈 칸에 들어갈 수는 얼마일까요?`,
+        en: `Hop by +${step} each time! What number goes in the blank?`,
+        zh: `每次跳+${step}！空格里应该填几？`
+      },
+      tex: seqTex,
+      answer: seq[blank],
+      answerType: 'number',
+      widget: 'numline',
+      numline: { start, step, seq, blank }
+    };
+  }
+
   const unit = params.unit || 10;
 
   /* 최대 배수 (합이 unit*10 이하) */
@@ -579,6 +697,67 @@ NM_TGEN['ad8_multiAdd10'] = function(params, rng){
     nums,
     target: 10,
     pairCount
+  };
+};
+
+/* ── AD9 10 이용 덧셈(보정 전략) ──
+   §4 다함식 위젯: 전략 병렬 비교(widget:'compareSteps'). 24+10과 24+9를
+   나란히 두 열로 두고, 왼쪽(딱 10 더하기)을 풀면 오른쪽이 "10 더하고
+   1(또는 2) 빼거나 더하기"로 자동으로 이어진다.
+   mode:'compare'  → 두 열 비교 위젯
+   mode:'abstract' → 같은 전략을 steps(단계 채우기)로 암산 일반화 */
+NM_TGEN['ad9_compAdd'] = function(params, rng){
+  params = params || {};
+  const mode = params.mode || 'compare';
+
+  const tens = R(rng, 1, 8);
+  const ones = R(rng, 1, 9);
+  const a = tens*10 + ones;
+  /* delta: 10에서 살짝 모자라거나(9,8) 넘치는(11,12) 두 번째 덧셈수의 편차 */
+  const delta = pick(rng, [-2, -1, 1, 2]);
+  const b2 = 10 + delta;
+  const sumLeft  = a + 10;
+  const sumRight = a + b2;
+  const adjWord  = delta < 0 ? `${Math.abs(delta)} 빼기` : `${delta} 더하기`;
+  const adjWordEn = delta < 0 ? `subtract ${Math.abs(delta)}` : `add ${delta}`;
+  const adjWordZh = delta < 0 ? `减${Math.abs(delta)}` : `加${delta}`;
+
+  if(mode === 'abstract'){
+    return {
+      prompt: {
+        ko: `${a} + ${b2}를 암산으로! (10을 이용해요)`,
+        en: `Add ${a} + ${b2} mentally, using 10 as a helper!`,
+        zh: `用10来帮忙心算${a}+${b2}！`
+      },
+      tex: `${a} + ${b2} = \\square`,
+      answer: sumRight,
+      answerType: 'steps',
+      steps: [
+        { tex: `${a} + 10 ${delta<0?'-':'+'} ${Math.abs(delta)}`, blank: sumLeft },
+        { tex: `\\square`,                                        blank: sumRight }
+      ],
+      widget: 'steps'
+    };
+  }
+
+  return {
+    prompt: {
+      ko: `왼쪽을 먼저 풀고, 오른쪽은 "10 더하고 ${adjWord}"로 이어가요!`,
+      en: `Solve the left side, then the right follows "add 10, then ${adjWordEn}"!`,
+      zh: `先算左边，右边接着"加10再${adjWordZh}"！`
+    },
+    tex: `${a} + 10 = \\square,\\ ${a} + ${b2} = \\square`,
+    answer: [sumLeft, sumRight],
+    answerType: 'number',
+    widget: 'compareSteps',
+    compareSteps: {
+      a,
+      left:  { n: 10, steps: [ { tex: `${a} + 10`, blank: sumLeft } ] },
+      right: { n: b2, delta, steps: [
+        { tex: `${a} + 10`,               blank: sumLeft  },
+        { tex: `${sumLeft} ${delta<0?'-':'+'} ${Math.abs(delta)}`, blank: sumRight }
+      ] }
+    }
   };
 };
 
