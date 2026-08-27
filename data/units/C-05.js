@@ -5,6 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 
 window.NM_UNITS['C-05'] = {
   id:'C-05', tier:'intermediate', level:'C', order:5,
+  lineage:['rainbow-sum'],
   generator:'ml_gauss',
   title:{ ko:'가우스 덧셈 마법', en:'Gauss Addition Magic', zh:'高斯加法魔法' },
   subtitle:{ ko:'1+2+…+100=5050: 쌍을 지어 더해요!', en:'1+2+…+100=5050: pair them up to add!', zh:'1+2+…+100=5050：配对相加！' },
@@ -21,6 +22,14 @@ window.NM_UNITS['C-05'] = {
   },
 
   discover:{
+    story:{
+      hook:{ ko:'홀수만 차례로 더해 보세요. 1, 1+3, 1+3+5 … 어떤 모양이 보이나요?',
+        en:'Add up the odd numbers in order: 1, 1+3, 1+3+5 … what shape appears?',
+        zh:'按顺序把奇数加起来：1、1+3、1+3+5……看出什么形状了吗？' },
+      history:{ ko:'홀수를 차례로 더하면 언제나 정사각수가 돼요 — 1+3+5+…+(2n−1) = n². 점을 ㄱ자로 하나씩 둘러 붙여 정사각형을 키우는 그림으로 설명하면 한 번에 보여요.',
+        en:'Adding consecutive odd numbers always gives a square: 1+3+5+…+(2n−1) = n². Draw it as L-shaped layers wrapped around a growing square and you can see it at a glance.',
+        zh:'把连续的奇数相加，结果总是平方数：1+3+5+…+(2n−1)=n²。把它画成一圈圈"⌐"形围在正方形外面，一眼就能看出来。' }
+    },
     title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
     stages:[
       { tag:{ko:'① 가우스의 발견',en:'1) Gauss\'s discovery',zh:'① 高斯的发现'},
@@ -52,7 +61,9 @@ window.NM_UNITS['C-05'] = {
               zh:'1到n的和=<b>n×(n+1)÷2</b>。快速示例：1到20=20×21÷2=210。1到50=50×51÷2=1275。这个公式可以瞬间计算任意大小的和！'},
         mathSteps:['1+2+…+20','= 20×(20+1)÷2','= 20×21÷2','= 420÷2 = 210'],
         result:{ko:'1+2+…+20=210! 공식 n(n+1)÷2를 써봐요.',en:'1+2+…+20=210! Use the formula n(n+1)÷2.',zh:'1+2+…+20=210！使用公式n(n+1)÷2。'},
-        book:null }
+        book:{ko:'고급 과정에서는 이 짝짓기 셈을 제곱 공식으로 한 번 더 변신시켜요: (끝²−첫²+첫+끝)÷2. 세 자리 수열까지도 순식간에!',
+              en:'In the advanced course this pairing trick transforms once more into a square formula: (last²−first²+first+last)÷2 — instant sums even for three-digit sequences!',
+              zh:'在高级课程中，这个配对法会再变身成平方公式：(末²−首²+首+末)÷2，连三位数数列也能瞬间求和！'} }
     ],
     rule:{ ko:'① 처음과 끝을 짝지으면 모두 같은 합  ② 쌍의 합 × 쌍의 수 = 전체 합  ③ 공식: n(n+1)÷2',
       en:'① Pairing first and last gives equal sums  ② Pair sum × number of pairs = total  ③ Formula: n(n+1)÷2',
