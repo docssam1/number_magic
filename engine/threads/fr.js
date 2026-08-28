@@ -129,7 +129,10 @@ NM_TGEN['fr3_mixedAddSub'] = function(params, rng){
   } else {
     // 분수 부분 내림(받아내림) 있는 뺄셈
     var d   = pick(rng, [4,6]);
-    var a_n = R(rng, 1, 3);
+    /* a_n은 d-2까지만 — d=4에서 a_n=3이면 아래 b_n 범위가 [4,3]으로 비어 b_n=4가
+       나왔고, 그 결과 `2 4/4` 같은 대분수(분수부가 진분수가 아님)가 인쇄됐다.
+       2026-08-28 인쇄 점검에서 발견. */
+    var a_n = R(rng, 1, Math.min(3, d-2));
     var b_n = R(rng, a_n+1, d-1);   // b_n > a_n → 받아내림 필요
     var a_w = R(rng, 2, 5);
     var b_w = R(rng, 1, a_w-1);
@@ -414,23 +417,15 @@ NM_TGEN['fr7_frDiv'] = function(params, rng){
    FR8 — 분수 ↔ 소수 변환
    ============================================================ */
 NM_TGEN['fr8_frDec'] = function(params, rng){
-  var commonFractions = [
-    {n:1, d:2,  dec:50,  decStr:'0.50'},
-    {n:1, d:4,  dec:25,  decStr:'0.25'},
-    {n:3, d:4,  dec:75,  decStr:'0.75'},
-    {n:1, d:5,  dec:20,  decStr:'0.20'},
-    {n:2, d:5,  dec:40,  decStr:'0.40'},
-    {n:3, d:5,  dec:60,  decStr:'0.60'},
-    {n:4, d:5,  dec:80,  decStr:'0.80'},
-    {n:1, d:10, dec:10,  decStr:'0.10'},
-    {n:3, d:10, dec:30,  decStr:'0.30'},
-    {n:7, d:10, dec:70,  decStr:'0.70'},
-    {n:1, d:20, dec:5,   decStr:'0.05'},
-    {n:1, d:25, dec:4,   decStr:'0.04'},
-    {n:1, d:50, dec:2,   decStr:'0.02'}
-  ];
-
-  var fr  = pick(rng, commonFractions);
+  /* 분모가 100의 약수(2,4,5,10,20,25,50,100)이면 n/d는 항상 소수 둘째 자리
+     안에서 정확히 끝난다. 고정된 13쌍 목록 대신 분모·분자를 직접 뽑아
+     대응 쌍을 크게 늘린다. */
+  var DENOMS = [2,4,5,10,20,25,50,100];
+  var d   = pick(rng, DENOMS);
+  var n   = R(rng, 1, d - 1);
+  var dec = Math.round(n / d * 100);
+  var decStr = '0.' + String(dec).padStart(2, '0');
+  var fr  = { n: n, d: d, dec: dec, decStr: decStr };
   var dir = pick(rng, [0, 1]); // 0=분수→소수, 1=소수→분수
 
   if(dir === 0){
