@@ -43,16 +43,21 @@
     const odd = params && params.odd;
 
     if (!odd) {
-      /* 짝수 ÷ 2 */
-      const half   = R(rng, 2, 24);
+      /* 짝수 ÷ 2 — 대상 수 범위를 두 자리 후반까지 확대(array 위젯이 n칸을
+         그리므로 시각적으로 과하지 않게 60까지만) */
+      const half   = R(rng, 2, 60);
       const n      = half * 2;
+      const tex = pick(rng, [
+        `${n} \\div 2 = \\square`,
+        `\\dfrac{${n}}{2} = \\square`
+      ]);
       return {
         prompt: {
           ko: `${n}의 절반은?`,
           en: `What is half of ${n}?`,
           zh: `${n}的一半是多少？`
         },
-        tex:        `${n} \\div 2 = \\square`,
+        tex,
         answer:     half,
         answerType: 'number',
         widget:     'array',
@@ -60,9 +65,9 @@
       };
     }
 
-    /* 홀수 ÷ 2 (나머지 1, 몫만 답) */
-    const k   = R(rng, 1, 19);
-    const n   = k * 2 + 1;                 // 홀수 3~39
+    /* 홀수 ÷ 2 (나머지 1, 몫만 답) — 대상 수 범위 확대 */
+    const k   = R(rng, 1, 74);
+    const n   = k * 2 + 1;                 // 홀수 3~149
     const ans = Math.floor(n / 2);
     return {
       prompt: {
@@ -240,26 +245,37 @@
 
     /*
      * 3자리 수 prefix■ (ones 자리가 □) 에서 □를 구한다.
-     * prefix = R(10,99) → prefix*10+□ 가 r의 배수가 되는 가장 작은 □ 선택.
+     * prefix = R(10,99) → prefix*10+□ 가 r의 배수가 되는 □ 중 하나를 고른다.
      * rules [2,5,10]: 끝자리 규칙이므로 반드시 해법 존재.
      * rules [3,6,9]  : 자릿수 합 규칙 — 0~9 중 항상 1개 이상 존재.
+     *
+     * ★ 이 문항은 원래 유일해가 없었다(2026-08-28 인쇄 점검에서 발견).
+     *   `66□`가 2의 배수가 되는 □는 0·2·4·6·8 다섯 개인데 정답키는 하나뿐이라,
+     *   맞게 쓴 학생이 틀린 것으로 채점됐다. 게다가 0부터 훑어 "가장 작은" 것을
+     *   집었던 탓에 2·5·10 레벨은 정답이 400문항 전부 0이었다 — 0만 스무 번
+     *   쓰면 만점이었다.
+     *   그래서 묻는 것을 "가장 큰 숫자"로 바꿨다. 후보가 여럿이어도 최댓값은
+     *   하나뿐이라 유일해가 되고(채점이 공정해지고), 끝자리·자릿수 합 규칙을
+     *   쓰는 학습 목표도 그대로다. r=10만은 후보가 0뿐이라 답이 0이다.
      */
     let prefix = 10, d = 0;
     let found  = false;
     for (let attempt = 0; attempt < 30 && !found; attempt++) {
       prefix = R(rng, 10, 99);
+      const cands = [];
       for (let i = 0; i <= 9; i++) {
-        if ((prefix * 10 + i) % r === 0) { d = i; found = true; break; }
+        if ((prefix * 10 + i) % r === 0) cands.push(i);
       }
+      if (cands.length) { d = Math.max.apply(null, cands); found = true; }
     }
     /* 절대 폴백 (이론상 발생 안 함) */
     if (!found) { prefix = 10; d = 0; }
 
     return {
       prompt: {
-        ko: `□에 들어갈 숫자를 넣으면 ${r}의 배수가 돼요`,
-        en: `Fill in □ to make this number a multiple of ${r}`,
-        zh: `填入□使这个数是${r}的倍数`
+        ko: `${r}의 배수가 되도록 □에 넣을 수 있는 가장 큰 숫자는?`,
+        en: `What is the largest digit for □ that makes this a multiple of ${r}?`,
+        zh: `要使这个数是${r}的倍数，□里能填的最大数字是几？`
       },
       tex:        `${prefix}\\square`,
       answer:     d,
@@ -275,7 +291,7 @@
     /* ---- 약수 찾기 ---- */
     if (mode === 'factors') {
       const lv = (params && params.level) || 'main';
-      const n  = R(rng, 12, lv === 'practice' ? 30 : 60);
+      const n  = R(rng, 10, lv === 'practice' ? 40 : 120);
       const fs = allFactors(n);
       return {
         prompt: {
@@ -290,29 +306,37 @@
       };
     }
 
-    /* ---- 최대공약수(GCD) — 유클리드 호제법 스텝 ---- */
+    /* ---- 최대공약수(GCD) — 유클리드 호제법 스텝 ----
+       고정 목록 대신 a,b를 직접 뽑아 유클리드 호제법을 돌려 본다.
+       g<2(재미없는 서로소)나 단계가 너무 많은(3단계 초과) 조합은 다시 뽑아,
+       "2~3단계로 끝나는 쌍"이라는 원래 설계 의도는 유지하면서 조합 수를 크게 늘린다. */
     if (mode === 'gcd') {
-      /*
-       * 유클리드 단계가 2회로 끝나는 쌍을 큐레이션.
-       * 모두 a > b 이므로 첫 단계에서 a = b×1 + r 형태가 나온다.
-       */
-      const GCD_PAIRS = [
-        [18,12],[20,15],[24,16],[24,18],[30,20],[36,24],
-        [25,15],[20,12],[32,24],[30,18],[21,14],[28,21],
-        [16,12],[20,16],[24,12],[24,20],[30,24],[27,18],
-        [30,15],[30,12]
-      ];
-      const [a, b] = pick(rng, GCD_PAIRS);
-      const g      = gcdCalc(a, b);
+      let a, b, g = 0, steps = null;
+      let tries = 0;
+      do {
+        a = R(rng, 12, 90);
+        b = R(rng, 6, 72);
+        if (a === b) { tries++; continue; }
+        if (a < b) { const t = a; a = b; b = t; }
+        steps = [];
+        let x = a, y = b;
+        while (y > 0) {
+          const quo = Math.floor(x / y);
+          const rem = x % y;
+          steps.push({ tex: `${x} = ${y} \\times ${quo} + \\square`, blank: rem });
+          x = y; y = rem;
+        }
+        g = x;
+        tries++;
+      } while ((!steps || g < 2 || steps.length > 3) && tries < 100);
 
-      /* 유클리드 단계 생성 */
-      const steps = [];
-      let x = a, y = b;
-      while (y > 0) {
-        const quo = Math.floor(x / y);
-        const rem = x % y;
-        steps.push({ tex: `${x} = ${y} \\times ${quo} + \\square`, blank: rem });
-        x = y; y = rem;
+      if (!steps || g < 2 || steps.length > 3) {
+        /* 극히 드문 폴백 */
+        a = 18; b = 12; g = 6;
+        steps = [
+          { tex: `18 = 12 \\times 1 + \\square`, blank: 6 },
+          { tex: `12 = 6 \\times 2 + \\square`,  blank: 0 }
+        ];
       }
       steps.push({ tex: `\\gcd(${a},\\,${b}) = \\square`, blank: g });
 
@@ -388,13 +412,14 @@
       };
     }
 
-    /* ---- 소인수분해: 나눗셈 체인 단계 ---- */
+    /* ---- 소인수분해: 나눗셈 체인 단계 ----
+       고정 목록 대신 대상 수 범위를 넓혀 직접 뽑는다. 소인수가 1개뿐인
+       소수는 "분해"가 의미 없으므로 제외(소인수 개수 ≥ 2, 중복 포함). */
     if (mode === 'factorize') {
-      const POOL = [
-        12,18,20,24,28,30,36,40,42,45,48,50,
-        56,60,63,70,72,75,80,84,90,96,100,108,120
-      ];
-      const n  = pick(rng, POOL);
+      const lv = (params && params.level) || 'main';
+      const hi = lv === 'practice' ? 60 : 200;
+      let n;
+      do { n = R(rng, 10, hi); } while (primeFactorArr(n).length < 2);
       const pf = primeFactorArr(n);          // e.g. 60 → [2,2,3,5]
 
       /* 나눗셈 체인 스텝: n÷p0=□, □÷p1=□, ..., 마지막 소수 확인 */
@@ -426,26 +451,21 @@
     /* ---- 약수의 개수: 소인수분해 → (지수+1) 곱 공식 ---- */
     /* mode === 'count' */
     /*
-     * n = p^a × q^b 형태의 수만 사용해 공식 (a+1)(b+1)을 명확히 연습.
-     * 데이터: { n, p, a, q, b }
+     * 고정 목록 대신 n = p^a × q^b 형태를 직접 조합해 (a+1)(b+1) 공식을
+     * 연습한다. n이 너무 커지지 않도록(≤1000) 지수를 제한한다.
      */
-    const COUNT_POOL = [
-      { n:  12, p: 2, a: 2, q: 3, b: 1 },   // (3)(2)=6
-      { n:  18, p: 2, a: 1, q: 3, b: 2 },   // (2)(3)=6
-      { n:  20, p: 2, a: 2, q: 5, b: 1 },   // (3)(2)=6
-      { n:  24, p: 2, a: 3, q: 3, b: 1 },   // (4)(2)=8
-      { n:  28, p: 2, a: 2, q: 7, b: 1 },   // (3)(2)=6
-      { n:  36, p: 2, a: 2, q: 3, b: 2 },   // (3)(3)=9
-      { n:  40, p: 2, a: 3, q: 5, b: 1 },   // (4)(2)=8
-      { n:  48, p: 2, a: 4, q: 3, b: 1 },   // (5)(2)=10
-      { n:  50, p: 2, a: 1, q: 5, b: 2 },   // (2)(3)=6
-      { n:  72, p: 2, a: 3, q: 3, b: 2 },   // (4)(3)=12
-      { n:  75, p: 3, a: 1, q: 5, b: 2 },   // (2)(3)=6
-      { n:  98, p: 2, a: 1, q: 7, b: 2 },   // (2)(3)=6
-      { n: 100, p: 2, a: 2, q: 5, b: 2 }    // (3)(3)=9
-    ];
-    const entry = pick(rng, COUNT_POOL);
-    const { n, p, a, q, b } = entry;
+    const PRIMES = [2, 3, 5, 7, 11];
+    let n, p, a, q, b;
+    let tries = 0;
+    do {
+      const two = shuffle(rng, PRIMES).slice(0, 2);
+      p = two[0]; q = two[1];
+      a = R(rng, 1, 5);
+      b = R(rng, 1, 4);
+      n = Math.pow(p, a) * Math.pow(q, b);
+      tries++;
+    } while (n > 1000 && tries < 60);
+    if (n > 1000) { n = 12; p = 2; a = 2; q = 3; b = 1; }
     const count = (a + 1) * (b + 1);
 
     return {
