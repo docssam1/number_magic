@@ -5,6 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 
 window.NM_UNITS['C-24'] = {
   id:'C-24', tier:'intermediate', level:'C', order:24,
+  lineage:['rainbow-sum'],
   generator:'ml_diff2sq',
   title:{ ko:'차가 2인 두 수의 곱', en:'Products of Numbers 2 Apart', zh:'相差2的两数之积' },
   subtitle:{ ko:'12×14 = 13²−1: 가운데 수의 제곱에서 1만 빼요!', en:'12×14 = 13²−1: the middle number squared, minus one!', zh:'12×14 = 13²−1：中间数的平方减1！' },
@@ -28,7 +29,7 @@ window.NM_UNITS['C-24'] = {
         desc:{ko:'12와 14 사이엔 <b>가운데 수 13</b>이 있어요. 놀랍게도 12×14는 <b>13²에서 딱 1 작아요</b>! 13²=169, 그래서 12×14=<b>168</b>. 두 수가 2 차이면 언제나: 가운데 수를 제곱하고 1을 빼면 끝. 제곱수를 외워두면(11²=121, 12²=144, 13²=169…) 순식간이에요!',
               en:'Between 12 and 14 sits <b>the middle number 13</b>. Amazingly, 12×14 is <b>exactly 1 less than 13²</b>! 13²=169, so 12×14=<b>168</b>. Whenever two numbers are 2 apart: square the middle, subtract 1. Knowing your squares (11²=121, 12²=144, 13²=169…) makes it instant!',
               zh:'12和14之间有<b>中间数13</b>。神奇的是，12×14<b>恰好比13²小1</b>！13²=169，所以12×14=<b>168</b>。只要两数相差2：中间数平方减1即可。记住平方数(11²=121，12²=144，13²=169…)就能瞬间算出！'},
-        mathSteps:['12 × 14','가운데 수 = 13','13² = 169','169 − 1 = 168'],
+        mathSteps:['12 × 14',{ko:'가운데 수 = 13',en:'\\text{middle number} = 13',zh:'中间数 = 13'},'13² = 169','169 − 1 = 168'],
         result:{ko:'12×14=168! 가운데 수 제곱 − 1.',en:'12×14=168! Middle squared, minus 1.',zh:'12×14=168！中间数平方减1。'},
         book:{ko:'공식: (n−1)(n+1) = n²−1. "합차 공식"이라 불리는 유명한 항등식의 가장 간단한 모습이에요.',
               en:'Formula: (n−1)(n+1) = n²−1 — the simplest form of the famous difference-of-squares identity.',
@@ -39,7 +40,7 @@ window.NM_UNITS['C-24'] = {
         desc:{ko:'13×13 정사각형 타일을 상상해요. 한 줄(13개)을 떼서 옆에 붙이면 <b>12×14 직사각형 + 남는 타일 1개</b>가 돼요! 정사각형에서 줄 하나를 옮기면 가로는 1 줄고 세로는 1 늘어나는데, 모퉁이 1칸이 남죠. 그래서 12×14 = 13²−1. 그림 한 장이 공식을 증명해요!',
               en:'Picture a 13×13 square of tiles. Peel off one row (13 tiles) and stick it on the side: you get a <b>12×14 rectangle plus 1 leftover tile</b>! Moving a row shrinks one side by 1 and grows the other by 1, leaving one corner tile over. Hence 12×14 = 13²−1. One picture proves the formula!',
               zh:'想象13×13的方块瓷砖。撕下一行(13块)贴到旁边：得到<b>12×14的长方形+多出的1块</b>！移动一行使一边减1、另一边加1，角上剩1块。所以12×14 = 13²−1。一张图证明了公式！'},
-        mathSteps:['13×13 정사각형','한 줄을 옆으로 이동','= 12×14 + 1','∴ 12×14 = 169−1'],
+        mathSteps:[{ko:'13×13 정사각형',en:'13×13 \\text{ square}',zh:'13×13的正方形'},{ko:'한 줄을 옆으로 이동',en:'\\text{move one row to the side}',zh:'把一行移到旁边'},'= 12×14 + 1','∴ 12×14 = 169−1'],
         result:{ko:'정사각형 − 모퉁이 1칸 = 직사각형! 그림이 증명이에요.',en:'Square minus one corner tile = rectangle! The picture is the proof.',zh:'正方形减角上1块=长方形！图就是证明。'},
         book:{ko:'대수로도: (n−1)(n+1) = n²+n−n−1 = n²−1. 풀풀곱셈(C-10)으로 펼치면 가운데 항 +n과 −n이 서로 지워져요.',
               en:'Algebraically: (n−1)(n+1) = n²+n−n−1 = n²−1. Expanding full-full style (C-10), the middle terms +n and −n cancel.',
@@ -52,7 +53,9 @@ window.NM_UNITS['C-24'] = {
               zh:'记住一个平方数，<b>免费得到一个相邻乘积</b>！知道15²=225→14×16=224。20²=400→19×21=399。25²=625→24×26=624。反过来也一样：看到19×21要立刻想到"中间数20！"把11²~20²装进武器库！'},
         mathSteps:['15²=225 → 14×16=224','20²=400 → 19×21=399','25²=625 → 24×26=624'],
         result:{ko:'제곱수 하나 = 곱셈 하나 공짜! 11²~20²을 외워요.',en:'One square = one free product! Learn 11²–20².',zh:'一个平方数=一个免费乘积！记住11²~20²。'},
-        book:null }
+        book:{ko:'고급 과정에서는 "차가 2"라는 제한을 풀어요: 기준수와 차이가 얼마든, 심지어 평균을 직접 구해서든 같은 평균²−차² 마법이 통해요.',
+              en:'The advanced course drops the "2 apart" limit — any anchor, any gap (even one you compute as an average yourself) still obeys the same average²−gap² magic.',
+              zh:'高级课程会打破"相差2"的限制——不管基准数和差是多少，甚至自己求出平均值，同样的平均²−差²魔法都成立。'} }
     ],
     rule:{ ko:'① 두 수의 차가 2인지 확인  ② 가운데 수의 제곱 구하기  ③ 1 빼면 답',
       en:'① Check the two numbers are 2 apart  ② Square the middle number  ③ Subtract 1',

@@ -5,6 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 
 window.NM_UNITS['C-12'] = {
   id:'C-12', tier:'intermediate', level:'C', order:12,
+  lineage:['place-magic'],
   generator:'ml8_mul2d2d',
   title:{ ko:'엑스맨 곱셈', en:'X-Cross Multiplication', zh:'X交叉乘法' },
   subtitle:{ ko:'X자로 교차해서 곱해요: 가운데 조각 두 개를 한 번에!', en:'Cross-multiply in an X: catch both middle pieces at once!', zh:'画X交叉相乘：一次抓住中间两块！' },
@@ -28,7 +29,7 @@ window.NM_UNITS['C-12'] = {
         desc:{ko:'34를 위에, 26을 아래에 써요. 이제 <b>X자로 교차해서 곱해요</b>: 3(십)×6(일)=18, 4(일)×2(십)=8. 교차곱의 합 18+8=<b>26</b> — 이것이 십의 자리 조각이에요! 세로줄끼리는 3×2=6(백의 조각), 4×6=24(일의 조각).',
               en:'Write 34 on top, 26 below. Now <b>cross-multiply along the X</b>: 3(tens)×6(ones)=18 and 4(ones)×2(tens)=8. The cross sum 18+8=<b>26</b> — that\'s the tens piece! Straight down the columns: 3×2=6 (hundreds piece) and 4×6=24 (ones piece).',
               zh:'34写上面，26写下面。现在<b>沿着X交叉相乘</b>：3(十位)×6(个位)=18，4(个位)×2(十位)=8。交叉和18+8=<b>26</b>——这就是十位块！竖列直乘：3×2=6(百位块)，4×6=24(个位块)。'},
-        mathSteps:['세로: 3×2=6 (백)','X: 3×6+4×2=26 (십)','세로: 4×6=24 (일)'],
+        mathSteps:[{ko:'세로: 3×2=6 (백)',en:'\\text{vertical: } 3×2=6 \\text{ (hundreds)}',zh:'竖：3×2=6（百位）'},{ko:'X: 3×6+4×2=26 (십)',en:'X: 3×6+4×2=26 \\text{ (tens)}',zh:'X：3×6+4×2=26（十位）'},{ko:'세로: 4×6=24 (일)',en:'\\text{vertical: } 4×6=24 \\text{ (ones)}',zh:'竖：4×6=24（个位）'}],
         result:{ko:'세 조각: 백=6, 십=26, 일=24. 이제 자리에 맞춰 합쳐요!',en:'Three pieces: hundreds=6, tens=26, ones=24. Now place and combine!',zh:'三块：百=6，十=26，个=24。接下来按位合并！'},
         book:{ko:'원리: (10a+b)(10c+d) = 100ac + 10(ad+bc) + bd. 가운데 항 (ad+bc)가 바로 X자 교차곱이에요. 풀풀곱셈의 가운데 두 조각을 하나로 묶은 거예요.',
               en:'Principle: (10a+b)(10c+d) = 100ac + 10(ad+bc) + bd. The middle term (ad+bc) is exactly the X cross-product — the two middle pieces of full-full multiplication bundled into one.',
@@ -39,7 +40,7 @@ window.NM_UNITS['C-12'] = {
         desc:{ko:'세 조각을 <b>자리값을 살려</b> 더해요. 백의 조각 6은 600, 십의 조각 26은 260, 일의 조각은 24. 600+260+24=<b>884</b>. 십·일 조각이 10을 넘으면 윗자리로 올려주는 것만 조심하면 돼요!',
               en:'Add the three pieces <b>with their place values</b>. Hundreds piece 6 means 600, tens piece 26 means 260, ones piece is 24. 600+260+24=<b>884</b>. Just mind the carry when a piece exceeds 10!',
               zh:'三块要<b>带着位值</b>相加。百位块6是600，十位块26是260，个位块是24。600+260+24=<b>884</b>。只需注意块超过10时要向上进位！'},
-        mathSteps:['백: 6 → 600','십: 26 → 260','일: 24','600+260+24 = 884'],
+        mathSteps:[{ko:'백: 6 → 600',en:'\\text{hundreds: } 6 → 600',zh:'百位：6 → 600'},{ko:'십: 26 → 260',en:'\\text{tens: } 26 → 260',zh:'十位：26 → 260'},{ko:'일: 24',en:'\\text{ones: } 24',zh:'个位：24'},'600+260+24 = 884'],
         result:{ko:'34×26=884! 조각×자리값을 더하면 완성.',en:'34×26=884! Add piece × place value and it\'s done.',zh:'34×26=884！块×位值相加即完成。'},
         book:{ko:'검산: 자릿수 예측(C-09)으로 3×2=6 → 30×20=600 근처, 3자리 예상. 884는 3자리 ✓.',
               en:'Check: digit prediction (C-09) gives 3×2=6 → near 30×20=600, expecting 3 digits. 884 is 3 digits ✓.',
@@ -50,9 +51,11 @@ window.NM_UNITS['C-12'] = {
         desc:{ko:'풀풀곱셈(C-10)은 조각이 4개지만, 엑스맨은 가운데 둘을 X로 <b>동시에 잡아</b> 3개로 줄여요. 익숙해지면 종이에 X만 그려도 답이 보여요. 순서 암기: <b>세로(오른쪽)→X→세로(왼쪽)</b>, 즉 일→십→백 순서로 쓰는 것이 정통 방식이에요.',
               en:'Full-full (C-10) has four pieces, but the X method <b>catches the middle two at once</b>, reducing to three. With practice, drawing the X alone reveals the answer. Classic order: <b>right column → X → left column</b>, i.e. ones → tens → hundreds.',
               zh:'全全乘法(C-10)有四块，X法把中间两块<b>一次抓住</b>，缩成三块。熟练后光画X就能看出答案。经典顺序：<b>右列→X→左列</b>，即个位→十位→百位。'},
-        mathSteps:['풀풀: 4조각','엑스맨: 세로+X+세로 = 3조각','가운데를 한 번에!'],
+        mathSteps:[{ko:'풀풀: 4조각',en:'\\text{four-piece way: 4 pieces}',zh:'四块法：4块'},{ko:'엑스맨: 세로+X+세로 = 3조각',en:'\\text{X-man: vertical+X+vertical = 3 pieces}',zh:'X侠：竖+X+竖 = 3块'},{ko:'가운데를 한 번에!',en:'\\text{the middle in one go!}',zh:'中间一次算完！'}],
         result:{ko:'조각이 적을수록 빨라요! X 하나로 가운데를 통째로.',en:'Fewer pieces, more speed! One X captures the whole middle.',zh:'块越少越快！一个X包揽整个中间。'},
-        book:null }
+        book:{ko:'고급 과정에서는 세 자리×두 자리, 세 자리×세 자리로 확장돼요. X가 하나 더 생겨 조각이 늘어나지만 원리는 똑같아요 — 자리를 하나씩 옮겨가며 쌓기만 하면 돼요.',
+              en:'The advanced course extends this to 3-digit×2-digit and 3-digit×3-digit — one more X appears and there are more pieces, but the same idea still works: stack them place by place.',
+              zh:'高级课程会扩展到三位数×两位数、三位数×三位数——多一个X、多几块，但原理不变：一位一位错开叠加即可。'} }
     ],
     rule:{ ko:'① 세로끼리: 십×십(백), 일×일(일)  ② X 교차곱의 합 = 십의 조각  ③ 자리값 살려 더하기(올림 조심)',
       en:'① Columns: tens×tens (hundreds), ones×ones (ones)  ② Sum of X cross-products = tens piece  ③ Add with place values (mind carries)',
