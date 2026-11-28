@@ -59,33 +59,18 @@
   body>.nm-print-sheet .nm-w2-page,
   body>.nm-print-sheet .nm-print-cover,
   body>.nm-print-sheet .nm-print-answer-key{border-bottom:1px dashed #d8cdb5}
-  /* 한 장에 한 쪽 / 두 쪽(2026-11-28, 원장 「한쪽인쇄 또는 한장에 두쪽인쇄 가능하도록」) — 화면은 그대로, 인쇄할 때만
-     쪽을 둘씩 묶어 가로 A4 한 장에 나란히(ws.html wrap2up). 쪽마다 원래 A4(210×297mm, 여백 10mm)를 통째로 0.7배로 줄인다 */
-  .ws-bar .ws-nup{display:inline-flex;border:1px solid #cfd6e6;border-radius:12px;overflow:hidden}
-  .ws-bar .ws-nup[hidden]{display:none}
-  .ws-bar .ws-nup button{min-height:44px;border:0;border-radius:0;padding:0 12px;background:#fff;color:#6b7391;font-weight:600}
-  .ws-bar .ws-nup button+button{border-left:1px solid #cfd6e6}
-  .ws-bar .ws-nup button[aria-pressed=true]{background:#eef1fb;color:#243184;font-weight:800}
-  /* 두 쪽 모아: 쪽을 옮기지 않는다 — 인쇄할 때 정답지가 쪽을 다시 짜므로(exam.js paginateAnswers) DOM을 묶으면 쪽이 빠졌다.
-     html 에 ws-nup2 만 붙여 시트를 두 칸 격자로, 홀수 쪽 앞에서 종이를 넘긴다. 쪽 폭 190mm는 그대로 두고 통째로 0.69배 */
-  @media print{
-    html.ws-nup2 body>.nm-print-sheet{display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:center;column-gap:9mm;row-gap:0;align-items:start}
-    html.ws-nup2 body>.nm-print-sheet>*{width:190mm;zoom:.69;break-before:auto!important;page-break-before:auto!important;break-after:auto!important;page-break-after:auto!important}
-    html.ws-nup2 body>.nm-print-sheet>:nth-child(2n+1){break-before:page!important;page-break-before:always!important}
-    html.ws-nup2 body>.nm-print-sheet>:first-child{break-before:auto!important;page-break-before:auto!important}
-  }
   @media print{ .ws-bar,.ws-err,#wsBody{display:none!important} body{background:#fff}
     body>.nm-print-sheet{margin:0;box-shadow:none;max-width:none;width:auto;zoom:1;padding:0}
     body>.nm-print-sheet .nm-w2-page,body>.nm-print-sheet .nm-print-cover,
     body>.nm-print-sheet .nm-print-answer-key{border-bottom:0} }
 </style>
 <script src="vendor/katex/katex.min.js"></script>
+<script src="app/print-nup.js?v=20261128-nupask"></script>
 </head>
 <body>
 <div class="ws-bar" id="wsBar">
   <div class="ws-head"><b id="wsTitle">주간 학습지</b><span class="ws-sub" id="wsSub">불러오는 중…</span></div>
   <a id="wsTools" class="ws-tools" href="paper-tools.html">교구 목록</a>
-  <div class="ws-nup" id="wsNup" role="group" aria-label="한 장에 몇 쪽" hidden><button type="button" data-nup="1" aria-pressed="true">한 쪽씩</button><button type="button" data-nup="2" aria-pressed="false">두 쪽 모아</button></div>
   <button id="wsPrint" type="button">인쇄하기</button>
 </div>
 <div id="wsBody"></div>
@@ -190,7 +175,7 @@
 <script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
 <script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
 <script src="app/c0-paper.js?v=20261122-bigcell"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261127-c0bond"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261128-nupask"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -236,38 +221,14 @@
     document.getElementById('wsPrint').disabled = true;
     window.NM_WS_READY = 'error';
   }
-  /* 한 장에 한 쪽 / 두 쪽 — 고른 값은 이 기기에 기억(nm_ws_nup), 주소 nup=2 로도 연다. 사진 채점 시험판(marks=1)은 귀퉁이 표시가
-     쪽마다 A4 그대로여야 하므로 한 쪽씩만. 두 쪽이면 인쇄 직전(beforeprint)에만 쪽을 둘씩 묶고, 인쇄가 끝나면 되돌린다 */
-  var nup = 1;
-  function readNup(){ if(q.get('nup') === '2' || q.get('nup') === '1') return +q.get('nup'); try{ return localStorage.getItem('nm_ws_nup') === '2' ? 2 : 1; }catch(e){ return 1; } }
-  function wrap2up(){
-    if(nup !== 2 || document.getElementById('ws2upPage')) return;
-    /* 가로 종이는 두 쪽 모아 인쇄하는 동안만 — 맨 뒤에 붙여 exam.js 의 @page{size:A4} 를 이긴다(이름 붙인 @page 는 PDF에서 먹지 않았다) */
-    var pageRule = document.createElement('style'); pageRule.id = 'ws2upPage'; pageRule.textContent = '@page{size:A4 landscape;margin:8mm}';
-    document.head.appendChild(pageRule);
-    document.documentElement.classList.add('ws-nup2');
-  }
-  function unwrap2up(){
-    var rule = document.getElementById('ws2upPage'); if(rule) rule.remove();
-    document.documentElement.classList.remove('ws-nup2');
-  }
+  /* 한 장에 한 쪽 / 두 쪽(app/print-nup.js) — 인쇄하기를 누르면 작은 창에서 고른다. 주소 nup=1|2 는 고른 값을 미리 정해 둔다.
+     사진 채점 시험판(marks=1)은 귀퉁이 표시가 쪽마다 A4 그대로여야 하므로 한 쪽씩만(창 없이 바로 인쇄) */
   function setupNup(){
-    var box = document.getElementById('wsNup'); if(!box || q.get('marks') === '1') return;
-    nup = readNup();
-    box.setAttribute('aria-label', text('한 장에 몇 쪽','Pages per sheet','每张几页'));
-    var btns = [].slice.call(box.querySelectorAll('button'));
-    btns[0].textContent = text('한 쪽씩','1 per sheet','每张1页');
-    btns[1].textContent = text('두 쪽 모아','2 per sheet','每张2页');
-    btns[1].title = text('가로 A4 한 장에 두 쪽을 나란히 줄여 인쇄해요','Prints two pages side by side on one landscape A4 sheet','在一张横向A4纸上并排打印两页');
-    function paint(){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.nup === nup)); }); }
-    btns.forEach(function(b){ b.onclick = function(){ nup = +b.dataset.nup; try{ localStorage.setItem('nm_ws_nup', String(nup)); }catch(e){} paint(); }; });
-    paint(); box.hidden = false;
-    window.addEventListener('beforeprint', wrap2up);
-    window.addEventListener('afterprint', unwrap2up);
-    /* beforeprint 가 없는 브라우저(옛 사파리)는 인쇄 매체 전환으로 */
-    try{ var mq = matchMedia('print'); var on = function(m){ m.matches ? wrap2up() : unwrap2up(); }; mq.addEventListener ? mq.addEventListener('change', on) : mq.addListener(on); }catch(e){}
-    window.NM_WS_NUP = { get: function(){ return nup; }, set: function(n){ nup = n === 2 ? 2 : 1; paint(); }, wrap: wrap2up, unwrap: unwrap2up };
+    if(!window.NM_PRINT_NUP) return;
+    if(q.get('marks') === '1'){ NM_PRINT_NUP.disable(); return; }
+    if(q.get('nup') === '1' || q.get('nup') === '2') NM_PRINT_NUP.set(+q.get('nup'));
   }
+  function printNow(){ if(window.NM_PRINT_NUP) NM_PRINT_NUP.ask(); else window.print(); }
   // Optional standalone paper-tool view; same renderer, no learner state or cloud API.
   if(q.has('tool')){
     document.body.classList.add('ws-tool-page');
@@ -277,6 +238,7 @@
     var currentTool=NM_PAPER_TOOLS.find(function(t){return t.key===toolKey;});
     document.getElementById('wsTitle').textContent=text('수의 마법 · 종이 교구','Numbers of Magic · Paper tools','数的魔法 · 纸教具');
     sub.textContent=currentTool ? (currentTool.name[lang] || currentTool.name.ko) : text('전체 교구 12종','All 12 tools','全部12种教具');
+    if(window.NM_PRINT_NUP) NM_PRINT_NUP.disable(); /* 종이 교구는 오려 쓰는 실제 크기 — 늘 한 쪽씩 */
     document.getElementById('wsPrint').onclick=function(){window.print();};
     function fitTool(){document.documentElement.style.setProperty('--ws-zoom',Math.min(1,(document.documentElement.clientWidth-16)/794));}
     fitTool();window.addEventListener('resize',fitTool);
@@ -364,8 +326,8 @@
   }catch(e){ return fail(text('학습지를 만드는 중 문제가 생겼어요: ','Could not create the worksheet: ','生成学习单时出现问题：') + (e && e.message || e)); }
   /* renderPrintMulti 는 시트를 body 직속으로 붙인다. 인쇄 CSS가 body>*:not(.nm-print-sheet)를 숨기므로
      다른 요소 안으로 옮기면 인쇄(PDF)가 백지가 된다 — 그대로 둔다(2026-09-05 확인). */
-  document.getElementById('wsPrint').onclick = function(){ window.print(); };
   setupNup();
+  document.getElementById('wsPrint').onclick = printNow;
   /* A4 폭을 화면 폭에 맞춘다(여백 16px). 넓은 화면에서는 1(원본 크기). */
   function fitWidth(){
     var sheetPx = 794; // 210mm @96dpi

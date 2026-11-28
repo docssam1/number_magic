@@ -10411,8 +10411,19 @@ ${answerSectionsHtml}`;
         try{ navigator.clipboard && navigator.clipboard.writeText(text); }catch(err){}
       });
       overlay.querySelector('#nm-pe-print').addEventListener('click', () => {
-        NM_EXAM.renderPrintMulti(rounds, label, { mixed: perTypeCount, cover: opts.cover || null, units: opts.units || null, pacing:!!opts.pacing,compactHigh:opts.compactHigh||rounds.some(r=>r.compactHigh) });
+        /* 한 장에 한 쪽 / 두 쪽(2026-11-28, app/print-nup.js) — 문자 링크 학습지(ws.html)와 같은 창. 시트를 다 그려
+           쪽 수를 안 뒤 창을 띄우고, 「인쇄」에서만 인쇄한다(그동안 renderPrintMulti 의 자동 인쇄는 잠깐 끈다) */
+        const nup = window.NM_PRINT_NUP;
+        const prevNoAuto = window.NM_NO_AUTOPRINT;
+        if(nup) window.NM_NO_AUTOPRINT = true;
+        try{
+          NM_EXAM.renderPrintMulti(rounds, label, { mixed: perTypeCount, cover: opts.cover || null, units: opts.units || null, pacing:!!opts.pacing,compactHigh:opts.compactHigh||rounds.some(r=>r.compactHigh) });
+        }catch(err){ if(nup) window.NM_NO_AUTOPRINT = prevNoAuto; throw err; }
         if(typeof opts.onPrint === 'function') opts.onPrint();
+        if(nup) Promise.resolve(window.NM_LAST_PRINT_READY).then(() => setTimeout(() => {
+          window.NM_NO_AUTOPRINT = prevNoAuto;
+          nup.ask({ pages: nup.pageCount() });
+        }, 120));
       });
 
       mountRounds();
