@@ -2,7 +2,7 @@
    인쇄하기를 누르면 작은 창에서 고른다 — 위 막대에 늘 붙어 있지 않게(휴대폰에서 막대가 두 줄이 됐다), 고르는 때가 인쇄하는 순간이 되게.
    문자로 받은 학습지(ws.html)와 앱 안 인쇄 편집기(exam.js openPrintEditor) 두 길이 같은 창을 쓴다.
    고른 값은 이 기기에 기억(nm_ws_nup) — 창을 거치지 않는 Ctrl+P 도 그 값으로 인쇄한다.
-   두 쪽이면 인쇄 직전에만 html.ws-nup2 + 가로 @page 를 붙여 시트를 두 칸 격자로 보인다. 쪽 DOM은 옮기지 않는다 —
+   두 쪽이면(두 쪽 사이 16mm · 가운데 점선 자르는 선, 2026-11-28 「붙어 있다」) 인쇄 직전에만 html.ws-nup2 + 가로 @page 를 붙여 시트를 두 칸 격자로 보인다. 쪽 DOM은 옮기지 않는다 —
    인쇄 매체로 바뀔 때 정답지가 쪽을 다시 짜서(exam.js paginateAnswers) 묶어 둔 칸이 빈 채로 남았다. */
 (function(){
   'use strict';
@@ -32,7 +32,7 @@
   var CSS = [
     /* 두 쪽 모아: 쪽 폭 190mm 는 그대로 두고 통째로 0.69배, 홀수 쪽 앞에서 종이를 넘긴다 */
     '@media print{',
-    ' html.ws-nup2 body>.nm-print-sheet{display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:center;column-gap:9mm;row-gap:0;align-items:start}',
+    ' html.ws-nup2 body>.nm-print-sheet{display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:center;column-gap:16mm;row-gap:0;align-items:start;background:repeating-linear-gradient(to bottom,#b9b3a4 0 2mm,transparent 2mm 4mm) center top/.25mm 100% no-repeat!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
     ' html.ws-nup2 body>.nm-print-sheet>*{width:190mm;zoom:.69;break-before:auto!important;page-break-before:auto!important;break-after:auto!important;page-break-after:auto!important}',
     ' html.ws-nup2 body>.nm-print-sheet>:nth-child(2n+1){break-before:page!important;page-break-before:always!important}',
     ' html.ws-nup2 body>.nm-print-sheet>:first-child{break-before:auto!important;page-break-before:auto!important}',

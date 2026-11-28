@@ -972,6 +972,12 @@
   /* 이름·날짜·점수 — 러닝헤드 가운데, 손으로 쓸 수 있는 크기(11px, 빈칸 6mm). */
   .nm-w2-head-top { flex:1; display:flex; align-items:flex-end; justify-content:center; gap:10px; font-size:10px; color:#333; }
   .nm-w2-head-top b { color:#0E2C57; }
+  /* 칸 하나(「점수: ___ / 18」)가 줄어들며 두 줄로 접혀 첫 장 머리만 키가 커졌다 — 두 쪽 모아 찍으면
+     옆 장과 제목 높이가 어긋났다(2026-11-28). 칸은 한 줄로, 머리 줄 높이는 로고 높이로 같게. */
+  .nm-w2-head-top { min-width:0; }
+  .nm-w2-head-top > span { white-space:nowrap; display:inline-flex; align-items:flex-end; gap:2px; min-width:0; }
+  .nm-w2-head-top > span > .nm-w2-blank { flex:0 1 auto; min-width:10mm; }
+  .nm-w2-head-run { min-height:28px; }
   .nm-w2-head-no { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:9.5mm; height:9.5mm;
     border-radius:0; background:none; color:var(--w2-accent); font-family:Pretendard,'Noto Sans KR',sans-serif;
     font-weight:700; font-size:18px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -1012,6 +1018,13 @@
   .nm-print-write-big .nm-w2-grid-vertical .nm-print-vp:not(.nm-print-vp-2row) .nm-print-vp-bot { min-height:16mm; }
   .nm-print-write-big .nm-w2-page .nm-print-word-blank .nm-w2-blank, .nm-print-write-big .nm-w2-grid-word .nm-w2-blank { height:16mm; }
   .nm-print-write-big .nm-lt-abox { min-height:16mm; }
+  /* 여러 수로 가르기 틀(NL54) — 칸이 7.6×6.4mm 였다(2026-11-28 두 자리 셋·넷 가르기에서 찾음). 틀을 넓혀
+     칸 중심 사이가 16mm 이상이 되게(무당벌레 넷은 칸을 위아래로 더 벌림 — 엔진 PF) 하고 칸은 16mm. */
+  .nm-print-write-big .nm-w2-item .nm-nl-stage:has(> .nm-nl-g1012-pf) { flex:1 1 100%; width:100%; justify-content:center; }
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf { width:min(70mm, 100%); --pfw:70mm; }
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf-cell .nm-nl-g1012-bx,
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf-given { width:16mm; height:16mm; font-size:20px; }
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf-whole b { font-size:22px; }
   .nm-lt-infant .nm-lt-abox, .nm-print-c0 .nm-lt-abox { min-height:19mm; }
   /* 줄이 낮은 쪽(첫 장 아래 줄 약 16mm)에서는 칸이 줄 높이를 넘지 않게 — 식 줄을 줄 높이만큼의 flex 로 두어
      칸 높이의 100% 가 줄 높이가 되게 한다. */

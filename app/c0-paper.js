@@ -48,6 +48,7 @@ function style(){
   .nm-print-c0 .nm-w2-item .nm-nl-g13-bx,
   .nm-print-c0 .nm-w2-item .nm-nl-g13-slot,
   .nm-print-c0 .nm-w2-item .nm-nl-g1012-bx,
+  .nm-print-c0 .nm-w2-item .nm-nl-g1012-pf-given,
   .nm-print-c0 .nm-w2-item .nm-nl-g79-bl:not(.rnd),
   .nm-print-c0 .nm-w2-item .nm-nl-g46-mach.end{min-width:19mm!important;min-height:19mm!important;width:19mm!important;height:19mm!important;font-size:22px;box-sizing:border-box}
   /* 유아 숫자 쓰는 칸은 모두 19mm 이상 — 한글 공책 가운데 칸(원장 2026-11-22 「한글 노트 정도의 글씨 크기 이상」). 틀린 곳 고치기·수직선 빈칸·바꾸기 기계 끝 칸·바르게 세기 표도 */
