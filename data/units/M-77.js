@@ -26,7 +26,7 @@ window.NM_UNITS['M-77'] = {
     stages:[
       { tag:{ ko:'① 넓이 — 한 변을 x로', en:'1) Area - call one side x', zh:'① 面积——把一边设为x' },
         head:{ ko:'x(x + 3) = 40 \\quad\\Rightarrow\\quad x = 5', en:'x(x + 3) = 40 \\quad\\Rightarrow\\quad x = 5', zh:'x(x + 3) = 40 \\quad\\Rightarrow\\quad x = 5' },
-        desc:{ ko:'세로를 x로 놓으면 가로는 x+3입니다. 전개해 x²+3x−40=0, 인수분해하면 (x−5)(x+8)=0이라 x=5 또는 −8인데 <b>길이는 음수가 될 수 없으니</b> 5cm입니다.', en:'With the height as x the width is x+3. Expanding gives x2+3x-40 = 0, which factors to (x-5)(x+8) = 0, so x is 5 or -8 - and since <b>a length cannot be negative</b>, it is 5 cm.', zh:'设宽为x，长就是x+3。展开得x²+3x−40=0，因式分解为(x−5)(x+8)=0，x=5或−8——<b>长度不能为负</b>，所以是5cm。' },
+        desc:{ ko:'세로를 x로 놓으면 가로는 x+3입니다. 전개해 x²+3x−40=0, 인수분해하면 (x−5)(x+8)=0이라 x=5 또는 −8인데 <b>길이는 음수가 될 수 없으니</b> 5cm입니다.', en:'With the height as x the width is x+3. Expanding gives x²+3x-40 = 0, which factors to (x-5)(x+8) = 0, so x is 5 or -8 - and since <b>a length cannot be negative</b>, it is 5 cm.', zh:'设宽为x，长就是x+3。展开得x²+3x−40=0，因式分解为(x−5)(x+8)=0，x=5或−8——<b>长度不能为负</b>，所以是5cm。' },
         mathSteps:['x^2 + 3x - 40 = 0', '(x - 5)(x + 8) = 0', 'x = 5'],
         result:{ ko:'근이 둘 나와도 답이 둘은 아닙니다!', en:'Two roots do not always mean two answers!', zh:'得出两个根，不代表有两个答案！' },
         book:{ ko:'일차방정식과 달라지는 자리가 바로 여기입니다. 이차방정식은 근이 둘이므로 <b>어느 쪽이 상황에 맞는지</b> 반드시 따져야 합니다 — 길이·개수·시간은 음수가 될 수 없습니다.', en:'This is where quadratics differ from linear equations: two roots come out, so you must ask <b>which one fits the situation</b>. Lengths, counts and times cannot be negative.', zh:'这正是和一次方程不同的地方：二次方程有两个根，必须判断<b>哪一个符合情境</b>——长度、个数、时间都不能为负。' } },

@@ -14,13 +14,13 @@ window.NM_UNITS['M-80'] = {
   practice:{
     generator:'md80_quadExtrema', level:'practice', count:5,
     params:{mode:'maxMin'},
-    intro:{ ko:'(x−p)²은 절대 음수가 못 됩니다 — 0이 되는 순간의 y가 답입니다!', en:'(x-p)2 can never be negative - the y at the moment it is zero is the answer!', zh:'(x−p)²不可能为负——它等于0时的y就是答案！' }
+    intro:{ ko:'(x−p)²은 절대 음수가 못 됩니다 — 0이 되는 순간의 y가 답입니다!', en:'(x-p)² can never be negative - the y at the moment it is zero is the answer!', zh:'(x−p)²不可能为负——它等于0时的y就是答案！' }
   },
 
   discover:{
     title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
-      hook:{ ko:'공을 위로 던지면 올라가다 멈추고 내려옵니다. 그 "멈추는 한 점"이 가장 높은 곳이고, 그것이 꼭짓점입니다. 왜 거기가 끝일까요? y=a(x−p)²+q에서 (x−p)²은 <b>절대 음수가 될 수 없어서</b> 가장 작은 값이 0이고, 그때 y는 q입니다. a가 양수면 q보다 작아질 수 없고(최솟값), 음수면 q보다 커질 수 없습니다(최댓값).', en:'Throw a ball up and it rises, pauses, and falls - that pause is the top, and it is the vertex. Why is that the end of the road? In y=a(x-p)2+q the square <b>can never be negative</b>, so its smallest value is zero and y is then q. With a positive, nothing can go below q (a minimum); with a negative, nothing can go above it (a maximum).', zh:'把球向上抛，它上升、停住、再落下。那个"停住的点"就是最高处，也就是顶点。为什么那里是尽头？因为y=a(x−p)²+q中的(x−p)²<b>不可能为负</b>，最小值是0，这时y就是q。a为正时不能小于q(最小值)，为负时不能大于q(最大值)。' },
+      hook:{ ko:'공을 위로 던지면 올라가다 멈추고 내려옵니다. 그 "멈추는 한 점"이 가장 높은 곳이고, 그것이 꼭짓점입니다. 왜 거기가 끝일까요? y=a(x−p)²+q에서 (x−p)²은 <b>절대 음수가 될 수 없어서</b> 가장 작은 값이 0이고, 그때 y는 q입니다. a가 양수면 q보다 작아질 수 없고(최솟값), 음수면 q보다 커질 수 없습니다(최댓값).', en:'Throw a ball up and it rises, pauses, and falls - that pause is the top, and it is the vertex. Why is that the end of the road? In y=a(x-p)²+q the square <b>can never be negative</b>, so its smallest value is zero and y is then q. With a positive, nothing can go below q (a minimum); with a negative, nothing can go above it (a maximum).', zh:'把球向上抛，它上升、停住、再落下。那个"停住的点"就是最高处，也就是顶点。为什么那里是尽头？因为y=a(x−p)²+q中的(x−p)²<b>不可能为负</b>，最小值是0，这时y就是q。a为正时不能小于q(最小值)，为负时不能大于q(最大值)。' },
       history:{ ko:'이차함수와 이차방정식은 사실 한 몸입니다. y=0으로 놓는 순간 이차방정식이 되고, 그 근이 그래프가 x축을 뚫는 자리입니다. 근이 둘이면 두 점에서 만나고, 중근이면 한 점에서 닿기만 하고, 근이 없으면 x축에 닿지 않습니다 — 판별식이 말하던 것이 그림으로는 이 이야기였습니다.', en:'A quadratic function and a quadratic equation are one thing seen two ways. Set y=0 and you have the equation, and its roots are where the graph pierces the x-axis. Two roots means two crossings, a repeated root means it just touches, and no roots means it never reaches the axis - the discriminant was telling this story all along.', zh:'二次函数和二次方程其实是一体的。令y=0就成了方程，它的根就是图象穿过x轴的地方。有两个根就相交于两点，有重根就只相切于一点，没有根就碰不到x轴——判别式说的原来就是这个图。' }
     },
     stages:[
@@ -33,7 +33,7 @@ window.NM_UNITS['M-80'] = {
 
       { tag:{ ko:'② 축과의 교점 — y=0과 x=0', en:'2) Axis crossings - set y=0 and x=0', zh:'② 与轴的交点——令y=0和x=0' },
         head:{ ko:'y = x^2 - 5x + 6 \\quad\\Rightarrow\\quad \\text{x축과 } 2, \\; 3', en:'y = x^2 - 5x + 6 \\quad\\Rightarrow\\quad \\text{x-axis at } 2, \\; 3', zh:'y = x^2 - 5x + 6 \\quad\\Rightarrow\\quad \\text{与x轴交于} 2, \\; 3' },
-        desc:{ ko:'x축 위에서는 y=0입니다. 그러면 x²−5x+6=0이라는 <b>이차방정식</b>이 되고, 인수분해하면 근은 2와 3 — 그 두 자리에서 그래프가 x축을 뚫습니다. y축과의 교점은 x=0을 넣어 상수항 6입니다.', en:'On the x-axis y is zero, which turns the function into the <b>quadratic equation</b> x2-5x+6 = 0. Factoring gives roots 2 and 3, the two places the graph crosses. For the y-axis put x=0 and read the constant, 6.', zh:'在x轴上y=0，于是变成<b>二次方程</b>x²−5x+6=0，因式分解得根2和3——图象就在这两处穿过x轴。与y轴的交点令x=0，就是常数项6。' },
+        desc:{ ko:'x축 위에서는 y=0입니다. 그러면 x²−5x+6=0이라는 <b>이차방정식</b>이 되고, 인수분해하면 근은 2와 3 — 그 두 자리에서 그래프가 x축을 뚫습니다. y축과의 교점은 x=0을 넣어 상수항 6입니다.', en:'On the x-axis y is zero, which turns the function into the <b>quadratic equation</b> x²-5x+6 = 0. Factoring gives roots 2 and 3, the two places the graph crosses. For the y-axis put x=0 and read the constant, 6.', zh:'在x轴上y=0，于是变成<b>二次方程</b>x²−5x+6=0，因式分解得根2和3——图象就在这两处穿过x轴。与y轴的交点令x=0，就是常数项6。' },
         mathSteps:['x^2 - 5x + 6 = 0', '(x - 2)(x - 3) = 0', 'x = 2, \\; 3'],
         result:{ ko:'이차함수와 이차방정식은 한 몸입니다!', en:'A quadratic function and a quadratic equation are one thing!', zh:'二次函数和二次方程本是一体！' },
         book:{ ko:'두 교점의 <b>한가운데</b>가 대칭축입니다 — 위 예에서는 (2+3)÷2=2.5. 포물선이 좌우로 똑같이 생겼기 때문이고, 꼭짓점의 x좌표도 바로 그 값입니다.', en:'The axis of symmetry is <b>halfway</b> between the two crossings - here (2+3)/2 = 2.5. The parabola is symmetric, so that is also the x-coordinate of the vertex.', zh:'两个交点的<b>正中间</b>就是对称轴——上例是(2+3)÷2=2.5。因为抛物线左右对称，顶点的横坐标也正是这个值。' } }

@@ -7337,7 +7337,7 @@ function screenUnit(){
   scr.innerHTML=`<div class="nm-unit-view" lang="${esc(S.lang)}" data-learning-step="${S.step}" data-young-numbers="${schoolGradeNum()!=null?schoolGradeNum()<3:NM_BAND==='young'}" data-learning-band="${learningBand}" data-stage="${stageKeyForUnit(S.unit)}"><div class="nm-unit-inner">
     <div class="nm-unit-bar">
       <button class="nm-back" id="backMap" aria-label="${esc(unitReturnLabel())}">← ${esc(unitReturnLabel())}</button>
-      <div class="nm-unit-title">${L(u.title)}<small>${unitNoteText(u.subtitle)}</small></div>
+      <div class="nm-unit-title">${unitNoteText(u.title)}<small>${unitNoteText(u.subtitle)}</small></div>
     </div>
     ${isFirstUnitStep?docUnitStripHtml(u):''}
     ${(S.step==='range'||S.step==='intro')?'':flowBar()}
@@ -7617,10 +7617,10 @@ function stepDiscover(body,u){
         <div class="nm-comic-art">${p.art}</div>
         <figcaption class="nm-comic-cap">${L(p.text)}</figcaption>
       </figure>`).join('')}</div>`
-    :(st&&st.history?`<div class="nm-story-hist">🏛 ${L(st.history)}</div>`:'');
+    :(st&&st.history?`<div class="nm-story-hist">🏛 ${unitNoteText(st.history)}</div>`:'');
   const storyHtml=st?`${artHtml}<div class="nm-story${isMidHigh?' doc':''}">
       ${isMidHigh?`<img class="nm-story-char" src="assets/docssam.png" alt="">`:`<img class="nm-story-numi" src="assets/images/characters/numi.png" alt="">`}
-      <div class="nm-story-bubble">${L(st.hook)}</div>
+      <div class="nm-story-bubble">${unitNoteText(st.hook)}</div>
     </div>${histHtml}`:(comic?histHtml:'');   /* 이야기 훅이 없는 유닛(N-02·03·05 등)도 만화는 보인다(2026-10-05) */
   /* 이 개념과 짝인 실험실이 있으면(UNIT_LABS) 노트 하단에서 바로 연다.
      두 개 이상 걸린 유닛도 있어(M-15·C-05) 실험실마다 제 이름으로 버튼을 낸다. */
@@ -7648,21 +7648,21 @@ function stepDiscover(body,u){
   const mzKick=(ko,en,zh)=>`<div class="nm-mzu-kick">${S.lang==='ko'?ko:S.lang==='en'?en:zh}</div>`;
   const mzStory=(!kid&&st)?`<div class="nm-mzu">
       ${mzKick('MATH STORY · 수학 이야기','MATH STORY','MATH STORY · 数学故事')}
-      <div class="nm-mzu-top"><div><h2 class="nm-mzu-title">${esc(L(u.title))}</h2>
-        ${st.hook?`<p class="nm-mzu-sub">${L(st.hook)}</p>`:''}</div>
+      <div class="nm-mzu-top"><div><h2 class="nm-mzu-title">${unitNoteText(u.title)}</h2>
+        ${st.hook?`<p class="nm-mzu-sub">${unitNoteText(st.hook)}</p>`:''}</div>
         <img class="nm-mzu-char" src="${isMidHigh?'assets/docssam.png':'assets/characters/numi-0-happy.png'}" alt=""></div>
       ${heroHtml}${artHtml}
       ${comic?`<div class="nm-mzu-story"><div class="nm-mzu-story-art">${comic.panels.slice(0,2).map(p=>`<div>${p.art}</div>`).join('')}</div>
         <div class="nm-mzu-story-txt"><div class="nm-mzu-mini">${S.lang==='ko'?'그때 이야기':S.lang==='en'?'Back then':'那时的故事'}</div>
-        ${st.history?`<p>${L(st.history)}</p>`:''}</div></div>
+        ${st.history?`<p>${unitNoteText(st.history)}</p>`:''}</div></div>
       <div class="nm-mzu-sec"><span>01—0${Math.min(4,comic.panels.length)}</span>${S.lang==='ko'?'네 컷으로 읽기':S.lang==='en'?'The story in four frames':'四格读故事'}</div>
       <div class="nm-mzu-strip">${comic.panels.slice(0,4).map((p,i)=>`<figure><div class="nm-mzu-strip-art">${p.art}</div><figcaption><i>${i+1}</i>${L(p.text)}</figcaption></figure>`).join('')}</div>`
-      :(st.history?`<div class="nm-mzu-story solo"><div class="nm-mzu-story-txt"><div class="nm-mzu-mini">${S.lang==='ko'?'그때 이야기':S.lang==='en'?'Back then':'那时的故事'}</div><p>${L(st.history)}</p></div></div>`:'')}
+      :(st.history?`<div class="nm-mzu-story solo"><div class="nm-mzu-story-txt"><div class="nm-mzu-mini">${S.lang==='ko'?'그때 이야기':S.lang==='en'?'Back then':'那时的故事'}</div><p>${unitNoteText(st.history)}</p></div></div>`:'')}
       ${mzKick('CONCEPT · '+L(d.title),'CONCEPT · '+L(d.title),'CONCEPT · '+L(d.title))}
     </div>`:'';
   body.innerHTML=`<div class="nm-card${kid&&!living?' kid-note':''}${mzStory?' nm-mzu-card':''}${living?' nm-live-card':''}">
     ${kid&&!living?`<div class="nm-kid-hero">${u.icon?iconArt(u.icon):'📓'}</div>`:''}
-    ${living?`<div id="livingLesson"></div>${kid&&comic?histHtml:''}${!kid&&!strategy&&st&&st.history?`<details class="nm-live-history"><summary>${S.lang==='ko'?(kid?'수 이야기 더 보기':'이 교구의 수학 이야기'):S.lang==='en'?'The story behind the pieces':'教具里的数学故事'}</summary><p>${L(st.history)}</p></details>`:''}`:mzStory||`<div class="nm-card-h">📓 ${L(d.title)}</div>${storyHtml}`}${videoBtnHtml}<div id="cstages"></div>
+    ${living?`<div id="livingLesson"></div>${kid&&comic?histHtml:''}${!kid&&!strategy&&st&&st.history?`<details class="nm-live-history"><summary>${S.lang==='ko'?(kid?'수 이야기 더 보기':'이 교구의 수학 이야기'):S.lang==='en'?'The story behind the pieces':'教具里的数学故事'}</summary><p>${unitNoteText(st.history)}</p></details>`:''}`:mzStory||`<div class="nm-card-h">📓 ${L(d.title)}</div>${storyHtml}`}${videoBtnHtml}<div id="cstages"></div>
     ${!strategy?`<div class="nm-rule"><b>${t('ruleLabel')}</b><p>${unitNoteText(d.rule)}</p></div>`:''}
     ${labBtnHtml}<button class="nm-btn full" id="toCheck">${t('next')}</button></div>`;
   /* 3D 대표 그림을 직접 띄워 움직인다(app/hero3d/live.js, 원장 "동작도 하는거야?" → "1"). 3D 라이브러리는 이 단계에서만
@@ -8390,6 +8390,8 @@ function numiDialogueHtml(text,problem){
       return '<span class="nm-dialog-figure" data-number-role="'+role+'">'+esc(part)+'</span>';
     }).join('')+'</span>';
   }
+  // Preserve mathematical scripts before the young-number emphasis splits the sentence.
+  if(window.NM_EXAM?.noteProseHtml&&/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿˣᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷʸᶻ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ꜀]|[A-Za-z0-9})][_^]/.test(text))return `<span class="nm-numi-dialogue">${NM_EXAM.noteProseHtml(text)}</span>`;
   if([...text].length>90||/[\\\n]/.test(text))return esc(text);
   const parts=text.split(/([0-9]+(?:[.,][0-9]+)?|얼마|몇|how many|how much|多少|几|[+\-−×÷=<>≤≥□√π^%])/i);
   return '<span class="nm-numi-dialogue">'+parts.map((s,i)=>i%2?`<span class="nm-dialog-figure${/^(얼마|몇|how many|how much|多少|几)$/i.test(s)?' nm-number-word':''}">${esc(s)}</span>`:esc(s)).join('')+'</span>';

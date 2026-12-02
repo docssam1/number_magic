@@ -70,6 +70,12 @@ server.listen(0, async () => {
     const r = MAGIC_ONLY ? { out:{}, qr:0 } : await page.evaluate(async ({ BANDS, ONLY, BIG }) => {
       const mm = px => px / (96 / 25.4), out = {};
       let qr = 0;
+      const settle = async () => {
+        const sheet = document.querySelector('.nm-print-sheet');
+        if(sheet){ sheet.classList.add('nm-series-sheet'); sheet.getBoundingClientRect(); }
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+      };
       for(const t of Object.keys(NM_THREADS).filter(t => !ONLY || ONLY.includes(t))) for(const l of NM_THREADS[t].levels){
         const row = [];
         for(const [band, grade] of BANDS) for(const seed of ['head', 'head-b']){
@@ -82,7 +88,7 @@ server.listen(0, async () => {
             try { NM_EXAM.renderPrint({ thread:t, level:l.id, count, seed, grade, writeBig }); made = true; break; } catch(e){}
           }
           if(!made){ row.push(null); continue; }
-          await new Promise(requestAnimationFrame);
+          await settle();
           const pages = [...document.querySelectorAll('.nm-print-sheet .nm-w2-page')];
           const p1 = pages[0];
           const gridOf = p => p.querySelector('.nm-w2-grid'), footOf = p => p.querySelector('.nm-w2-foot');
@@ -131,17 +137,18 @@ server.listen(0, async () => {
           const grid = pages.map(gridOf).find(Boolean);
           /* 문항 한 칸이 실제로 필요한 높이 — 줄을 내용 높이(max-content)로 풀어 잰다 */
           const st = document.createElement('style');
-          st.textContent = '.nm-w2-grid{grid-template-rows:none!important;grid-auto-rows:max-content!important;flex:0 0 auto!important;height:auto!important}.nm-w2-item.nm-print-item{overflow:visible!important;min-height:0!important}';
+          st.textContent = '.nm-w2-grid{grid-template-rows:none!important;grid-auto-flow:row!important;grid-auto-rows:max-content!important;flex:0 0 auto!important;height:auto!important}.nm-w2-item.nm-print-item{overflow:visible!important;min-height:0!important}';
           document.head.appendChild(st);
-          await new Promise(requestAnimationFrame);
-          let need = 0; document.querySelectorAll('.nm-print-sheet .nm-w2-grid .nm-w2-item').forEach(e => { need = Math.max(need, e.getBoundingClientRect().height); });
+          await settle();
+          // KaTeX fraction/array descenders can extend below the CSS line box.
+          let need = 0; document.querySelectorAll('.nm-print-sheet .nm-w2-grid .nm-w2-item').forEach(e => { need = Math.max(need, e.getBoundingClientRect().height, e.scrollHeight); });
           const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
           st.remove();
           /* 독셈(Training Course) 모양 — 칸 높이가 풀이 줄 수로 달라 따로 잰다: [5]=가장 큰 칸, [6]=첫 장 문항 칸 높이 */
           let trainMax = null, trainFirst = null;
           try {
             NM_EXAM.renderPrint({ thread:t, level:l.id, count:12, seed, grade, creative:true, writeBig });
-            await new Promise(requestAnimationFrame);
+            await settle();
             const tp = [...document.querySelectorAll('.nm-print-sheet .nm-w2-page')];
             const cells = document.querySelectorAll('.nm-print-sheet .nm-w2-item-train');
             if(cells.length){
@@ -149,7 +156,7 @@ server.listen(0, async () => {
               if(g1) trainFirst = Math.floor(mm(floorOf(tp[0]) - g1.getBoundingClientRect().top));
               /* 칸은 내용 높이로 풀어 잰다 — 1fr 로 늘어난 칸을 재면 장이 남긴 공간까지 칸 높이로 잡힌다 */
               document.head.appendChild(st);
-              await new Promise(requestAnimationFrame);
+              await settle();
               cells.forEach(e => { trainMax = Math.max(trainMax || 0, Math.ceil(mm(e.getBoundingClientRect().height))); });
               st.remove();
             }
@@ -157,7 +164,7 @@ server.listen(0, async () => {
           row.push([avail, head, Math.ceil(mm(need + gap) * 10) / 10, full, guideAvail, trainMax, trainFirst, guideH, headOnly, floor1]);
           if(!qr){
             NM_EXAM.renderPrint({ thread:t, level:l.id, count:4, seed:'qr', grade });
-            await new Promise(requestAnimationFrame);
+            await settle();
             const q = document.querySelector('.nm-print-sheet .nm-w2-retry');
             if(q) qr = Math.ceil(mm(q.getBoundingClientRect().height)) + 2;
           }

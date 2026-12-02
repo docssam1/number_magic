@@ -5931,15 +5931,42 @@ function w2StrategyBandHtml(threadId, level){
    별표 두 개가 그대로 찍히고 있었다(2026-09-21, 학습지 렌더로 발견 — MD69 "x와 y를
    **곱하면**"). 스레드 데이터 수십 곳이 이 표기를 쓰므로 데이터가 아니라 여기서 푼다.
    esc() 로 먼저 막은 뒤 별표만 태그로 바꾼다 — 그래야 데이터의 <b> 가 살아나지 않는다. */
-/* Keep prose in its reading font; typeset powers, indices and log bases as math. */
+/* Keep prose in its reading font; use the same math layout for Unicode and TeX scripts. */
+const NOTE_SUPERS='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿˣᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷʸᶻ';
+const NOTE_SUBS='₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ꜀';
+const NOTE_SUPER_MAP=Object.fromEntries([...NOTE_SUPERS].map((c,i)=>[c,[...'0123456789+-=()nxabcdefghijklmoprstuvwyz'][i]]));
+const NOTE_SUB_MAP=Object.fromEntries([...NOTE_SUBS].map((c,i)=>[c,[...'0123456789+-=()aehijklmnoprstuvxc'][i]]));
+const NOTE_GROUP='\\((?:[^()\\n]|\\([^()\\n]*\\))*\\)';
+const NOTE_SCRIPT_CHARS=NOTE_SUPERS+NOTE_SUBS;
+const NOTE_SCRIPT_SEQ='['+NOTE_SCRIPT_CHARS+']+(?:…['+NOTE_SUPERS+']+)*';
+const NOTE_PROSE_BASE='(?:[A-Za-z0-9α-ωΑ-Ω]+|[가-힣一-鿿]+(?=['+NOTE_SUPERS+']|\\^)|[★∫∑]|\\|[^|\\n]+\\||（[^（）\\n]+）|'+NOTE_GROUP+')';
+const NOTE_OPERATORS='log|ln|sin|cos|tan|cot|sec|csc';
+const NOTE_PROSE_MATH_RE=new RegExp([
+  '['+NOTE_SUBS+']+[CP]['+NOTE_SUBS+']+',
+  '['+NOTE_SUPERS+']+√'+NOTE_GROUP,
+  '(?:'+NOTE_OPERATORS+')['+NOTE_SCRIPT_CHARS+']+(?:[A-Za-zα-ωΑ-Ω](?![A-Za-z])|[0-9]+)?['+NOTE_SCRIPT_CHARS+']*',
+  NOTE_PROSE_BASE+'(?:'+NOTE_SCRIPT_SEQ+')',
+  'log_\\(\\d+\\/\\d+\\)[A-Za-z]?',
+  'log_[A-Za-z0-9]+\\s+[A-Za-z][A-Za-z0-9]*',
+  NOTE_PROSE_BASE+'(?:[_^](?:\\{[^{}\\n]+\\}|'+NOTE_GROUP+'|[−-]?(?:[A-Za-z]|[0-9]+)))+',
+  '(?:√\\d+|\\b\\d+)\\/(?:√\\d+|\\d+)\\b'
+].join('|'),'g');
 function prosePowersHtml(raw,escapeText){
-  const input=String(raw==null?'':raw), encode=escapeText||esc;
-  const re=/log_\(\d+\/\d+\)[A-Za-z]?|\(\d+\/\d+\)[ˣⁿᵃ]?|log_[A-Za-z0-9]+\s+[A-Za-z][A-Za-z0-9]*|(?:[A-Za-z0-9]+|\([^()\n]+\))(?:[_^](?:\{[^{}\n]+\}|\([^()\n]+\)|[A-Za-z0-9−-]+))+|(?:√\d+|\b\d+)\/(?:√\d+|\d+)\b/g;
-  let out='',last=0,m;
+  const input=String(raw==null?'':raw), encode=escapeText||esc,re=NOTE_PROSE_MATH_RE;
+  let out='',last=0,m;re.lastIndex=0;
   while((m=re.exec(input))){
     out+=encode(input.slice(last,m.index));
-    let tex=m[0].replace(/\^\(([^()]+)\)/g,'^{$1}').replace(/^log_/,'\\log_');
-    tex=tex.replace(/(√?\d+)\/(√?\d+)/g,(_,n,d)=>'\\dfrac{'+n.replace(/√(\d+)/g,'\\sqrt{$1}')+'}{'+d.replace(/√(\d+)/g,'\\sqrt{$1}')+'}').replace(/([ˣⁿᵃ])/g,(_,c)=>`^{${{ˣ:'x',ⁿ:'n',ᵃ:'a'}[c]}}`);
+    let tex=m[0].replace(/\^\(([^()]+)\)/g,'^{$1}').replace(/[（）]/g,c=>c==='（'?'(':')');
+    const root=tex.match(new RegExp('^(['+NOTE_SUPERS+']+)√('+NOTE_GROUP+')$'));
+    if(root)tex='\\sqrt['+[...root[1]].map(c=>NOTE_SUPER_MAP[c]).join('')+']{'+root[2].slice(1,-1)+'}';
+    tex=tex.replace(new RegExp('['+NOTE_SUPERS+']+(?:…['+NOTE_SUPERS+']+)*','g'),s=>'^{'+[...s].map(c=>c==='…'?'\\cdots ':NOTE_SUPER_MAP[c]).join('')+'}')
+      .replace(new RegExp('['+NOTE_SUBS+']+','g'),s=>'_{'+[...s].map(c=>NOTE_SUB_MAP[c]).join('')+'}')
+      .replace(/^(_\{[^{}]+\})/,'{}$1')
+      .replace(new RegExp('(^|[0-9])('+NOTE_OPERATORS+')(?=[_^])','g'),'$1\\$2')
+      .replace(/[가-힣一-鿿]+|★/g,s=>'\\text{'+s+'}').replace(/∫/g,'\\int').replace(/∑/g,'\\sum');
+    // A multi-character exponent/index needs braces; a following baseline −1 stays outside.
+    tex=tex.replace(/([_^])([−-](?:[A-Za-z]|[0-9]+)|[0-9]{2,})/g,'$1{$2}');
+    tex=tex.replace(/(√?\d+)\/(√?\d+)/g,(_,n,d)=>'\\dfrac{'+n.replace(/√(\d+)/g,'\\sqrt{$1}')+'}{'+d.replace(/√(\d+)/g,'\\sqrt{$1}')+'}');
     tex=tex.replace(/\\log_\((\\dfrac\{\d+\}\{\d+\})\)/,'\\log_{$1}');
     out+=`<span class="nm-w2-tex" data-tex="${esc(tex)}"></span>`;
     last=m.index+m[0].length;
@@ -6583,6 +6610,9 @@ function magicStepHtml(step){
    장의 구조가 깨졌다(M-29 개념 노트가 두 장 모두 넘침). */
 function noteTextHtml(raw){
   return stripInlineSvg(String(raw || ''))
+    .replace(/<sup\b[^>]*>([^<>]*)<\/sup>/gi,'^{$1}')
+    .replace(/<sub\b[^>]*>([^<>]*)<\/sub>/gi,'_{$1}')
+    .replace(/<b>\s*([+−-])\s*<\/b>/g,'\\mathbf{$1}')
     .replace(/<\/?(?:u|span|br|i|em|strong|small|sup|sub|p|div)\b[^>]*>/gi, '')
     .replace(/<(?!\/?b>)/g, '&lt;')
     .split(/(<\/?b>)/).map(part=>/^<\/?b>$/.test(part)?part:prosePowersHtml(part,t=>t)).join('');
@@ -6782,10 +6812,10 @@ function renderMagicNotePageBody(item, opts){
     groups.tail=groups.length-1;
   }
   // The graph fills the first teaching page; moving stage ② below it clips its text in A4.
-  // Stage ② and ③ plus the short recap fit together on the following page.
+  // At larger type sizes, give each stage a page so its graph and recap stay legible.
   if(/^M-13[6-9]$/.test(item.magicUnit) && stageParts.length===3){
-    groups=[[0],[1,2]];
-    groups.tail=1;
+    groups=['l','xl'].includes(getFontSize())?[[0],[1],[2]]:[[0],[1,2]];
+    groups.tail=groups.length-1;
   }
   const html = groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${d.printLayout==='illustrated'?' nm-illustrated-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
   ${wm}

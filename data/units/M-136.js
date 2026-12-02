@@ -44,7 +44,7 @@ window.NM_UNITS['M-136'] = {
 
       { tag:{ko:'② 옮기고 뒤집기',en:'2) Moving and flipping',zh:'② 平移与翻转'},
         head:{ko:'y=2^{x}\\ \\xrightarrow{(x,\\,y)\\to(x+1,\\,y-2)}\\ y=2^{x-1}-2',en:'y=2^{x}\\ \\xrightarrow{(x,\\,y)\\to(x+1,\\,y-2)}\\ y=2^{x-1}-2',zh:'y=2^{x}\\ \\xrightarrow{(x,\\,y)\\to(x+1,\\,y-2)}\\ y=2^{x-1}-2'},
-        desc:{ko:'옮긴 점을 (X, Y) 라 하면 x=X−1, y=Y+2 이므로 Y+2=2ˣ⁻¹ 입니다. f(x)=2ˣ⁻¹−2 이고 f(4)=8−2=<b>6</b> 입니다.',
+        desc:{ko:'옮긴 점을 (X, Y) 라 하면 x=X−1, y=Y+2 이므로 Y+2=2^(X−1) 입니다. f(x)=2ˣ⁻¹−2 이고 f(4)=8−2=<b>6</b> 입니다.',
               en:'Call the new point (X, Y): x=X−1 and y=Y+2, so Y+2=2^(X−1). Thus f(x)=2ˣ⁻¹−2 and f(4)=8−2=<b>6</b>.',
               zh:'设新点为(X, Y)，则x=X−1，y=Y+2，所以Y+2=2^(X−1)。于是f(x)=2ˣ⁻¹−2，f(4)=8−2=<b>6</b>。'},
         mathSteps:['x=X-1,\\ y=Y+2','f(4)=2^{3}-2=6'],
