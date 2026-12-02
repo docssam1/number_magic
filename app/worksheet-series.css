@@ -87,3 +87,34 @@
 .nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-w2-note{border-color:#c9bda2;color:#191511}
 .nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-w2-note-bang{background:#2f6b4a}
 .nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-w2-note p::before{color:#2f6b4a}
+/* One reading rhythm for illustrated concept pages: shared left edge,
+   restrained rules, and equations with their own measured line boxes. */
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mzc-top{align-items:center;gap:6mm;margin:4mm 0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mzc-top h2{margin:0 0 3mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mzc-mascot{width:18mm;margin:0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-note-route{padding:2mm 0 3mm;margin:0 0 5mm;gap:4mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-stage{padding:0;border:0;gap:3mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-body{min-width:0;display:flex;flex-direction:column;gap:3mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-body>p{margin:0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-tag{font-weight:600;letter-spacing:0;color:#2f6b4a}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-head{font-size:calc(20px * var(--ws-fs,1));line-height:1.45;margin:0;padding:0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-head .nm-w2-tex{display:inline-block;vertical-align:middle;padding:.2em 0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-desc{font-size:calc(15px * var(--ws-fs,1));line-height:1.85}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-note-model{margin:2mm 0;padding:3mm 0;border:0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-fraction-row{grid-template-columns:22mm minmax(0,1fr);gap:4mm;margin:3mm 0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-fraction-label{text-align:center;font-size:calc(21px * var(--ws-fs,1))}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-note-model figcaption{margin-top:4mm;font-size:calc(12px * var(--ws-fs,1));line-height:1.7;color:#5d655d}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-transfer-change{width:100%;grid-template-columns:1fr 6mm 1fr 6mm 1fr;gap:2mm;padding:1mm 0;border:0}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-transfer-change>span:nth-child(2){grid-column:3}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-steps{padding:0;margin:0;border:0;background:none}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-line{margin:0;line-height:1.5}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-line .nm-w2-tex{display:inline-block;padding:.3em 0;font-size:calc(17px * var(--ws-fs,1))}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-result{font:500 calc(13px * var(--ws-fs,1))/1.7 'NM Series Sans',Pretendard,sans-serif;color:#2f6b4a}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-book{margin:0;padding:3mm 4mm;border-left:2px solid #8eab91;border-radius:0;background:#f5f7f2;font-size:calc(14px * var(--ws-fs,1));line-height:1.8}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-book>b:first-child{font:600 11px/1.5 'NM Series Sans',Pretendard,sans-serif;margin-bottom:2mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-check{margin-top:5mm;padding:4mm 0;border:0;border-top:1px solid #c9bda2;border-radius:0;background:none}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-fill{padding-top:3mm;min-height:12mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-fill .nm-w2-tex{font-size:calc(19px * var(--ws-fs,1))}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-stages{gap:6mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-stage+.nm-mn-stage{border-top:1px solid #c9bda2;padding-top:5mm}
+.nm-print-sheet.nm-series-sheet .nm-illustrated-note .nm-mn-desc{line-height:1.7}

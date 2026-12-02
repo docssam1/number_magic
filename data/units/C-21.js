@@ -69,12 +69,24 @@ window.NM_UNITS['C-21'] = {
             {
               "parts": 2,
               "label": "2/7"
+            },
+            {
+              "den": 4,
+              "parts": 1,
+              "label": "1/4",
+              "tone": "gold"
+            },
+            {
+              "den": 7,
+              "parts": 1,
+              "label": "1/7",
+              "tone": "gold"
             }
           ],
           "caption": {
-            "ko": "전체를 똑같이 나눈 7부분 중 2부분을 색칠했어요.",
-            "en": "Shade 2 of the 7 equal parts of one whole.",
-            "zh": "一个整体分成7等份，涂出其中2份。"
+            "ko": "맨 위 막대는 7부분 중 2부분을 색칠했어요. 아래 두 막대의 전체 길이도 같아요. 4등분한 한 부분과 7등분한 한 부분의 크기를 비교해 보세요.",
+            "en": "The top bar shows 2 of 7 equal parts. The two bars below have the same whole length, too. Compare one quarter with one seventh.",
+            "zh": "最上面的长条涂出7等份中的2份。下面两根长条的整体长度也相同。比较四分之一和七分之一的大小。"
           }
         }
       },

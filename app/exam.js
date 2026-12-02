@@ -209,7 +209,7 @@
   .nm-note-model{margin:4mm 0;padding:3mm 0;border-block:1px solid #d7ccb7;break-inside:avoid}
   .nm-fraction-row{display:grid;grid-template-columns:36mm minmax(0,1fr);align-items:center;gap:3mm;margin:2.3mm 0}
   .nm-fraction-label{font-family:Pretendard,sans-serif;font-size:16px;line-height:1.5;text-align:center}
-  .nm-fraction-strip{display:grid;grid-template-columns:repeat(var(--fraction-den),minmax(0,1fr));height:9mm;border:1px solid #465a48}
+  .nm-fraction-strip{display:grid;grid-template-columns:repeat(var(--fraction-den),minmax(0,1fr));height:9mm;border:1.25px solid #465a48;box-sizing:border-box}
   .nm-fraction-cell{display:block;min-width:0;background:#fff;border-right:1px solid #687b67;box-sizing:border-box}
   .nm-fraction-cell:last-child{border-right:0}
   .nm-fraction-cell.is-shaded{background:#79a98b}
@@ -226,10 +226,21 @@
   .nm-transfer-row>span:nth-child(3){color:#8d6524}
   .nm-transfer-row i{font-style:normal}
   .nm-transfer-row b{font-weight:600}
-  .nm-transfer-change{display:grid;grid-template-columns:1fr 1fr;width:66%;font:500 12px/1.5 Pretendard,sans-serif;color:#6b614e;text-align:center;border-block:1px solid #e2d9c6}
+  .nm-transfer-change{display:grid;grid-template-columns:1fr 6mm 1fr 6mm 1fr;gap:2mm;width:100%;font:500 12px/1.5 Pretendard,sans-serif;color:#6b614e;text-align:center;padding:1mm 0}
+  .nm-transfer-change>span:nth-child(2){grid-column:3}
   .nm-note-route{display:flex;align-items:center;gap:3mm;padding:2mm 0;margin:0 0 4mm;border-bottom:1px solid #c9bda2;font:500 12px/1.4 Pretendard,sans-serif;color:#706752}
   .nm-note-route i{font-style:normal;color:#a87c22}
   .nm-note-route .is-current{color:#2f6b4a;font-weight:700}
+  .nm-conversion-lesson{padding:3mm 0;border:0;color:#191511}
+  .nm-conversion-lesson h3{font:700 calc(20px * var(--ws-fs,1))/1.4 "NM Workbook Serif",serif;margin:0 0 3mm}
+  .nm-conversion-lesson p{font:400 calc(15px * var(--ws-fs,1))/1.75 "NM Workbook Serif",serif;margin:0;word-break:keep-all}
+  .nm-convert-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm;margin:5mm 0 6mm}
+  .nm-convert-whole{min-width:0;text-align:center}
+  .nm-convert-whole>span{display:block;margin-top:2mm;font-size:calc(17px * var(--ws-fs,1))}
+  .nm-convert-bars figcaption{grid-column:1/-1;text-align:center;font-size:calc(20px * var(--ws-fs,1));margin-top:2mm}
+  .nm-conversion-lesson section{border-top:1px solid #c9bda2;padding-top:4mm;margin-top:5mm}
+  .nm-conversion-lesson h4{font:600 calc(15px * var(--ws-fs,1))/1.5 "NM Series Sans",Pretendard,sans-serif;color:#2f6b4a;margin:0 0 3mm}
+  .nm-convert-equation{display:flex;flex-wrap:wrap;align-items:center;gap:4mm;padding:4mm 0 2mm;font-size:calc(20px * var(--ws-fs,1))}
   .nm-mn-head .nm-w2-tex,.nm-mzs-title .nm-w2-tex,.nm-mzs-sub .nm-w2-tex,.nm-mn-tag .nm-w2-tex,.nm-fraction-label .nm-w2-tex{font-size:inherit}
 
   .nm-gp .nm-gp-ptlabel { font-size: 10px; font-weight: 800; }
@@ -6280,7 +6291,29 @@ function w2ExampleHtml(threadId, level, code, exclude, young, exactSkip, meta){
   const p = drawUnique(threadId, level, rng, exclude, 12, exactSkip);
   if(meta){meta.skip=p.__uniqueSkip||0;meta.key=problemKey(p);}
   if(exclude) exclude.add(problemKey(p));
+  // FR2 mixes both directions. Explain both before any randomly drawn practice.
+  if(threadId==='FR2')return fractionConversionExampleHtml(p);
   return w2ExampleBodyHtml(p, threadId, young, levelPrintCondition(threadId,level) || printAskText(p,threadId));
+}
+function fractionConversionExampleHtml(p){
+  const raw=String(p.tex||''),mixed=raw.match(/^(\d+)\\frac\{(\d+)\}\{(\d+)\}/),improper=raw.match(/^\\frac\{(\d+)\}\{(\d+)\}/);
+  const d=+(mixed?mixed[3]:improper?.[2]),n=mixed?+mixed[1]*d+ +mixed[2]:+improper?.[1];
+  const w=Math.floor(n/d),r=n%d;
+  if(!Number.isInteger(d)||d<2||!Number.isInteger(n)||r<1)throw Error('Invalid fraction-conversion example');
+  const math=tex=>`<span class="nm-w2-tex" data-tex="${esc(tex)}"></span>`;
+  const frac=`\\dfrac{${n}}{${d}}`,mix=`${w}\\dfrac{${r}}{${d}}`;
+  const bars=Array.from({length:w+1},(_,i)=>`<div class="nm-convert-whole"><div class="nm-fraction-strip" style="--fraction-den:${d}" data-denominator="${d}" data-numerator="${i<w?d:r}">${Array.from({length:d},(_,j)=>`<span class="nm-fraction-cell${i<w||j<r?' is-shaded':''}"></span>`).join('')}</div><span>${math(i<w?'1':`\\dfrac{${r}}{${d}}`)}</span></div>`).join('');
+  return `<div class="nm-w2-example nm-conversion-lesson" data-worked-widget="fraction-conversion" data-example-numerator="${n}" data-example-denominator="${d}">
+    <h3>${esc(lk('같은 양을 두 가지 분수로 나타내요','Two ways to write the same amount','同一个量，两种分数写法'))}</h3>
+    <p>${noteTextHtml(lk(`막대 한 개가 1이에요. 한 막대를 똑같이 ${d}부분으로 나누었어요. 색칠한 부분은 모두 ${n}개예요.`,`Each bar is one whole, split into ${d} equal parts. There are ${n} shaded parts in all.`,`每根长条表示1，平均分成${d}份。一共有${n}份涂色。`))}</p>
+    <figure class="nm-convert-bars">${bars}<figcaption>${math(`${mix}=${frac}`)}</figcaption></figure>
+    <section data-conversion-direction="mixed-to-improper"><h4>${esc(lk('① 대분수를 가분수로 바꾸어요','1. Mixed number → improper fraction','① 带分数化为假分数'))}</h4>
+      <p>${esc(lk(`자연수 ${w}는 ${d}부분짜리 막대 ${w}개예요. ${w}×${d}=${w*d}부분에 남은 ${r}부분을 더하면 모두 ${n}부분이에요. 분모는 ${d} 그대로예요.`,`${w} wholes contain ${w}×${d}=${w*d} parts. Add the remaining ${r} parts to get ${n}. Keep the denominator ${d}.`,`${w}个整体包含${w}×${d}=${w*d}份，再加上剩下的${r}份，共${n}份。分母${d}不变。`))}</p>
+      <div class="nm-convert-equation">${math(`${mix}=\\dfrac{${w}\\times${d}+${r}}{${d}}=${frac}`)}</div></section>
+    <section data-conversion-direction="improper-to-mixed"><h4>${esc(lk('② 가분수를 대분수로 바꾸어요','2. Improper fraction → mixed number','② 假分数化为带分数'))}</h4>
+      <p>${esc(lk(`${n}부분을 ${d}부분씩 묶으면 막대 ${w}개가 되고 ${r}부분이 남아요. 몫 ${w}는 자연수 부분, 나머지 ${r}은 분자가 돼요. 분모는 ${d} 그대로예요.`,`Group ${n} parts in sets of ${d}: ${w} whole bars and ${r} parts remain. The quotient ${w} is the whole-number part; the remainder ${r} is the numerator. Keep the denominator ${d}.`,`${n}份每${d}份组成一根完整长条，得到${w}根，还剩${r}份。商${w}是整数部分，余数${r}是分子，分母${d}不变。`))}</p>
+      <div class="nm-convert-equation">${math(`${n}\\div${d}=${w}\\cdots${r}`)}<span>→</span>${math(`${frac}=${mix}`)}</div></section>
+  </div>`;
 }
 /* 예시 본체 — 문항 하나를 "완성된 식 + 풀이 사슬"로. 이야기(p.word)가 있으면 이야기를
    먼저, 나눗셈 뜻 그림(divPictureHtml)이 있으면 사슬 앞에 붙인다(2026-09-17). 문장제만인
@@ -6635,8 +6668,8 @@ function renderMagicNotePageBody(item, opts){
     /* <b>만 남기고 다른 태그는 뗀다. SVG 는 stripInlineSvg 가 먼저 통째로 걷어낸다. */
     const descHtml = noteTextHtml(pickL(st.desc) || '');
     const figure=preschoolNoteFigure(item.magicUnit,i)+noteModelFigure(st.figure);
-    const steps = st.figure?.kind==='productTransfer'?'':figure&&['N-05','N-06','N-07','N-09','N-11','N-12','N-14'].includes(item.magicUnit)?'':Array.isArray(st.mathSteps) ? st.mathSteps.map(magicStepHtml).join('') : '';
-    const result = pickL(st.result) || '';
+    const steps = ['productTransfer','fractionArea'].includes(st.figure?.kind)?'':figure&&['N-05','N-06','N-07','N-09','N-11','N-12','N-14'].includes(item.magicUnit)?'':Array.isArray(st.mathSteps) ? st.mathSteps.map(magicStepHtml).join('') : '';
+    const result = st.figure?.caption?'':pickL(st.result) || '';
     /* 교과서 말(유닛 stage.book) — 앱의 개념 노트에는 있었는데 종이에는 빠져 있었다(2026-09-25 매거진형) */
     const book = noteTextHtml(pickL(st.book) || '');
     const graph=st.graph ? `<figure class="nm-mn-graph">${graphSvg(st.graph)}<figcaption>${escEmph(pickL(st.graphLabel)||'')}</figcaption></figure>` : '';
@@ -7288,8 +7321,8 @@ function renderRoundPagesBody(item, opts){
      고등 긴 개념에서 문항 없는 첫 장이 종이보다 길었다(MD19 L6 473mm, 주간 학습지 36쪽). */
   const headTooTall = !!(headBand && headBand[1] != null && headBand[1] * fsR > 250);
   const editorialExamplePage=opts.editorialC4&&examLang()==='ko'&&item.thread==='ML1'&&item.level===1&&['l','xl'].includes(getFontSize());
-  let separateGuide = ((item.c0&&item.thread==='AD1') || middleLesson || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || headTooTall || (item.thread==='MD83' && item.level===5)) && !!guided.html;
-  const otherGuideSplit = ((item.c0&&item.thread==='AD1') || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || (headTooTall && !middleLesson) || (item.thread==='MD83' && item.level===5));
+  let separateGuide = (item.thread==='FR2' || (item.c0&&item.thread==='AD1') || middleLesson || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || headTooTall || (item.thread==='MD83' && item.level===5)) && !!guided.html;
+  const otherGuideSplit = (item.thread==='FR2' || (item.c0&&item.thread==='AD1') || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || (headTooTall && !middleLesson) || (item.thread==='MD83' && item.level===5));
   const separateExample=(editorialExamplePage||(['MD15','MD65'].includes(item.thread)&&item.level===5&&getFontSize()==='xl'))&&separateGuide;
   let guidePages = separateGuide ? (guided.pages || [guided.html]).slice() : [];
   if(separateExample)guidePages[0]=exampleHtml+guidePages[0];
