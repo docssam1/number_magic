@@ -6307,10 +6307,10 @@ function fractionConversionExampleHtml(p){
     <h3>${esc(lk('같은 양을 두 가지 분수로 나타내요','Two ways to write the same amount','同一个量，两种分数写法'))}</h3>
     <p>${noteTextHtml(lk(`막대 한 개가 1이에요. 한 막대를 똑같이 ${d}부분으로 나누었어요. 색칠한 부분은 모두 ${n}개예요.`,`Each bar is one whole, split into ${d} equal parts. There are ${n} shaded parts in all.`,`每根长条表示1，平均分成${d}份。一共有${n}份涂色。`))}</p>
     <figure class="nm-convert-bars">${bars}<figcaption>${math(`${mix}=${frac}`)}</figcaption></figure>
-    <section data-conversion-direction="mixed-to-improper"><h4>${esc(lk('① 대분수를 가분수로 바꾸어요','1. Mixed number → improper fraction','① 带分数化为假分数'))}</h4>
+    <section data-conversion-direction="mixed-to-improper"><h4>${esc(lk('① 대분수를 가분수로 나타내기','1. Mixed number → improper fraction','① 带分数化为假分数'))}</h4>
       <p>${esc(lk(`자연수 ${w}는 ${d}부분짜리 막대 ${w}개예요. ${w}×${d}=${w*d}부분에 남은 ${r}부분을 더하면 모두 ${n}부분이에요. 분모는 ${d} 그대로예요.`,`${w} wholes contain ${w}×${d}=${w*d} parts. Add the remaining ${r} parts to get ${n}. Keep the denominator ${d}.`,`${w}个整体包含${w}×${d}=${w*d}份，再加上剩下的${r}份，共${n}份。分母${d}不变。`))}</p>
       <div class="nm-convert-equation">${math(`${mix}=\\dfrac{${w}\\times${d}+${r}}{${d}}=${frac}`)}</div></section>
-    <section data-conversion-direction="improper-to-mixed"><h4>${esc(lk('② 가분수를 대분수로 바꾸어요','2. Improper fraction → mixed number','② 假分数化为带分数'))}</h4>
+    <section data-conversion-direction="improper-to-mixed"><h4>${esc(lk('② 가분수를 대분수로 나타내기','2. Improper fraction → mixed number','② 假分数化为带分数'))}</h4>
       <p>${esc(lk(`${n}부분을 ${d}부분씩 묶으면 막대 ${w}개가 되고 ${r}부분이 남아요. 몫 ${w}는 자연수 부분, 나머지 ${r}은 분자가 돼요. 분모는 ${d} 그대로예요.`,`Group ${n} parts in sets of ${d}: ${w} whole bars and ${r} parts remain. The quotient ${w} is the whole-number part; the remainder ${r} is the numerator. Keep the denominator ${d}.`,`${n}份每${d}份组成一根完整长条，得到${w}根，还剩${r}份。商${w}是整数部分，余数${r}是分子，分母${d}不变。`))}</p>
       <div class="nm-convert-equation">${math(`${n}\\div${d}=${w}\\cdots${r}`)}<span>→</span>${math(`${frac}=${mix}`)}</div></section>
   </div>`;

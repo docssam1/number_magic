@@ -968,7 +968,7 @@ FR2:{ name:{ko:'가분수↔대분수',en:'Improper↔Mixed',zh:'假分数与带
     en:'An improper fraction has a numerator greater than or equal to its denominator. A mixed number has a whole-number part and a proper fraction. Changing the form keeps the same amount.',
     zh:'分子大于或等于分母的分数是假分数。带分数由整数部分和真分数组成。改变写法时，表示的量不变。'},
   widgets:['steps','numpad'],
-  levels:[{id:1,label:{ko:'변환',en:'convert',zh:'互换'},params:{}}] },
+  levels:[{id:1,label:{ko:'가분수와 대분수로 나타내기',en:'Improper fractions and mixed numbers',zh:'假分数与带分数的表示'},params:{}}] },
 FR3:{ name:{ko:'대분수 덧·뺄',en:'Mixed number ±',zh:'带分数加减'}, gen:'fr3_mixedAddSub', prereq:['FR2'],
   concept:{ko:'자연수는 자연수끼리, 분수는 분수끼리 계산해요. 분수 부분이 모자라면 자연수에서 1을 빌려 와요.',
     en:'Handle whole numbers with whole numbers and fractions with fractions. If the fraction part is too small, borrow 1 from the whole number.',
