@@ -81,3 +81,4 @@
 .nm-c0-story-title{display:flex;gap:2mm;align-items:center;font-weight:500;margin-bottom:2mm}
 .nm-c0-story-row{display:grid;grid-template-columns:1fr 19mm max-content;gap:2mm;align-items:center;margin:1mm 0;font-weight:400}
 .nm-print-sheet.nm-series-sheet.nm-print-c0 .nm-c0-story-row .nm-nl-g1315-blank{margin:0}
+.nm-print-sheet.nm-series-sheet .nm-lt-head h2{font-family:'NM Workbook Serif',serif;font-weight:700;color:#191511}
