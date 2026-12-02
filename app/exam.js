@@ -201,10 +201,37 @@
   .nm-gp .nm-gp-tickbig { stroke: #000; stroke-width: 1.2; }
   .nm-gp .nm-gp-ticksm { stroke: #000; stroke-width: .7; }
   .nm-gp .nm-gp-curve { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .nm-gp .nm-gp-pt { fill: #fff; stroke: #000; stroke-width: 1.6; }
+  .nm-gp .nm-gp-pt { fill: #000; stroke: #000; stroke-width: 1.6; }
   .nm-gp text { font-family: sans-serif; fill: #000; }
   .nm-gp .nm-gp-tick { font-size: 8px; font-weight: 600; }
   .nm-gp .nm-gp-ax { font-size: 9px; font-weight: 700; }
+  .nm-gp .nm-gp-pt-open { fill:#fff; }
+  .nm-note-model{margin:4mm 0;padding:3mm 0;border-block:1px solid #d7ccb7;break-inside:avoid}
+  .nm-fraction-row{display:grid;grid-template-columns:36mm minmax(0,1fr);align-items:center;gap:3mm;margin:2.3mm 0}
+  .nm-fraction-label{font-family:Pretendard,sans-serif;font-size:16px;line-height:1.5;text-align:center}
+  .nm-fraction-strip{display:grid;grid-template-columns:repeat(var(--fraction-den),minmax(0,1fr));height:9mm;border:1px solid #465a48}
+  .nm-fraction-cell{display:block;min-width:0;background:#fff;border-right:1px solid #687b67;box-sizing:border-box}
+  .nm-fraction-cell:last-child{border-right:0}
+  .nm-fraction-cell.is-shaded{background:#79a98b}
+  .nm-fraction-cell.is-gold{background:#d7b569}
+  .nm-note-model figcaption{font:400 12px/1.65 Pretendard,sans-serif;color:#435347;margin-top:3mm;word-break:keep-all}
+  .nm-fraction-area{display:grid;grid-template-columns:repeat(var(--fraction-cols),1fr);grid-auto-rows:8mm;width:64mm;max-width:100%;margin:1mm auto 3mm;border-top:1px solid #465a48;border-left:1px solid #465a48}
+  .nm-fraction-area .nm-fraction-cell{border-right:1px solid #687b67;border-bottom:1px solid #687b67}
+  .nm-fraction-cell.is-column{background:#dceade}
+  .nm-fraction-cell.is-row{background:#f0e3c6}
+  .nm-fraction-cell.is-overlap{background:#3f7852}
+  .nm-fraction-legend{display:flex;align-items:center;justify-content:center;gap:3mm;font-size:18px}
+  .nm-transfer-row{display:grid;grid-template-columns:1fr 6mm 1fr 6mm 1fr;align-items:center;text-align:center;gap:2mm;font:500 23px/1.5 Pretendard,sans-serif;padding:2mm 0}
+  .nm-transfer-row>span:first-child{color:#2f6b4a}
+  .nm-transfer-row>span:nth-child(3){color:#8d6524}
+  .nm-transfer-row i{font-style:normal}
+  .nm-transfer-row b{font-weight:600}
+  .nm-transfer-change{display:grid;grid-template-columns:1fr 1fr;width:66%;font:500 12px/1.5 Pretendard,sans-serif;color:#6b614e;text-align:center;border-block:1px solid #e2d9c6}
+  .nm-note-route{display:flex;align-items:center;gap:3mm;padding:2mm 0;margin:0 0 4mm;border-bottom:1px solid #c9bda2;font:500 12px/1.4 Pretendard,sans-serif;color:#706752}
+  .nm-note-route i{font-style:normal;color:#a87c22}
+  .nm-note-route .is-current{color:#2f6b4a;font-weight:700}
+  .nm-mn-head .nm-w2-tex,.nm-mzs-title .nm-w2-tex,.nm-mzs-sub .nm-w2-tex,.nm-mn-tag .nm-w2-tex,.nm-fraction-label .nm-w2-tex{font-size:inherit}
+
   .nm-gp .nm-gp-ptlabel { font-size: 10px; font-weight: 800; }
   /* MD86 상자그림 — 얇은 한 축에서 다섯 위치를 읽고 직접 그릴 수 있게 한다.
      blank는 학생용 눈금만, complete는 교사용 상자·중앙선·수염까지 그린다. */
@@ -1302,6 +1329,10 @@
   /* 문장제 답 줄 "식: ______  답: ______ 개"(2026-09-06) — 식을 먼저 쓰는 자리와 단위. */
   .nm-w2-page .nm-print-word-blank { font-size:calc(12px * var(--ws-fs, 1)); margin-top:8px; display:flex; gap:10mm; flex-wrap:wrap; }
   .nm-w2-page .nm-print-word-blank .nm-w2-blank { height:calc(7mm * var(--ws-fs, 1)); }
+  /* English choice stories need the same full-height answer box, with less
+     repeated vertical spacing between the story, question and answer. */
+  .nm-print-sheet[lang="en"]:not(.nm-print-age-young) .nm-w2-grid-word .nm-print-wordask { margin-top:2px; }
+  .nm-print-sheet[lang="en"]:not(.nm-print-age-young) .nm-w2-grid-word .nm-print-word-blank { margin-top:4px; }
   .nm-w2-abox { display:inline-block; width:14mm; height:8mm; border:1px solid #000;
     margin-left:8px; vertical-align:middle; }
   .nm-w2-page .nm-print-ask { margin:1px 0 3px; }
@@ -3630,7 +3661,7 @@ function numberLineSvg(g, cellMm){
   }
   (g.pts||[]).forEach(pt => {
     if(pt.v < lo || pt.v > hi) return;
-    s += `<circle class="nm-gp-pt" cx="${X(pt.v)}" cy="${Y}" r="4"/>`;
+    s += `<circle class="nm-gp-pt${pt.open===true?' nm-gp-pt-open':''}" data-point-kind="${pt.open===true?'open':'closed'}" cx="${X(pt.v)}" cy="${Y}" r="4"/>`;
     if(pt.label) s += `<text class="nm-gp-ptlabel" x="${X(pt.v)}" y="${Y-13}" text-anchor="middle">${esc(pt.label)}</text>`;
   });
   /* 인쇄 폭 — 정수 한 칸을 **11mm** 로 잡는다(2026-09-21 실측). 처음엔 좌표평면과 같은
@@ -3666,8 +3697,10 @@ function graphSvg(g){
   s = `<defs><clipPath id="${cid}"><rect x="${pd}" y="${pd}" width="${W-pd*2}" height="${H-pd*2}"/></clipPath></defs>` + s
     + (d ? `<path class="nm-gp-curve" clip-path="url(#${cid})" d="${d}"/>` : '');
   (g.pts||[]).forEach(pt => {
-    if(pt[0]<xr[0]||pt[0]>xr[1]||pt[1]<gm.yr[0]||pt[1]>gm.yr[1]) return;
-    s += `<circle class="nm-gp-pt" cx="${X(pt[0])}" cy="${Y(pt[1])}" r="3"/>`;
+    const x=Array.isArray(pt)?pt[0]:pt.x,y=Array.isArray(pt)?pt[1]:pt.y;
+    const open=pt.open===true||(Array.isArray(pt)&&pt[2]?.open===true);
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<xr[0]||x>xr[1]||y<gm.yr[0]||y>gm.yr[1])return;
+    s += `<circle class="nm-gp-pt${open?' nm-gp-pt-open':''}" data-point-kind="${open?'open':'closed'}" cx="${X(x)}" cy="${Y(y)}" r="3"/>`;
   });
   /* 폭을 mm 로 직접 준다 — 한 칸이 늘 같은 크기(GP_CELL_MM)여야 모눈이 모눈으로 보인다.
      높이는 aspect-ratio 가 따라온다(flex 칸 안에서 height:auto 만으로는 눌린다). */
@@ -5752,7 +5785,7 @@ function w2AnswerKeySectionHtml(round){
   }).join('');
   /* 채점하는 자리에서 팁을 한 번 더(2026-09-08). 틀린 문항을 짚는 순간이 "조심"이 가장
      잘 박히는 때다 — 여기서는 '왜'를 빼고 기억 고리와 조심만(brief). */
-  const tip = mathTipHtml(round.thread || (round.cfg && round.cfg.thread), 'brief');
+  const tip = mathTipHtml(round.thread || (round.cfg && round.cfg.thread), 'brief', round.level ?? round.cfg?.level);
   /* 풀이형이면 참고 학습지 둘째 장의 구성으로 — 번호·답 표 + 해설 카드.
      빽빽하게 모드는 예전 그대로(쪽마다 번호 답 격자). */
   if(getSolveMode()){
@@ -5847,7 +5880,9 @@ function w2LevelInstruction(threadId,level){
    학습지 QR 도우미 화면. 없는 스레드는 빈 문자열이라 호출부가 그냥 붙여도 안전하다.
    mode 'full' 기억고리·왜·조심 / 'brief' 기억고리·조심(채점 자리에선 '왜'가 길다).
    평문만 오므로 esc 로 충분하다(math-tips.js 가 백슬래시를 막는다). */
-function mathTipHtml(threadId, mode){
+function mathTipHtml(threadId, mode, level){
+  // The owner's divisor-count tip follows factorisation; it is not a first definition.
+  if(threadId==='DV8'&&(!Number.isFinite(+level)||+level<3))return '';
   const tip = (window.NM_MATH_TIPS || {})[threadId];
   if(!tip) return '';
   const hook = pickL(tip.hook) || '', why = pickL(tip.why) || '', mistake = pickL(tip.mistake) || '';
@@ -5888,12 +5923,12 @@ function w2StrategyBandHtml(threadId, level){
 /* Keep prose in its reading font; typeset powers, indices and log bases as math. */
 function prosePowersHtml(raw,escapeText){
   const input=String(raw==null?'':raw), encode=escapeText||esc;
-  const re=/log_\(\d+\/\d+\)[A-Za-z]?|\(\d+\/\d+\)[ˣⁿᵃ]?|log_[A-Za-z0-9]+\s+[A-Za-z][A-Za-z0-9]*|(?:[A-Za-z0-9]+|\([^()\n]+\))(?:[_^](?:\{[^{}\n]+\}|\([^()\n]+\)|[A-Za-z0-9−-]+))+|\b\d+\/\d+\b/g;
+  const re=/log_\(\d+\/\d+\)[A-Za-z]?|\(\d+\/\d+\)[ˣⁿᵃ]?|log_[A-Za-z0-9]+\s+[A-Za-z][A-Za-z0-9]*|(?:[A-Za-z0-9]+|\([^()\n]+\))(?:[_^](?:\{[^{}\n]+\}|\([^()\n]+\)|[A-Za-z0-9−-]+))+|(?:√\d+|\b\d+)\/(?:√\d+|\d+)\b/g;
   let out='',last=0,m;
   while((m=re.exec(input))){
     out+=encode(input.slice(last,m.index));
     let tex=m[0].replace(/\^\(([^()]+)\)/g,'^{$1}').replace(/^log_/,'\\log_');
-    tex=tex.replace(/(\d+)\/(\d+)/g,'\\dfrac{$1}{$2}').replace(/([ˣⁿᵃ])/g,(_,c)=>`^{${{ˣ:'x',ⁿ:'n',ᵃ:'a'}[c]}}`);
+    tex=tex.replace(/(√?\d+)\/(√?\d+)/g,(_,n,d)=>'\\dfrac{'+n.replace(/√(\d+)/g,'\\sqrt{$1}')+'}{'+d.replace(/√(\d+)/g,'\\sqrt{$1}')+'}').replace(/([ˣⁿᵃ])/g,(_,c)=>`^{${{ˣ:'x',ⁿ:'n',ᵃ:'a'}[c]}}`);
     tex=tex.replace(/\\log_\((\\dfrac\{\d+\}\{\d+\})\)/,'\\log_{$1}');
     out+=`<span class="nm-w2-tex" data-tex="${esc(tex)}"></span>`;
     last=m.index+m[0].length;
@@ -5944,7 +5979,7 @@ function w2ConceptPanelHtml(threadId, level, extra){
        그대로 찍힌다(2026-09-05 발견, C36 개념 패널). */
     const headHtml = !headRaw ? ''
       : /\\|[A-Za-z0-9})]\s*[_^]/.test(headRaw) ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(headRaw))}"></span>`
-      : `<b>${esc(headRaw)}</b>`;
+      : `<b>${noteTextHtml(headRaw)}</b>`;
     const descTrunc = truncateConceptLine(stripConceptTags(pickL(s.desc) || ''), 90);
     if(!headRaw && !descTrunc) return '';
     if(/^MD13[6-9]$/.test(threadId)){
@@ -5954,7 +5989,7 @@ function w2ConceptPanelHtml(threadId, level, extra){
   }).join('');
   const rule = lvObj&&lvObj.rule ? pickL(lvObj.rule) : lvObj&&lvObj.concept ? '' : (info.unit && info.unit.discover && info.unit.discover.rule)
     ? pickL(info.unit.discover.rule) : '';
-  const tipHtml = mathTipHtml(threadId);
+  const tipHtml = mathTipHtml(threadId, undefined, level);
   if(!sentence && !stageLines && !rule && !tipHtml) return '';
   /* 칠판(참고 학습지 '창의수연', 2026-09-18) — 제목·개념 문장·단계는 초록 칠판에 흰 글씨, 왼쪽에 마스코트.
      '마법의 규칙'은 칠판 아래 "!" 쪽지로(①②③를 줄로 나눠), 팁은 초록 메모장으로. */
@@ -6508,7 +6543,7 @@ function magicStepHtml(step){
   /* 백슬래시가 있으면 KaTeX, 아니면 글자 그대로(한글 주석·"= 33" 같은 줄) — 앱 kid 노트와 같은 규칙 */
   return /\\|[A-Za-z0-9})]\s*[_^]/.test(t)
     ? `<div class="nm-mn-line"><span class="nm-w2-tex" data-tex="${esc(texDisplay(t))}"></span></div>`
-    : `<div class="nm-mn-line nm-mn-plain">${esc(t)}</div>`;
+    : `<div class="nm-mn-line nm-mn-plain">${noteTextHtml(t)}</div>`;
 }
 /* 유닛 문장 → 종이용 HTML. <b> 만 남기고 알려진 꾸밈 태그는 떼고, 남은 < 는 글자로 바꾼다(2026-09-25).
    전에는 "<로 시작해 >까지"를 태그로 보고 지워서, 부등식 문장("2<x<5 …")이 <x …> 요소로 읽혀
@@ -6519,6 +6554,34 @@ function noteTextHtml(raw){
     .replace(/<(?!\/?b>)/g, '&lt;')
     .split(/(<\/?b>)/).map(part=>/^<\/?b>$/.test(part)?part:prosePowersHtml(part,t=>t)).join('');
 }
+/* Exact teaching models: every cell represents an equal part of the same whole.
+   HTML/CSS bars remain sharp in print; they are not decorative illustrations. */
+function noteModelFigure(model){
+  if(!model)return '';
+  const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+  const caption=pickL(model.caption)||'';
+  let body='';
+  if(model.kind==='fractionBars'){
+    if(!integer(model.den,1,24)||!Array.isArray(model.rows)||!model.rows.length)throw Error('Invalid fraction-bar model');
+    body=model.rows.map(row=>{
+      const den=row.den||model.den,n=row.parts;
+      if(!integer(den,1,24)||!integer(n,0,den))throw Error('Invalid equal-part count');
+      const segments=row.segments||[n];
+      if(segments.some(x=>!integer(x,0,den))||segments.reduce((a,b)=>a+b,0)!==n)throw Error('Invalid fraction-bar segments');
+      return `<div class="nm-fraction-row"><div class="nm-fraction-label">${noteTextHtml(row.label||`${n}/${den}`)}</div><div class="nm-fraction-strip" style="--fraction-den:${den}" data-denominator="${den}" data-numerator="${n}">${Array.from({length:den},(_,i)=>`<span class="nm-fraction-cell${i<n?' is-shaded'+(row.tone==='gold'||segments.length>1&&i>=segments[0]?' is-gold':''):''}" aria-hidden="true"></span>`).join('')}</div></div>`;
+    }).join('');
+  }else if(model.kind==='fractionArea'){
+    const c=model.cols,r=model.rows,a=model.selectedCols,b=model.selectedRows;
+    if(!integer(c,1,12)||!integer(r,1,12)||!integer(a,0,c)||!integer(b,0,r))throw Error('Invalid fraction-area model');
+    body=`<div class="nm-fraction-area" style="--fraction-cols:${c}" data-area-whole="${c*r}" data-area-overlap="${a*b}">${Array.from({length:c*r},(_,i)=>{const col=i%c,row=Math.floor(i/c);return `<span class="nm-fraction-cell${col<a?' is-column':''}${row<b?' is-row':''}${col<a&&row<b?' is-overlap':''}" aria-hidden="true"></span>`;}).join('')}</div><div class="nm-fraction-legend"><span>${noteTextHtml(`${a}/${c}`)}</span><span>×</span><span>${noteTextHtml(`${b}/${r}`)}</span><span>=</span><span>${noteTextHtml(`${a*b}/${c*r}`)}</span></div>`;
+  }else if(model.kind==='productTransfer'){
+    const rows=model.rows,product=rows?.[0]?.[0]*rows?.[0]?.[1];
+    if(!Array.isArray(rows)||!rows.length||!Number.isFinite(product)||rows.some(r=>!Array.isArray(r)||!r.every(Number.isFinite)||r[0]*r[1]!==product))throw Error('Invalid equivalent products');
+    body=rows.map(([a,b],i)=>`<div class="nm-transfer-row" data-equivalent-product="${product}"><span>${a}</span><i>×</i><span>${b}</span><i>=</i><b>${product}</b></div>`+(i<rows.length-1?`<div class="nm-transfer-change"><span>× ${rows[i+1][0]/a}</span><span>÷ ${b/rows[i+1][1]}</span></div>`:'')).join('');
+  }else throw Error('Unknown note model: '+model.kind);
+  return `<figure class="nm-note-model" data-note-model="${model.kind}">${body}${caption?`<figcaption>${noteTextHtml(caption)}</figcaption>`:''}</figure>`;
+}
+
 /* Concrete pictures for preschool notes, drawn from the note's existing examples.
    These are teaching illustrations, never new scored questions or audio sources. */
 function preschoolNoteFigure(id,stage){
@@ -6568,17 +6631,17 @@ function renderMagicNotePageBody(item, opts){
   const stageHtml = stages.map((st, i) => {
     const tag = pickL(st.tag) || '';
     const headRaw = pickL(st.head) || '';
-    const headHtml = /\\|[A-Za-z0-9})]\s*[_^]/.test(headRaw) ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(headRaw))}"></span>` : esc(headRaw);
+    const headHtml = /\\|[A-Za-z0-9})]\s*[_^]/.test(headRaw) ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(headRaw))}"></span>` : noteTextHtml(headRaw);
     /* <b>만 남기고 다른 태그는 뗀다. SVG 는 stripInlineSvg 가 먼저 통째로 걷어낸다. */
     const descHtml = noteTextHtml(pickL(st.desc) || '');
-    const figure=preschoolNoteFigure(item.magicUnit,i);
-    const steps = figure&&['N-05','N-06','N-07','N-09','N-11','N-12','N-14'].includes(item.magicUnit)?'':Array.isArray(st.mathSteps) ? st.mathSteps.map(magicStepHtml).join('') : '';
+    const figure=preschoolNoteFigure(item.magicUnit,i)+noteModelFigure(st.figure);
+    const steps = st.figure?.kind==='productTransfer'?'':figure&&['N-05','N-06','N-07','N-09','N-11','N-12','N-14'].includes(item.magicUnit)?'':Array.isArray(st.mathSteps) ? st.mathSteps.map(magicStepHtml).join('') : '';
     const result = pickL(st.result) || '';
     /* 교과서 말(유닛 stage.book) — 앱의 개념 노트에는 있었는데 종이에는 빠져 있었다(2026-09-25 매거진형) */
     const book = noteTextHtml(pickL(st.book) || '');
     const graph=st.graph ? `<figure class="nm-mn-graph">${graphSvg(st.graph)}<figcaption>${escEmph(pickL(st.graphLabel)||'')}</figcaption></figure>` : '';
     return `<div class="nm-mn-stage">
-  <div class="nm-mn-tag">${escEmph(tag)}</div>
+  <div class="nm-mn-tag">${noteTextHtml(tag)}</div>
   <div class="nm-mn-body">
     ${headRaw ? `<div class="nm-mn-head">${headHtml}</div>` : ''}
     ${descHtml ? `<p class="nm-mn-desc">${descHtml}</p>` : ''}
@@ -6586,7 +6649,7 @@ function renderMagicNotePageBody(item, opts){
     ${steps ? `<div class="nm-mn-steps">${steps}</div>` : ''}
     ${graph}
     ${result ? `<div class="nm-mn-result">✓ ${escEmph(result)}</div>` : ''}
-    ${book ? `<div class="nm-mn-book"><b>${esc(lk('교과서 말','In the textbook','课本里的说法'))}</b>${book}</div>` : ''}
+    ${book ? `<div class="nm-mn-book"><b>${esc(lk('원리 확인','Check the idea','原理确认'))}</b>${book}</div>` : ''}
   </div>
 </div>`;
   });
@@ -6597,13 +6660,14 @@ function renderMagicNotePageBody(item, opts){
     : '';
   const labs = guideLabels();
   const fills = (u.check && Array.isArray(u.check.fills)) ? u.check.fills.slice(0, 3) : [];
-  const fillsHtml = fills.length ? `<div class="nm-mn-check">
-  <div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('핵심 체크 — □를 채워 보세요.','Key check — fill the □.','核心检查——填□。'))}</div>
-  <div class="nm-mn-fills">${fills.map((f, i) => {
-    const tex = typeof f.tex === 'string' ? f.tex : (pickL(f.tex) || '');
-    return `<div class="nm-mn-fill"${f.prompt?' style="flex-wrap:wrap;width:100%"':''}><span class="nm-w2-guide-label">(${esc(labs[i] || (i+1))})</span>${f.prompt?`<span style="flex-basis:90%">${escEmph(pickL(f.prompt))}</span>`:''}${texChainHtml(texDisplay(tex))}</div>`;
-  }).join('')}</div>
-</div>` : '';
+  const fillsHtmlFor = indices => indices.length ? `<div class="nm-mn-check" data-learning-step="check">
+  <div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('직접 확인 · 빈칸을 채워 보세요.','Try it · fill the blanks.','自己试一试·填空。'))}</div>
+  <div class="nm-mn-fills">${indices.map(i=>{
+    const f=fills[i],tex=typeof f.tex==='string'?f.tex:pickL(f.tex)||'';
+    return `<div class="nm-mn-fill" data-check-index="${i}"${f.prompt?' style="flex-wrap:wrap;width:100%"':''}><span class="nm-w2-guide-label">(${esc(labs[i]||(i+1))})</span>${f.prompt?`<span style="flex-basis:90%">${escEmph(pickL(f.prompt))}</span>`:''}${texChainHtml(texDisplay(tex))}</div>`;
+  }).join('')}</div></div>`:'';
+  const fillsHtml=fillsHtmlFor(fills.map((_,i)=>i));
+  const inlineChecks=d.printLayout==='illustrated'&&Array.isArray(d.checkAfterStage)&&d.checkAfterStage.length===fills.length&&d.checkAfterStage.every(i=>Number.isInteger(i)&&i>=0&&i<stageHtml.length);
   const open = (u.check && u.check.open) ? pickL(u.check.open) : '';
   const openHtml = open ? `<div class="nm-mn-open"><div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('생각해 보기','Think about it','想一想'))}</div>
   <p class="nm-mn-open-q">${escEmph(open)}</p><div class="nm-w2-train-dots"><i></i><i></i></div></div>` : '';
@@ -6616,8 +6680,8 @@ function renderMagicNotePageBody(item, opts){
     <div class="nm-mzs-dash"></div>
     <div class="nm-mzc-top">
       <div>
-        <h2 class="nm-mzs-title">${esc(title)}</h2>
-        ${sub ? `<p class="nm-mzs-sub">${esc(sub)}</p>` : ''}
+        <h2 class="nm-mzs-title">${noteTextHtml(title)}</h2>
+        ${sub ? `<p class="nm-mzs-sub">${noteTextHtml(sub)}</p>` : ''}
       </div>
       <img class="nm-mzc-mascot" src="assets/characters/docssam.png" alt="">
     </div>
@@ -6650,8 +6714,8 @@ function renderMagicNotePageBody(item, opts){
     return {html,problems:[],thName:lk('마법 노트 · ','Magic Note · ','魔法笔记 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
   }
   /* 단계가 셋이면 두 장(①②는 판과 함께, ③은 규칙·체크와 함께) — 한 장에 다 넣으면 ②가 잘렸다(측정). */
-  const stageParts = stageHtml.length ? stageHtml : [];
-  const tailHtml = ruleHtml + fillsHtml + openHtml;
+  const stageParts = stageHtml.map((html,i)=>html+(inlineChecks?fillsHtmlFor(d.checkAfterStage.flatMap((stage,j)=>stage===i?[j]:[])):''));
+  const tailHtml = ruleHtml + (inlineChecks?'':fillsHtml) + openHtml;
   /* 장 나누기 — 잰 높이가 있으면(data/print-head.js 의 NM_PRINT_MAGIC, scripts/build-print-head.js) 그것으로 채운다.
      매거진형(교과서 말 상자·큰 제목)은 저학년 큰 글씨에서 두 단계도 첫 장에 들지 않았다(C20 C-22 ①② 226mm,
      주간 학습지 +102px). 잰 값: 밴드별 [판 높이, [단계 높이…], 규칙·체크 높이, 첫 장 쓸 높이, 다음 장 쓸 높이] mm.
@@ -6680,16 +6744,21 @@ function renderMagicNotePageBody(item, opts){
     groups = n >= 2 ? [[...Array(split).keys()], [...Array(n - split).keys()].map(i => i + split)] : [[...Array(n).keys()]];
     groups.tail = groups.length - 1;
   }
+  if(d.printLayout==='illustrated'){
+    groups=stageParts.map((_,i)=>[i]);
+    groups.tail=groups.length-1;
+  }
   // The graph fills the first teaching page; moving stage ② below it clips its text in A4.
   // Stage ② and ③ plus the short recap fit together on the following page.
   if(/^M-13[6-9]$/.test(item.magicUnit) && stageParts.length===3){
     groups=[[0],[1,2]];
     groups.tail=1;
   }
-  const html = groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
+  const html = groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${d.printLayout==='illustrated'?' nm-illustrated-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
   ${wm}
   ${w2HeadHtml(headItem, code, (pi + 1) + '/' + groups.length, null, {roundNo: opts.roundNo, name: opts.name, first: pi === 0})}
   ${pi === 0 ? boardHtml : ''}
+  ${d.printLayout==='illustrated'?`<div class="nm-note-route" aria-label="${esc(lk('공부 순서','Learning sequence','学习顺序'))}"><span${pi===0?' class="is-current"':''}>1 ${esc(lk('개념 이해','Understand','理解概念'))}</span><i>→</i><span${pi>0?' class="is-current"':''}>2 ${esc(lk('예시로 확인','See the example','看例子'))}</span><i>→</i><span${(pi===groups.tail||inlineChecks&&g.some(i=>d.checkAfterStage.includes(i)))?' class="is-current"':''}>3 ${esc(lk('직접 확인','Try it','自己试一试'))}</span></div>`:''}
   ${g.length ? `<div class="nm-mn-stages"${g[0] ? ` style="counter-reset:mzc ${g[0]}"` : ''}>${g.map(i => stageParts[i]).join('')}</div>` : ''}
   ${pi === groups.tail ? tailHtml : ''}
   ${foot}
@@ -6713,7 +6782,7 @@ function renderMagicNotePageBody(item, opts){
   const akHtml = fills.length ? `
 <div class="nm-ak-section">
   <h4 class="nm-ak-subhead">${esc(lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title)} <span class="nm-ak-subcode">${esc(code)}</span></h4>
-  <div class="nm-ak-guide">${fills.map((f, i) => `<div class="nm-ak-guide-item">(${esc(labs[i] || (i+1))}) ${esc(fillAnsText(f))}</div>`).join('')}</div>
+  <div class="nm-ak-guide">${fills.map((f, i) => `<div class="nm-ak-guide-item">(${esc(labs[i] || (i+1))}) ${escEmph(fillAnsText(f))}</div>`).join('')}</div>
 </div>` : '';
   return { html, problems: [], thName: lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title, code, thread: null, level: null,
     magic: true, akHtml, guidedProblems: [], pageSizes: [] };
@@ -9880,8 +9949,14 @@ ${round.html}
     }finally{paperToolPreviewLang=priorLang;}
   },
 
+  // The lesson and printed note use identical mathematical models and prose tokens.
+  noteProseHtml(raw){ return noteTextHtml(raw); },
+  noteModelHtml(model,lang){
+    const prior=paperToolPreviewLang;paperToolPreviewLang=normLang(lang||document.documentElement.lang);
+    try{return noteModelFigure(model);}finally{paperToolPreviewLang=prior;}
+  },
   /* 수학 팁 HTML — 학습지 QR 도우미 화면(main.js)이 같은 팁을 같은 모양으로 쓴다. */
-  mathTipHtml(threadId, mode){ return mathTipHtml(threadId, mode); },
+  mathTipHtml(threadId, mode, level){ return mathTipHtml(threadId, mode, level); },
 
   renderPrintMulti(items, envelopeCode, opts){
     if(!items || !items.length) return;

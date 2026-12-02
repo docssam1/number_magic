@@ -20,66 +20,212 @@ window.NM_UNITS['C-31'] = {
     }
   },
 
-  discover:{
-    story:{
-      hook:{ ko:'낙타 17마리를 첫째 1/2, 둘째 1/3, 막내 1/9로 나누라는 유언. 이웃이 자기 낙타 한 마리를 보태 18마리로 만들자 9+6+2=17마리, 남은 한 마리는 돌려받았대요. 유언대로 나눈 게 맞을까요?',
-        en:'A will says: split 17 camels — half to the eldest, a third to the second, a ninth to the youngest. A neighbor lends one to make 18, giving 9+6+2=17, and takes their camel back. Was the will actually followed?',
-        zh:'遗嘱说：17头骆驼，老大1/2、老二1/3、老幺1/9。邻居借出一头凑成18头，分成9+6+2=17头，再把自己的牵回去。这真的照遗嘱分了吗？' },
-      history:{ ko:'아니에요. 1/2+1/3+1/9 = 17/18이라 애초에 1이 안 돼요. 처음부터 다 나눠지지 않는 유언이었고, 18로 계산하면 세 사람 모두 원래 몫보다 조금씩 더 받아요. 분수로 무언가를 나눠 가질 때는 먼저 다 더해서 1이 되는지 확인하세요.',
-        en:'No. 1/2+1/3+1/9 = 17/18, which never reaches 1 — the will could not be carried out as written. Computing with 18 quietly gives all three a little more than their true share. Whenever fractions divide something up, add them first and check they make 1.',
-        zh:'不是。1/2+1/3+1/9 = 17/18，本来就凑不满1——这份遗嘱从一开始就分不完。用18来算，三个人都悄悄多拿了一点。用分数分东西时，先把它们加起来看看是不是1。' }
+  discover: {
+    "story": {
+      "hook": {
+        "ko": "낙타 17마리를 첫째 1/2, 둘째 1/3, 막내 1/9로 나누라는 유언. 이웃이 자기 낙타 한 마리를 보태 18마리로 만들자 9+6+2=17마리, 남은 한 마리는 돌려받았대요. 유언대로 나눈 게 맞을까요?",
+        "en": "A will says: split 17 camels — half to the eldest, a third to the second, a ninth to the youngest. A neighbor lends one to make 18, giving 9+6+2=17, and takes their camel back. Was the will actually followed?",
+        "zh": "遗嘱说：17头骆驼，老大1/2、老二1/3、老幺1/9。邻居借出一头凑成18头，分成9+6+2=17头，再把自己的牵回去。这真的照遗嘱分了吗？"
+      },
+      "history": {
+        "ko": "아니에요. 1/2+1/3+1/9 = 17/18이라 애초에 1이 안 돼요. 처음부터 다 나눠지지 않는 유언이었고, 18로 계산하면 세 사람 모두 원래 몫보다 조금씩 더 받아요. 분수로 무언가를 나눠 가질 때는 먼저 다 더해서 1이 되는지 확인하세요.",
+        "en": "No. 1/2+1/3+1/9 = 17/18, which never reaches 1 — the will could not be carried out as written. Computing with 18 quietly gives all three a little more than their true share. Whenever fractions divide something up, add them first and check they make 1.",
+        "zh": "不是。1/2+1/3+1/9 = 17/18，本来就凑不满1——这份遗嘱从一开始就分不完。用18来算，三个人都悄悄多拿了一点。用分数分东西时，先把它们加起来看看是不是1。"
+      }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
-    stages:[
-      { tag:{ko:'① 분자는 분자끼리, 분모는 분모끼리',en:'1) Straight across',zh:'① 分子乘分子，分母乘分母'},
-        head:{ko:'2/3 × 4/5 = 8/15!',en:'2/3 × 4/5 = 8/15!',zh:'2/3 × 4/5 = 8/15！'},
-        desc:{ko:'분수 곱셈은 덧셈과 달라요 — <b>통분이 필요 없어요</b>! 그냥 <b>분자는 분자끼리, 분모는 분모끼리</b> 곱하면 끝: 2/3 × 4/5 = (2×4)/(3×5) = <b>8/15</b>. "2/3의 4/5만큼"이라고 생각하면, 전체를 3등분해서 2조각을 가진 것의 5등분 중 4조각을 갖는 셈이에요.',
-              en:'Multiplying fractions is different from adding — <b>no common denominator needed</b>! Just multiply <b>numerator × numerator, denominator × denominator</b>: 2/3 × 4/5 = (2×4)/(3×5) = <b>8/15</b>. Think of it as "4/5 of 2/3" — you\'re taking 4 out of 5 equal slices of an amount that\'s already 2 out of 3.',
-              zh:'分数乘法和加法不同——<b>不用通分</b>！直接<b>分子乘分子，分母乘分母</b>：2/3 × 4/5 = (2×4)/(3×5) = <b>8/15</b>。可以理解成"2/3的4/5"——从已经是3份中2份的量里，再取5份中的4份。'},
-        mathSteps:['2 \\times 4 = 8','3 \\times 5 = 15','\\dfrac{2}{3} \\times \\dfrac{4}{5} = \\dfrac{8}{15}'],
-        result:{ko:'2/3×4/5=8/15! 분자끼리, 분모끼리 — 통분은 필요 없어요.',en:'2/3×4/5=8/15! Straight across — no common denominator.',zh:'2/3×4/5=8/15！直接对乘——不用通分。'},
-        book:{ko:'곱셈은 "부분의 부분"을 구하는 것이라 분모가 작아질 필요 없이 오히려 커져요(더 잘게 쪼개지니까). 덧셈·뺄셈과 정반대의 감각이에요.',
-              en:'Multiplying finds "a part of a part," so the denominator grows bigger (the pieces get smaller), unlike addition and subtraction — a completely different feel.',
-              zh:'乘法求的是"部分的部分"，所以分母会变大(切得更细)，感觉和加减法正好相反。'} },
-
-      { tag:{ko:'② 나눗셈은 뒤집어서 곱하기',en:'2) Division: flip and multiply',zh:'② 除法：翻转再乘'},
-        head:{ko:'2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9!',en:'2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9!',zh:'2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9！'},
-        desc:{ko:'분수 나눗셈은 <b>뒤의 분수를 뒤집어서 곱하기</b>로 바뀌어요. 2/3 ÷ 3/4에서 3/4을 뒤집으면 4/3, 그다음 곱셈처럼: 2/3 × 4/3 = (2×4)/(3×3) = <b>8/9</b>. "나누기"가 갑자기 "곱하기"로 변신하는 게 신기하지만, 뒤집은 분수(역수)를 곱하는 것과 나누는 것은 항상 똑같은 결과를 줘요.',
-              en:'Fraction division turns into <b>multiplication by the flipped second fraction</b>. For 2/3 ÷ 3/4, flip 3/4 to 4/3, then multiply as usual: 2/3 × 4/3 = (2×4)/(3×3) = <b>8/9</b>. It feels magical that "division" suddenly becomes "multiplication," but multiplying by the flipped fraction (reciprocal) always gives the same result as dividing.',
-              zh:'分数除法要把后一个分数<b>翻转再相乘</b>。2/3 ÷ 3/4中，把3/4翻转成4/3，再照乘法做：2/3 × 4/3 = (2×4)/(3×3) = <b>8/9</b>。"除法"忽然变成"乘法"很神奇，但乘以翻转后的分数(倒数)和除法结果永远相同。'},
-        mathSteps:[{ko:'\\dfrac{3}{4} \\;\\text{를 뒤집으면}\\; \\dfrac{4}{3}',en:'\\dfrac{3}{4} \\;\\text{flipped is}\\; \\dfrac{4}{3}',zh:'\\dfrac{3}{4} \\;\\text{倒过来是}\\; \\dfrac{4}{3}'},'\\dfrac{2}{3} \\times \\dfrac{4}{3}','= \\dfrac{8}{9}'],
-        result:{ko:'2/3÷3/4=8/9! 뒤집어서 곱하면 끝.',en:'2/3÷3/4=8/9! Flip and multiply, done.',zh:'2/3÷3/4=8/9！翻转再乘就完成。'},
-        book:{ko:'왜 뒤집을까요? 3/4로 나누는 건 "3/4이 몇 번 들어가나"를 묻는 거예요. 3/4 × 4/3 = 1이니까, 4/3를 곱하면 나눈 것을 정확히 되돌릴 수 있어요.',
-              en:'Why flip? Dividing by 3/4 asks "how many 3/4s fit?" Since 3/4 × 4/3 = 1, multiplying by 4/3 exactly undoes the division.',
-              zh:'为什么翻转？除以3/4是在问"能装几个3/4"。因为3/4 × 4/3 = 1，乘以4/3正好抵消了除法。'} },
-
-      { tag:{ko:'③ 왜 뒤집으면 나누기가 될까',en:'3) Why flipping equals dividing',zh:'③ 为什么翻转就是除法'},
-        head:{ko:'1 ÷ 1/2 = 2: 절반이 몇 번 들어가나?',en:'1 ÷ 1/2 = 2: how many halves fit in 1?',zh:'1 ÷ 1/2 = 2：1里有几个二分之一？'},
-        desc:{ko:'쉬운 예로 확인해요: 1 ÷ 1/2은 "1 안에 1/2이 몇 번 들어가나"를 묻는 거고, 답은 <b>2</b>예요(절반이 두 개면 1). 이걸 뒤집어 곱하기로 풀면: 1 ÷ 1/2 = 1 × 2/1 = <b>2</b>. 똑같죠! 나누는 수가 1보다 작은 분수면, 나눈 결과는 원래 수보다 <b>커진다</b>는 것도 함께 기억해요.',
-              en:'Check with an easy example: 1 ÷ 1/2 asks "how many halves fit in 1?" — the answer is <b>2</b> (two halves make a whole). Solve it by flip-and-multiply: 1 ÷ 1/2 = 1 × 2/1 = <b>2</b>. Same answer! Also remember: dividing by a fraction less than 1 makes the result <b>bigger</b> than the original number.',
-              zh:'用简单例子验证：1 ÷ 1/2问"1里有几个1/2"，答案是<b>2</b>(两个半是1个整)。用翻转乘法解：1 ÷ 1/2 = 1 × 2/1 = <b>2</b>。一样！也记住：除以小于1的分数，结果会比原数<b>更大</b>。'},
-        mathSteps:['1 \\div \\dfrac{1}{2}','= 1 \\times \\dfrac{2}{1}','= 2'],
-        result:{ko:'1÷1/2=2! 나누는 분수가 1보다 작으면 답이 더 커져요.',en:'1÷1/2=2! Dividing by a fraction under 1 makes it bigger.',zh:'1÷1/2=2！除以小于1的分数会变大。'},
-        book:null }
+    "title": {
+      "ko": "누미의 마법 노트",
+      "en": "Numi's Magic Note",
+      "zh": "努米的魔法笔记"
+    },
+    "stages": [
+      {
+        "tag": {
+          "ko": "① 분자는 분자끼리, 분모는 분모끼리",
+          "en": "1) Straight across",
+          "zh": "① 分子乘分子，分母乘分母"
+        },
+        "head": {
+          "ko": "\\dfrac23\\times\\dfrac45=\\dfrac8{15}",
+          "en": "\\dfrac23\\times\\dfrac45=\\dfrac8{15}",
+          "zh": "\\dfrac23\\times\\dfrac45=\\dfrac8{15}"
+        },
+        "desc": {
+          "ko": "2/3의 4/5만큼을 구해 보아요. 전체를 가로 3칸, 세로 5칸으로 똑같이 나누면 15칸이 돼요. 2부분과 4부분이 겹친 곳은 8칸이므로 2/3×4/5=8/15예요.",
+          "en": "Find four fifths of two thirds. Divide a whole into 3 columns and 5 rows: 15 equal cells. The 2 selected columns and 4 selected rows overlap in 8 cells, so 2/3×4/5=8/15.",
+          "zh": "求2/3的4/5。把整体分成3列、5行，共15个相等的小格。选中的2列与4行重叠8格，所以2/3×4/5=8/15。"
+        },
+        "mathSteps": [
+          "2 \\times 4 = 8",
+          "3 \\times 5 = 15",
+          "\\dfrac{2}{3} \\times \\dfrac{4}{5} = \\dfrac{8}{15}"
+        ],
+        "result": {
+          "ko": "전체 15칸 중 겹친 8칸은 8/15이에요.",
+          "en": "The overlap is 8 of 15 equal cells: 8/15.",
+          "zh": "15个相等小格中重叠8格，表示8/15。"
+        },
+        "book": {
+          "ko": "분수의 곱셈은 전체의 일부분에서 다시 일부분을 구하는 것으로 이해할 수 있어요. 분자끼리, 분모끼리 곱한 뒤 약분할 수 있으면 약분합니다.",
+          "en": "Fraction multiplication can mean taking a part of a part. Multiply numerators and denominators, then simplify if possible.",
+          "zh": "分数乘法可以理解为求一部分的一部分。分子相乘、分母相乘，能约分时要约分。"
+        },
+        "figure": {
+          "kind": "fractionArea",
+          "cols": 3,
+          "rows": 5,
+          "selectedCols": 2,
+          "selectedRows": 4,
+          "caption": {
+            "ko": "15칸 중 두 색이 겹친 8칸이 8/15이에요.",
+            "en": "The two selections overlap in 8 of 15 equal cells: 8/15.",
+            "zh": "15个相等小格中，两种颜色重叠8格，表示8/15。"
+          }
+        }
+      },
+      {
+        "tag": {
+          "ko": "② 같은 크기로 나누어 비교해요",
+          "en": "2) Compare equal-sized parts",
+          "zh": "② 用同样大小的份比较"
+        },
+        "head": {
+          "ko": "\\dfrac23\\div\\dfrac34=\\dfrac89",
+          "en": "\\dfrac23\\div\\dfrac34=\\dfrac89",
+          "zh": "\\dfrac23\\div\\dfrac34=\\dfrac89"
+        },
+        "desc": {
+          "ko": "2/3 안에 3/4이 몇 번 들어가는지 알아보아요. 같은 전체를 12등분하면 2/3은 8칸, 3/4은 9칸이에요. 8칸은 9칸짜리 한 묶음의 8/9만큼이므로 2/3÷3/4=8/9예요.",
+          "en": "How many three-quarter groups fit in two thirds? Split the same whole into twelfths: 2/3 is 8 cells and 3/4 is 9. Eight cells are 8/9 of one nine-cell group, so 2/3÷3/4=8/9.",
+          "zh": "2/3里有多少个3/4？把同样的整体分成12份，2/3占8格，3/4占9格。8格是9格一组的8/9，所以2/3÷3/4=8/9。"
+        },
+        "mathSteps": [
+          "\\dfrac{2}{3}=\\dfrac{8}{12},\\quad\\dfrac{3}{4}=\\dfrac{9}{12}",
+          "\\dfrac{8}{12}\\div\\dfrac{9}{12}=8\\div9=\\dfrac89",
+          "\\dfrac23\\times\\dfrac43=\\dfrac89"
+        ],
+        "result": {
+          "ko": "8칸은 9칸짜리 한 묶음의 8/9이에요.",
+          "en": "Eight cells are 8/9 of one nine-cell group.",
+          "zh": "8格是9格一组的8/9。"
+        },
+        "book": {
+          "ko": "0이 아닌 수로 나누는 것은 그 수의 역수를 곱하는 것과 같습니다. 그림으로 구한 몫과 역수를 곱해 구한 값이 같은지 확인해요.",
+          "en": "Dividing by a nonzero number is equivalent to multiplying by its reciprocal. Check that this gives the same quotient as the picture.",
+          "zh": "除以一个不为0的数，等于乘这个数的倒数。检查图中求出的商与乘倒数得到的结果是否相同。"
+        },
+        "figure": {
+          "kind": "fractionBars",
+          "den": 12,
+          "rows": [
+            {
+              "parts": 8,
+              "label": "2/3 = 8/12"
+            },
+            {
+              "parts": 9,
+              "tone": "gold",
+              "label": "3/4 = 9/12"
+            }
+          ],
+          "caption": {
+            "ko": "같은 전체의 12등분 조각이에요. 9칸을 한 묶음으로 보면 8칸은 8/9묶음이에요.",
+            "en": "These are twelfths of the same whole. Taking 9 cells as one group, 8 cells make 8/9 of that group.",
+            "zh": "都是同一个整体的十二分之一。把9格看作一组，8格就是这一组的8/9。"
+          }
+        }
+      },
+      {
+        "tag": {
+          "ko": "③ 왜 뒤집으면 나누기가 될까",
+          "en": "3) Why flipping equals dividing",
+          "zh": "③ 为什么翻转就是除法"
+        },
+        "head": {
+          "ko": "1\\div\\dfrac12=2",
+          "en": "1\\div\\dfrac12=2",
+          "zh": "1\\div\\dfrac12=2"
+        },
+        "desc": {
+          "ko": "1 안에 1/2이 몇 번 들어가는지 그림에서 세어 보세요. 반쪽 두 개가 전체 1이 되므로 몫은 2예요. 식으로 나타내면 1÷1/2=1×2=2입니다.",
+          "en": "Count how many halves fit in one whole. Two halves make one, so the quotient is 2. In symbols: 1÷1/2=1×2=2.",
+          "zh": "在图中数一数，1里面有几个1/2。两个一半组成1，所以商是2。用算式表示：1÷1/2=1×2=2。"
+        },
+        "mathSteps": [
+          "1 \\div \\dfrac{1}{2}",
+          "= 1 \\times \\dfrac{2}{1}",
+          "= 2"
+        ],
+        "result": {
+          "ko": "1÷1/2=2! 나누는 분수가 1보다 작으면 답이 더 커져요.",
+          "en": "1÷1/2=2! Dividing by a fraction under 1 makes it bigger.",
+          "zh": "1÷1/2=2！除以小于1的分数会变大。"
+        },
+        "book": null,
+        "figure": {
+          "kind": "fractionBars",
+          "den": 2,
+          "rows": [
+            {
+              "parts": 2,
+              "segments": [
+                1,
+                1
+              ],
+              "label": "1"
+            }
+          ],
+          "caption": {
+            "ko": "전체 1에는 1/2이 두 번 들어가요.",
+            "en": "One whole contains two halves.",
+            "zh": "一个整体1里面有两个1/2。"
+          }
+        }
+      }
     ],
-    rule:{ ko:'① 곱셈: 분자는 분자끼리, 분모는 분모끼리  ② 나눗셈: 뒤의 분수를 뒤집어서 곱하기  ③ 뒤집은 분수(역수)를 곱하면 나눈 것과 똑같아요',
-      en:'① Multiplication: numerator×numerator, denominator×denominator  ② Division: flip the second fraction, then multiply  ③ Multiplying by the reciprocal equals dividing',
-      zh:'① 乘法：分子乘分子，分母乘分母  ② 除法：把第二个分数翻转再乘  ③ 乘以倒数等于除法' }
+    "rule": {
+      "ko": "① 분수를 곱할 때는 분자끼리, 분모끼리 곱합니다. ② 0이 아닌 분수로 나눌 때는 나누는 분수의 역수를 곱합니다. ③ 같은 단위의 양으로 나타내어 몫을 확인해요.",
+      "en": "① Multiply numerators and denominators. ② To divide by a nonzero fraction, multiply by its reciprocal. ③ Check the quotient by comparing quantities in the same unit.",
+      "zh": "① 分子相乘，分母相乘。② 除以一个不为0的分数，等于乘这个分数的倒数。③ 用相同单位的量比较，确认商。"
+    },
+    "printLayout": "illustrated",
+    "checkAfterStage": [
+      0,
+      1
+    ]
   },
 
-  check:{
-    fills:[
-      { tex:'\\dfrac{2}{5} \\times \\dfrac{3}{4} = \\dfrac{\\square}{20}', answer:6,
-        hint:{ ko:'분자끼리: 2×3=?', en:'Numerators: 2×3=?', zh:'分子相乘：2×3=？' } },
-      { tex:'\\dfrac{3}{4} \\div \\dfrac{2}{5} = \\dfrac{\\square}{8}', answer:15,
-        hint:{ ko:'2/5를 뒤집으면 5/2, 3×5=?', en:'Flip 2/5 to 5/2, then 3×5=?', zh:'2/5翻转成5/2，3×5=？' } }
+  check: {
+    "fills": [
+      {
+        "tex": "\\dfrac{2}{5} \\times \\dfrac{3}{4} = \\dfrac{\\square}{20}",
+        "answer": 6,
+        "hint": {
+          "ko": "분자끼리: 2×3=?",
+          "en": "Numerators: 2×3=?",
+          "zh": "分子相乘：2×3=？"
+        }
+      },
+      {
+        "tex": "\\dfrac{3}{4} \\div \\dfrac{2}{5} = \\dfrac{\\square}{8}",
+        "answer": 15,
+        "hint": {
+          "ko": "2/5를 뒤집으면 5/2, 3×5=?",
+          "en": "Flip 2/5 to 5/2, then 3×5=?",
+          "zh": "2/5翻转成5/2，3×5=？"
+        }
+      }
     ],
-    open:{ ko:'분수 나눗셈에서 뒤집어 곱하면 왜 원래 나눗셈과 같은 답이 나오는지 설명해 봐요.',
-      en:'Explain why flipping and multiplying gives the same answer as the original fraction division.',
-      zh:'解释为什么翻转再乘的结果和原来的分数除法答案相同。' },
-    openHint:{ ko:'예) 어떤 분수와 그 역수를 곱하면 항상 1이 돼요(3/4×4/3=1). 그래서 나누는 분수의 역수를 곱하면, 나눈 효과를 정확히 만들어내요.',
-      en:'e.g. A fraction times its reciprocal always equals 1 (3/4×4/3=1). So multiplying by the reciprocal of the divisor exactly recreates the effect of dividing.',
-      zh:'例）一个分数乘它的倒数永远等于1(3/4×4/3=1)。所以乘以除数的倒数正好复现了除法的效果。' }
+    "open": {
+      "ko": "분수 나눗셈에서 뒤집어 곱하면 왜 원래 나눗셈과 같은 답이 나오는지 설명해 봐요.",
+      "en": "Explain why flipping and multiplying gives the same answer as the original fraction division.",
+      "zh": "解释为什么翻转再乘的结果和原来的分数除法答案相同。"
+    },
+    "openHint": {
+      "ko": "0이 아닌 분수와 그 역수를 곱하면 1이 됩니다. 예를 들어 3/4×4/3=1이므로, 나누어지는 수와 나누는 수에 모두 4/3을 곱하면 나누는 수가 1이 됩니다.",
+      "en": "A nonzero fraction times its reciprocal is 1. Since 3/4×4/3=1, multiplying both dividend and divisor by 4/3 makes the divisor 1.",
+      "zh": "一个不为0的分数乘它的倒数等于1。例如3/4×4/3=1，把被除数和除数同时乘4/3，就把除数变成1。"
+    }
   },
 
   lab:{

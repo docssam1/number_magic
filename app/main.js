@@ -243,7 +243,8 @@ const t=k=>{
   if(S.lang==='ko'){const b=VOICE_BANDS[NM_BAND];if(b&&b[k]!==undefined)return b[k];}
   return (I18N[S.lang]&&I18N[S.lang][k])??I18N.ko[k]??k;
 };
-const L=(obj)=>obj?(obj[S.lang]??obj.ko??obj.en):'';   // 다국어 필드 픽
+const L=(obj)=>obj?(obj[S.lang]??obj.ko??obj.en):'';
+const unitNoteText=obj=>window.NM_EXAM?.noteProseHtml?NM_EXAM.noteProseHtml(L(obj)):L(obj);   // 다국어 필드 픽
 
 /* ---------- 상태 + 저장 ---------- */
 // One verified login owns one learner. Account, preview and review records have
@@ -7336,7 +7337,7 @@ function screenUnit(){
   scr.innerHTML=`<div class="nm-unit-view" lang="${esc(S.lang)}" data-learning-step="${S.step}" data-young-numbers="${schoolGradeNum()!=null?schoolGradeNum()<3:NM_BAND==='young'}" data-learning-band="${learningBand}" data-stage="${stageKeyForUnit(S.unit)}"><div class="nm-unit-inner">
     <div class="nm-unit-bar">
       <button class="nm-back" id="backMap" aria-label="${esc(unitReturnLabel())}">← ${esc(unitReturnLabel())}</button>
-      <div class="nm-unit-title">${L(u.title)}<small>${L(u.subtitle)}</small></div>
+      <div class="nm-unit-title">${L(u.title)}<small>${unitNoteText(u.subtitle)}</small></div>
     </div>
     ${isFirstUnitStep?docUnitStripHtml(u):''}
     ${(S.step==='range'||S.step==='intro')?'':flowBar()}
@@ -7345,6 +7346,7 @@ function screenUnit(){
   $('#backMap').onclick=exitUnit;
   scr.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{S.step=b.dataset.step;save();screenUnit();});
   const body=$('#stepBody');
+  renderMath(scr); // The unit subtitle is outside stepBody.
   if(window.NM_YOUNG_NUMBERS)NM_YOUNG_NUMBERS.start(scr.querySelector('.nm-unit-view'));
   if(S.step==='intro'){stepUnitIntro(body,u);return;}
   if(S.step==='range'){stepRange(body,u);renderMath(body);return;}
@@ -7661,7 +7663,7 @@ function stepDiscover(body,u){
   body.innerHTML=`<div class="nm-card${kid&&!living?' kid-note':''}${mzStory?' nm-mzu-card':''}${living?' nm-live-card':''}">
     ${kid&&!living?`<div class="nm-kid-hero">${u.icon?iconArt(u.icon):'📓'}</div>`:''}
     ${living?`<div id="livingLesson"></div>${kid&&comic?histHtml:''}${!kid&&!strategy&&st&&st.history?`<details class="nm-live-history"><summary>${S.lang==='ko'?(kid?'수 이야기 더 보기':'이 교구의 수학 이야기'):S.lang==='en'?'The story behind the pieces':'教具里的数学故事'}</summary><p>${L(st.history)}</p></details>`:''}`:mzStory||`<div class="nm-card-h">📓 ${L(d.title)}</div>${storyHtml}`}${videoBtnHtml}<div id="cstages"></div>
-    ${!strategy?`<div class="nm-rule"><b>${t('ruleLabel')}</b><p>${L(d.rule)}</p></div>`:''}
+    ${!strategy?`<div class="nm-rule"><b>${t('ruleLabel')}</b><p>${unitNoteText(d.rule)}</p></div>`:''}
     ${labBtnHtml}<button class="nm-btn full" id="toCheck">${t('next')}</button></div>`;
   /* 3D 대표 그림을 직접 띄워 움직인다(app/hero3d/live.js, 원장 "동작도 하는거야?" → "1"). 3D 라이브러리는 이 단계에서만
      불러온다(약 2MB — 첫 화면에 싣지 않는다). 못 띄우면 정지 그림이 그대로 남는다. */
@@ -7695,14 +7697,16 @@ function stepDiscover(body,u){
   (strategy?[]:stages).forEach(s=>{
     const wrap=document.createElement('div');wrap.className='nm-cstage';
     const headTxt=L(s.head);
-    wrap.innerHTML=`<span class="nm-ctag ${s.kind||''}">${L(s.tag)}</span>
-      <div class="nm-ch">${/\\/.test(headTxt)?`<span data-tex="${headTxt.replace(/"/g,'&quot;')}"></span>`:headTxt}</div>
-      <div class="nm-cdesc">${L(s.desc)}</div>`;
+    const prose=value=>window.NM_EXAM?.noteProseHtml?NM_EXAM.noteProseHtml(L(value)):L(value);
+    wrap.innerHTML=`<span class="nm-ctag ${s.kind||''}">${prose(s.tag)}</span>
+      <div class="nm-ch">${/\\/.test(headTxt)?`<span data-tex="${headTxt.replace(/"/g,'&quot;')}"></span>`:prose(s.head)}</div>
+      <div class="nm-cdesc">${prose(s.desc)}</div>`;
     host.appendChild(wrap);
+    if(s.figure&&window.NM_EXAM?.noteModelHtml)wrap.insertAdjacentHTML('beforeend',NM_EXAM.noteModelHtml(s.figure,S.lang));
     if(s.terms)conceptExpr(wrap, s.terms);
-    else if(s.mathSteps)mathStepsExpr(wrap, s.mathSteps, kid);
-    const res=document.createElement('div');res.className='nm-cresult';res.textContent=L(s.result);wrap.appendChild(res);
-    if(s.book){const bk=document.createElement('div');bk.className='nm-cbook';bk.innerHTML='📖 '+L(s.book);wrap.appendChild(bk);}
+    else if(s.mathSteps&&s.figure?.kind!=='productTransfer')mathStepsExpr(wrap, s.mathSteps, kid);
+    const res=document.createElement('div');res.className='nm-cresult';res.innerHTML=prose(s.result);wrap.appendChild(res);
+    if(s.book){const bk=document.createElement('div');bk.className='nm-cbook';bk.innerHTML=prose(s.book);wrap.appendChild(bk);}
     mountConceptScene(wrap,u,d.stages.indexOf(s));
   });
   $('#toCheck').onclick=()=>{if($('#toCheck').disabled)return;markStepDone(S.unit,'discover');gotoStep(u.tier==='basic'?'lab':'check');};
@@ -9280,7 +9284,7 @@ function screenWorksheetHelper(wsId){
              <a class="nm-btn full nm-wsh-bank" href="drill.html">${ko?'📚 문제은행 열기':en?'📚 Open problem bank':'📚 打开题库'}</a>`);
     /* 수학 팁 — QR 을 찍고 들어온 자리에서도 같은 기억 고리를 본다(2026-09-08, 원장
        "팁이 잘 녹아들어갈 수 있도록"). 학습지·정답지와 같은 함수라 문구가 어긋나지 않는다. */
-    const tipBox = (NM_EXAM.mathTipHtml && NM_EXAM.mathTipHtml(cfg.thread)) || '';
+    const tipBox = (NM_EXAM.mathTipHtml && NM_EXAM.mathTipHtml(cfg.thread, undefined, cfg.level)) || '';
     const ruleBox = (u && u.discover && u.discover.rule)
       ? `<div class="nm-rule"><b>${t('ruleLabel')}</b><p>${esc(L(u.discover.rule))}</p></div>` : '';
     const unitBtn = info.unitId

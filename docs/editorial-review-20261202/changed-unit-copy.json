@@ -1,0 +1,362 @@
+{
+  "files": [
+    "number_magic/data/units/A-09.js",
+    "number_magic/data/units/A-15.js",
+    "number_magic/data/units/A-24.js",
+    "number_magic/data/units/A-30.js",
+    "number_magic/data/units/A-32.js",
+    "number_magic/data/units/A-36.js",
+    "number_magic/data/units/A-37.js",
+    "number_magic/data/units/A-38.js",
+    "number_magic/data/units/B-06.js",
+    "number_magic/data/units/B-15.js",
+    "number_magic/data/units/B-16.js",
+    "number_magic/data/units/C-02.js",
+    "number_magic/data/units/C-21.js",
+    "number_magic/data/units/C-22.js",
+    "number_magic/data/units/C-24.js",
+    "number_magic/data/units/H-02.js",
+    "number_magic/data/units/M-44.js",
+    "number_magic/data/units/bridge-units.js"
+  ],
+  "changes": [
+    {
+      "file": "number_magic/data/units/A-09.js",
+      "key": ".A-09.discover.stages.0.desc.ko",
+      "before": "3+5와 5+3은 답이 같아요. 이걸 <b>교환법칙</b>이라고 해요. 여러 수를 더할 때도 순서를 마음대로 바꿀 수 있어요. 이 법칙 덕분에 더하기 쉬운 순서로 바꿔 계산할 수 있어요!",
+      "after": "3+5와 5+3은 답이 같아요. 덧셈은 <b>두 수의 위치를 바꿔도 똑같아요</b>. 여러 수를 더할 때도 순서를 마음대로 바꿀 수 있어요. 그래서 더하기 쉬운 순서로 바꿔 계산할 수 있어요!"
+    },
+    {
+      "file": "number_magic/data/units/A-09.js",
+      "key": ".A-09.discover.stages.0.book.ko",
+      "before": "덧셈의 교환법칙: a+b = b+a. 세 수 이상도 마찬가지: a+b+c+d는 어떤 순서로도 같아요.",
+      "after": "덧셈은 두 수의 위치를 바꿔도 똑같아요. 3+5 = 5+3. 세 수, 네 수를 더할 때도 어떤 순서로 더해도 같아요."
+    },
+    {
+      "file": "number_magic/data/units/A-15.js",
+      "key": ".A-15.discover.stages.0.result.ko",
+      "before": "빼는 수의 보정(-1)은 부호가 바뀌어 더하기가 돼요!",
+      "after": "59 대신 60을 빼면 1을 더 뺀 거예요. 그래서 그 1을 다시 더해요!"
+    },
+    {
+      "file": "number_magic/data/units/A-15.js",
+      "key": ".A-15.discover.stages.1.desc.ko",
+      "before": "90-60처럼 몇십끼리는 암산하기 쉬워요. 그 다음 <b>두 보정 값(-3과 +1)을 순서대로 적용하면</b> 끝이에요.",
+      "after": "90-60처럼 몇십끼리는 암산하기 쉬워요. 그 다음 <b>3을 빼고 1을 더하면</b> 끝이에요."
+    },
+    {
+      "file": "number_magic/data/units/A-24.js",
+      "key": ".A-24.discover.stages.0.desc.ko",
+      "before": "48+53=? 두 수 모두 50 근처! 50+50=100으로 어림하고, <b>차이(-2+3=+1)를 보정해요</b>. 100+1=101!",
+      "after": "48+53=? 두 수 모두 50 근처! 50+50=100으로 어림하고, <b>48은 50보다 2 작고 53은 50보다 3 커요</b>. 100-2+3=101!"
+    },
+    {
+      "file": "number_magic/data/units/A-24.js",
+      "key": ".A-24.discover.stages.0.mathSteps.1.ko",
+      "before": "48 ≈ 50 (차이 -2), 53 ≈ 50 (차이 +3)"
+    },
+    {
+      "file": "number_magic/data/units/A-24.js",
+      "key": ".A-24.discover.stages.1.desc.ko",
+      "before": "29+31=? 두 수 모두 30 근처. 30+30=60. 차이: -1+1=0. 60+0=60!",
+      "after": "29+31=? 두 수 모두 30 근처. 30+30=60. 29는 1 작고 31은 1 커서 서로 없어져요. 60!"
+    },
+    {
+      "file": "number_magic/data/units/A-24.js",
+      "key": ".A-24.discover.stages.1.mathSteps.1.ko",
+      "before": "29 ≈ 30 (차이 -1), 31 ≈ 30 (차이 +1)"
+    },
+    {
+      "file": "number_magic/data/units/A-24.js",
+      "key": ".A-24.check.fills.1.hint.ko",
+      "before": "오차 합: -2+3=1, 100+1=101",
+      "after": "48은 2 작고 53은 3 커요: 100-2+3=101"
+    },
+    {
+      "file": "number_magic/data/units/A-30.js",
+      "key": ".A-30.discover.stages.1.desc.ko",
+      "before": "732-358=? 100대: 700-300=400. 400+30-50=-20+400=380. 380+2-8=-6+380=374!",
+      "after": "732-358=? 백의 자리: 700-300=400. 십의 자리: 400+30-50=380. 일의 자리: 380+2-8=374!"
+    },
+    {
+      "file": "number_magic/data/units/A-32.js",
+      "key": ".A-32.discover.stages.0.desc.ko",
+      "before": "673-425=? → (600+70+3)-(400+20+5). 600-400=200, 70-20=50, 3-5=-2. 200+50-2=248!",
+      "after": "673-425=? → (600+70+3)-(400+20+5). 600-400=200, 70-20=50. 3에서 5는 못 빼니 <b>2가 모자라요</b>. 200+50-2=248!"
+    },
+    {
+      "file": "number_magic/data/units/A-32.js",
+      "key": ".A-32.discover.stages.1.desc.ko",
+      "before": "(600+70+3)-(400+20+5) = (600-400)+(70-20)+(3-5) = 200+50+(-2) = 248!",
+      "after": "(600+70+3)-(400+20+5) = (600-400)+(70-20)-(5-3) = 200+50-2 = 248! 일의 자리에서 모자란 2는 마지막에 빼요."
+    },
+    {
+      "file": "number_magic/data/units/A-32.js",
+      "key": ".A-32.discover.stages.0.mathSteps.2.ko",
+      "after": "5-3=2 (2 모자람)"
+    },
+    {
+      "file": "number_magic/data/units/A-32.js",
+      "key": ".A-32.discover.stages.1.mathSteps.2.ko",
+      "after": "(5-3) = 2 (모자람)"
+    },
+    {
+      "file": "number_magic/data/units/A-36.js",
+      "key": ".A-36.discover.rule.ko",
+      "before": "① 소수 부분(십분의 자리)끼리 더한다  ② 합이 10 이상이면 자연수 자리로 올린다  ③ 자연수 부분끼리 더하고 올림 수를 더한다",
+      "after": "① 소수 부분(소수 첫째 자리)끼리 더한다  ② 합이 10 이상이면 자연수 자리로 올린다  ③ 자연수 부분끼리 더하고 올림 수를 더한다"
+    },
+    {
+      "file": "number_magic/data/units/A-36.js",
+      "key": ".A-36.check.openHint.ko",
+      "before": "소수점 자리를 맞추지 않으면 십분의 자리와 일의 자리를 혼동해서 틀린 답이 나와요.",
+      "after": "소수점 자리를 맞추지 않으면 소수 첫째 자리와 일의 자리를 헷갈려서 틀린 답이 나와요."
+    },
+    {
+      "file": "number_magic/data/units/A-37.js",
+      "key": ".A-37.discover.rule.ko",
+      "before": "① 소수 부분(십분의 자리) 빼기  ② 부족하면 자연수에서 1 빌리기  ③ 자연수 부분 빼기 (빌렸으면 1 더 빼기)",
+      "after": "① 소수 부분(소수 첫째 자리) 빼기  ② 부족하면 자연수에서 1 빌리기  ③ 자연수 부분 빼기 (빌렸으면 1 더 빼기)"
+    },
+    {
+      "file": "number_magic/data/units/A-38.js",
+      "key": ".A-38.discover.stages.1.head.ko",
+      "before": "A+B-C = (A+B)-C, 또는 A+(B-C)",
+      "after": "A+B-C = (A+B)-C, 또는 (A-C)+B"
+    },
+    {
+      "file": "number_magic/data/units/A-38.js",
+      "key": ".A-38.discover.stages.1.desc.ko",
+      "before": "2.4+0.9-1.3=? 방법1: 2.4+0.9=3.3, 3.3-1.3=2.0. 방법2: 0.9-1.3 먼저 안 됨 → 2.4+(0.9-1.3)=-0.4+2.4=2.0!",
+      "after": "2.4+0.9-1.3=? 방법1: 2.4+0.9=3.3, 3.3-1.3=2.0. 방법2: 2.4-1.3=1.1, 1.1+0.9=2.0. 두 방법 모두 2.0!"
+    },
+    {
+      "file": "number_magic/data/units/A-38.js",
+      "key": ".A-38.check.openHint.ko",
+      "before": "소수점을 맞추지 않으면 일의 자리를 십분의 자리로 착각해서 값이 10배 차이 날 수 있어요.",
+      "after": "소수점을 맞추지 않으면 일의 자리를 소수 첫째 자리로 착각해서 값이 10배 차이 날 수 있어요."
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.title.ko",
+      "before": "2단·5단 혼합 + 교환법칙",
+      "after": "2단·5단 혼합 + 바꿔 곱하기"
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.discover.stages.0.tag.ko",
+      "before": "① 교환법칙",
+      "after": "① 위치를 바꿔도 똑같아요"
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.discover.stages.0.book.ko",
+      "before": "곱셈의 교환법칙: a×b = b×a. 더 쉬운 방향으로 계산할 수 있어요!",
+      "after": "곱셈은 두 수의 위치를 바꿔도 똑같아요. 3×2 = 2×3. 더 쉬운 쪽으로 계산할 수 있어요!"
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.discover.stages.1.desc.ko",
+      "before": "2×5=10이고 5×2=10이에요. 교환해도 같아요! 2단을 알면 5단 일부를 바로 알 수 있어요.",
+      "after": "2×5=10이고 5×2=10이에요. 위치를 바꿔도 똑같아요! 2단을 알면 5단 일부를 바로 알 수 있어요."
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.discover.stages.2.head.ko",
+      "before": "어려운 곱셈은 교환해서 더 쉽게!",
+      "after": "어려운 곱셈은 위치를 바꿔서 더 쉽게!"
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.discover.stages.2.desc.ko",
+      "before": "8×5는 복잡해 보여도 5×8로 교환하면? 5+5+5+5+5+5+5+5=40! 또는 8+8+8+8+8=40. <b>더 쉬운 쪽을 골라요</b>.",
+      "after": "8×5가 어려워 보이면 5×8로 위치를 바꿔 보세요. 위치를 바꿔도 똑같아요. 5+5+5+5+5+5+5+5=40! 또는 8+8+8+8+8=40. <b>더 쉬운 쪽을 골라요</b>."
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.discover.rule.ko",
+      "before": "① a×b = b×a (교환해도 같다)  ② 더 쉬운 순서를 골라 계산한다  ③ 2단과 5단은 교환법칙으로 서로 연결된다",
+      "after": "① 곱하는 두 수의 위치를 바꿔도 똑같아요  ② 더 쉬운 쪽을 골라 계산해요  ③ 2단을 알면 5단도 알 수 있어요 (2×5 = 5×2)"
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.check.open.ko",
+      "before": "교환법칙을 사용하면 어떤 상황에서 계산이 더 쉬워질까요? 예를 들어볼까요?",
+      "after": "두 수의 위치를 바꾸면 계산이 더 쉬워지는 곱셈은 어떤 것일까요? 예를 들어 볼까요?"
+    },
+    {
+      "file": "number_magic/data/units/B-06.js",
+      "key": ".B-06.lab.intro.ko",
+      "before": "이제 2단·5단 혼합 마법 실험실! 교환법칙도 써가면서 풀어봐!",
+      "after": "이제 2단·5단 혼합 마법 실험실! 위치를 바꿔도 똑같다는 것도 써 가면서 풀어 봐!"
+    },
+    {
+      "file": "number_magic/data/units/B-15.js",
+      "key": ".B-15.discover.stages.0.head.ko",
+      "before": "7×9=9×7=63 — 교환법칙!",
+      "after": "7×9=9×7=63 — 위치를 바꿔도 똑같아요!"
+    },
+    {
+      "file": "number_magic/data/units/B-15.js",
+      "key": ".B-15.discover.stages.0.desc.ko",
+      "before": "7단과 9단이 만나는 곳: <b>7×9=63</b>! 곱셈은 순서를 바꿔도 결과가 같아요. 교환법칙 덕분에 두 단을 배우면 사실 두 배의 곱셈식을 알게 되는 거예요!",
+      "after": "7단과 9단이 만나는 곳: <b>7×9=63</b>! 곱셈은 두 수의 위치를 바꿔도 똑같아요. 그래서 두 단을 배우면 사실 두 배의 곱셈식을 알게 되는 거예요!"
+    },
+    {
+      "file": "number_magic/data/units/B-15.js",
+      "key": ".B-15.discover.stages.0.mathSteps.2.ko",
+      "before": "교환법칙: 순서 바꿔도 같아요!",
+      "after": "위치를 바꿔도 똑같아요!"
+    },
+    {
+      "file": "number_magic/data/units/B-15.js",
+      "key": ".B-15.discover.stages.0.book.ko",
+      "before": "교환법칙: a×b = b×a. 7단과 9단을 각 9개씩 배우면, 교환법칙으로 18쌍 36가지 곱셈식을 커버해요.",
+      "after": "곱셈은 두 수의 위치를 바꿔도 똑같아요. 7×9 = 9×7. 7단과 9단을 9개씩 배우면 위치를 바꾼 곱셈식까지 함께 알게 돼요."
+    },
+    {
+      "file": "number_magic/data/units/B-15.js",
+      "key": ".B-15.discover.rule.ko",
+      "before": "① 7×9=9×7=63 교환법칙 활용  ② 7단=이전+7, 9단=×10−n  ③ 2~9단 72가지 곱셈 완성!",
+      "after": "① 7×9=9×7=63 위치를 바꿔도 똑같아요  ② 7단=이전+7, 9단=×10−n  ③ 2~9단 72가지 곱셈 완성!"
+    },
+    {
+      "file": "number_magic/data/units/B-16.js",
+      "key": ".B-16.discover.stages.0.desc.ko",
+      "before": "3×7=21이고 7×3=21이에요. <b>순서를 바꿔도 답이 같아요</b>(교환법칙). 72개 전부 외울 필요 없이 36개만 알면 나머지는 뒤집으면 돼요!",
+      "after": "3×7=21이고 7×3=21이에요. <b>위치를 바꿔도 똑같아요</b>. 72개 전부 외울 필요 없이 36개만 알면 나머지는 뒤집으면 돼요!"
+    },
+    {
+      "file": "number_magic/data/units/B-16.js",
+      "key": ".B-16.discover.stages.0.book.ko",
+      "before": "곱셈에서 두 수의 순서를 바꿔도 결과가 같아요. 이것을 교환법칙이라 해요. 이 성질 덕분에 36개만 완벽하게 외우면 나머지는 자동으로 알 수 있어요.",
+      "after": "곱셈은 두 수의 위치를 바꿔도 똑같아요. 그래서 36개만 완벽하게 외우면 나머지는 자동으로 알 수 있어요."
+    },
+    {
+      "file": "number_magic/data/units/B-16.js",
+      "key": ".B-16.discover.rule.ko",
+      "before": "① 교환법칙: 36개만 알면 72개 완성  ② 단별 패턴 활용  ③ 어려운 4개(42·48·56·63)는 특별 암기!",
+      "after": "① 위치를 바꿔도 똑같아요: 36개만 알면 72개 완성  ② 단별 패턴 활용  ③ 어려운 4개(42·48·56·63)는 특별 암기!"
+    },
+    {
+      "file": "number_magic/data/units/B-16.js",
+      "key": ".B-16.check.openHint.ko",
+      "before": "예) 8단이 어려우면? 8×5=40 (절반인 4×5=20의 두 배), 8×6=48(6×8=48로 교환), 8×7=56 특별암기!",
+      "after": "예) 8단이 어려우면? 8×5=40 (절반인 4×5=20의 두 배), 8×6=48(위치를 바꾼 6×8=48과 똑같아요), 8×7=56 특별암기!"
+    },
+    {
+      "file": "number_magic/data/units/C-02.js",
+      "key": ".C-02.discover.stages.0.book.ko",
+      "before": "세 수 곱셈에서 2와 5가 보이면 먼저 곱해 10을 만들어요. 곱셈은 순서를 바꿔도 결과가 같아요(교환법칙).",
+      "after": "세 수 곱셈에서 2와 5가 보이면 먼저 곱해 10을 만들어요. 곱셈은 위치를 바꿔도 똑같아요."
+    },
+    {
+      "file": "number_magic/data/units/C-02.js",
+      "key": ".C-02.discover.rule.ko",
+      "before": "① 2×5=10, 4×5=20 쌍을 찾아요  ② 쌍을 먼저 곱해요  ③ 교환법칙: 순서 바꿔도 답 같아요",
+      "after": "① 2×5=10, 4×5=20 쌍을 찾아요  ② 쌍을 먼저 곱해요  ③ 위치를 바꿔도 똑같아요"
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.discover.stages.0.tag.ko",
+      "before": "① 분수는 피자 조각",
+      "after": "① 분수는 막대 조각"
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.discover.stages.0.desc.ko",
+      "before": "피자 한 판을 <b>7조각</b>으로 잘랐어요. 내가 2조각을 가지면 <b>2/7</b>. 아래 수(분모 7)는 <b>조각의 크기</b>(한 판을 몇 개로 잘랐나), 위 수(분자 2)는 <b>내가 가진 개수</b>예요. 분수를 읽을 때 항상 \"몇 조각짜리 중의 몇 개\"로 떠올려요!",
+      "after": "분수 막대 한 줄을 똑같이 <b>7조각</b>으로 나눴어요. 내가 2조각을 가지면 <b>2/7</b>. 아래 수(분모 7)는 <b>조각의 크기</b>(한 줄을 몇 개로 나눴나), 위 수(분자 2)는 <b>내가 가진 개수</b>예요. 분수를 읽을 때 항상 \"몇 조각짜리 중의 몇 개\"로 떠올려요!"
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.discover.stages.1.desc.ko",
+      "before": "2조각 + 3조각 = 5조각. 조각의 <b>크기(분모)는 변하지 않으니</b> 2/7+3/7 = <b>5/7</b>. 가장 흔한 실수는 분모까지 더해서 5/14라고 하는 것! 피자로 생각해요 — 조각을 합쳐도 <b>피자가 더 잘게 잘리진 않죠?</b> 분모는 절대 더하지 않아요!",
+      "after": "2조각 + 3조각 = 5조각. 조각의 <b>크기(분모)는 변하지 않으니</b> 2/7+3/7 = <b>5/7</b>. 가장 흔한 실수는 분모까지 더해서 5/14라고 하는 것! 막대로 생각해요 — 조각을 합쳐도 <b>막대가 더 잘게 나뉘진 않죠?</b> 분모는 절대 더하지 않아요!"
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.discover.stages.1.book.ko",
+      "before": "주의: 답이 가분수가 되면(예: 4/5+3/5=7/5) 대분수 1과 2/5로 바꿔 쓸 수 있어요. 분자가 분모보다 크면 \"피자 한 판이 넘는다\"는 뜻!",
+      "after": "주의: 답이 가분수가 되면(예: 4/5+3/5=7/5) 대분수 1과 2/5로 바꿔 쓸 수 있어요. 분자가 분모보다 크면 \"막대 한 줄이 넘는다\"는 뜻!"
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.discover.stages.2.desc.ko",
+      "before": "빼기도 마찬가지! 5조각에서 2조각을 먹으면 3조각 남아요: 5/8−2/8 = <b>3/8</b>. 규칙은 하나 — <b>분모가 같을 때는 분자끼리만 계산</b>. 덧셈이든 뺄셈이든 조각의 크기는 변하지 않으니까요.",
+      "after": "빼기도 마찬가지! 5조각에서 2조각을 덜어 내면 3조각 남아요: 5/8−2/8 = <b>3/8</b>. 규칙은 하나 — <b>분모가 같을 때는 분자끼리만 계산</b>. 덧셈이든 뺄셈이든 조각의 크기는 변하지 않으니까요."
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.check.open.ko",
+      "before": "친구가 1/4 + 2/4 = 3/8이라고 답했어요. 피자 그림으로 왜 틀렸는지 설명해 봐요.",
+      "after": "친구가 1/4 + 2/4 = 3/8이라고 답했어요. 분수 막대 그림으로 왜 틀렸는지 설명해 봐요."
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.check.openHint.ko",
+      "before": "예) 4등분 피자에서 1조각+2조각=3조각, 즉 3/4. 조각을 모아도 피자가 8등분으로 변하지 않아요. 분모를 더한 3/8은 실제(3/4)의 절반밖에 안 돼요!",
+      "after": "예) 4등분 막대에서 1조각+2조각=3조각, 즉 3/4. 조각을 모아도 막대가 8등분으로 변하지 않아요. 분모를 더한 3/8은 실제(3/4)의 절반밖에 안 돼요!"
+    },
+    {
+      "file": "number_magic/data/units/C-21.js",
+      "key": ".C-21.voice.correct.1.ko",
+      "before": "조각을 잘 셌어! 🍕",
+      "after": "조각을 잘 셌어! 👏"
+    },
+    {
+      "file": "number_magic/data/units/C-22.js",
+      "key": ".C-22.check.open.ko",
+      "before": "1/2 + 1/3이 2/5가 아닌 이유를 피자 그림으로 설명하고 진짜 답을 구해 봐요.",
+      "after": "1/2 + 1/3이 2/5가 아닌 이유를 분수 막대 그림으로 설명하고 진짜 답을 구해 봐요."
+    },
+    {
+      "file": "number_magic/data/units/C-24.js",
+      "key": ".C-24.check.fills.1.hint.ko",
+      "before": "가운데 15, 15²=225, −1=?",
+      "after": "가운데 15, 15²=225, 225−1=?"
+    },
+    {
+      "file": "number_magic/data/units/H-02.js",
+      "key": ".H-02.discover.stages.1.head.ko",
+      "before": "103×97 = 103+(−3) → 100 | −9 → 10000−9 = 9991",
+      "after": "103×97 → 103−3 = 100 | 3×3 = 9 → 10000−9 = 9991"
+    },
+    {
+      "file": "number_magic/data/units/H-02.js",
+      "key": ".H-02.discover.stages.1.desc.ko",
+      "before": "103은 100보다 3 <b>많고</b>, 97은 100보다 3 <b>적어요</b>. 이번엔 앞자리를 <b>더해서</b> 만들어요: 103+(−3)=100. 뒷자리는 여전히 두 차이를 곱하지만, 이번엔 <b>빼요</b>: 3×3=9 → 10000−9=9991. 100 미만끼리는 더하고, 하나가 넘으면 뺀다 — 이 차이만 기억하면 돼요!",
+      "after": "103은 100보다 3 <b>많고</b>, 97은 100보다 3 <b>적어요</b>. 앞자리는 이번에도 엇갈려 빼요: 103−3=100(97+3=100과 같아요). 뒷자리는 여전히 두 차이를 곱하지만, 이번엔 <b>빼요</b>: 3×3=9 → 10000−9=9991. 100 미만끼리는 뒷자리를 붙이고, 하나가 넘으면 뒷자리를 빼요 — 이 차이만 기억하면 돼요!"
+    },
+    {
+      "file": "number_magic/data/units/M-44.js",
+      "key": ".M-44.lab.intro.ko",
+      "before": "이번엔 삼차함수! 각 항에 규칙을 하나씩 따로 적용해봐(3다칸).",
+      "after": "이번엔 삼차함수! 각 항에 규칙을 하나씩 따로 적용해봐."
+    },
+    {
+      "file": "number_magic/data/units/bridge-units.js",
+      "key": ".T-DC1.discover.stages.2.head.ko",
+      "before": "소수점 오른쪽 첫째 자리 = 십분의 자리",
+      "after": "소수점 오른쪽 첫째 자리 = 소수 첫째 자리"
+    },
+    {
+      "file": "number_magic/data/units/bridge-units.js",
+      "key": ".T-DC1.discover.stages.2.desc.ko",
+      "before": "3.7에서 3은 <b>일의 자리</b>(소수점 왼쪽), 7은 <b>소수 첫째 자리</b>(=십분의 자리)예요. 자리 이름표가 있으니 아무리 긴 소수도 읽을 수 있어요. 크기 비교도 자리부터: 0.9와 1.2는 일의 자리 0<1이니 1.2가 커요!",
+      "after": "3.7에서 3은 <b>일의 자리</b>(소수점 왼쪽), 7은 <b>소수 첫째 자리</b>(0.1이 7개)예요. 자리 이름표가 있으니 아무리 긴 소수도 읽을 수 있어요. 크기 비교도 자리부터: 0.9와 1.2는 일의 자리 0<1이니 1.2가 커요!"
+    },
+    {
+      "file": "number_magic/data/units/bridge-units.js",
+      "key": ".T-DC1.discover.stages.2.mathSteps.1.ko",
+      "before": "3 = 일의 자리, 7 = 십분의 자리",
+      "after": "3 = 일의 자리, 7 = 소수 첫째 자리"
+    },
+    {
+      "file": "number_magic/data/units/bridge-units.js",
+      "key": ".T-DC1.discover.rule.ko",
+      "before": "① 0.1 = 1을 10으로 나눈 것 = 1/10 ② 0.1이 10개면 1 ③ 소수점 오른쪽 첫째 = 십분의 자리",
+      "after": "① 0.1 = 1을 10으로 나눈 것 = 1/10 ② 0.1이 10개면 1 ③ 소수점 오른쪽 첫째 자리 = 소수 첫째 자리(0.1이 몇 개인지)"
+    }
+  ]
+}

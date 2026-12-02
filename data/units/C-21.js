@@ -14,57 +14,193 @@ window.NM_UNITS['C-21'] = {
     generator:'ml_frac_same', level:'practice', count:5,
     params:{ op:'add' },
     intro:{
-      ko:'분모가 같은 분수의 덧셈이야. 분모는 조각의 크기, 분자는 조각의 개수 — 개수끼리만 더하면 돼! 준비됐지?',
-      en:"Adding fractions with the same denominator. The denominator is the piece size, the numerator is the piece count — just add the counts! Ready?",
-      zh:'同分母分数加法。分母是块的大小，分子是块的个数——只加个数就行！准备好了吗？'
+      ko:'분모가 같은 분수의 덧셈이야. 같은 전체를 똑같이 나눈 조각을 더해 보자. 분자끼리 더하고 분모는 그대로 두면 돼.',
+      en:"Adding fractions with the same denominator. Add the numerators and keep the denominator. The equal parts come from the same whole.",
+      zh:'同分母分数加法。分子相加，分母不变。'
     }
   },
 
-  discover:{
-    story:{
-      hook:{ ko:'어제 3타수 2안타, 오늘 4타수 3안타. 이틀 평균 타율은 2/3 + 3/4을 반으로 나눈 값일까요?',
-        en:'Two hits in three at-bats yesterday, three in four today. Is the two-day average just half of 2/3 + 3/4?',
-        zh:'昨天3打数2安打，今天4打数3安打。两天的平均打击率是2/3 + 3/4的一半吗？' },
-      history:{ ko:'아니에요. 이틀 동안 타석은 3+4=7번, 안타는 2+3=5개니까 5/7예요. 분수를 더할 때 분모끼리 분자끼리 더하면 안 되지만, 타율은 원래 그렇게 세는 수라서 다르게 계산해야 해요. 분수는 무엇을 몇 등분한 것인지 먼저 확인하는 게 언제나 첫걸음이에요.',
-        en:'No. Over the two days there were 3+4 = 7 at-bats and 2+3 = 5 hits, so the average is 5/7. You never add fractions by adding tops and bottoms — but a batting average counts that way by definition, so it needs its own arithmetic. Always start by asking what is being divided into how many parts.',
-        zh:'不是。两天一共3+4=7次打数、2+3=5次安打，所以是5/7。加分数时绝不能分子加分子、分母加分母——但打击率本来就是那样统计的，所以要另外算。先弄清楚是把什么分成了几份，永远是第一步。' }
+  discover: {
+    "story": {
+      "hook": {
+        "ko": "어제 3타수 2안타, 오늘 4타수 3안타. 이틀 평균 타율은 2/3 + 3/4을 반으로 나눈 값일까요?",
+        "en": "Two hits in three at-bats yesterday, three in four today. Is the two-day average just half of 2/3 + 3/4?",
+        "zh": "昨天3打数2安打，今天4打数3安打。两天的平均打击率是2/3 + 3/4的一半吗？"
+      },
+      "history": {
+        "ko": "아니에요. 이틀 동안 타석은 3+4=7번, 안타는 2+3=5개니까 5/7예요. 분수를 더할 때 분모끼리 분자끼리 더하면 안 되지만, 타율은 원래 그렇게 세는 수라서 다르게 계산해야 해요. 분수는 무엇을 몇 등분한 것인지 먼저 확인하는 게 언제나 첫걸음이에요.",
+        "en": "No. Over the two days there were 3+4 = 7 at-bats and 2+3 = 5 hits, so the average is 5/7. You never add fractions by adding tops and bottoms — but a batting average counts that way by definition, so it needs its own arithmetic. Always start by asking what is being divided into how many parts.",
+        "zh": "不是。两天一共3+4=7次打数、2+3=5次安打，所以是5/7。加分数时绝不能分子加分子、分母加分母——但打击率本来就是那样统计的，所以要另外算。先弄清楚是把什么分成了几份，永远是第一步。"
+      }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
-    stages:[
-      { tag:{ko:'① 분수는 막대 조각',en:'1) Fractions are bar pieces',zh:'① 分数是分数条的块'},
-        head:{ko:'2/7 = 7조각 중 2조각',en:'2/7 = 2 pieces out of 7',zh:'2/7 = 7块中的2块'},
-        desc:{ko:'분수 막대 한 줄을 똑같이 <b>7조각</b>으로 나눴어요. 내가 2조각을 가지면 <b>2/7</b>. 아래 수(분모 7)는 <b>조각의 크기</b>(한 줄을 몇 개로 나눴나), 위 수(분자 2)는 <b>내가 가진 개수</b>예요. 분수를 읽을 때 항상 "몇 조각짜리 중의 몇 개"로 떠올려요!',
-              en:'A fraction bar cut into <b>7 equal pieces</b>. Take 2 pieces — that\'s <b>2/7</b>. The bottom number (denominator 7) is the <b>piece size</b> (how many pieces the bar is cut into); the top (numerator 2) is <b>how many you hold</b>. Always read a fraction as "this many pieces of that size"!',
-              zh:'一条分数条平均分成<b>7块</b>。我拿2块就是<b>2/7</b>。下面的数(分母7)是<b>块的大小</b>(一条分成几块)，上面的数(分子2)是<b>我拿的个数</b>。读分数时永远想成"某种大小的块拿了几个"！'},
-        mathSteps:[{ko:'\\text{분모 = 조각 크기 (몇 등분?)}',en:'\\text{denominator = size of piece (cut into how many?)}',zh:'\\text{分母 = 每块的大小（分成几份？）}'},{ko:'\\text{분자 = 조각 개수 (몇 개?)}',en:'\\text{numerator = number of pieces (how many?)}',zh:'\\text{分子 = 块数（有几块？）}'},{ko:'\\dfrac{2}{7} = \\text{7등분 중 2개}',en:'\\dfrac{2}{7} = \\text{2 of 7 equal parts}',zh:'\\dfrac{2}{7} = \\text{7份中的2份}'}],
-        result:{ko:'분모는 크기, 분자는 개수! 이것만 기억하면 분수가 쉬워요.',en:'Denominator = size, numerator = count! Remember this and fractions get easy.',zh:'分母是大小，分子是个数！记住这个，分数就简单。'},
-        book:{ko:'분모(分母)는 "나눈 어머니", 분자(分子)는 "가진 아이"라는 한자예요. 어머니(분모)가 조각 세계를 만들고, 아이(분자)가 그 안에서 개수를 세요.',
-              en:'In the Korean/Chinese terms, the denominator is the "mother" that creates the world of pieces, and the numerator is the "child" counting inside it.',
-              zh:'分母是"分的母亲"，分子是"数的孩子"。母亲(分母)创造块的世界，孩子(分子)在里面数个数。'} },
-
-      { tag:{ko:'② 같은 크기면 개수만 더해요',en:'2) Same size → just add counts',zh:'② 大小相同→只加个数'},
-        head:{ko:'2/7 + 3/7 = 5/7 (분모는 그대로!)',en:'2/7 + 3/7 = 5/7 (denominator unchanged!)',zh:'2/7 + 3/7 = 5/7（分母不变！）'},
-        desc:{ko:'2조각 + 3조각 = 5조각. 조각의 <b>크기(분모)는 변하지 않으니</b> 2/7+3/7 = <b>5/7</b>. 가장 흔한 실수는 분모까지 더해서 5/14라고 하는 것! 막대로 생각해요 — 조각을 합쳐도 <b>막대가 더 잘게 나뉘진 않죠?</b> 분모는 절대 더하지 않아요!',
-              en:'2 pieces + 3 pieces = 5 pieces. The <b>size (denominator) doesn\'t change</b>, so 2/7+3/7 = <b>5/7</b>. The classic mistake is adding denominators to get 5/14! Think of the bar — combining pieces <b>doesn\'t cut the bar any finer</b>, does it? Never add the denominators!',
-              zh:'2块+3块=5块。块的<b>大小(分母)不变</b>，所以2/7+3/7 = <b>5/7</b>。最常见的错误是把分母也加起来得5/14！想想分数条——把块合起来<b>分数条不会被分得更碎</b>吧？分母绝对不加！'},
-        mathSteps:['\\dfrac{2}{7} + \\dfrac{3}{7}','= \\dfrac{2+3}{7}','= \\dfrac{5}{7}'],
-        result:{ko:'분자끼리만 더하기! 분모는 조각 크기라 그대로예요.',en:'Add numerators only! The denominator is the size — it stays.',zh:'只加分子！分母是块的大小，保持不变。'},
-        book:{ko:'주의: 답이 가분수가 되면(예: 4/5+3/5=7/5) 대분수 1과 2/5로 바꿔 쓸 수 있어요. 분자가 분모보다 크면 "막대 한 줄이 넘는다"는 뜻!',
-              en:'Note: if the sum tops the denominator (4/5+3/5=7/5), you can rewrite it as the mixed number 1 and 2/5 — "more than one whole bar"!',
-              zh:'注意：结果成假分数时(4/5+3/5=7/5)可写成带分数1又2/5——表示"超过一整条"！'} },
-
-      { tag:{ko:'③ 뺄셈도 똑같아요',en:'3) Subtraction works the same',zh:'③ 减法也一样'},
-        head:{ko:'5/8 − 2/8 = 3/8',en:'5/8 − 2/8 = 3/8',zh:'5/8 − 2/8 = 3/8'},
-        desc:{ko:'빼기도 마찬가지! 5조각에서 2조각을 덜어 내면 3조각 남아요: 5/8−2/8 = <b>3/8</b>. 규칙은 하나 — <b>분모가 같을 때는 분자끼리만 계산</b>. 덧셈이든 뺄셈이든 조각의 크기는 변하지 않으니까요.',
-              en:'Subtracting is the same! Take 2 of your 5 pieces away and 3 remain: 5/8−2/8 = <b>3/8</b>. One rule — <b>with equal denominators, operate on numerators only</b>. Adding or subtracting, the slice size never changes.',
-              zh:'减法也一样！5块拿走2块剩3块：5/8−2/8 = <b>3/8</b>。规则只有一条——<b>分母相同时只算分子</b>。不管加还是减，块的大小都不变。'},
-        mathSteps:['\\dfrac{5}{8} - \\dfrac{2}{8}','= \\dfrac{5-2}{8}','= \\dfrac{3}{8}'],
-        result:{ko:'5/8−2/8=3/8! 빼기도 분자끼리만.',en:'5/8−2/8=3/8! Subtract numerators only.',zh:'5/8−2/8=3/8！减法也只算分子。'},
-        book:null }
+    "title": {
+      "ko": "누미의 마법 노트",
+      "en": "Numi's Magic Note",
+      "zh": "努米的魔法笔记"
+    },
+    "stages": [
+      {
+        "tag": {
+          "ko": "① 분모와 분자를 알아봐요",
+          "en": "1) Denominator and numerator",
+          "zh": "① 认识分母和分子"
+        },
+        "head": {
+          "ko": "2/7은 7등분한 것 중 2부분이에요",
+          "en": "2/7 means 2 of 7 equal parts",
+          "zh": "2/7表示7等份中的2份"
+        },
+        "desc": {
+          "ko": "전체를 똑같이 <b>7부분</b>으로 나누고 그중 <b>2부분</b>을 색칠했어요. 이를 2/7라고 쓰고, 7분의 2라고 읽어요. 분모 7은 전체를 똑같이 나눈 부분의 수이고, 분자 2는 그중 나타낸 부분의 수예요.",
+          "en": "Divide one whole into <b>7 equal parts</b> and shade <b>2</b>. This is 2/7, read two sevenths. The denominator 7 tells how many equal parts make the whole; the numerator 2 tells how many are represented.",
+          "zh": "把一个整体平均分成<b>7份</b>，涂出其中<b>2份</b>，写作2/7，读作七分之二。分母7表示平均分的份数，分子2表示其中表示的份数。"
+        },
+        "mathSteps": [],
+        "result": null,
+        "book": {
+          "ko": "전체의 크기가 같다면, 똑같이 나눈 부분이 많을수록 한 부분의 크기는 작아져요.",
+          "en": "For wholes of the same size, dividing into more equal parts makes each part smaller.",
+          "zh": "同样大小的整体，平均分成的份数越多，每一份就越小。"
+        },
+        "figure": {
+          "kind": "fractionBars",
+          "den": 7,
+          "rows": [
+            {
+              "parts": 2,
+              "label": "2/7"
+            }
+          ],
+          "caption": {
+            "ko": "전체를 똑같이 나눈 7부분 중 2부분을 색칠했어요.",
+            "en": "Shade 2 of the 7 equal parts of one whole.",
+            "zh": "一个整体分成7等份，涂出其中2份。"
+          }
+        }
+      },
+      {
+        "tag": {
+          "ko": "② 같은 크기면 개수만 더해요",
+          "en": "2) Same size → just add counts",
+          "zh": "② 大小相同→只加个数"
+        },
+        "head": {
+          "ko": "\\dfrac27+\\dfrac37=\\dfrac57",
+          "en": "\\dfrac27+\\dfrac37=\\dfrac57",
+          "zh": "\\dfrac27+\\dfrac37=\\dfrac57"
+        },
+        "desc": {
+          "ko": "같은 전체를 7등분한 조각은 크기가 같아요. 2부분과 3부분을 모으면 5부분이므로 2/7+3/7=5/7이에요. 전체를 나눈 방법은 바뀌지 않았으므로 분모 7은 그대로 두어요.",
+          "en": "Parts from the same whole divided into sevenths have the same size. Joining 2 and 3 parts gives 5: 2/7+3/7=5/7. The partition stays the same, so the denominator remains 7.",
+          "zh": "同样的整体分成七等份，每份大小相同。2份加3份是5份，所以2/7+3/7=5/7。分法没有改变，分母仍是7。"
+        },
+        "mathSteps": [
+          "\\dfrac{2}{7} + \\dfrac{3}{7}",
+          "= \\dfrac{2+3}{7}",
+          "= \\dfrac{5}{7}"
+        ],
+        "result": {
+          "ko": "분자는 더하고 분모는 그대로 두어요.",
+          "en": "Add the numerators; keep the denominator.",
+          "zh": "分子相加，分母不变。"
+        },
+        "book": {
+          "ko": "같은 분모의 분수를 더할 때는 분자끼리 더하고 분모는 그대로 둡니다. 합이 가분수이면 대분수로 나타낼 수도 있어요.",
+          "en": "For fractions with the same denominator, add the numerators and keep the denominator. An improper result can also be written as a mixed number.",
+          "zh": "同分母分数相加，分子相加，分母不变。结果是假分数时，也可以写成带分数。"
+        },
+        "figure": {
+          "kind": "fractionBars",
+          "den": 7,
+          "rows": [
+            {
+              "parts": 2,
+              "label": "2/7"
+            },
+            {
+              "parts": 3,
+              "tone": "gold",
+              "label": "+ 3/7"
+            },
+            {
+              "parts": 5,
+              "segments": [
+                2,
+                3
+              ],
+              "label": "= 5/7"
+            }
+          ],
+          "caption": {
+            "ko": "같은 크기의 전체를 7등분했어요. 2부분과 3부분을 모으면 5부분이에요.",
+            "en": "All bars represent the same whole in sevenths. Join 2 and 3 parts to get 5.",
+            "zh": "每条都表示同样大小的整体，分成7等份。2份加3份是5份。"
+          }
+        }
+      },
+      {
+        "tag": {
+          "ko": "③ 뺄셈도 똑같아요",
+          "en": "3) Subtraction works the same",
+          "zh": "③ 减法也一样"
+        },
+        "head": {
+          "ko": "\\dfrac58-\\dfrac28=\\dfrac38",
+          "en": "\\dfrac58-\\dfrac28=\\dfrac38",
+          "zh": "\\dfrac58-\\dfrac28=\\dfrac38"
+        },
+        "desc": {
+          "ko": "빼기도 마찬가지! 5조각에서 2조각을 덜어 내면 3조각 남아요: 5/8−2/8 = <b>3/8</b>. 규칙은 하나 — <b>분모가 같을 때는 분자끼리만 계산</b>. 덧셈이든 뺄셈이든 조각의 크기는 변하지 않으니까요.",
+          "en": "Subtracting is the same! Take 2 of your 5 pieces away and 3 remain: 5/8−2/8 = <b>3/8</b>. One rule — <b>with equal denominators, operate on numerators only</b>. Adding or subtracting, the slice size never changes.",
+          "zh": "减法也一样！5块拿走2块剩3块：5/8−2/8 = <b>3/8</b>。规则只有一条——<b>分母相同时只算分子</b>。不管加还是减，块的大小都不变。"
+        },
+        "mathSteps": [
+          "\\dfrac{5}{8} - \\dfrac{2}{8}",
+          "= \\dfrac{5-2}{8}",
+          "= \\dfrac{3}{8}"
+        ],
+        "result": {
+          "ko": "5/8−2/8=3/8! 빼기도 분자끼리만.",
+          "en": "5/8−2/8=3/8! Subtract numerators only.",
+          "zh": "5/8−2/8=3/8！减法也只算分子。"
+        },
+        "book": null,
+        "figure": {
+          "kind": "fractionBars",
+          "den": 8,
+          "rows": [
+            {
+              "parts": 5,
+              "label": "5/8"
+            },
+            {
+              "parts": 2,
+              "tone": "gold",
+              "label": "− 2/8"
+            },
+            {
+              "parts": 3,
+              "label": "= 3/8"
+            }
+          ],
+          "caption": {
+            "ko": "5부분에서 2부분을 덜면 3부분이 남아요.",
+            "en": "Taking 2 of the 5 parts away leaves 3.",
+            "zh": "从5份中去掉2份，还剩3份。"
+          }
+        }
+      }
     ],
-    rule:{ ko:'① 분모 = 조각 크기, 분자 = 조각 개수  ② 분모가 같으면 분자끼리만 더하고 빼기  ③ 분모는 절대 더하지 않기',
-      en:'① Denominator = size, numerator = count  ② Equal denominators → add/subtract numerators only  ③ Never add the denominators',
-      zh:'① 分母=大小，分子=个数  ② 分母相同只算分子  ③ 分母绝对不相加' }
+    "rule": {
+      "ko": "분모가 같은 분수끼리 더하거나 뺄 때에는 분모는 그대로 두고 분자끼리 계산해요.",
+      "en": "For fractions with the same denominator, keep that denominator and add or subtract the numerators.",
+      "zh": "同分母分数相加减，分母不变，分子相加减。"
+    },
+    "printLayout": "illustrated",
+    "checkAfterStage": [
+      1,
+      2
+    ]
   },
 
   check:{

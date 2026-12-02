@@ -14,29 +14,97 @@ window.NM_UNITS['A-36'] = {
     intro:{ ko:'소수점 아래 숫자끼리 더하는 연습이에요!', en:'Practice adding the decimal digits!', zh:'练习小数点后的数字相加！' }
   },
 
-  discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
-    stages:[
-      { tag:{ ko:'① 소수점 아래를 먼저 더해요', en:'1) Add the decimal part first', zh:'① 先加小数部分' },
-        head:{ ko:'소수점 아래끼리, 자연수끼리 나눠 더해요', en:'Add decimal parts together, integer parts together', zh:'小数部分与小数部分相加，整数部分与整数部分相加' },
-        desc:{ ko:'2.3+1.4=? 소수: 0.3+0.4=0.7, 자연수: 2+1=3. 합: 3+0.7=3.7!',
-               en:'2.3+1.4=? Decimal: 0.3+0.4=0.7, Integer: 2+1=3. Sum: 3+0.7=3.7!',
-               zh:'2.3+1.4=？小数：0.3+0.4=0.7，整数：2+1=3。和：3+0.7=3.7！' },
-        mathSteps:['2.3 + 1.4 = □',{ko:'소수: 0.3 + 0.4 = 0.7',en:'\\text{decimal parts: } 0.3 + 0.4 = 0.7',zh:'小数部分：0.3 + 0.4 = 0.7'},{ko:'자연수: 2 + 1 = 3',en:'\\text{whole parts: } 2 + 1 = 3',zh:'整数部分：2 + 1 = 3'},'3 + 0.7 = 3.7'],
-        result:{ ko:'2.3+1.4=3.7 ✓', en:'2.3+1.4=3.7 ✓', zh:'2.3+1.4=3.7 ✓' },
-        book:{ ko:'소수점을 기준으로 왼쪽은 자연수 부분, 오른쪽은 소수 부분. 같은 자리끼리 더해요!', en:'Left of decimal = integers, right = decimal fractions. Add like places together!', zh:'小数点左边是整数部分，右边是小数部分。同位相加！' } },
-      { tag:{ ko:'② 올림(받아올림)이 있을 때', en:'2) When there\'s carrying', zh:'② 有进位时' },
-        head:{ ko:'소수 부분 합이 1 이상이면 올려요', en:'If the decimal sum is 1 or more, carry over', zh:'小数部分之和≥1时需要进位' },
-        desc:{ ko:'1.7+2.5=? 소수: 0.7+0.5=1.2 → <b>1을 올려서</b> 자연수 부분: 1+2+1=4. 답: 4.2!',
-               en:'1.7+2.5=? Decimal: 0.7+0.5=1.2 → <b>carry 1 to integers</b>: 1+2+1=4. Answer: 4.2!',
-               zh:'1.7+2.5=？小数：0.7+0.5=1.2→<b>进1到整数</b>：1+2+1=4。答案：4.2！' },
-        mathSteps:['1.7 + 2.5 = □',{ko:'소수: 0.7 + 0.5 = 1.2',en:'\\text{decimal parts: } 0.7 + 0.5 = 1.2',zh:'小数部分：0.7 + 0.5 = 1.2'},{ko:'올림 1 → 자연수: 1+2+1=4',en:'\\text{carry 1 → wholes: } 1+2+1=4',zh:'进1 → 整数部分：1+2+1=4'},'4 + 0.2 = 4.2'],
-        result:{ ko:'1.7+2.5=4.2 ✓', en:'1.7+2.5=4.2 ✓', zh:'1.7+2.5=4.2 ✓' },
-        book:null }
+  discover: {
+    "title": {
+      "ko": "누미의 마법 노트",
+      "en": "Numi's Magic Note",
+      "zh": "努米的魔法笔记"
+    },
+    "stages": [
+      {
+        "tag": {
+          "ko": "① 같은 자리끼리 더해요",
+          "en": "1) Add digits in the same place",
+          "zh": "① 相同数位相加"
+        },
+        "head": {
+          "ko": "소수점을 맞추면 같은 자리가 나란해요",
+          "en": "Align decimal points to align place values",
+          "zh": "对齐小数点，就能对齐数位"
+        },
+        "desc": {
+          "ko": "2.3+1.4에서 소수 첫째 자리의 숫자는 3과 4예요. 0.3+0.4=0.7이고, 일의 자리끼리 더하면 2+1=3이에요. 따라서 2.3+1.4=3.7이에요.",
+          "en": "In 2.3+1.4, the tenths digits are 3 and 4. The tenths give 0.3+0.4=0.7; the ones give 2+1=3. Together, 2.3+1.4=3.7.",
+          "zh": "2.3+1.4中，十分位数字是3和4。0.3+0.4=0.7，个位相加得2+1=3，所以2.3+1.4=3.7。"
+        },
+        "mathSteps": [
+          "2.3 + 1.4 = □",
+          {
+            "ko": "소수: 0.3 + 0.4 = 0.7",
+            "en": "\\text{decimal parts: } 0.3 + 0.4 = 0.7",
+            "zh": "小数部分：0.3 + 0.4 = 0.7"
+          },
+          {
+            "ko": "자연수: 2 + 1 = 3",
+            "en": "\\text{whole parts: } 2 + 1 = 3",
+            "zh": "整数部分：2 + 1 = 3"
+          },
+          "3 + 0.7 = 3.7"
+        ],
+        "result": {
+          "ko": "2.3+1.4=3.7 ✓",
+          "en": "2.3+1.4=3.7 ✓",
+          "zh": "2.3+1.4=3.7 ✓"
+        },
+        "book": {
+          "ko": "소수점을 맞추고 같은 자리끼리 더합니다. 자리의 숫자 3과 그 숫자가 나타내는 양 0.3을 구별해요.",
+          "en": "Align decimal points and add like place values. Distinguish the digit 3 from the value 0.3 it represents.",
+          "zh": "对齐小数点，相同数位相加。要区分数字3与它表示的数值0.3。"
+        }
+      },
+      {
+        "tag": {
+          "ko": "② 올림(받아올림)이 있을 때",
+          "en": "2) When there's carrying",
+          "zh": "② 有进位时"
+        },
+        "head": {
+          "ko": "소수 첫째 자리의 숫자의 합이 10 이상이면 받아올려요",
+          "en": "Carry when the sum of tenths digits is at least 10",
+          "zh": "十分位数字的和满10，要向个位进1"
+        },
+        "desc": {
+          "ko": "1.7+2.5에서 소수 첫째 자리의 숫자를 더하면 7+5=12예요. 0.1이 10개 모이면 1이 되므로, 일의 자리로 1을 받아올리고 소수 첫째 자리에는 2를 써요. 일의 자리는 1+2+1=4이므로 합은 4.2예요.",
+          "en": "For 1.7+2.5, the tenths digits give 7+5=12. Ten tenths make one whole, so carry 1 to the ones and write 2 in the tenths place. The ones give 1+2+1=4; the sum is 4.2.",
+          "zh": "1.7+2.5中，十分位数字相加得7+5=12。10个0.1是1，所以向个位进1，十分位写2。个位得1+2+1=4，和是4.2。"
+        },
+        "mathSteps": [
+          "1.7 + 2.5 = □",
+          {
+            "ko": "소수: 0.7 + 0.5 = 1.2",
+            "en": "\\text{decimal parts: } 0.7 + 0.5 = 1.2",
+            "zh": "小数部分：0.7 + 0.5 = 1.2"
+          },
+          {
+            "ko": "올림 1 → 자연수: 1+2+1=4",
+            "en": "\\text{carry 1 → wholes: } 1+2+1=4",
+            "zh": "进1 → 整数部分：1+2+1=4"
+          },
+          "4 + 0.2 = 4.2"
+        ],
+        "result": {
+          "ko": "1.7+2.5=4.2 ✓",
+          "en": "1.7+2.5=4.2 ✓",
+          "zh": "1.7+2.5=4.2 ✓"
+        },
+        "book": null
+      }
     ],
-    rule:{ ko:'① 소수 부분(소수 첫째 자리)끼리 더한다  ② 합이 10 이상이면 자연수 자리로 올린다  ③ 자연수 부분끼리 더하고 올림 수를 더한다',
-      en:'① Add decimal (tenths) parts  ② If ≥10 (i.e. ≥1.0), carry to the integer  ③ Add integers and the carry',
-      zh:'①小数（十分位）部分相加 ②若≥10（即≥1.0）则进位到整数位 ③整数部分相加再加进位数' }
+    "rule": {
+      "ko": "① 소수점을 맞추고 같은 자리끼리 더합니다. ② 소수 첫째 자리의 숫자의 합이 10 이상이면 일의 자리로 1을 받아올립니다. ③ 일의 자리의 숫자와 받아올림한 수를 더합니다.",
+      "en": "① Align decimal points and add like place values. ② When the tenths digits sum to 10 or more, carry 1 to the ones. ③ Add the ones digits and the carry.",
+      "zh": "① 对齐小数点，相同数位相加。② 十分位数字的和满10，向个位进1。③ 个位数字相加时要加上进位的1。"
+    }
   },
 
   check:{
