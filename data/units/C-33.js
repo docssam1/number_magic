@@ -21,7 +21,7 @@ window.NM_UNITS['C-33'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 나누는 수를 자연수로',en:'1) Make the divisor whole',zh:'① 把除数变成整数'},
         head:{ko:'48.96÷0.8: 489.6÷8 = 61.2!',en:'48.96÷0.8: 489.6÷8 = 61.2!',zh:'48.96÷0.8：489.6÷8=61.2！'},

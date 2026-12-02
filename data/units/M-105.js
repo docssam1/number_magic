@@ -22,7 +22,7 @@ window.NM_UNITS['M-105'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2x+3y=13 을 만족하는 (x, y) 는 끝없이 많습니다. 그런데 "x, y 는 자연수"라는 조건 하나로 단 두 쌍만 남습니다. 조건이 곧 두 번째 방정식 역할을 합니다.',
         en:'Infinitely many (x, y) satisfy 2x+3y=13, but the single condition "x and y are natural numbers" leaves only two pairs. The condition acts as a second equation.',

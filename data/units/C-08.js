@@ -21,7 +21,7 @@ window.NM_UNITS['C-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 반올림 곱셈의 원리',en:'1) The round-up principle',zh:'① 凑整乘法原理'},
         head:{ko:'98은 100에서 2 모자라요',en:'98 is 2 short of 100',zh:'98比100少2'},

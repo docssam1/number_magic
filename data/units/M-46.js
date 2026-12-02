@@ -25,7 +25,7 @@ window.NM_UNITS['M-46'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'미분은 f(x)에서 f\'(x)를 만들었습니다. 그럼 <b>거꾸로</b> f\'(x)만 알 때 원래 f(x)를 되찾을 수 있을까요? 그리고 울퉁불퉁한 곡선 아래 넓이는 어떻게 구할까요 — 답이 같은 기호에서 나옵니다. 바로 <b>∫</b>입니다.',
         en:'Differentiation turns f(x) into f\'(x). Can we go <b>backward</b> — recover f(x) knowing only f\'(x)? And how do we find the area under a bumpy curve? Both answers come from the same symbol: <b>∫</b>.',

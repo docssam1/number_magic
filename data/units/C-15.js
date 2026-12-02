@@ -22,7 +22,7 @@ window.NM_UNITS['C-15'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 반복 숫자의 비밀',en:'1) The secret of repeated digits',zh:'① 重复数字的秘密'},
         head:{ko:'44 = 4×11 = 40+4',en:'44 = 4×11 = 40+4',zh:'44 = 4×11 = 40+4'},

@@ -22,7 +22,7 @@ window.NM_UNITS['M-135'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2²⁰ 을 끝까지 곱하지 않아도 몇 자리 수인지 알 수 있을까요? 밑이 10 인 로그 하나면 됩니다.',
         en:'Can you tell how many digits 2²⁰ has without multiplying it all out? One logarithm to base 10 is enough.',

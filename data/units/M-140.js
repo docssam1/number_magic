@@ -22,7 +22,7 @@ window.NM_UNITS['M-140'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'시곗바늘은 한 바퀴를 돌고도 계속 돕니다. 그래서 각도 360° 를 넘을 수 있고, 거꾸로 돌면 음의 각이 됩니다. 반지름과 같은 길이의 호가 만드는 각을 1 라디안으로 정하면 각을 길이처럼 다룰 수 있습니다.',
         en:'A clock hand keeps turning after a full circle, so angles can go past 360°, and turning backwards gives negative angles. Defining 1 radian as the angle of an arc as long as the radius lets us treat angles like lengths.',

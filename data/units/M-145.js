@@ -22,7 +22,7 @@ window.NM_UNITS['M-145'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'삼각형의 넓이는 ½×밑변×높이입니다. 높이를 모르고 두 변과 그 사이의 각만 알아도, 높이는 b sinC 로 바로 나옵니다. 세 변만 알 때, 사각형일 때도 같은 생각으로 넓이를 구합니다.',
         en:'A triangle’s area is ½×base×height. Even without the height, knowing two sides and the angle between them gives the height at once as b sinC. The same idea works with only three sides, and for quadrilaterals.',

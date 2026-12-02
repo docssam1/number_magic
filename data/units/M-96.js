@@ -22,7 +22,7 @@ window.NM_UNITS['M-96'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'(x+1)+(y−2)i=4+3i에서 x, y는 실수입니다. 식은 하나인데 미지수는 둘입니다. 그런데 복소수의 등식은 사실 등식 두 개를 한꺼번에 담고 있습니다.',
         en:'In (x+1)+(y−2)i=4+3i, x and y are real. There is one equation but two unknowns — yet a complex equation actually carries two equations at once.',

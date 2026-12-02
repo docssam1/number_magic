@@ -20,7 +20,6 @@ const lerp=(a,b,p)=>a+(b-a)*p;
 /* ---------------- N-01 수 세기 ---------------- */
 const WORDS={ko:['하나','둘','셋','넷','다섯'],en:['one','two','three','four','five'],zh:['一','二','三','四','五']};
 const LINES={
-  open:{ko:'누미의 마법 노트, 열려라!',en:"Numi's Magic Note, open up!",zh:'努米的魔法笔记，打开吧！'},
   sheepOut:{ko:'아주 옛날 양치기는 양이 한 마리 나갈 때마다 조약돌을 하나씩 주머니에 넣었어요.',
     en:'Long ago, a shepherd put one pebble in a pouch each time a sheep went out.',
     zh:'很久以前，牧羊人每放出去一只羊，就往袋子里放一颗小石子。'},
@@ -39,7 +38,7 @@ const LINES={
   /* 유닛 rule 과 같은 글 — 이미 있는 녹음(N-01 rule)을 그대로 쓴다. */
   rule:{ko:'하나씩 짚어요! 마지막 수가 전체 개수예요.',en:'Touch one by one! The last number is the total!',zh:'一个一个点！最后的数就是总数！'}
 };
-const TITLE={ko:'누미의 마법 노트',en:"Numi's Magic Note",zh:'努米的魔法笔记'};
+const TITLE={ko:'개념 익히기',en:"Learn the Concept",zh:'概念学习'};
 const SUBTITLE={ko:'수 세기',en:'Counting',zh:'数数'};
 /* 장면 시간표(초). 앱 음성은 0.8배속이라 콘티 초안보다 길다(한국어는 2026-11-11부터 1.0배속 — timed()가 언어별로 맞춘다). */
 const SCENES=[
@@ -62,7 +61,7 @@ function sceneAt(t){return SCENES.find(s=>t>=s.t0&&t<s.t1)||SCENES[SCENES.length
 function lineCue(t,key){return {t,key,text:LINES[key]};}
 function wordCue(t,i,key){return {t,key,word:i,text:{ko:WORDS.ko[i],en:WORDS.en[i],zh:WORDS.zh[i]}};}
 const CUES=[
-  lineCue(0.3,'open'),lineCue(3.2,'sheepOut'),lineCue(11.3,'sheepIn'),lineCue(19.3,'ask'),
+  lineCue(3.2,'sheepOut'),lineCue(11.3,'sheepIn'),lineCue(19.3,'ask'),
   ...T2.map((t,i)=>wordCue(t,i,'w'+i)),
   lineCue(30.8,'last'),
   ...TB.map((t,i)=>wordCue(t,i,'w'+i)),wordCue(TB_TWICE,3,'w3'),
@@ -72,7 +71,7 @@ const CUES=[
 ].sort((a,b)=>a.t-b.t);
 /* 움직임 줄이기 설정용 정지 화면 — 장면마다 핵심 순간 하나씩. */
 const STEPS=[
-  {t:2.9,say:'open'},{t:10.9,say:'sheepOut'},{t:18.9,say:'sheepIn'},{t:23.9,say:'ask'},{t:30.4,say:null},
+  {t:2.9,say:null},{t:10.9,say:'sheepOut'},{t:18.9,say:'sheepIn'},{t:23.9,say:'ask'},{t:30.4,say:null},
   {t:37.4,say:'last'},{t:41,say:'twice'},{t:47.9,say:null},{t:51,say:'moved'},{t:57.6,say:'still'},{t:64.9,say:'rule'}
 ];
 
@@ -86,7 +85,6 @@ function caption(t,lang){
   const lines=CUES.filter(c=>!('word' in c)&&c.t<=t);
   const cur=lines[lines.length-1];
   if(!cur)return '';
-  if(cur.key==='open'&&t>=3)return '';
   return L(cur.key);
 }
 

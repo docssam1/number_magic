@@ -22,7 +22,7 @@ window.NM_UNITS['M-25'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'x²+bx+c 인수분해는 이제 익숙합니다. 그런데 x³+27이나 x⁴+5x²+6처럼 차수가 더 높은 식은 어떻게 인수분해할까요? 아는 공식으로 되돌릴 방법이 있을까요?',
         en:'Factoring x²+bx+c is familiar by now. But what about higher-degree expressions like x³+27 or x⁴+5x²+6? Is there a way to turn them back into formulas you already know?',

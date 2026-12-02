@@ -21,7 +21,7 @@ window.NM_UNITS['C-32'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 나눗셈 = 분수',en:'1) Division is a fraction',zh:'① 除法就是分数'},
         head:{ko:'675÷4 = 675/4: 배수로 쪼개요!',en:'675÷4 = 675/4: split it by multiples!',zh:'675÷4 = 675/4：拆成倍数！'},

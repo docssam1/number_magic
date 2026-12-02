@@ -22,7 +22,7 @@ window.NM_UNITS['M-13'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 분배법칙 — 밖의 하나가 안의 전부에게',en:'1) The distributive law — the outside term visits every inside term',zh:'① 分配律——括号外的乘遍括号内每一项'},
         head:{ko:'3(2x + 5) = 6x + 15',en:'3(2x + 5) = 6x + 15',zh:'3(2x + 5) = 6x + 15'},

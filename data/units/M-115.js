@@ -22,7 +22,7 @@ window.NM_UNITS['M-115'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'삼각형 모양 판자를 손가락 하나로 받쳐 균형을 잡을 수 있는 점이 무게중심입니다. 세 중선이 만나는 점이고, 좌표로는 세 꼭짓점의 평균입니다.',
         en:'The centroid is the point where a triangular board balances on one fingertip. It is where the three medians meet, and in coordinates it is the average of the three vertices.',

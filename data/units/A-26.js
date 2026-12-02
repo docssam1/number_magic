@@ -23,7 +23,7 @@ window.NM_UNITS['A-26'] = {
         en:'They called it jeumeun. A hundred was on, a thousand was jeumeun, and the gol in golbaekbeon — meaning countless times — once named a huge number of its own. Sino-Korean baek and cheon have almost pushed those words out, but the trick of adding 1 to 999 to land on a clean 1,000 is the same now as it was then.',
         zh:'叫做jeumeun（즈믄）。一百是on（온），一千是jeumeun，而表示无数次的golbaekbeon里的gol，从前也是一个很大的数的名字。如今它们几乎被汉字词的百、千取代了，但给999加上1、凑成整整1000的魔法，古今都一样。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 999 = 1000 - 1', en:'1) 999 = 1000 − 1', zh:'① 999 = 1000 - 1' },
         head:{ ko:'1000을 더하고 1을 빼요', en:'Add 1000, then subtract 1', zh:'加1000，再减1' },

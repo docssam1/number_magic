@@ -18,7 +18,7 @@ window.NM_UNITS['M-81'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'지금까지는 식을 보고 그래프를 그렸습니다. 이제 반대로 갑니다. 열쇠는 <b>주어진 것에 맞는 꼴로 시작하는 것</b>입니다 — 꼭짓점을 알면 y=a(x−p)²+q로, x축과의 두 교점을 알면 y=a(x−p)(x−q)로 시작합니다. 아무 꼴로나 시작하면 미지수가 셋(a, b, c)이라 점이 셋 필요하지만, 맞는 꼴로 시작하면 미지수가 a 하나뿐이라 점 하나면 끝납니다.', en:'Until now you drew graphs from formulas; now you go the other way. The key is to <b>start from the form that matches what you are given</b>: a vertex means y=a(x-p)2+q, two x-intercepts mean y=a(x-p)(x-q). Start from the wrong form and you have three unknowns and need three points; start from the right one and a is the only unknown, so a single point finishes it.', zh:'之前是看式子画图象，现在反过来。关键是<b>从与已知条件相配的形式入手</b>——知道顶点就用y=a(x−p)²+q，知道与x轴的两个交点就用y=a(x−p)(x−q)。随便选形式会有三个未知数(a、b、c)，要三个点；选对了就只剩a一个未知数，一个点就够。' },
       history:{ ko:'이것은 수학을 넘어 쓰이는 생각입니다. 관측한 점 몇 개로 그 뒤에 숨은 식을 찾아내는 일을 "회귀"라고 하고, 오늘날 데이터로 예측을 하는 일의 바탕이 됩니다. 우리가 하는 일은 그 가장 단순한 형태 — 점 몇 개로 포물선 하나를 되찾는 일입니다.', en:'The idea reaches well beyond mathematics. Recovering the hidden formula from a handful of observed points is called regression, and it underlies how predictions are made from data today. What you are doing here is its simplest form: getting one parabola back from a few points.', zh:'这个想法远超数学本身。从观测到的几个点找出背后隐藏的式子叫"回归"，是今天用数据做预测的基础。我们做的正是它最简单的形式——用几个点把一条抛物线找回来。' }

@@ -18,7 +18,7 @@ window.NM_UNITS['M-75'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'연립방정식을 배울 때는 식만 두 줄 썼습니다. 그런데 그 두 식은 각각 <b>직선 하나</b>입니다. 두 식을 동시에 만족하는 (x, y)란 두 직선이 <b>함께 지나는 점</b>, 곧 교점입니다. 그래서 해가 하나면 두 직선이 한 점에서 만나고, 해가 없으면 평행하고, 해가 무수히 많으면 아예 같은 직선입니다 — 대수와 기하가 여기서 만납니다.', en:'When you learned systems you just wrote two lines of algebra. But each of those equations is <b>a line</b>, and an (x, y) satisfying both is the point the two lines <b>share</b> - their intersection. One solution means they cross at a point, no solution means they are parallel, and infinitely many means they are the same line. Algebra and geometry meet right here.', zh:'学方程组时只是写了两行式子。但那两个式子各自就是<b>一条直线</b>，同时满足两式的(x, y)就是两直线<b>共有的点</b>，即交点。所以有唯一解就是相交于一点，无解就是平行，有无数解就是同一条直线——代数和几何在这里相遇。' },
       history:{ ko:'이 발상을 밀고 나가면 "식을 푸는 것"과 "그림에서 만나는 곳을 찾는 것"이 같은 일이 됩니다. 데카르트가 좌표를 만든 뒤 수학이 크게 달라진 이유가 이것입니다. 오늘날 컴퓨터 그래픽에서 두 선이 부딪히는지 검사하는 것도 결국 이 연립방정식을 푸는 일입니다.', en:'Follow the idea through and solving equations becomes the same task as finding where two drawings meet. That is why mathematics changed so much once Descartes introduced coordinates. Even today, checking whether two lines collide in computer graphics comes down to solving this same system.', zh:'把这个想法推下去，"解式子"和"找图形相交的地方"就成了同一件事。这正是笛卡儿引入坐标后数学大变样的原因。今天计算机图形学里检测两条线是否相撞，归根到底也是解这个方程组。' }

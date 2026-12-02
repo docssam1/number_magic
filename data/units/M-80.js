@@ -18,7 +18,7 @@ window.NM_UNITS['M-80'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'공을 위로 던지면 올라가다 멈추고 내려옵니다. 그 "멈추는 한 점"이 가장 높은 곳이고, 그것이 꼭짓점입니다. 왜 거기가 끝일까요? y=a(x−p)²+q에서 (x−p)²은 <b>절대 음수가 될 수 없어서</b> 가장 작은 값이 0이고, 그때 y는 q입니다. a가 양수면 q보다 작아질 수 없고(최솟값), 음수면 q보다 커질 수 없습니다(최댓값).', en:'Throw a ball up and it rises, pauses, and falls - that pause is the top, and it is the vertex. Why is that the end of the road? In y=a(x-p)2+q the square <b>can never be negative</b>, so its smallest value is zero and y is then q. With a positive, nothing can go below q (a minimum); with a negative, nothing can go above it (a maximum).', zh:'把球向上抛，它上升、停住、再落下。那个"停住的点"就是最高处，也就是顶点。为什么那里是尽头？因为y=a(x−p)²+q中的(x−p)²<b>不可能为负</b>，最小值是0，这时y就是q。a为正时不能小于q(最小值)，为负时不能大于q(最大值)。' },
       history:{ ko:'이차함수와 이차방정식은 사실 한 몸입니다. y=0으로 놓는 순간 이차방정식이 되고, 그 근이 그래프가 x축을 뚫는 자리입니다. 근이 둘이면 두 점에서 만나고, 중근이면 한 점에서 닿기만 하고, 근이 없으면 x축에 닿지 않습니다 — 판별식이 말하던 것이 그림으로는 이 이야기였습니다.', en:'A quadratic function and a quadratic equation are one thing seen two ways. Set y=0 and you have the equation, and its roots are where the graph pierces the x-axis. Two roots means two crossings, a repeated root means it just touches, and no roots means it never reaches the axis - the discriminant was telling this story all along.', zh:'二次函数和二次方程其实是一体的。令y=0就成了方程，它的根就是图象穿过x轴的地方。有两个根就相交于两点，有重根就只相切于一点，没有根就碰不到x轴——判别式说的原来就是这个图。' }

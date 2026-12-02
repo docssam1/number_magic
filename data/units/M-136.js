@@ -22,7 +22,7 @@ window.NM_UNITS['M-136'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=2ˣ 의 그래프는 오른쪽으로 갈수록 빠르게 솟고, 왼쪽으로 갈수록 x축에 붙을 듯 다가가지만 끝내 닿지 않습니다. 이 곡선을 옮기고 뒤집고, 같은 밑으로 크기를 비교해 봅니다.',
         en:'The graph of y=2ˣ climbs fast to the right and, to the left, creeps toward the x-axis without ever touching it. Let us move it, flip it, and compare sizes using a common base.',

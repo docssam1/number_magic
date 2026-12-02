@@ -34,7 +34,7 @@ window.NM_UNITS['A-07'] = {
         en:'5,050. The child paired 1 with 100, 2 with 99, 3 with 98 — every pair sums to 101, and there are 50 pairs, so 101 × 50 = 5,050. Instead of adding one at a time from the front, group what adds up nicely — the same idea as adding tens with tens and ones with ones.',
         zh:'是5050。那个孩子把1和100、2和99、3和98配成对——每一对都是101，一共50对，所以101 × 50 = 5050。与其从头一个一个加，不如把好加的凑成一组——这和十位加十位、个位加个位是同一个想法。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 수를 자리별로 나눠요', en:'1) Split each number by place', zh:'① 按数位拆分每个数' },
         head:{ ko:'두 자리 수 = 십의 자리 + 일의 자리', en:'2-digit number = tens part + ones part', zh:'两位数 = 十位部分 + 个位部分' },

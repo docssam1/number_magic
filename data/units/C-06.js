@@ -30,7 +30,7 @@ window.NM_UNITS['C-06'] = {
         en:'Always 9. The remainder mod 9 survives in the digit sum. Before calculators, merchants checked their books with this trick, called casting out nines. The last digit of a card number or barcode still uses the same idea — a remainder that catches mistyped numbers.',
         zh:'总是9。因为除以9的余数会原样留在数位和里。没有计算器的年代，商人用这个性质核对账目（弃九法）。今天卡号和条形码的最后一位仍用同样的想法——用余数挡住输错的号码。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 9는 10보다 1 작아요',en:'1) 9 is one less than 10',zh:'① 9比10小1'},
         head:{ko:'×9 = ×10 − ×1',en:'×9 = ×10 − ×1',zh:'×9 = ×10 − ×1'},

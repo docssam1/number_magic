@@ -22,7 +22,7 @@ window.NM_UNITS['M-152'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'aₙ₊₁ 과 aₙ 의 관계식을 n=1, 2, 3, … 에 대해 모두 써서 더하거나 곱하면 가운데 항이 지워지고 첫째항과 구하는 항만 남습니다. 꼴에 따라 등비·등차수열로 바꾸는 방법도 익힙니다.',
         en:'Write the relation between aₙ₊₁ and aₙ for n=1, 2, 3, … and add or multiply them all: the middle terms cancel, leaving the first term and the one you want. We also learn to turn some forms into geometric or arithmetic sequences.',

@@ -21,7 +21,7 @@ window.NM_UNITS['M-12'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'사과 3개 + 배 2개는 몇 개일까요? "5개"라고 답하면 틀립니다 — 사과랑 배는 다른 것이기 때문입니다. 그럼 3x + 2y는 어떻게 정리해야 할까요?',
         en:'3 apples + 2 pears — how many is that? Saying "5" is wrong, because apples and pears are different things. So how should we simplify 3x + 2y?',

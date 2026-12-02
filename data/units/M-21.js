@@ -21,7 +21,7 @@ window.NM_UNITS['M-21'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'단항식 하나를 다항식에 곱하는 건 이미 할 줄 압니다. 그런데 (2x+3)(4x+1)처럼 괄호 두 개를 곱하면 어떻게 될까요? 나누는 것도 거꾸로 할 수 있을까요?',
         en:'You already know how to multiply a monomial into a polynomial. But what about two brackets together, like (2x+3)(4x+1)? And can division work in reverse?',

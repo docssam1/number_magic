@@ -21,7 +21,7 @@ window.NM_UNITS['C-14'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 칸을 나누고 빗금 긋기',en:'1) Divide into cells, slash a bar',zh:'① 分格，画斜线'},
         head:{ko:'342×67: 가로 3칸 × 세로 2칸!',en:'342×67: 3 columns, 2 rows!',zh:'342×67：3列×2行！'},

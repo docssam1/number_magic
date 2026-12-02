@@ -22,7 +22,7 @@ window.NM_UNITS['M-120'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'책상 위의 스티커를 돌리거나 뒤집지 않고 오른쪽으로 3 칸, 위로 4 칸 밀면 모양과 크기는 그대로이고 자리만 바뀝니다. 이것이 평행이동입니다.',
         en:'Slide a sticker 3 squares right and 4 up without turning or flipping it: its shape and size stay the same, only its place changes. That is a translation.',

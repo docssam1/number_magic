@@ -26,7 +26,7 @@ window.NM_UNITS['N-09'] = {
         en:'Tossed coins split into stars and moons: 6 coins with 2 stars give 2 + 4 = 6 and 6 − 2 = 4. A number tree draws that split as branches — a circle is the sum of the two circles under it.',
         zh:'硬币扔出来分成星星面和月亮面：6枚里有2枚星星面，就是2＋4＝6、6－2＝4。数树把这种分解画成枝杈——每个圆等于它下面两个圆之和。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 가르면 가지가 돼요',en:'1) A split becomes branches',zh:'① 分开就成了枝杈'},
         head:{ko:'두 가지를 더하면 위 원이에요',en:'Two branches add up to the circle',zh:'两根枝杈相加就是上面的圆'},

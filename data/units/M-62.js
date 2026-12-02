@@ -21,7 +21,7 @@ window.NM_UNITS['M-62'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'자동차의 위치를 시간의 함수 s(t)로 나타낼 수 있습니다. 그럼 "지금 이 순간의 속도"는 위치가 얼마나 빠르게 변하는지를 뜻하니, 바로 <b>s(t)의 도함수</b> s\'(t)입니다! 미분이 "속도계" 역할을 하는 거입니다.',
         en:'A car\'s position can be written as a function of time, s(t). Then "the speed right now" means how fast the position is changing — which is exactly <b>the derivative of s(t)</b>, s\'(t)! The derivative acts as a "speedometer".',

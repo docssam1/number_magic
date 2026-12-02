@@ -18,7 +18,7 @@ window.NM_UNITS['M-72'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'사탕 몇 개, 초콜릿 몇 개를 샀는지 묻는데 모르는 것이 둘입니다. "모두 10개를 샀다"만으로는 알 수 없습니다 — 1개와 9개일 수도, 5개와 5개일 수도 있기 때문입니다. 그런데 "모두 8000원을 냈다"가 더해지는 순간 짝이 딱 하나로 좁혀집니다. 두 관계가 만나 답 하나를 만드는 거입니다.', en:'How many sweets and how many chocolates? Two things are unknown. Knowing that there were ten in all is not enough - it could be one and nine, or five and five. But add "and it came to 8000 won" and exactly one pair survives. Two relations meeting is what pins the answer down.', zh:'买了几个糖果、几块巧克力？未知的有两个。只知道"一共10个"还不够——可能是1和9，也可能是5和5。但一加上"一共付了8000元"，就只剩下唯一一对了。两个关系相遇，才定下一个答案。' },
       history:{ ko:'『구장산술』 제8장은 제목 자체가 "방정"이고, 벼의 수확량을 묻는 연립방정식이 실려 있습니다. 계수만 네모나게 늘어놓고 줄끼리 빼 나가는 풀이법이 적혀 있는데, 이것이 1800년대 서양에서 "가우스 소거법"이라 부르게 된 방법과 같습니다 — 2000년 앞선 셈입니다.', en:'Chapter 8 of the Chinese Nine Chapters is named for this very topic and solves systems about rice yields. It lays the coefficients out in a square and subtracts row from row - the same method the West would later call Gaussian elimination, arrived at some two thousand years earlier.', zh:'《九章算术》第八章的标题就是"方程"，里面是求稻谷产量的方程组。解法是把系数排成方阵、一行减一行——这正是19世纪西方称为"高斯消元法"的方法，早了约两千年。' }

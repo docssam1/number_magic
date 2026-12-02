@@ -15,7 +15,7 @@ window.NM_UNITS['A-38'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 소수 혼합 계산 순서', en:'1) Order of operations in mixed decimal calculations', zh:'① 小数混合运算的顺序' },
         head:{ ko:'왼쪽부터 차례로, 소수점을 항상 맞춰요', en:'Left to right, always aligning the decimal point', zh:'从左到右，始终对齐小数点' },

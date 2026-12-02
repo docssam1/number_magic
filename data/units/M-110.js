@@ -22,7 +22,7 @@ window.NM_UNITS['M-110'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'경우의 수를 하나하나 적으면 금방 지칩니다. "이것 아니면 저것"은 더하고, "이것 다음에 저것"은 곱한다는 두 가지 법칙만 있으면 큰 수도 순식간에 셀 수 있습니다.',
         en:'Listing every case one by one soon wears you out. With two rules — add for "this or that", multiply for "this, then that" — even large counts take a moment.',

@@ -21,7 +21,7 @@ window.NM_UNITS['B-18'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몇십 × 1자리 = 구구 + 0',en:'1) Tens × 1-digit = times table + zero',zh:'① 几十 × 一位数 = 口诀 + 0'},
         head:{ko:'30×4: 3×4=12, 뒤에 0 붙이면 120!',en:'30×4: do 3×4=12, then add a zero to get 120!',zh:'30×4：先算3×4=12，再加个0变成120！'},

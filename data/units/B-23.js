@@ -21,7 +21,7 @@ window.NM_UNITS['B-23'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 올림이 생기는 경우', en:'1) When Carrying Happens', zh:'① 什么时候会产生进位' },
         head:{ ko:'26×4: 일의 자리에서 올림이 생겨요!', en:'26×4: The ones digit causes a carry!', zh:'26×4：个位产生了进位！' },

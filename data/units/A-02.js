@@ -32,7 +32,7 @@ window.NM_UNITS['A-02'] = {
 
   /* ── STEP2 디스커버: 수를 이사시키는 개념 3단(mathSteps로 순서대로 전개) ── */
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 수는 나뉘어 있어요',en:'1) Numbers are made of parts',zh:'① 数字是拼出来的'},
         head:{ko:'7은 그냥 7이 아니에요',en:'7 isn\'t just 7',zh:'7不只是7'},

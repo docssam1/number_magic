@@ -18,7 +18,7 @@ window.NM_UNITS['M-79'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=x²를 오른쪽으로 3칸 옮기면 y=(x−3)²입니다. "오른쪽인데 왜 빼지?"가 이 단원 최대의 고비입니다. 이유는 간단합니다 — 새 그래프의 꼭짓점은 x=3에 있어야 하고, 괄호 안이 <b>0이 되는 자리</b>가 꼭짓점이니까 (x−3)이어야 x=3에서 0이 되기 때문입니다. 옮긴 방향이 아니라 "어디서 0이 되느냐"를 보면 헷갈리지 않습니다.', en:'Slide y=x2 three to the right and it becomes y=(x-3)2. "Why a minus for a move to the right?" is the big stumbling block here. The reason is simple: the new vertex must sit at x=3, and the vertex is where the bracket is <b>zero</b> - and (x-3) is zero exactly at x=3. Think about where it vanishes, not which way you moved, and the confusion goes.', zh:'把y=x²向右平移3就得到y=(x−3)²。"向右为什么用减？"是本单元最大的坎。理由很简单——新图象的顶点要在x=3处，而顶点就是括号里<b>为0</b>的地方，(x−3)恰好在x=3时为0。不看平移方向，只看"在哪里变成0"，就不会糊涂了。' },
       history:{ ko:'평행이동은 그래프를 새로 그리지 않고 <b>옮기기만</b> 하는 기술입니다. 모양(a)은 그대로 두고 위치만 바꾸니, a가 같은 포물선들은 전부 서로 포개집니다. 이 생각은 나중에 함수의 그래프 전체를 다룰 때 다시 나옵니다 — 삼각함수도, 지수함수도 같은 방식으로 옮깁니다.', en:'A translation redraws nothing; it only <b>moves</b> the graph. The shape - the a - stays the same and only the position changes, so all parabolas with the same a are copies of one another. The idea returns whenever graphs are studied: trigonometric and exponential functions slide in exactly the same way.', zh:'平移不重画图象，只是把它<b>搬走</b>。形状(a)不变，只改变位置，所以a相同的抛物线彼此都能重合。这个想法以后研究函数图象时还会出现——三角函数、指数函数也是这样平移的。' }

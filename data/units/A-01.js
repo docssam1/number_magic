@@ -38,7 +38,7 @@ window.NM_UNITS['A-01'] = {
   /* ── STEP2 디스커버: 개념 3단 (연결선 데이터 포함) ──
      terms: [{tens?, ones, pair?}]  pair 같은 번호끼리 짝(선+색) */
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 한 자리 묶기',en:'1) Single digits',zh:'① 一位数'}, kind:'one',
         head:{ko:'짝을 찾아 먼저 묶어요',en:'Group pairs first',zh:'先把配对圈起来'},

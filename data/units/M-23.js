@@ -21,7 +21,7 @@ window.NM_UNITS['M-23'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'"어떤 x를 넣어도 항상 성립하는 식"이 있습니다. 방정식은 특정 x에서만 참이지만, 항등식은 x가 뭐든 항상 참입니다 — 이걸 이용하면 모르는 계수를 어떻게 찾을 수 있을까요?',
         en:'There\'s a kind of equation that\'s true no matter what x you plug in. A regular equation is true only for specific x-values, but an identity is always true — how can this help find unknown coefficients?',

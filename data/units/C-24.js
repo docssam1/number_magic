@@ -22,7 +22,7 @@ window.NM_UNITS['C-24'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 가운데 수의 비밀',en:'1) The middle number\'s secret',zh:'① 中间数的秘密'},
         head:{ko:'12×14 = 13² − 1 = 168',en:'12×14 = 13² − 1 = 168',zh:'12×14 = 13² − 1 = 168'},

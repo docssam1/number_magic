@@ -24,7 +24,7 @@ window.NM_UNITS['M-67'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'공을 위로 던지면 올라가다가 어느 순간 멈추고 내려옵니다. 그 "멈추는 한 점"이 꼭짓점입니다. 높이를 식으로 쓰면 언제나 이차식이고, (x−p)²이 0이 되는 자리 — 즉 x=p에서 가장 높습니다. 제곱은 절대 음수가 될 수 없기 때문입니다.',
         en:'Throw a ball up and it rises, pauses for an instant, then falls. That pause is the vertex. Write the height as a formula and it is always a quadratic, highest exactly where the squared bracket becomes zero. The reason is simply that a square can never be negative.',

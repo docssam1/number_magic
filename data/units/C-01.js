@@ -29,7 +29,7 @@ window.NM_UNITS['C-01'] = {
         en:'5.98 × 10²⁴ kg — one short line. One extra or missing zero is a tenfold error, so the bigger the number the safer powers become. The 1 TB on a phone is the same notation: 10¹² bytes.',
         zh:'5.98 × 10²⁴公斤——一行就够了。多写或漏写一个0就差十倍，数越大用乘方写越安全。手机的1TB是10¹²字节，用的也是同一套记法。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 거듭제곱이란?',en:'1) What are powers?',zh:'① 什么是幂？'},
         head:{ko:'같은 수를 n번 곱하는 마법 기호!',en:'A magic symbol for multiplying the same number n times!',zh:'把同一个数乘n次的魔法符号！'},

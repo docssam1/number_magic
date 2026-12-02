@@ -30,7 +30,7 @@ window.NM_UNITS['H-08'] = {
         en:'It became eight times bigger. Double the edge and the volume goes 2 × 2 × 2 = 8. The story says the people of Delos in Greece actually made this mistake. The edge that doubles a cube exactly can never be drawn with straightedge and compass alone — proved in 1837, more than two thousand years later.',
         zh:'体积变成了八倍。边长翻倍，体积就是2 × 2 × 2 = 8倍。传说希腊提洛岛的人真的犯过这个错。而能让立方体体积正好加倍的那条边，用直尺和圆规永远画不出来——这在两千多年后的1837年才被证明。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① ★만큼 벌렸다 좁혔다',en:'1) Spread apart by ★, then close in',zh:'① 用★拉开又收回'},
         head:{ko:'504² = (500×508) + 4²',en:'504² = (500×508) + 4²',zh:'504² = (500×508) + 4²'},

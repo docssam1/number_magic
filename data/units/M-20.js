@@ -21,7 +21,7 @@ window.NM_UNITS['M-20'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'이전 유닛에서 (x+2)(x+3)을 전개하면 x²+5x+6이 된다는 걸 배웠습니다. 그럼 거꾸로, x²+5x+6이 주어졌을 때 원래 곱셈식으로 되돌릴 수 있을까요?',
         en:'You learned that expanding (x+2)(x+3) gives x²+5x+6. So working backward — given x²+5x+6, can you return it to the original multiplication?',

@@ -21,7 +21,7 @@ window.NM_UNITS['C-23'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 세로로 놓고 세 걸음',en:'1) Stack and take three moves',zh:'① 竖放三步走'},
         head:{ko:'32×41: 일 → 교차 → 십!',en:'32×41: ones → cross → tens!',zh:'32×41：个→交叉→十！'},

@@ -15,7 +15,7 @@ window.NM_UNITS['A-23'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 빼지는 수를 위로 □0으로 올려요', en:'1) Round the minuend UP to the next ten', zh:'① 把被减数向上凑成整十数' },
         head:{ ko:'두 수에 d를 더해 빼지는 수가 □0이 되게 해요', en:'Add d to both so the minuend becomes □0', zh:'两数同加d，使被减数变成整十数' },

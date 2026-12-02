@@ -1178,7 +1178,7 @@
   .nm-w2-page-magic { gap:0; }
   /* 매거진형 개념 노트(2026-09-25) */
   .nm-mzc-head { flex:0 0 auto; margin-bottom:2mm; }
-  /* 머리 제목 줄("4 마법 노트 · …")은 매거진 띠·제목과 겹친다 — 이름·날짜 줄만 남긴다. 회차 번호는 띠로 */
+  /* 머리 제목 줄("4 개념 익히기 · …")은 매거진 띠·제목과 겹친다 — 이름·날짜 줄만 남긴다. 회차 번호는 띠로 */
   .nm-w2-page-magic .nm-w2-head-row { display:none; }
   .nm-w2-page-magic .nm-w2-head { margin-bottom:3mm; }
   .nm-mzs-no { display:inline-grid; place-items:center; min-width:5.4mm; height:5.4mm; padding:0 1mm; border-radius:99px; background:#C9A063; color:#fff;
@@ -3741,7 +3741,7 @@ function scatterAnswerKeyHtml(problems){
 }
 
 /* 긴 식은 맨 바깥 「=」·「⇒ → ⟺」 앞에서만 줄을 바꾼다 — 칸이 좁으면 아무 데서나 꺾여 □ 하나·분수 반쪽·
-   「a =」 뒤의 답만 다음 줄로 떨어졌다(과정 3 마법 노트 · 18 분수 덧셈 · 20 소수 곱셈 · 중등 예시 줄, 2026-11-23).
+   「a =」 뒤의 답만 다음 줄로 떨어졌다(과정 3 개념 익히기 · 18 분수 덧셈 · 20 소수 곱셈 · 중등 예시 줄, 2026-11-23).
    덩어리마다 flex 칸이라 다 들어가면 한 줄, 안 들어가면 「= …」 덩어리째 다음 줄, 덩어리 하나가 칸보다 길 때만
    그 안에서 꺾인다. 맨 바깥 \\(줄 바꿈)는 그 자리에서 새 줄. */
 const TEX_CHAIN_ARROWS = new Set(['Rightarrow','rightarrow','to','Leftrightarrow','iff','implies','Longrightarrow','longrightarrow']);
@@ -6659,7 +6659,7 @@ function renderMagicNotePageBody(item, opts){
   const d = u.discover;
   const title = pickL(u.title) || item.magicUnit;
   const sub = pickL(u.subtitle) || '';
-  const noteTitle = pickL(d.title) || lk('누미의 마법 노트',"Numi's Magic Note",'努米的魔法笔记');
+  const noteTitle = pickL(d.title) || lk('개념 익히기',"Learn the Concept",'概念学习');
   const stages = (d.stages || []).slice(0, 3);
   const stageHtml = stages.map((st, i) => {
     const tag = pickL(st.tag) || '';
@@ -6705,7 +6705,7 @@ function renderMagicNotePageBody(item, opts){
   const openHtml = open ? `<div class="nm-mn-open"><div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('생각해 보기','Think about it','想一想'))}</div>
   <p class="nm-mn-open-q">${escEmph(open)}</p><div class="nm-w2-train-dots"><i></i><i></i></div></div>` : '';
   const code = 'MAGIC-' + item.magicUnit;
-  const headItem = Object.assign({}, item, { topicName: lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title, codeLabel: item.magicUnit });
+  const headItem = Object.assign({}, item, { topicName: lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ') + title, codeLabel: item.magicUnit });
   const wm = `<div class="nm-w2-wm" aria-hidden="true">${esc(printStudentName() ? printStudentName() + ' · Numbers of Magic' : 'Numbers of Magic')}</div>`;
   /* 매거진형 개념 노트(2026-09-25, 원장 "이렇게 디자인 둘 다") — 띠·금색 점선·키커·큰 제목, 단계는 번호 붙은 절. */
   const boardHtml = `<div class="nm-mzc-head">
@@ -6733,7 +6733,7 @@ function renderMagicNotePageBody(item, opts){
         <section class="nm-n01-section"><h3>${esc(lk('② 세어 보고 따라 써요','2. Count and trace','② 数一数，描一描'))}</h3><p>${esc(lk('그림 아래의 수 이름을 따라 써 보세요.','Count, then trace the number words.','数一数，再描一描下面的数名。'))}</p>${row(4,true)}<p>${esc(lk('넷! 병아리는 모두 4마리예요.','Four! There are 4 chicks in all.','四！一共有4只小鸡。'))}</p></section>
         <aside class="nm-n01-remember"><b>${esc(lk('기억해요','Remember','记住'))}</b><p>${esc(lk('한 마리씩 한 번만 짚어요.','Touch each chick once.','每只只点一次。'))}</p><p>${esc(lk('마지막에 말한 수가 모두 몇 마리인지 알려 줘요.','The last number tells how many chicks there are in all.','最后说的数，告诉我们一共有几只小鸡。'))}</p></aside>
       </div>${foot}</div>`;
-    return {html,problems:[],thName:lk('마법 노트 · ','Magic Note · ','魔法笔记 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
+    return {html,problems:[],thName:lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
   }
   if(item.magicUnit === 'N-04'){
     const row=(ns,eq)=>`<div class="nm-n04-row">${ns.map(n=>`<div class="nm-n04-cell"><span class="nm-n04-digit">${n}</span>${nlTallySvg(n)}${eq?`<span class="nm-n04-equation">5 + ${n-5} = ${n}</span>`:''}</div>`).join('')}</div>`;
@@ -6744,7 +6744,7 @@ function renderMagicNotePageBody(item, opts){
       <section class="nm-n04-section"><h3>${esc(lk('③ 다섯 개 옆에 더 그려요','3. Add strokes beside the group of five','③ 在五笔一组的旁边接着画'))}</h3><p>${esc(lk('다섯 개를 묶은 그림 옆에, 막대를 하나씩 더 그려요.','Keep the group of five, then draw extra strokes beside it.','保留五笔的一组，在旁边一笔一笔地加。'))}</p>${row([6,7,8,9],true)}</section>
       <aside class="nm-n04-remember">${esc(lk('막대를 하나씩 짚으며 세어 보세요. 숫자와 막대 그림은 같은 수를 나타내요.','Point to each stroke and count. The numeral and the marks show the same number.','一笔一笔点着数。数字和记号表示相同的数量。'))}</aside>
     </div>${foot}</div>`;
-    return {html,problems:[],thName:lk('마법 노트 · ','Magic Note · ','魔法笔记 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
+    return {html,problems:[],thName:lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
   }
   /* 단계가 셋이면 두 장(①②는 판과 함께, ③은 규칙·체크와 함께) — 한 장에 다 넣으면 ②가 잘렸다(측정). */
   const stageParts = stageHtml.map((html,i)=>html+(inlineChecks?fillsHtmlFor(d.checkAfterStage.flatMap((stage,j)=>stage===i?[j]:[])):''));
@@ -6814,10 +6814,10 @@ function renderMagicNotePageBody(item, opts){
   };
   const akHtml = fills.length ? `
 <div class="nm-ak-section">
-  <h4 class="nm-ak-subhead">${esc(lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title)} <span class="nm-ak-subcode">${esc(code)}</span></h4>
+  <h4 class="nm-ak-subhead">${esc(lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ') + title)} <span class="nm-ak-subcode">${esc(code)}</span></h4>
   <div class="nm-ak-guide">${fills.map((f, i) => `<div class="nm-ak-guide-item">(${esc(labs[i] || (i+1))}) ${escEmph(fillAnsText(f))}</div>`).join('')}</div>
 </div>` : '';
-  return { html, problems: [], thName: lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title, code, thread: null, level: null,
+  return { html, problems: [], thName: lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ') + title, code, thread: null, level: null,
     magic: true, akHtml, guidedProblems: [], pageSizes: [] };
 }
 
@@ -9897,7 +9897,7 @@ ${round.html}
       : withAmount(amount, () => sessionRoleItems(course, session, (p, i) => seedOf(seedWeek + p, i)));
     const items = R.school.slice();
     /* 마법 노트(2026-09-18, 원장 "교과 연산 사이에 매직 오브 넘버스 개념 넣었어?") — 그 세션의 마법 유닛
-       (누미의 마법 노트 단계·규칙·핵심 체크)을 교과 회차 다음, 창의 회차(Training Course) 앞에 한 장씩.
+       (개념 익히기 단계·규칙·핵심 체크)을 교과 회차 다음, 창의 회차(Training Course) 앞에 한 장씩.
        전엔 드릴 스레드에 unit 이 걸린 회차(DV12→B-24 등)만 개념 카드에 실려 대부분의 세션에서
        마법 유닛이 종이에 나오지 않았다. */
     (session.magic || []).forEach((uid, mi) => {

@@ -22,7 +22,7 @@ window.NM_UNITS['M-94'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'57²−43²을 그대로 계산하면 3249−1849입니다. 그런데 57+43=100이라는 것을 알아차리면 100×14=1400으로 바로 끝납니다.',
         en:'Computing 57²−43² directly means 3249−1849. But notice that 57+43=100, and it is simply 100×14=1400.',

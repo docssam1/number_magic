@@ -22,7 +22,7 @@ window.NM_UNITS['M-131'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=1/x 의 그래프는 x 가 커질수록 x축에 가까워지지만 끝내 닿지 않습니다. 이렇게 한없이 가까워지는 직선을 점근선이라 하고, 그래프를 옮기면 점근선도 함께 옮겨 갑니다.',
         en:'As x grows, the graph of y=1/x gets closer and closer to the x-axis but never touches it. Such a line is an asymptote, and when the graph is translated the asymptotes move with it.',

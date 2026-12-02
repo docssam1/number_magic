@@ -25,7 +25,7 @@ window.NM_UNITS['M-15'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'넓이가 49인 정사각형이 있습니다. 한 변의 길이는 얼마일까요? "제곱해서 49가 되는 수"를 찾아야 합니다 — 곱셈을 거꾸로 하는 거입니다.',
         en:'A square has an area of 49. How long is one side? You need to find "the number whose square is 49" — that\'s multiplication in reverse.',

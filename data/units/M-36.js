@@ -29,7 +29,7 @@ window.NM_UNITS['M-36'] = {
         en:'In the late 1500s, navigation and astronomy demanded multiplying and dividing numbers with enormous numbers of digits — all by hand. It was closer to suffering than to arithmetic. Exponents and logarithms were born from the very practical wish to make that pain go away.',
         zh:'16世纪后期，航海和天文学需要对位数极多的数做乘除，而且全靠手算，那与其说是计算不如说是折磨。指数和对数正是为减轻这种痛苦而诞生的。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 근호 지수를 분수 지수로',en:'1) A root\'s index becomes a fraction exponent',zh:'① 把根号的指数写成分数指数'},
         head:{ko:'\\sqrt[3]{2^2} = 2^{\\frac{2}{3}}',en:'\\sqrt[3]{2^2} = 2^{\\frac{2}{3}}',zh:'\\sqrt[3]{2^2} = 2^{\\frac{2}{3}}'},

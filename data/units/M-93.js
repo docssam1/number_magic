@@ -22,7 +22,7 @@ window.NM_UNITS['M-93'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'P(x)=x³−2x²−x+2입니다. x=1을 넣어 보면 1−2−1+2=0입니다. 나머지가 0이라는 것은 x−1로 나누어떨어진다는 뜻입니다. 삼차식의 인수분해가 여기서 시작됩니다.',
         en:'Take P(x)=x³−2x²−x+2. Putting x=1 gives 1−2−1+2=0. A remainder of 0 means P(x) is divisible by x−1 — this is where factoring a cubic begins.',

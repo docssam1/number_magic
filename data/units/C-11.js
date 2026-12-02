@@ -21,7 +21,7 @@ window.NM_UNITS['C-11'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 폭포수처럼 흘려 쓰기',en:'1) Cascading like a waterfall',zh:'① 像瀑布一样写下来'},
         head:{ko:'36×24: 부분곱을 한 줄씩 아래로!',en:'36×24: one partial product per line, downward!',zh:'36×24：部分积一行一行往下写！'},

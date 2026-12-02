@@ -21,7 +21,7 @@ window.NM_UNITS['C-25'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 0.1은 10분의 1',en:'1) 0.1 is one tenth',zh:'① 0.1是十分之一'},
         head:{ko:'×0.1 = ÷10: 소수점이 왼쪽으로 한 칸!',en:'×0.1 = ÷10: the point slides one left!',zh:'×0.1 = ÷10：小数点左滑一格！'},

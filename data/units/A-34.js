@@ -15,7 +15,7 @@ window.NM_UNITS['A-34'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 더 큰 수로 합과 차를 적용해요', en:'1) Apply sum-difference to larger numbers', zh:'① 将和差法用于更大的数' },
         head:{ ko:'공식: 큰 수 = (합+차)÷2, 작은 수 = (합-차)÷2', en:'Formula: large=(sum+diff)÷2, small=(sum−diff)÷2', zh:'公式：大数=(和+差)÷2，小数=(和-差)÷2' },

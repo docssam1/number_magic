@@ -22,7 +22,7 @@ window.NM_UNITS['M-101'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'이차방정식에는 근의 공식이 있지만, 삼차·사차방정식은 대개 인수분해로 풉니다. 근 하나만 찾으면 식이 한 차수 낮아지고, 이차방정식까지 내려오면 익숙한 방법으로 끝낼 수 있습니다.',
         en:'Quadratics have a formula, but cubic and quartic equations are usually solved by factoring. Finding one root lowers the degree by one, and once you reach a quadratic you can finish with familiar tools.',

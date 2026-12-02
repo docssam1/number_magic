@@ -22,7 +22,7 @@ window.NM_UNITS['M-103'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'세제곱해서 1 이 되는 수는 1 하나뿐일까요? 복소수까지 넓히면 1 말고도 두 개가 더 있습니다. 그 가운데 하나를 ω 라 부르면, 계산이 놀랄 만큼 간단해집니다.',
         en:'Is 1 the only number whose cube is 1? Among complex numbers there are two more. Call one of them ω, and calculations become surprisingly simple.',

@@ -21,7 +21,7 @@ window.NM_UNITS['B-03'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① ×4 = ×2 × ×2', en:'1) ×4 = double twice', zh:'① ×4 = 翻倍两次'},
         head:{ko:'두 배를 두 번 하면 네 배!', en:'Double it, then double again — that\'s ×4!', zh:'翻一次倍，再翻一次，就是×4！'},

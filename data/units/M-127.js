@@ -22,7 +22,7 @@ window.NM_UNITS['M-127'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'학생 3 명이 각자 좋아하는 과일을 사과·배 가운데 하나씩 적어 내는 방법은 몇 가지일까요? 학생마다 2 가지씩이니 2×2×2=8 가지입니다. 이것이 바로 함수의 개수입니다.',
         en:'In how many ways can 3 students each write down a favourite fruit, apple or pear? Each student has 2 choices, so 2×2×2=8 — exactly the number of functions.',

@@ -22,7 +22,7 @@ window.NM_UNITS['M-109'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=(x−1)(x−4) 의 그래프는 x=1 과 x=4 에서 x축과 만나고, 그 사이에서만 x축 아래에 있습니다. 이차부등식의 해는 이 그림 한 장으로 읽힙니다.',
         en:'The graph of y=(x−1)(x−4) meets the x-axis at x=1 and x=4 and lies below it only in between. One picture reads off the solution of the quadratic inequality.',

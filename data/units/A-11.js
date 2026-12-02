@@ -26,7 +26,7 @@ window.NM_UNITS['A-11'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 몇 십까지만 먼저 빼요', en:'1) Subtract just enough to reach a ten', zh:'① 先减到整十' },
         head:{ ko:'한 번에 다 빼지 않고, 나눠서 빼요', en:'Don\'t subtract it all at once — split it up', zh:'不要一次减完，分开来减' },

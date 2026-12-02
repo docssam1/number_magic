@@ -21,7 +21,7 @@ window.NM_UNITS['B-12'] = {
   },
 
   discover:{
-    title:{ko:'누미의 마법 노트',en:"Numi's Magic Note",zh:'努米的魔法笔记'},
+    title:{ko:'개념 익히기',en:"Learn the Concept",zh:'概念学习'},
     stages:[
       {tag:{ko:'① 같은 수를 곱해요',en:'1) Keep the second number the same',zh:'① 乘的数保持相同'},
        head:{ko:'2단에서 4단, 8단으로 두 배씩!',en:'Double from 2s to 4s to 8s!',zh:'从2到4再到8，依次翻倍！'},

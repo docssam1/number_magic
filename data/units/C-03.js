@@ -5,6 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 
 window.NM_UNITS['C-03'] = {
   id:'C-03', tier:'intermediate', level:'C', order:3,
+  lineage:['ten-friends'],
   generator:'ml_pair10',
   title:{ ko:'분해곱셈법', en:'Decomposition Multiplication', zh:'分解乘法法' },
   subtitle:{ ko:'48×25: 48을 12×4로 분해하면 12×100=1200!', en:'48×25: decompose 48 as 12×4, then 12×100=1200!', zh:'48×25：把48分解为12×4，则12×100=1200！' },
@@ -21,7 +22,7 @@ window.NM_UNITS['C-03'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 분해해서 쌍 만들기',en:'1) Decompose to create a pair',zh:'① 分解创造对'},
         head:{ko:'48×25 → 12×4×25 → 12×100!',en:'48×25 → 12×4×25 → 12×100!',zh:'48×25 → 12×4×25 → 12×100！'},

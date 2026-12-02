@@ -22,7 +22,7 @@ window.NM_UNITS['C-26'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 두 자리 × 한 자리부터',en:'1) Start with 2-digit × 1-digit',zh:'① 从两位数×一位数开始'},
         head:{ko:'47×3: 7 먼저, 40 나중에!',en:'47×3: the ones first, then the tens!',zh:'47×3：先算个位，再算十位！'},

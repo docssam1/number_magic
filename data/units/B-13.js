@@ -21,7 +21,7 @@ window.NM_UNITS['B-13'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 7단 수열', en:'1) The 7s Sequence', zh:'① 7的乘法数列'},
         head:{ko:'7씩 늘어나는 수열을 외워요', en:'A sequence that grows by 7 each time', zh:'以7递增的数列'},

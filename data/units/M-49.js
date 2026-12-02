@@ -21,7 +21,7 @@ window.NM_UNITS['M-49'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'상자 안에 여러 물건이 들어 있을 때, 상자 앞의 숫자는 상자 "안의 모든 것"에 곱해집니다. 3(2x+5)는 상자 안의 2x와 5 둘 다에 3을 곱하라는 뜻입니다.',
         en:'When a box contains several items, the number in front of the box multiplies "everything inside" it. 3(2x+5) means multiply both the 2x and the 5 inside the box by 3.',

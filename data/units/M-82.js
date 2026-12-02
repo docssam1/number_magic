@@ -18,7 +18,7 @@ window.NM_UNITS['M-82'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'온도계를 세워 놓고 보세요. 0℃ 위로는 영상, 아래로는 영하입니다. 그 온도계를 눕히면 그대로 수직선이 됩니다 — 0을 가운데 두고 오른쪽이 양수, 왼쪽이 음수. 수를 "크기"로만 알던 데서 "자리"로 보게 되는 순간이고, 이 한 줄이 나중에 좌표평면의 가로축이 됩니다.', en:'Stand a thermometer up and look at it: above 0 degrees is warm, below is cold. Lay that thermometer on its side and it is a number line - zero in the middle, positives to the right, negatives to the left. This is where numbers stop being only sizes and start having places, and this single line later becomes the horizontal axis of the coordinate plane.', zh:'把温度计竖起来看：0℃以上是零上，以下是零下。把它放倒，就成了数轴——0在中间，右边是正数，左边是负数。这是数从"大小"变成"位置"的时刻，而这一条线以后就成了坐标平面的横轴。' },
       history:{ ko:'음수를 "수"로 인정하기까지는 오래 걸렸습니다. 7세기 인도의 브라마굽타가 빚과 재산으로 음수를 다뤘지만, 유럽에서는 17세기까지도 "거짓된 수"라 부르며 꺼렸습니다. 수직선에 자리를 주고 나서야 음수가 자연스러워졌습니다 — 0보다 작은 수가 아니라 0의 반대쪽에 있는 수라고 보게 된 거입니다.', en:'It took a long time for negatives to count as numbers. Brahmagupta in seventh-century India handled them as debts and fortunes, yet in Europe they were still called "false numbers" into the seventeenth century. What made them feel natural was giving them a place on a line: not numbers smaller than nothing, but numbers on the other side of zero.', zh:'让负数被承认为"数"花了很长时间。7世纪印度的婆罗摩笈多用欠债和财产来处理负数，而欧洲直到17世纪还称它们为"假数"。是数轴上的位置让负数变得自然——它们不是比"无"还小的数，而是在0另一侧的数。' }

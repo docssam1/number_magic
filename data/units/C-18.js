@@ -29,7 +29,7 @@ window.NM_UNITS['C-18'] = {
         en:'Many read it as a fraction — the dots are the top and bottom numbers, the bar is the fraction line. Johann Rahn started using it for division in 1659. Older books wrote the symbol and the word divide side by side, then dropped the word. The trick of turning a division into a fraction was already hiding inside the sign.',
         zh:'很多人把它读成一个分数——两个点是分子和分母，中间的线是分数线。1659年瑞士人拉恩开始用它表示除法。更早的书里符号和除这个字是并排写的，后来才把字去掉。把除法变成分数来算的魔法，早就藏在这个符号里了。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 나누기 쉬운 조각',en:'1) Easy-to-divide pieces',zh:'① 容易除的块'},
         head:{ko:'312÷3 = 300÷3 + 12÷3',en:'312÷3 = 300÷3 + 12÷3',zh:'312÷3 = 300÷3 + 12÷3'},

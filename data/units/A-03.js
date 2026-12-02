@@ -30,7 +30,7 @@ window.NM_UNITS['A-03'] = {
 
   /* ── STEP2 디스커버: 우선 10을 더하고 빼는 개념 3단 ── */
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 9는 10에서 살짝 모자라요',en:'1) 9 is just short of 10',zh:'① 9只比10少一点'},
         head:{ko:'9 + 얼마 = 10?',en:'9 + how much = 10?',zh:'9加多少等于10？'},

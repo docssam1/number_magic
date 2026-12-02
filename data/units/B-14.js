@@ -21,7 +21,7 @@ window.NM_UNITS['B-14'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 10단에서 1 빼기', en:'1) Ten Minus One Trick', zh:'① 10的乘法减1'},
         head:{ko:'9×n = 10×n − n', en:'9×n = 10×n − n', zh:'9×n = 10×n − n'},

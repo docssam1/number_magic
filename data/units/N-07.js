@@ -28,7 +28,7 @@ window.NM_UNITS['N-07'] = {
         en:'Hopping forward on the number line is adding and hopping back is subtracting: 0 → 4 → 7 is 4 + 3 = 7, and 7 back 3 steps is 7 − 3 = 4. Dice dots and domino dots can be added and subtracted the same way.',
         zh:'在数轴上往前跳是加法，往回跳是减法：0→4→7就是4＋3＝7，从7往回跳3格是7－3＝4。骰子和多米诺的点也可以这样加减。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 뛰면 더하기, 되돌아오면 빼기',en:'1) Hop on = add, hop back = subtract',zh:'① 往前跳是加，往回跳是减'},
         head:{ko:'수직선에서 식이 보여요',en:'See the equation on the number line',zh:'在数轴上看见算式'},

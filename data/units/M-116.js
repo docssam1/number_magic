@@ -22,7 +22,7 @@ window.NM_UNITS['M-116'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'점에서 직선까지 가는 길은 많지만, 가장 짧은 길은 직선에 수직으로 내려가는 길 하나뿐입니다. 그 수선의 길이를 식 하나로 구할 수 있습니다.',
         en:'There are many paths from a point to a line, but the shortest one drops perpendicular to the line. Its length comes from a single formula.',

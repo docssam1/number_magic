@@ -22,7 +22,7 @@ window.NM_UNITS['M-144'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'sin x=½ 인 x 는 하나가 아닙니다. 단위원에서 높이가 ½ 인 점은 두 개이고, 한 바퀴를 더 돌 때마다 다시 나타납니다. 범위를 정해 두고 해를 빠짐없이 찾는 법을 익힙니다.',
         en:'There is more than one x with sin x=½. On the unit circle, two points have height ½, and they come back with every extra turn. We learn to fix a range and find every solution without missing any.',

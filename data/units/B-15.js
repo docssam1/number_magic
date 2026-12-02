@@ -21,7 +21,7 @@ window.NM_UNITS['B-15'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 7과 9의 만남', en:'1) Where 7 and 9 Meet', zh:'① 7和9相遇'},
         head:{ko:'7×9=9×7=63 — 위치를 바꿔도 똑같아요!', en:'7×9 = 9×7 = 63 — Commutative law!', zh:'7×9 = 9×7 = 63 — 交换律！'},

@@ -21,7 +21,7 @@ window.NM_UNITS['B-10'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 4단 = 2단 × 2', en:'1) 4 times = 2 times × 2', zh:'① 4的口诀 = 2的口诀 × 2'},
         head:{ko:'2단을 알면 4단은 저절로!', en:'Know the 2s? Then you know the 4s!', zh:'会了2的口诀，4的口诀自然就来！'},

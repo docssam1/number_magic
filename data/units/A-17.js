@@ -25,7 +25,7 @@ window.NM_UNITS['A-17'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 앞 두 자리·뒤 두 자리로 쪼개요', en:'1) Split into front pair + back pair', zh:'① 拆成前两位和后两位' },
         head:{ ko:'4자리 수를 두 부분으로 나눠요', en:'Divide each 4-digit number into two parts', zh:'把4位数分成两部分' },

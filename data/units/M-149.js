@@ -22,7 +22,7 @@ window.NM_UNITS['M-149'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'1/(1·2)+1/(2·3)+…+1/(9·10) 을 하나씩 통분하면 끝이 없습니다. 그런데 각 항을 1/k−1/(k+1) 로 나누면 앞뒤가 차례로 지워지고 1−1/10 만 남습니다. 지워지는 모양을 만드는 세 가지 방법을 익힙니다.',
         en:'Adding 1/(1·2)+1/(2·3)+…+1/(9·10) with common denominators takes forever. But writing each term as 1/k−1/(k+1), neighbours cancel and only 1−1/10 remains. We learn three ways to make terms cancel.',

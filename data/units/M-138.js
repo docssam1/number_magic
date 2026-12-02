@@ -22,7 +22,7 @@ window.NM_UNITS['M-138'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=2ˣ 의 그래프를 직선 y=x 에 대하여 뒤집으면 y=log₂x 의 그래프가 됩니다. 이번에는 곡선이 y축에 다가가며 끝내 닿지 않습니다.',
         en:'Reflect the graph of y=2ˣ in the line y=x and you get y=log₂x. This time the curve approaches the y-axis without ever touching it.',

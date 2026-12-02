@@ -21,7 +21,7 @@ window.NM_UNITS['B-22'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 올림 없는 두 자리×한 자리', en:'1) 2-Digit × 1-Digit, No Carrying', zh:'① 无进位的两位数×一位数' },
         head:{ ko:'23×3: 깔끔하게 쪼개서 풀어요!', en:'23×3: Split it cleanly!', zh:'23×3：干净利落地拆开算！' },

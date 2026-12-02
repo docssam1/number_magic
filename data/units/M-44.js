@@ -27,7 +27,7 @@ window.NM_UNITS['M-44'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'평균 속도(전체 거리÷전체 시간)는 압니다. 그런데 "바로 이 순간"의 속도는 어떻게 구할까요? 시간 간격을 점점 0에 가깝게 줄여가면(바로 앞 유닛의 lim!) "순간의 기울기"가 나옵니다 — 이걸 나타내는 두 가지 기호가 <b>f′</b>와 <b>d/dx</b>입니다.',
         en:'You know average speed (total distance ÷ total time). But how do you find the speed at "this exact instant"? Shrinking the time interval closer and closer to 0 (using lim from the last unit!) gives the "instantaneous slope" — and there are two symbols for it, <b>f′</b> and <b>d/dx</b>.',

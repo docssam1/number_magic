@@ -21,7 +21,7 @@ window.NM_UNITS['B-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 6단 = 3단 × 2', en:'1) 6× = 3× doubled', zh:'① 6的乘法 = 3的乘法×2'},
         head:{ko:'3단을 알면 6단은 두 배!', en:'Double your 3× answer to get 6×!', zh:'3的答案翻倍就是6的答案！'},

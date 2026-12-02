@@ -21,7 +21,7 @@ window.NM_UNITS['M-52'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2ˣ=8이라는 식을 봤습니다. 8을 2의 거듭제곱으로 바꿔보면 8=2³이니 2ˣ=2³이 됩니다. 밑이 똑같이 2라면, 남은 건 지수뿐입니다 — x=3이라는 게 바로 보입니다!',
         en:'Look at the equation 2ˣ=8. Rewriting 8 as a power of 2 gives 8=2³, so 2ˣ=2³. With the same base of 2 on both sides, only the exponents are left to compare — you can see x=3 right away!',

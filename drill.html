@@ -442,7 +442,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
 <script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-names"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-concept"></script>
 
 <script>
 (function(){
@@ -595,7 +595,7 @@ var BANDS = [
   {k:'h', ko:'고등', en:'High school', zh:'高中'}
 ];
 var BAND_RANK = {}; BANDS.forEach(function(b,i){ BAND_RANK[b.k] = i; });
-/* 초등 학년은 앱의 "학교로 치면 몇 학년 연산"(app/main.js PLACEMENT_GRADES, pace-compare.js 마일스톤)과 같은 과정 경계를 쓴다:
+/* 초등 학년은 앱의 "학교로 치면 몇 학년 연산"(app/main.js?v=20261203-concept PLACEMENT_GRADES, pace-compare.js 마일스톤)과 같은 과정 경계를 쓴다:
    초1 = 과정 1~ · 초2 = 3~ · 초3 = 8~ · 초4 = 13~ · 초5 = 19~ · 초6 = 22~(중1 앞까지). 유아 = 과정 0. */
 var E_START = [[22,'e6'],[19,'e5'],[13,'e4'],[8,'e3'],[3,'e2'],[1,'e1']];
 var TIER_BAND = {level0:'k',middle1:'m1',middle2:'m2',middle3:'m3',highmath1:'h',highmath2:'h',algebra:'h',calculus1:'h'};

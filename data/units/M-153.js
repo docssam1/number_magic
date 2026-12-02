@@ -22,7 +22,7 @@ window.NM_UNITS['M-153'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'도미노를 모두 쓰러뜨리려면 두 가지가 필요합니다. 첫 번째 도미노가 쓰러질 것, 그리고 어느 도미노든 쓰러지면 다음 것도 쓰러질 것. 수학적 귀납법은 이 두 가지로 모든 자연수에 대한 명제를 증명합니다.',
         en:'To topple every domino you need two things: the first one falls, and whenever one falls, the next one falls too. Mathematical induction proves statements about every natural number with exactly these two steps.',

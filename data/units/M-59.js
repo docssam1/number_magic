@@ -21,7 +21,7 @@ window.NM_UNITS['M-59'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'연필을 떼지 않고 그래프를 그릴 수 있으면 "연속"입니다. 그런데 x=2에서만 값이 원래와 다른 이상한 점(k)이 있다면 어떻게 될까요? k가 딱 맞는 값이 아니면 그 점에서 그래프가 뚝 끊어지거나 튑니다.',
         en:'If you can draw a graph without lifting your pencil, it\'s "continuous". But what if there\'s an odd point at x=2 with a different value (k)? Unless k is exactly the right value, the graph will break or jump at that point.',

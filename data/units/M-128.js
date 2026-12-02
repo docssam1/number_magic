@@ -22,7 +22,7 @@ window.NM_UNITS['M-128'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'과일을 씻는 기계와 자르는 기계를 이어 붙이면 씻고 자르는 기계 하나가 됩니다. 순서를 바꾸어 자른 뒤 씻으면 결과가 달라지듯, 합성함수도 순서가 중요합니다.',
         en:'Join a machine that washes fruit to one that slices it and you get a single wash-and-slice machine. Slicing first and washing afterwards gives a different result — composite functions depend on order too.',

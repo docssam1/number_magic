@@ -15,7 +15,7 @@ window.NM_UNITS['A-18'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 백의 자리부터 더해요', en:'1) Start with the hundreds', zh:'① 先加百位' },
         head:{ ko:'제일 큰 자리부터 차례로 누적해요', en:'Accumulate from the biggest place down', zh:'从最大数位开始依次累加' },

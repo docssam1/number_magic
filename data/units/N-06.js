@@ -26,7 +26,7 @@ window.NM_UNITS['N-06'] = {
         en:'Two fours. And three fits twice with two left over. These are the questions where a quick guess goes wrong, so actually splitting them is the surest way. Divide them between two hands, then join them back, and you can see it.',
         zh:'分成两份是4和4。3能装两次，还剩2。这类问题一眼猜过去很容易错，所以真的动手分一分最靠谱。分到两只手里再合起来，一眼就看明白了。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 가르기 나무',en:'1) The split tree',zh:'① 分分树'},
         head:{ko:'하나의 수가 두 갈래로!',en:'One number splits into two branches!',zh:'一个数分成两枝！'},

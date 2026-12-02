@@ -22,7 +22,7 @@ window.NM_UNITS['H-04'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 숫자 마법 트릭',en:'1) A number magic trick',zh:'① 数字魔术'},
         head:{ko:'세 자리 수를 생각하고 ×7×11×13 해보세요',en:'Think of a 3-digit number, then ×7×11×13',zh:'想一个三位数，然后×7×11×13'},

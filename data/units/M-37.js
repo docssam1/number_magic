@@ -25,7 +25,7 @@ window.NM_UNITS['M-37'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2×2×2=8이라는 걸 압니다. 그럼 "2를 몇 번 곱해야 8이 될까?"라는 질문에는 어떻게 답을 적을까요? 지수 사다리를 거꾸로 오르는 새 이름표가 필요합니다 — 그게 바로 <b>log</b>입니다.',
         en:'You know 2×2×2=8. But how do you write the answer to "how many times must you multiply 2 to get 8?" You need a new name tag for climbing the exponent ladder in reverse — that\'s <b>log</b>.',

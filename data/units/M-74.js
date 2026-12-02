@@ -22,7 +22,7 @@ window.NM_UNITS['M-74'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=2x+1의 그래프를 그려 볼까요? 직선은 두 점만 있으면 하나로 정해집니다. x=1을 넣으면 y=3, x=2를 넣으면 y=5 — 점 (1,3)과 (2,5)가 나왔습니다. 이 둘을 찍고 자를 대고 이으면 끝입니다. 점을 몇 개 더 찍어 봐도 전부 그 직선 위에 있습니다.', en:'Shall we draw y=2x+1? A straight line is fixed by just two points. Put x=1 and y=3; put x=2 and y=5 - the points (1,3) and (2,5). Plot them, lay a ruler across, done. Plot a few more if you like: every one lands on that same line.', zh:'来画y=2x+1的图象吧？直线只要两个点就能确定。代入x=1得y=3，代入x=2得y=5——得到点(1,3)和(2,5)。描出这两点，用尺子连起来就完成了。再多描几个点，全都落在这条直线上。' },
       history:{ ko:'절편(intercept)은 "가로채다"라는 뜻의 라틴어에서 왔습니다. 직선이 축을 가로채는 자리라는 뜻이죠. x절편과 y절편도 두 점이라, 이 둘을 찍으면 자로 직선을 그릴 수 있습니다 — 그래서 손으로 그릴 때 가장 빠른 방법으로 쓰입니다.', en:'The word intercept comes from Latin for "to catch between" - the place where the line catches an axis. The x-intercept and y-intercept are two points too, so plotting them and using a ruler is the quickest way to draw a line by hand.', zh:'截距(intercept)来自拉丁语"截取"的意思，就是直线截住坐标轴的地方。x截距和y截距也是两个点，标出它们用尺子就能画出直线——所以这是手画图象最快的办法。' }

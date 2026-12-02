@@ -15,7 +15,7 @@ window.NM_UNITS['A-29'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 부족한 만큼 더 빼요', en:'1) The deficit becomes an extra subtraction', zh:'① 差多少就多减多少' },
         head:{ ko:'A - (□0 - d) = A - □0 + d', en:'A − (□0 − d) = A − □0 + d', zh:'A−(□0-d)=A-□0+d' },

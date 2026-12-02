@@ -22,7 +22,7 @@ window.NM_UNITS['M-122'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'과일 세 가지로 도시락을 쌀 때 과일마다 "넣는다/안 넣는다" 두 가지를 고르면 2×2×2=8 가지가 됩니다. 아무것도 안 넣는 것과 다 넣는 것까지 포함한 이 8 가지가 부분집합입니다.',
         en:'Packing a lunch from three fruits, each fruit is "in" or "out": 2×2×2=8 ways, counting the empty box and the full one. Those 8 are the subsets.',

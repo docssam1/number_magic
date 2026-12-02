@@ -29,7 +29,7 @@ window.NM_UNITS['M-11'] = {
         en:'You cannot say. If a is −3 then −a is 3, and −a wins. A letter is a box holding a number, so with the box closed its size is undecided. That is also why monomials group numbers with numbers and letters with letters — boxes get counted with boxes.',
         zh:'无法确定。若a是−3，则−a是3，−a更大。字母是装数字的盒子，不知道里面装了什么，大小就定不下来。单项式计算时数字归数字、字母归字母，也是同一个道理——盒子要和盒子一起数。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 계수는 계수끼리, 문자는 문자끼리',en:'1) Coefficients with coefficients, letters with letters',zh:'① 系数归系数，字母归字母'},
         head:{ko:'3x^2 \\times 4x^3 = 12x^5',en:'3x^2 \\times 4x^3 = 12x^5',zh:'3x^2 \\times 4x^3 = 12x^5'},

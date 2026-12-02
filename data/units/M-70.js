@@ -18,7 +18,7 @@ window.NM_UNITS['M-70'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'"연속하는 세 수의 합이 48"이라는 말을 듣고 48÷3=16이라고 바로 답하는 사람이 있습니다. 맞았습니다. 그런데 왜 맞았을까요? 가운데 수를 x로 놓으면 (x−1)+x+(x+1)=3x가 되어 −1과 +1이 서로 지워지기 때문입니다. 식은 감으로 맞힌 것을 **왜 맞는지**까지 알려줍니다.', en:'Told that three consecutive numbers add to 48, some people answer 16 at once by dividing. They are right - but why? Call the middle number x and the sum is (x-1)+x+(x+1) = 3x, because the -1 and the +1 cancel. The equation tells you not just the answer but why the shortcut works.', zh:'听到"三个连续数的和是48"，有人马上用48÷3=16答出来。答对了——可为什么对呢？设中间的数为x，和就是(x−1)+x+(x+1)=3x，因为−1和+1互相抵消了。式子不只给出答案，还告诉你**为什么**。' },
       history:{ ko:'이런 문제 풀이를 체계로 만든 사람이 9세기 페르시아의 알콰리즈미입니다. 그의 책 제목 『al-jabr』(흩어진 것을 다시 모으기)에서 "대수(algebra)"라는 말이 나왔고, 그의 이름 자체가 "알고리즘(algorithm)"이 됐습니다. 정해진 순서대로 따라가면 누구나 답에 닿는다는 생각이 거기서 시작됐습니다.', en:'The person who turned this into a system was al-Khwarizmi, a ninth-century Persian scholar. The title of his book, al-jabr - restoring what has been scattered - gave us the word algebra, and his own name became algorithm. The idea that anyone can reach the answer by following fixed steps starts there.', zh:'把这类解法做成体系的是9世纪波斯的花拉子米。他的书名《al-jabr》(把散开的重新聚拢)给了我们"代数(algebra)"一词，他的名字本身变成了"算法(algorithm)"。按固定步骤谁都能得到答案，这个想法就从那里开始。' }

@@ -27,7 +27,7 @@ window.NM_UNITS['A-09'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 순서를 바꿔도 답은 같아요', en:"1) Changing order doesn't change the answer", zh:'① 换顺序答案不变' },
         head:{ ko:'덧셈은 어떤 순서로 더해도 답이 같아요', en:'Addition gives the same answer no matter what order you add', zh:'加法不管用什么顺序，答案都一样' },

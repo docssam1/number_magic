@@ -22,7 +22,7 @@ window.NM_UNITS['H-11'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 기준수에 다 몰아줘요',en:'1) Anchor everything on the base',zh:'① 都集中到基准数上'},
         head:{ko:'78×73 = 70×81+24 = 5694',en:'78×73 = 70×81+24 = 5694',zh:'78×73 = 70×81+24 = 5694'},

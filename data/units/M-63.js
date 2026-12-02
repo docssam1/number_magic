@@ -22,7 +22,7 @@ window.NM_UNITS['M-63'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'사과 2개와 배 1개가 1100원, 사과 1개와 배 1개가 800원입니다. 사과 한 개 값은? 두 줄을 나란히 놓고 빼 보면 사과 한 개가 딱 300원이라는 게 보입니다. 미지수가 둘이어도 식이 둘이면 답은 하나로 정해집니다.',
         en:'Two apples and a pear cost 1100 won; one apple and a pear cost 800 won. How much is one apple? Line the two facts up and subtract: one apple is exactly 300 won. Two unknowns are fine as long as you have two equations.',

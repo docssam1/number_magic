@@ -22,7 +22,7 @@ window.NM_UNITS['B-06'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 위치를 바꿔도 똑같아요', en:'1) Commutative Property', zh:'① 交换律' },
         head:{ ko:'곱하는 순서를 바꿔도 답이 같아요', en:'Swap the order — same answer!', zh:'交换顺序——答案相同！' },

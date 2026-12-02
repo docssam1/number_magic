@@ -21,7 +21,7 @@ window.NM_UNITS['M-50'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'양팔저울에 왼쪽엔 상자 하나와 추 3개, 오른쪽엔 추 9개가 있고 저울이 평형입니다. 상자 안에는 무게가 얼마인 물건이 들었을까요? 이게 바로 방정식이 하는 일입니다 — 모르는 값(x)을 찾는 거입니다.',
         en:'On a balance scale, the left pan has one box and 3 weights, the right pan has 9 weights, and it\'s balanced. How heavy is what\'s inside the box? That\'s exactly what an equation does — find the unknown value (x).',

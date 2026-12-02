@@ -22,7 +22,7 @@ window.NM_UNITS['M-133'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=√x 의 그래프는 원점에서 출발해 오른쪽 위로만 뻗어 갑니다. 출발점을 옮기면 그래프 전체가 따라 움직이고, 직선과 몇 번 만나는지도 달라집니다.',
         en:'The graph of y=√x starts at the origin and only reaches up and to the right. Move the starting point and the whole graph follows — and so does the number of times it meets a line.',

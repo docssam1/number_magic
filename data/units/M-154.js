@@ -22,7 +22,7 @@ window.NM_UNITS['M-154'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'도함수를 매번 극한의 정의로 구하면 시간이 오래 걸립니다. 몇 가지 공식만 기억하면 다항함수와 곱, 거듭제곱의 도함수를 바로 쓸 수 있습니다.',
         en:'Finding every derivative from the limit definition takes a long time. With a few rules you can write down derivatives of polynomials, products and powers at once.',

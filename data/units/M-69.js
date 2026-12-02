@@ -18,7 +18,7 @@ window.NM_UNITS['M-69'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'자전거를 일정한 빠르기로 달리면 시간이 2배가 될 때 거리도 2배가 됩니다(정비례). 그런데 같은 거리를 달릴 때는 빠르기가 2배면 시간이 절반이 됩니다(반비례). 두 관계를 그림으로 그리면 하나는 곧은 직선, 하나는 갈라진 곡선입니다.', en:'Ride at a steady speed and doubling the time doubles the distance - direct proportion. But over a fixed distance, doubling the speed halves the time - inverse proportion. Draw the two and one is a straight line, the other a curve in two branches.', zh:'以固定速度骑车，时间翻倍路程也翻倍(正比例)。但走同样的路程时，速度翻倍时间就减半(反比例)。把两种关系画出来，一个是直线，一个是分成两支的曲线。' },
       history:{ ko:'반비례 그래프는 쌍곡선이라고 부릅니다. 아무리 가도 축에 닿지 않고 점점 가까워지기만 하는데, 그 축을 "점근선"이라고 합니다. x가 0이면 y를 구할 수 없어서(0으로 나눌 수 없어서) 그래프가 가운데에서 끊어져 두 가지로 갈라지는 거입니다.', en:'The inverse-proportion graph is called a hyperbola. It creeps closer and closer to the axes without ever touching them, and those axes are its asymptotes. Since x cannot be zero - nothing can be divided by zero - the graph breaks in the middle into two branches.', zh:'反比例图象叫双曲线。它越来越靠近坐标轴却永远碰不到，那两条轴叫"渐近线"。因为x不能为0(不能除以0)，所以图象在中间断开，分成两支。' }

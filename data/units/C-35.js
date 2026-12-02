@@ -22,7 +22,7 @@ window.NM_UNITS['C-35'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 분모를 부풀리자',en:'1) Inflate the denominator',zh:'① 把分母变大'},
         head:{ko:'1/5 = 2/10 = 0.2',en:'1/5 = 2/10 = 0.2',zh:'1/5 = 2/10 = 0.2'},

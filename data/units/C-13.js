@@ -22,7 +22,7 @@ window.NM_UNITS['C-13'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 사이에 넣기 마법',en:'1) The drop-in-the-middle trick',zh:'① 中间插入魔法'},
         head:{ko:'27×11 = 2 (2+7) 7 = 297',en:'27×11 = 2 (2+7) 7 = 297',zh:'27×11 = 2 (2+7) 7 = 297'},

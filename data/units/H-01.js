@@ -23,9 +23,9 @@ window.NM_UNITS['H-01'] = {
 
   discover: {
     "title": {
-      "ko": "누미의 마법 노트",
-      "en": "Numi's Magic Note",
-      "zh": "努米的魔法笔记"
+      "ko": "개념 익히기",
+      "en": "Learn the Concept",
+      "zh": "概念学习"
     },
     "stages": [
       {

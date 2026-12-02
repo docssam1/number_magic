@@ -29,7 +29,7 @@ window.NM_UNITS['M-05'] = {
         en:'Not among the real numbers. So mathematicians simply invented a new one, i, whose square is −1. It was mocked as an imaginary number at first; today it runs through electrical engineering and the rotation math behind 3D games, called quaternions. A number that did not exist ended up computing the real world.',
         zh:'在实数里不可能。于是数学家干脆造了一个新数i，它的平方是−1。起初被嘲笑为虚数，如今却天天用在电气工程和3D游戏的旋转计算（四元数）中。用一个本不存在的数，算出了真实的世界。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 괄호가 있으면 밑 전체가 음수',en:'1) With brackets, the whole base is negative',zh:'① 有括号，底数整体为负'},
         head:{ko:'(−2)⁴ = 16',en:'(−2)⁴ = 16',zh:'(−2)⁴ = 16'},

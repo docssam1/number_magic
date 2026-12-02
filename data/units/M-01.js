@@ -25,7 +25,7 @@ window.NM_UNITS['M-01'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'해발 500m인 산도 있고, 해저 500m인 바다도 있습니다. 둘 다 "500"인데 왜 반대일까요?',
         en:'There is a mountain 500m above sea level, and an ocean floor 500m below it. Both are "500" — so why are they opposites?',

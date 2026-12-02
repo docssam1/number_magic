@@ -15,7 +15,7 @@ window.NM_UNITS['A-27'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 세어서 확인해봐요', en:'1) Check by counting', zh:'① 数一数验证' },
         head:{ ko:'작은 예시로 공식을 확인해요', en:'Verify the formula with a small example', zh:'用小例子验证公式' },

@@ -21,7 +21,7 @@ window.NM_UNITS['M-58'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'lim(x→0) (√(x+4)-2)/x를 보면 x=0을 넣는 순간 0/0이 됩니다. MD43에서 배운 인수분해로는 근호를 없앨 수가 없습니다 — 근호가 있을 땐 새로운 도구, "켤레"가 필요합니다.',
         en:'Looking at lim(x→0) (√(x+4)-2)/x, plugging in x=0 gives 0/0. The factoring trick from MD43 can\'t clear a root — when a root is involved, you need a new tool: the "conjugate".',

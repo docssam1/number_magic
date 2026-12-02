@@ -21,7 +21,7 @@ window.NM_UNITS['M-31'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'좌표평면 위 두 점 사이의 거리를 구하고 싶습니다. 자로 재지 않고, 좌표만 알면 계산으로 정확히 구할 방법이 있을까요?',
         en:'You want the distance between two points on the coordinate plane. Without a ruler, is there a way to compute it exactly from just the coordinates?',

@@ -30,7 +30,7 @@ window.NM_UNITS['C-05'] = {
         en:'Adding consecutive odd numbers always gives a square: 1+3+5+…+(2n−1) = n². Draw it as L-shaped layers wrapped around a growing square and you can see it at a glance.',
         zh:'把连续的奇数相加，结果总是平方数：1+3+5+…+(2n−1)=n²。把它画成一圈圈"⌐"形围在正方形外面，一眼就能看出来。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 가우스의 발견',en:'1) Gauss\'s discovery',zh:'① 高斯的发现'},
         head:{ko:'1+2+…+100=5050: 선생님을 놀라게 한 어린 천재!',en:'1+2+…+100=5050: the child genius who amazed his teacher!',zh:'1+2+…+100=5050：让老师惊叹的天才少年！'},

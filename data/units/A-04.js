@@ -30,7 +30,7 @@ window.NM_UNITS['A-04'] = {
 
   /* ── STEP2 디스커버: 계단식 덧셈 개념 3단 ── */
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 두 자리 수는 계단 두 칸',en:'1) A 2-digit number is two steps',zh:'① 两位数是两个台阶'},
         head:{ko:'24는 20과 4로 나뉘어요',en:'24 splits into 20 and 4',zh:'24拆成20和4'},

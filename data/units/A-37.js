@@ -15,7 +15,7 @@ window.NM_UNITS['A-37'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 소수 부분을 먼저 빼요', en:'1) Subtract the decimal part first', zh:'① 先减小数部分' },
         head:{ ko:'소수점 아래끼리, 자연수끼리 나눠 빼요', en:'Subtract decimal parts separately, then integer parts', zh:'小数部分单独相减，整数部分也单独相减' },

@@ -21,7 +21,7 @@ window.NM_UNITS['M-33'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'좌표평면 위 두 점을 지나는 직선을 y=ax+b 꼴의 식으로 쓰고 싶습니다. 두 점만 알면 기울기와 y절편을 다 찾을 수 있을까요?',
         en:'You want to write the line through two points on the coordinate plane as y=ax+b. Can you find both the slope and y-intercept just from the two points?',

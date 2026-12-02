@@ -22,7 +22,7 @@ window.NM_UNITS['M-114'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'"남학생 둘, 여학생 하나를 뽑아 줄 세우기"는 두 단계입니다. 누구를 뽑을지는 순서가 없고, 줄 세우기에는 순서가 있습니다. 점으로 직선이나 삼각형을 만들 때도 결국 점을 고르는 조합입니다.',
         en:'"Choose two boys and one girl and line them up" has two stages: who is chosen has no order, but the line-up does. Making lines or triangles from points is also just choosing points.',

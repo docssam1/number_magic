@@ -21,7 +21,7 @@ window.NM_UNITS['M-61'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'포물선 f(x)=-(x-1)(x-4)를 그리면, x=1과 x=4에서 x축을 만나고 그 사이에서는 곡선이 x축 위로 볼록 솟아 있습니다. 이 볼록한 부분과 x축 사이의 넓이는 얼마일까요? MD46에서 배운 정적분이 답을 줍니다.',
         en:'Graphing the parabola f(x)=-(x-1)(x-4), it meets the x-axis at x=1 and x=4, and between those points the curve bulges above the x-axis. How much area is enclosed between that bulge and the x-axis? The definite integral from MD46 gives the answer.',

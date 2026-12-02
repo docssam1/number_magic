@@ -30,7 +30,7 @@ window.NM_UNITS['H-05'] = {
         en:'Turn a fraction into a decimal and it must either stop or repeat a block forever — those are the only two outcomes. Dedekind put it this way: line the numbers up by size and the rationals have gaps, while the reals have none at all. The numbers that fill those gaps are the irrationals you will meet next.',
         zh:'把分数化成小数，结果不是终止就是循环——只有这两种。戴德金说：把数按大小排好，有理数之间有"缝隙"，而实数完全没有缝隙。填补这些缝隙的，就是接下来要认识的无理数。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 9로 나누면 그대로 반복',en:'1) Divide by 9 — it just repeats',zh:'① 除以9就原样重复'},
         head:{ko:'1÷9=0.111…, 7÷9=0.777…',en:'1÷9=0.111…, 7÷9=0.777…',zh:'1÷9=0.111…，7÷9=0.777…'},

@@ -22,7 +22,7 @@ window.NM_UNITS['M-121'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'거울 앞에 서면 거울까지의 거리만큼 거울 뒤에 내 모습이 보입니다. 좌표평면의 거울은 x축, y축, 원점, 직선 y=x 이고, 좌표의 부호나 순서가 바뀝니다.',
         en:'In a mirror your image appears as far behind it as you stand in front. On the coordinate plane the mirrors are the x-axis, the y-axis, the origin and the line y=x, and they change signs or swap coordinates.',

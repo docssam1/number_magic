@@ -22,7 +22,7 @@ window.NM_UNITS['M-151'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'계단의 첫 칸 높이와 "한 칸 오를 때마다 얼마나 올라가는지"만 알면 몇 번째 칸이든 높이를 알 수 있습니다. 수열도 첫째항과 이웃한 항 사이의 규칙만으로 정할 수 있습니다.',
         en:'Knowing the first step’s height and how much each step rises tells you the height of any step. A sequence, too, can be fixed by its first term and a rule between neighbouring terms.',

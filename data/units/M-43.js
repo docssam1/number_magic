@@ -25,7 +25,7 @@ window.NM_UNITS['M-43'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'f(x)=(x²-4)/(x-2)에 x=2를 넣으면 0/0이 돼서 계산할 수가 없습니다. 그런데 x=1.9, 1.99, 1.999…처럼 2에 아주 가까운 수를 넣으면 어떤 값에 점점 다가갈까요? "딱 그 값은 아니지만 한없이 가까이 갈 때"를 나타내는 기호가 필요합니다 — 그게 <b>lim</b>입니다.',
         en:'Plugging x=2 into f(x)=(x²-4)/(x-2) gives 0/0, which can\'t be computed. But if you plug in numbers very close to 2, like x=1.9, 1.99, 1.999…, what value do they approach? We need a symbol for "not exactly that value, but endlessly close to it" — that\'s <b>lim</b>.',

@@ -22,7 +22,7 @@ window.NM_UNITS['M-104'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'미지수가 두 개인데 식 하나가 이차식이면, 한 문자를 없애는 것이 먼저입니다. 일차식이 있으면 대입하고, 둘 다 이차식이면 인수분해되는 식을 찾아 일차식으로 쪼갭니다.',
         en:'With two unknowns and a quadratic equation, first eliminate one variable. If there is a linear equation, substitute; if both are quadratic, find one that factors and split it into linear equations.',

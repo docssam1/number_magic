@@ -21,7 +21,7 @@ window.NM_UNITS['B-19'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몇백 × 1자리 = 구구 + 00',en:'1) Hundreds × 1-digit = times table + two zeros',zh:'① 几百 × 一位数 = 口诀 + 两个0'},
         head:{ko:'200×3: 2×3=6, 뒤에 00 → 600!',en:'200×3: do 2×3=6, then add two zeros → 600!',zh:'200×3：先算2×3=6，再加两个0→600！'},

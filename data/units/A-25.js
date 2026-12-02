@@ -15,7 +15,7 @@ window.NM_UNITS['A-25'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 덧셈끼리, 뺄셈끼리 모아요', en:'1) Group the additions together, subtractions together', zh:'① 加法归组，减法归组' },
         head:{ ko:'부호를 바꾸지 않고 순서만 바꿔요', en:'Rearrange the order without changing signs', zh:'只换顺序，不改变符号' },

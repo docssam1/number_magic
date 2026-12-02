@@ -22,7 +22,7 @@ window.NM_UNITS['H-03'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 숫자가 다섯 개뿐인 나라',en:'1) A land with only 5 digits',zh:'① 只有5个数字的国度'},
         head:{ko:'5진법: 0,1,2,3,4 다음은? → 10',en:'Base 5: after 0,1,2,3,4 comes… 10',zh:'5进制：0,1,2,3,4之后是？→ 10'},

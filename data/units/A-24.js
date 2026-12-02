@@ -15,7 +15,7 @@ window.NM_UNITS['A-24'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 두 수를 같은 □0으로 어림해요', en:'1) Round both numbers to the same ten', zh:'① 把两数都四舍五入到同一个整十数' },
         head:{ ko:'비슷한 수 둘을 □0+□0으로 먼저!', en:'For two similar numbers, compute □0+□0 first!', zh:'两个相近数先算整十+整十！' },

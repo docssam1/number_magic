@@ -21,7 +21,7 @@ window.NM_UNITS['M-51'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'한 자루에 500원인 연필을 x자루 사면 값은 y=500x원입니다 — 자루 수가 2배면 값도 2배! 반대로, 일정한 거리를 갈 때 속력을 2배로 하면 걸리는 시간은 절반이 됩니다 — 이건 반비례입니다.',
         en:'Pencils cost 500 won each, so buying x pencils costs y=500x won — double the count, double the cost! Conversely, traveling a fixed distance at double the speed takes half the time — that\'s inverse proportion.',

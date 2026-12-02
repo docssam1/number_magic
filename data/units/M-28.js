@@ -21,7 +21,7 @@ window.NM_UNITS['M-28'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'x²+bx+c=(x+p)(x+q) 인수분해는 p,q가 딱 맞아떨어질 때만 통합니다. x²-3x+1=0처럼 정수로 안 떨어지는 방정식은 어떻게 풀까요?',
         en:'Factoring x²+bx+c=(x+p)(x+q) only works when p,q land on nice numbers. How do you solve something like x²-3x+1=0, where they don\'t come out as integers?',

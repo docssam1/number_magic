@@ -22,7 +22,7 @@ window.NM_UNITS['M-92'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'P(x)를 x−1로 나누면 나머지가 5, x−3으로 나누면 나머지가 9입니다. P(x)가 무엇인지 몰라도 (x−1)(x−3)으로 나눈 나머지를 구할 수 있을까요?',
         en:'P(x) leaves remainder 5 when divided by x−1 and remainder 9 when divided by x−3. Without knowing P(x), can we find the remainder on division by (x−1)(x−3)?',

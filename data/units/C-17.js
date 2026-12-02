@@ -22,7 +22,7 @@ window.NM_UNITS['C-17'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① ×25 = ×100 ÷ 4',en:'1) ×25 = ×100 ÷ 4',zh:'① ×25 = ×100 ÷ 4'},
         head:{ko:'36×25: 3600÷4 = 900!',en:'36×25: 3600÷4 = 900!',zh:'36×25：3600÷4=900！'},

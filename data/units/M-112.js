@@ -22,7 +22,7 @@ window.NM_UNITS['M-112'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'사전에서 낱말을 찾을 때 첫 글자로 먼저 쪽을 넘기고, 그다음 둘째 글자를 봅니다. 수를 작은 순서로 늘어놓을 때도 똑같이 맨 앞자리 묶음부터 셉니다.',
         en:'In a dictionary you jump by the first letter, then look at the second. Listing numbers from smallest works the same way: count by first-place blocks first.',

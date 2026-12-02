@@ -24,7 +24,7 @@ window.NM_UNITS['A-28'] = {
         en:'The oldest known sequence problem is in the Egyptian Rhind Papyrus, about 4,000 years old — sharing grain among five people with a constant difference. The tale of young Gauss summing 1 to 100 in seconds is a story handed down, not a record.',
         zh:'已知最古老的数列问题出现在约4000年前的埃及莱因德纸草书中——把谷物按固定差额分给五个人。年幼高斯几秒内算出1到100之和的故事，是流传下来的轶事。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 앞뒤를 짝지으면 항상 같아요', en:'1) Pairing front and back always gives the same sum', zh:'① 首尾配对，每对和相同' },
         head:{ ko:'1+2+...+10을 짝으로 묶어봐요', en:'Group 1+2+...+10 into pairs', zh:'把1+2+...+10配成对' },

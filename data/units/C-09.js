@@ -29,7 +29,7 @@ window.NM_UNITS['C-09'] = {
         en:'Because 17 is the only whole number whose 50th power has 62 digits. Raise 16 to the 50th and you get 61 digits; raise 18 and you get 63 — nothing else fits. Counting digits alone, without computing anything, narrowed it to a single answer.',
         zh:'因为50次方后是62位的自然数只有17。16的50次方是61位，18的50次方是63位，中间容不下别的数。什么都不算，只数位数，答案就被逼成了唯一一个。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 왜 자릿수를 예측할까?',en:'1) Why predict digits?',zh:'① 为什么预测位数？'},
         head:{ko:'답의 크기를 알면 실수가 안 보여도 보여요!',en:'Knowing the answer\'s size exposes mistakes instantly!',zh:'知道答案的大小，错误立刻现形！'},

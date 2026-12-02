@@ -18,7 +18,7 @@ window.NM_UNITS['M-76'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'물통에 물이 5L 들어 있고 1분에 3L씩 들어간다면, 10분 뒤에는 35L입니다. 여기서 5는 <b>시작한 자리</b>, 3은 <b>1분마다 오르는 양</b>입니다. 그래프로 그리면 5에서 출발해 오른쪽으로 갈수록 3씩 올라가는 직선 — 바로 y절편과 기울기입니다. 일차함수는 이런 상황을 통째로 담는 그릇입니다.', en:'A tank holding 5 L gaining 3 L a minute has 35 L after ten minutes. Here 5 is <b>where it started</b> and 3 is <b>how much it climbs each minute</b>. Drawn as a graph it is a line starting at 5 and rising 3 for every step right - the y-intercept and the slope. A linear function is the container for this whole situation.', zh:'水桶里有5L水，每分钟加3L，10分钟后就是35L。这里5是<b>出发的位置</b>，3是<b>每分钟上升的量</b>。画成图象，就是从5出发、向右每格上升3的直线——正是y截距和斜率。一次函数就是装下这整个情形的容器。' },
       history:{ ko:'기울기를 뜻하는 영어 낱말 slope는 원래 비탈이라는 뜻이고, 도로 표지판의 "경사 8%"가 바로 그 기울기입니다 — 100m를 가는 동안 8m 오른다는 뜻입니다. 수학에서 쓰는 기울기와 길에서 보는 경사는 같은 수입니다. 기호 a나 m은 그 비탈이 얼마나 가파른지를 수 하나로 적은 것입니다.', en:'The word slope means a hillside, and a road sign reading "8% grade" is exactly that slope - eight metres up for every hundred travelled. The slope in mathematics and the incline on a road are the same number: a single figure for how steep the climb is.', zh:'英文的slope本来就是"坡"的意思，路牌上的"坡度8%"正是这个斜率——每走100米上升8米。数学里的斜率和路上的坡度是同一个数，用一个数字记下爬升有多陡。' }

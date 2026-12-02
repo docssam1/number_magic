@@ -22,7 +22,7 @@ window.NM_UNITS['M-124'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'축구를 좋아하는 학생 12 명과 농구를 좋아하는 학생 9 명을 그냥 더하면 둘 다 좋아하는 학생을 두 번 센 것입니다. 그 겹친 부분을 한 번 빼면 정확한 인원이 나옵니다.',
         en:'Adding 12 soccer fans and 9 basketball fans counts the fans of both twice. Subtract that overlap once and you get the true total.',

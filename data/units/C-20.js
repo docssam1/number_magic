@@ -21,7 +21,7 @@ window.NM_UNITS['C-20'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 부풀려도 몫은 그대로',en:'1) Inflating keeps the quotient too',zh:'① 扩大商也不变'},
         head:{ko:'85÷5 = 170÷10 = 17',en:'85÷5 = 170÷10 = 17',zh:'85÷5 = 170÷10 = 17'},

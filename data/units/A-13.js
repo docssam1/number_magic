@@ -26,7 +26,7 @@ window.NM_UNITS['A-13'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 100 하나만 떼어내요', en:'1) Set aside just one hundred', zh:'① 只拿出一个百' },
         head:{ ko:'몇백 빼기 두 자리 수, 100 하나면 충분해요', en:'Hundreds minus a two-digit number — one hundred is enough', zh:'整百减两位数，拿出一个百就够' },

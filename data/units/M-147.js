@@ -22,7 +22,7 @@ window.NM_UNITS['M-147'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'산을 오를 때 오르막이 끝나는 곳이 꼭대기입니다. 공차가 음수인 등차수열의 합도 양수인 항을 더하는 동안 커지다가, 음수인 항을 더하기 시작하면 줄어듭니다. 그 꼭대기를 찾아봅니다.',
         en:'Climbing a hill, the top is where the uphill ends. The sum of an arithmetic sequence with a negative difference grows while positive terms are added and shrinks once negative terms start. Let us find that top.',

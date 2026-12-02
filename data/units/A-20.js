@@ -15,7 +15,7 @@ window.NM_UNITS['A-20'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 빼는 수를 □0으로 만들어요', en:'1) Make the subtrahend a round ten', zh:'① 把减数变成整十数' },
         head:{ ko:'두 수에 같은 수를 더해도 차는 변하지 않아요', en:'Adding the same number to both doesn\'t change the difference', zh:'两数同加一个数，差不变' },

@@ -21,7 +21,7 @@ window.NM_UNITS['M-47'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'사탕 가게에서 사탕 한 개의 가격을 모를 때, 우리는 그 가격을 a원이라고 문자로 이름 붙입니다. 사탕을 3개 사면 얼마일까요? "a×3"이라고 쓸 수도 있지만, 수학자들은 훨씬 짧게 쓰는 약속을 만들었습니다.',
         en:'When we don\'t know the price of one candy at a shop, we name it with a letter — a won. If you buy 3 candies, how much is that? You could write "a×3", but mathematicians agreed on a much shorter way to write it.',

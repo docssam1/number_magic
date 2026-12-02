@@ -27,7 +27,7 @@ window.NM_UNITS['A-16'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 자리마다 따로 더해요', en:'1) Add each place on its own', zh:'① 每位分别相加' },
         head:{ ko:'같은 자리 숫자끼리 각각 더해요', en:'Add digits of the same place value together', zh:'相同数位的数字各自相加' },

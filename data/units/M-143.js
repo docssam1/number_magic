@@ -22,7 +22,7 @@ window.NM_UNITS['M-143'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'바닷가의 물결, 시계추, 관람차의 높이는 모두 같은 모양을 되풀이합니다. 삼각함수의 그래프에서 가장 높은 곳·가장 낮은 곳·한 번 되풀이되는 길이를 읽으면 식의 계수가 보입니다.',
         en:'Ocean waves, a pendulum and the height of a Ferris wheel seat all repeat the same shape. Read the highest point, the lowest point and the length of one repeat on a trig graph, and the coefficients appear.',

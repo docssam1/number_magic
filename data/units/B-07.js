@@ -21,7 +21,7 @@ window.NM_UNITS['B-07'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 3단이란?', en:'1) What is the 3 times table?', zh:'① 什么是3的乘法？'},
         head:{ko:'3씩 뛰어 세어 봐요', en:'Skip-count by 3', zh:'3个3个地数'},

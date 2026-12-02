@@ -34,7 +34,7 @@ window.NM_UNITS['A-10'] = {
         en:'Scribes once shortened the Latin minus, meaning less, to −m. The story goes that even the m was dropped, leaving just the stroke we use today; it first appears in a German book in 1489. The minus sign was itself made by subtracting.',
         zh:'拉丁语minus意思是不足，从前被简写成−m。据说后来连m也去掉了，只剩下一道横杠，就是今天的−；它最早出现在1489年的一本德文书里。减号本身就是减出来的。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 수를 둘로 나눠요', en:'1) Split the number in two', zh:'① 把数字分成两半' },
         head:{ ko:'두 자리 수는 십의 자리와 일의 자리로 나눌 수 있어요', en:'A two-digit number splits into tens and ones', zh:'两位数可以分成十位和个位' },

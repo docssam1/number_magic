@@ -21,7 +21,7 @@ window.NM_UNITS['C-19'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몫은 변하지 않아요',en:'1) The quotient never changes',zh:'① 商不会变'},
         head:{ko:'84÷12 = 42÷6 = 21÷3 = 7',en:'84÷12 = 42÷6 = 21÷3 = 7',zh:'84÷12 = 42÷6 = 21÷3 = 7'},

@@ -22,7 +22,7 @@ window.NM_UNITS['M-146'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'첫째항부터 제n항까지의 합 Sₙ 만 알려 주고 항은 숨겨 두었습니다. 합에서 바로 앞까지의 합을 빼면 숨은 항이 드러납니다. 단, 첫째항은 앞의 합이 없어서 따로 봐야 합니다.',
         en:'Only Sₙ, the sum from the first term to the nth, is given; the terms are hidden. Subtract the sum up to the term before, and the hidden term appears. The first term has no earlier sum, so it needs a separate look.',

@@ -22,7 +22,7 @@ window.NM_UNITS['C-02'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 2×5=10 쌍의 마법',en:'1) The 2×5=10 pair magic',zh:'① 2×5=10对的魔法'},
         head:{ko:'2와 5를 먼저! 10이 되면 계산이 쉬워요',en:'Multiply 2 and 5 first! Getting 10 makes the rest easy',zh:'先乘2和5！得到10后就好算了'},

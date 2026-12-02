@@ -22,7 +22,7 @@ window.NM_UNITS['M-155'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'고속도로 두 요금소 사이 120 km 를 1 시간 30 분에 달린 차의 평균 속력은 시속 80 km 입니다. 속력이 매끄럽게 변했다면 속도계가 정확히 80 을 가리킨 순간이 적어도 한 번은 있습니다. 이것이 평균값 정리입니다.',
         en:'A car covering the 120 km between two toll gates in 1 hour 30 minutes averages 80 km/h. If its speed changed smoothly, the speedometer read exactly 80 at least once. That is the mean value theorem.',

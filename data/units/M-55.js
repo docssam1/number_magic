@@ -21,7 +21,7 @@ window.NM_UNITS['M-55'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'어떤 삼각형이든 세 변과 그 대각의 사인값의 비(변÷sin각)는 항상 똑같습니다 — 심지어 그 값은 삼각형을 둘러싼 원(외접원)의 지름(2R)과도 같습니다! 삼각형이 아무리 달라 보여도 이 관계는 변하지 않습니다.',
         en:'In any triangle, the ratio of each side to the sine of its opposite angle (side÷sinAngle) is always the same — and that value even equals the diameter(2R) of the circle surrounding the triangle (its circumscribed circle)! No matter how different the triangles look, this relationship never changes.',

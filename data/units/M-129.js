@@ -22,7 +22,7 @@ window.NM_UNITS['M-129'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'암호 기계가 글자를 바꿔 쓰면, 해독 기계는 바뀐 글자를 원래대로 되돌립니다. 역함수는 바로 이 해독 기계입니다. 되돌리려면 서로 다른 입력이 서로 다른 출력으로 가야 합니다(일대일대응).',
         en:'A cipher machine replaces letters; a decoder turns them back. The inverse function is that decoder — and to undo, different inputs must go to different outputs (a one-to-one correspondence).',

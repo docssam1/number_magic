@@ -18,7 +18,7 @@ window.NM_UNITS['N-03'] = {
       zh:'点一点从左边数是第几个的格子！' } },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몇 개와 몇째는 달라요!',en:'1) How many vs. which one!',zh:'① 几个和第几个不一样！'},
         head:{ko:'개수(몇 개)와 순서(몇째)를 구별해요',en:'Telling apart amount and order',zh:'区分数量和顺序'},

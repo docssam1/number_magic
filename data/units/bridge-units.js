@@ -37,7 +37,7 @@ window.NM_UNITS['T-AD1'] = {
       history:{ ko:'자리마다 <b>열쇠 수</b>를 더해서 적는 거예요. 비밀번호가 2001이고 열쇠가 2345라면 천의 자리끼리 2+2=4, 백의 자리끼리 0+3=3, 십의 자리끼리 0+4=4, 일의 자리끼리 1+5=6 — 수첩에는 <b>4346</b>이라고 적습니다. 열쇠만 머릿속에 있으면 자리끼리 다시 빼서 2001을 되찾을 수 있고, 남이 4346을 봐도 알 길이 없어요. 네 자리 덧셈과 뺄셈이 그대로 암호가 되는 거예요.', en:'You add a <b>key number</b> place by place. If the PIN is 2001 and the key is 2345, then thousands 2+2=4, hundreds 0+3=3, tens 0+4=4, ones 1+5=6 — and you write <b>4346</b> in your notebook. Keep only the key in your head and you can subtract place by place to get 2001 back, while anyone reading 4346 learns nothing. Four-digit adding and subtracting becomes a code.', zh:'办法是按数位加上一个<b>钥匙数</b>。密码是2001，钥匙是2345，那么千位2+2=4，百位0+3=3，十位0+4=4，个位1+5=6——本子上写的是<b>4346</b>。钥匙只记在脑子里，按数位减回去就得到2001；别人看见4346也毫无头绪。四位数的加减法就这样变成了密码。' }
     },
    
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 저금통 이야기',en:'1) Piggy bank story',zh:'① 存钱罐的故事'},
         head:{ko:'3450원 + 2380원은?',en:'3450 + 2380 won?',zh:'3450元 + 2380元？'},
@@ -109,7 +109,7 @@ window.NM_UNITS['T-NS1'] = {
       history:{ ko:'1천5백 명이면 됩니다. 3천5백만을 1천5백으로 나누면 약 2만 3천 — <b>2만 3천 명 중 한 명</b>에게만 물어보는 셈이에요. 대신 조사 기관은 답을 말할 때 오차도 함께 말합니다. "지지도 40.3%, 표본오차 ±2.0%"는 진짜 값이 <b>38.3%와 42.3% 사이</b>라는 뜻이에요. 그래서 40.3%와 39.9%처럼 차이가 작으면 결과가 뒤집힐 수도 있습니다. 큰 수는 전부 세지 않고도 다룰 수 있지만, 그때는 오차를 같이 말해야 해요.', en:'Fifteen hundred is enough. Thirty-five million divided by fifteen hundred is about twenty-three thousand — so <b>one person in 23,000</b> is asked. In return, pollsters always report the margin with the answer. "40.3% support, margin of error ±2.0%" means the true figure sits <b>between 38.3% and 42.3%</b>. That is why 40.3% against 39.9% can still flip. Big numbers can be handled without counting every one — but then the error has to be said out loud too.', zh:'一千五百人就够了。三千五百万除以一千五百约等于两万三千——也就是<b>每两万三千人里只问一个</b>。作为代价，调查机构公布结果时一定会附上误差：“支持率40.3%，抽样误差±2.0%”意思是真实数值落在<b>38.3%到42.3%之间</b>。所以40.3%对39.9%仍可能反转。大数不必一个个数也能把握，但必须把误差一起说清楚。' }
     },
    
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 조회수 이야기',en:'1) View-count story',zh:'① 播放量的故事'},
         head:{ko:'조회수 47382회 — 몇만이지?',en:'47,382 views — how many ten-thousands?',zh:'播放量47382次——是几万？'},
@@ -180,7 +180,7 @@ window.NM_UNITS['T-DV1'] = {
       en:"Let's share cookies equally! Just think of the times tables backwards.",
       zh:'和朋友们平均分饼干吧！把乘法口诀倒过来想就行。' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 쿠키 나누기',en:'1) Sharing cookies',zh:'① 分饼干'},
         head:{ko:'쿠키 12개를 3명이 똑같이 나누면?',en:'12 cookies shared by 3 friends?',zh:'12块饼干3个人平均分？'},
@@ -249,7 +249,7 @@ window.NM_UNITS['T-DV2'] = {
       en:"Sometimes candies don't divide evenly — the leftovers are the remainder!",
       zh:'糖果有时分不完——剩下的就是余数！' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 남는 사탕',en:'1) Leftover candies',zh:'① 剩下的糖'},
         head:{ko:'사탕 13개를 4명이 나누면… 1개가 남아요!',en:'13 candies for 4 friends… 1 left over!',zh:'13颗糖4个人分……剩1颗！'},
@@ -318,7 +318,7 @@ window.NM_UNITS['T-ML1'] = {
       en:'The same "splitting" from 2-digit multiplication — now with hundreds too!',
       zh:'两位数乘法的"拆分法"，现在加上百位！' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 사과 트럭 이야기',en:'1) Apple truck story',zh:'① 苹果卡车的故事'},
         head:{ko:'한 트럭에 사과 214개, 3트럭이면?',en:'214 apples per truck — 3 trucks?',zh:'一辆卡车214个苹果，3辆是多少？'},
@@ -392,7 +392,7 @@ window.NM_UNITS['T-FR1'] = {
       history:{ ko:'같은 <b>도</b>인데, 한 옥타브 높은 도가 납니다. 줄의 길이를 <b>1/2</b>로 줄이면 떨리는 횟수가 두 배가 되기 때문이에요. 1 m짜리 줄에서 도가 났다면, 0.5 m 지점을 눌러 한 옥타브 위 도를, <b>2/3</b>인 약 0.67 m 지점을 눌러 솔을 얻습니다. 음계의 이름은 사실 <b>분수의 이름</b>이었던 거예요.', en:'The same note <b>do</b> — but an octave higher. Halving the string to <b>1/2</b> doubles how fast it vibrates. If a 1 m string sounds do, press at 0.5 m for the do an octave up, and at <b>2/3</b> of the string, about 0.67 m, for sol. The names of the scale are really the names of <b>fractions</b>.', zh:'是同一个<b>do</b>，但高了一个八度。弦长缩成<b>1/2</b>，振动次数就翻倍。1米的弦发出do，按在0.5米处得到高八度的do，按在弦长<b>2/3</b>约0.67米处得到sol。音阶的名字，其实就是<b>分数的名字</b>。' }
     },
    
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 피자 한 조각',en:'1) One pizza slice',zh:'① 一块比萨'},
         head:{ko:'4조각 중 1조각 = 4분의 1',en:'1 of 4 pieces = one quarter',zh:'4块中的1块＝四分之一'},
@@ -461,7 +461,7 @@ window.NM_UNITS['T-FR2'] = {
       en:'Time to meet fractions whose top beats the bottom! Division is the key.',
       zh:'来认识分子比分母大的分数！除法是钥匙。' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 케이크 7조각',en:'1) Seven cake pieces',zh:'① 7块蛋糕'},
         head:{ko:'4조각들이 케이크인데 7조각이 있다면?',en:'Cakes cut in 4 — but you have 7 pieces?',zh:'一个蛋糕切4块——现在有7块？'},
@@ -530,7 +530,7 @@ window.NM_UNITS['T-FR3'] = {
       en:'Scissor magic to simplify fractions — cut top and bottom by the same number!',
       zh:'把分数变简单的剪刀魔法——上下同除一个数！' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 같은 피자, 다른 이름',en:'1) Same pizza, different name',zh:'① 同一块比萨，不同名字'},
         head:{ko:'6/8과 3/4은 같은 양이에요!',en:'6/8 and 3/4 are the same amount!',zh:'6/8和3/4是一样多！'},
@@ -604,7 +604,7 @@ window.NM_UNITS['T-DV3'] = {
       history:{ ko:'먼저 1을 지우고, 2는 남긴 뒤 2의 배수를 전부 지웁니다. 다음에 살아남은 3을 남기고 3의 배수를 지우고, 그 다음 5, 그 다음 7… 이렇게 하면 <b>약수가 1과 자기 자신뿐인 수</b>만 남아요. 소수입니다. 이 방법을 만든 사람은 그림자로 지구 둘레를 잰 <b>에라토스테네스</b>고, 촘촘한 구멍으로 걸러 낸다고 해서 <b>체</b>라고 부릅니다. 소수는 몇 개까지 있을까요? 유클리드가 2300년 전에 답했어요 — 끝이 없습니다.', en:'Cross out 1, keep 2 and delete every multiple of 2. Keep the next survivor, 3, and delete its multiples; then 5, then 7… What remains are the numbers <b>whose only divisors are 1 and themselves</b> — the primes. The method comes from <b>Eratosthenes</b>, the man who measured the Earth with a shadow, and it is called a <b>sieve</b> because it strains the numbers through. How many primes are there? Euclid answered 2,300 years ago — they never run out.', zh:'先划掉1，留下2并划掉所有2的倍数；再留下幸存的3，划掉3的倍数；然后是5、7……最后剩下的，就是<b>约数只有1和自己</b>的数——质数。这个方法出自用影子量出地球周长的<b>埃拉托色尼</b>，因为像筛子一样把数滤过去，所以叫作<b>筛法</b>。质数有多少个？欧几里得在2300年前就回答了——没有尽头。' }
     },
    
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 타일 직사각형',en:'1) Tile rectangles',zh:'① 瓷砖长方形'},
         head:{ko:'타일 12장으로 직사각형 만들기!',en:'Make rectangles with 12 tiles!',zh:'用12块瓷砖拼长方形！'},
@@ -678,7 +678,7 @@ window.NM_UNITS['T-DV4'] = {
       history:{ ko:'60년 뒤입니다. 해 이름의 앞 글자는 <b>십간</b> 열 개(갑·을·병·정·무·기·경·신·임·계), 뒷 글자는 <b>십이지</b> 열두 개(자·축·인·묘…)가 한 칸씩 같이 돌아가요. 두 바퀴가 다시 겹치는 때가 <b>10과 12의 최소공배수인 60</b>이라 60년마다 같은 이름이 돌아옵니다. 태어난 해 이름이 다시 오는 예순 살을 <b>환갑</b>이라고 하는 이유예요. 앞 글자가 갑인 해는 늘 끝자리가 4 — 갑신정변은 1884년, 갑오년은 1894년이었습니다.', en:'Sixty years. The first syllable of a year name cycles through <b>ten</b> heavenly stems, the second through <b>twelve</b> earthly branches, both stepping one place at a time. The two wheels line up again after <b>the least common multiple of 10 and 12, which is 60</b> — so the same name returns every sixty years. That is why turning sixty, when your birth-year name comes back, has its own name in Korean: <b>hwangap</b>. Years starting with gap always end in 4 — the Gapsin coup was 1884, the gapo year was 1894.', zh:'六十年后。年份名称的第一个字在<b>十天干</b>（甲乙丙丁戊己庚辛壬癸）中轮转，第二个字在<b>十二地支</b>（子丑寅卯……）中轮转，两者各走一格。两个轮子重新对上，正是<b>10和12的最小公倍数60</b>，所以同名的年份每六十年回来一次。六十岁时出生那年的名字重现，因此叫作<b>花甲</b>。以甲开头的年份末位总是4——甲申政变在1884年，甲午年是1894年。' }
     },
    
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 공약수',en:'1) Common factors',zh:'① 公因数'},
         head:{ko:'두 수가 함께 가진 약수!',en:'Factors shared by two numbers!',zh:'两个数共同拥有的因数！'},
@@ -747,7 +747,7 @@ window.NM_UNITS['T-DV5'] = {
       en:'Add the digits — you can tell right away if it\'s a multiple of 3!',
       zh:'把各位数字相加——马上就能知道是不是3的倍数！' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 끝자리 규칙',en:'1) Last-digit rules',zh:'① 末位规律'},
         head:{ko:'끝자리만 봐도 2·5·10의 배수!',en:'Check the last digit for multiples of 2, 5 and 10!',zh:'只看末位，判断2·5·10的倍数！'},
@@ -816,7 +816,7 @@ window.NM_UNITS['T-DC1'] = {
       en:'A new way to write numbers smaller than 1 — decimals! Meet 0.1.',
       zh:'表示比1小的数的新方法——小数！先认识0.1。' } },
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 물병 이야기',en:'1) Water bottle story',zh:'① 水瓶的故事'},
         head:{ko:'1리터 물병에 눈금이 10칸!',en:'A 1-liter bottle with 10 marks!',zh:'1升水瓶上有10个刻度！'},
@@ -890,7 +890,7 @@ window.NM_UNITS['T-MX1'] = {
       history:{ ko:'다릅니다. 앞은 (3+5)×2 = <b>16</b>, 뒤는 3+(5×2) = <b>13</b>이에요. 말로 하면 길어지고, 길어지면 이렇게 헷갈립니다. 그래서 수학은 <b>기호</b>를 씁니다 — 괄호를 치고, "곱셈과 나눗셈을 먼저"라는 약속을 정해 두면 한 줄로 쓰고도 뜻이 단 하나로 정해져요. 혼합 계산의 규칙은 외워야 할 잔소리가 아니라, <b>모호함을 없애려고 사람들이 정한 약속</b>입니다.', en:'They differ: the first is (3+5)×2 = <b>16</b>, the second is 3+(5×2) = <b>13</b>. Said in words it gets long, and long sentences get confusing. That is why mathematics uses <b>symbols</b> — put in brackets, agree that multiplication and division come first, and one short line has exactly one meaning. The rules of mixed calculation are not nagging to memorise; they are <b>an agreement people made to remove the ambiguity</b>.', zh:'不一样：前者是(3+5)×2 = <b>16</b>，后者是3+(5×2) = <b>13</b>。用话说会变长，一长就容易混。所以数学要用<b>符号</b>——加上括号，再约定“先乘除后加减”，一行字就只有一种意思。混合运算的规则不是要死记的唠叨，而是<b>人们为了消除歧义而定下的约定</b>。' }
     },
    
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 문방구 이야기',en:'1) Stationery story',zh:'① 文具店的故事'},
         head:{ko:'지우개 300원 + 연필 200원×3자루',en:'One 300-won eraser + three 200-won pencils',zh:'一块300元橡皮＋三支200元铅笔'},

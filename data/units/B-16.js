@@ -29,7 +29,7 @@ window.NM_UNITS['B-16'] = {
         en:'The teacher answered: your kingdom may have roads reserved for kings, but in geometry there is only one road, the same for everyone. The story is told of Alexander and his teacher Menaechmus, and also of King Ptolemy and Euclid. Times tables are no different. There is no shortcut — but a road you have walked once is yours for life.',
         zh:'老师回答：您的国土上也许有只供国王走的路，但几何学只有一条路，对所有人都一样。这个故事有人说是亚历山大和老师梅内克缪斯，也有人说是托勒密王和欧几里得。乘法口诀也一样。没有捷径——但走过一遍的路，一辈子都是你的。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 구구단의 대칭',en:'1) Times table symmetry',zh:'① 乘法口诀的对称性'},
         head:{ko:'반쪽만 알면 전부 알 수 있어요!',en:'Know half, know it all!',zh:'只要知道一半，就能知道全部！'},

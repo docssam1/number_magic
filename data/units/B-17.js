@@ -21,7 +21,7 @@ window.NM_UNITS['B-17'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 역구구란?',en:'1) What is reverse tables?',zh:'① 什么是逆向口诀？'},
         head:{ko:'□×3=21: 3단에서 21을 찾아요!',en:'□×3=21: find 21 in the 3 times table!',zh:'□×3=21：在3的口诀里找21！'},

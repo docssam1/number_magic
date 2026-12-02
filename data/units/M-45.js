@@ -29,7 +29,7 @@ window.NM_UNITS['M-45'] = {
         en:'Fermat devised a way to find the tops and bottoms of curves 13 years before Newton was born and 17 before Leibniz. Newton called the rate of a flowing quantity its "fluxion" and marked it with a dot; Leibniz invented dy/dx and ∫. Same idea, different symbols — and the notation we use today is Leibniz\'s.',
         zh:'费马比牛顿早13年、比莱布尼茨早17年就想出了求曲线极大极小的方法。牛顿把流动量的变化率称为"流数"并用点号表示，莱布尼茨则创造了dy/dx和∫。概念相同、符号不同——今天我们用的是莱布尼茨的记号。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 접선의 기울기 = 미분계수',en:'1) Tangent slope = derivative value',zh:'① 切线斜率=导数值'},
         head:{ko:"f(x)=x^2 \\;\\Rightarrow\\; x=3\\text{에서 접선의 기울기}=6",en:"f(x)=x^2 \\;\\Rightarrow\\; \\text{tangent slope at } x=3\\text{: }6",zh:"f(x)=x^2 \\;\\Rightarrow\\; x=3\\text{处切线斜率}=6"},

@@ -26,7 +26,7 @@ window.NM_UNITS['N-08'] = {
         en:'The star has twelve positions. Each straight line contains four numbers, and each number belongs to two lines. Check all six lines, not just one: each must total 26. Like a number machine, this puzzle starts with a rule.',
         zh:'星形里有十二个位置。每条直线上有四个数，每个数属于两条直线。不能只检查一条，要看六条线的和是否都为26。和数字机器一样，先弄清规则。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 수 기계는 규칙대로 바꿔요!',en:'1) The machine changes numbers by a rule!',zh:'① 数字机器按规则变化！'},
         head:{ko:'넣은 수에 규칙을 적용하면 나오는 수가 돼요',en:'Apply the rule to the input and get the output',zh:'把规则用在放入的数上，就得到出来的数'},

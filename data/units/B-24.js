@@ -27,7 +27,7 @@ window.NM_UNITS['B-24'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 똑같이 나누기',en:'1) Sharing equally',zh:'① 平均分'},
         head:{ko:'쿠키 12개를 3명이 똑같이 — 한 명에 몇 개?',en:'12 cookies for 3 friends — how many each?',zh:'12块饼干3个人平均分——每人几块？'},

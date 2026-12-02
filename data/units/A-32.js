@@ -15,7 +15,7 @@ window.NM_UNITS['A-32'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 두 수 모두 쪼개요', en:'1) Split both numbers', zh:'① 两数都拆分' },
         head:{ ko:'A-B = (A의 백+십+일) - (B의 백+십+일)', en:'A−B = (A\'s hundreds+tens+ones) − (B\'s hundreds+tens+ones)', zh:'A-B=(A的百+十+个)-(B的百+十+个)' },

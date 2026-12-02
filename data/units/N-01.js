@@ -26,7 +26,7 @@ window.NM_UNITS['N-01'] = {
         en:'For every sheep that left, the shepherd dropped one pebble in a pouch. At dusk he took one pebble out for each returning sheep — leftover pebbles meant missing sheep. Pair things up one to one and you can count without knowing a single number. It is exactly what a teacher does today, tapping each child on a field trip.',
         zh:'每出去一只羊，牧羊人就往袋里放一颗小石子。傍晚每回来一只羊就取出一颗，剩下的石子就是没回来的羊。一一对应，不认识数字也能数清。今天老师在郊游时一个一个点人数，用的正是同一个办法。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 하나씩 짚어요',en:'1) Touch one by one',zh:'① 一个一个点'},
         head:{ko:'짚은 것마다 수 이름 하나!',en:'One number name for each touch!',zh:'点一个说一个数！'},

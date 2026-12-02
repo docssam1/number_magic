@@ -22,7 +22,7 @@ window.NM_UNITS['M-19'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'무지개 덧셈법 기억나요? 1+2+…+10을 (1+10)×5로 순식간에 구했었죠. 그 뒤로 "두 수를 짝지어 다루는" 감각이 계속 자라서, 이번엔 곱셈식 (x+a)(x+b)까지 왔습니다.',
         en:'Remember the rainbow addition method? You found 1+2+…+10 instantly as (1+10)×5. That instinct for "pairing two numbers" has kept growing — and now it reaches the multiplication (x+a)(x+b).',

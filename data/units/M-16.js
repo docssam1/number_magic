@@ -23,7 +23,7 @@ window.NM_UNITS['M-16'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'√48은 완전제곱수가 아니라서 정수로 안 떨어집니다. 그런데 48 안에는 16(=4²)이 숨어 있습니다 — 근호를 계산기 없이 더 간단하게 쓸 방법이 있을까요?',
         en:'√48 isn\'t a whole number, since 48 isn\'t a perfect square. But hiding inside 48 is 16 (=4²) — is there a way to write the root more simply without a calculator?',

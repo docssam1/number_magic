@@ -26,7 +26,7 @@ window.NM_UNITS['N-10'] = {
         en:'Because that is where we spend the most time. When you count, you have to look at how often you were there too, not just how many happened. Grown-up statistics fall into the same trap: most car accidents happen near home, simply because that is where people drive most.',
         zh:'因为我们在教室待的时间最长。数数时不能只看发生了多少次，还要看在那里待了多久。大人的统计也有同样的陷阱：交通事故大多发生在家附近，只是因为人们在家附近开车最多。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 나누면 비교하기 쉬워요!',en:'1) Sorting makes comparing easy!',zh:'① 分类后更容易比较！'},
         head:{ko:'종류별로 나누면 어느 쪽이 많은지 한눈에 보여요',en:'Sort by kind and you can see which has more at a glance',zh:'按种类分开，一眼就能看出谁更多'},

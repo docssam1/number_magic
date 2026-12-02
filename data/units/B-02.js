@@ -30,7 +30,7 @@ window.NM_UNITS['B-02'] = {
         en:'So that halving it keeps the same shape. Cut 297 × 210 in half and you get 210 × 148.5 — both have a side ratio of about 1.414. Halve an A4 and you get A5, halve again for A6, and the shape never changes and no scrap is wasted. With 300 × 200 the shape would go stubby at every cut, and the excess would have to be trimmed off.',
         zh:'为了对折之后形状不变。把297 × 210对折得到210 × 148.5——两者的长宽比都约为1.414。A4对折是A5，再对折是A6，形状始终不变，也不浪费一条边角。若是300 × 200，每切一次形状就变得更方钝，多出来的部分只能裁掉。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 반이란?', en:'1) What is halving?', zh:'① 什么是减半？'},
         head:{ko:'똑같이 두 그룹으로 나눠요', en:'Split into two equal groups', zh:'分成两个相等的组'},

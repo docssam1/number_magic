@@ -15,7 +15,7 @@ window.NM_UNITS['A-31'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 받아내림 없는 자리부터 빼요', en:'1) Subtract borrow-free digits first', zh:'① 先减不需要借位的那位' },
         head:{ ko:'쉬운 부분 먼저, 어려운 부분 나중에', en:'Easy part first, then tackle the tricky part', zh:'先减简单的，再减复杂的' },

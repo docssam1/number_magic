@@ -30,7 +30,7 @@ window.NM_UNITS['M-09'] = {
         en:'A fraction becomes a decimal that either stops or repeats — only those two. The converse holds too: any repeating decimal must come back to some fraction. A decimal that neither stops nor repeats can never return to a fraction, and those numbers are called irrational.',
         zh:'分数化成小数，只有终止和循环两种。反过来也成立：任何循环小数都一定能还原成某个分数。既不终止也不循环的小数无法还原成分数，这样的数叫无理数。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 이어붙이고 빼면 분자',en:'1) Concatenate and subtract for the numerator',zh:'① 连起来相减就是分子'},
         head:{ko:'0.4\\overline{6} = \\dfrac{42}{90} = \\dfrac{7}{15}',en:'0.4\\overline{6} = \\dfrac{42}{90} = \\dfrac{7}{15}',zh:'0.4\\overline{6} = \\dfrac{42}{90} = \\dfrac{7}{15}'},

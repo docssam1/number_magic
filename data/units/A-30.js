@@ -15,7 +15,7 @@ window.NM_UNITS['A-30'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 높은 자리부터 차례로 빼요', en:'1) Subtract from the highest place first', zh:'① 从最高位开始依次减' },
         head:{ ko:'백 → 십 → 일 순서로 빼요', en:'Hundreds → Tens → Ones', zh:'百位→十位→个位，依次相减' },

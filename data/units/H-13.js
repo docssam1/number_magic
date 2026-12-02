@@ -30,7 +30,7 @@ window.NM_UNITS['H-13'] = {
         en:'They used log tables, which turn multiplication into addition: look up two logarithms, add them, convert back. When we count zeros to see that 1,000 × 10,000,000 is 10 billion, we are doing the elementary version of that same trade — multiplication swapped for adding place values.',
         zh:'他们用对数表——把乘法变成加法：查出两个数的对数，相加，再换回来。我们数0就知道1000 × 1000万是100亿，正是同一个想法的小学版：把乘法换成位数相加。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 0을 다 세면 단위가 보여요',en:'1) Count every zero to see the unit',zh:'① 数完所有0就能看出单位'},
         head:{ko:'1000 × 1000만?? 얼마인가요?',en:'1000 × 10,000,000?? What is it?',zh:'1000 × 1000万？？是多少呢？'},

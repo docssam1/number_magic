@@ -22,7 +22,7 @@ window.NM_UNITS['M-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'유한은 "세다 보면 끝이 있다", 무한은 "끝이 없다"입니다. 그럼 소수점 아래는요? 0.375는 끝나는데 1/3=0.333…은 왜 안 끝날까요?',
         en:'Finite means "counting eventually ends," infinite means "it never does." What about after the decimal point? 0.375 ends, so why does 1/3=0.333… never stop?',

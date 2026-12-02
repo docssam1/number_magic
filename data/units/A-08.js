@@ -26,7 +26,7 @@ window.NM_UNITS['A-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 딱 떨어지는 10이 편해요', en:'1) Multiples of 10 are easy to work with', zh:'① 整十数好算' },
         head:{ ko:'40, 50, 60처럼 딱 떨어지는 수가 더하기 쉬워요', en:'Round numbers like 40, 50, 60 are easier to add', zh:'像40、50、60这样的整十数更好算' },

@@ -29,7 +29,7 @@ window.NM_UNITS['B-20'] = {
         en:'The Earth. In 1790 France had some 400 different rulers in use, and it was chaos. So one metre was set as one ten-millionth of the distance from the North Pole to the equator. That makes one trip around the Earth 10,000,000 × 4 = 40,000,000 m, or 40,000 km. Count the zeros and you have the size of the planet — the same number Eratosthenes had estimated two thousand years earlier.',
         zh:'是地球。1790年的法国有大约400种不同的尺子，一片混乱。于是把北极到赤道距离的一千万分之一定为1米。这样绕地球一圈就是10,000,000 × 4 = 40,000,000米，也就是40,000公里。数一数0，就得到了地球的大小——而这个数，正好和两千年前埃拉托色尼估算出来的一样。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몇십×몇십 = 구구 + 00',en:'1) Tens×tens = times table + two zeros',zh:'① 几十×几十 = 口诀 + 两个0'},
         head:{ko:'30×40: 3×4=12, 0이 두 개 → 1200!',en:'30×40: do 3×4=12, then two zeros → 1200!',zh:'30×40：先算3×4=12，再加两个0→1200！'},

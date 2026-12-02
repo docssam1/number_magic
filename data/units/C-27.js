@@ -22,7 +22,7 @@ window.NM_UNITS['C-27'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 1을 더해 깔끔한 수로',en:'1) Add 1 to make it neat',zh:'① 加1变成整齐的数'},
         head:{ko:'49×34: 50×34에서 34 한 번 빼기!',en:'49×34: from 50×34, subtract 34 once!',zh:'49×34：用50×34再减一次34！'},

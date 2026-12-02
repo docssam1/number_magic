@@ -30,7 +30,7 @@ window.NM_UNITS['M-40'] = {
         en:'The oldest sequence problem we know sits in the Egyptian Rhind Papyrus, about 4,000 years old — dividing grain among five people with a constant difference. Arithmetic sequences were used in grain stores long before textbooks.',
         zh:'已知最古老的数列问题在约4000年前的埃及莱因德纸草书里——把谷物按固定差额分给五个人。等差数列在粮仓里的使用远早于教科书。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 일반항 aₙ=a₁+(n-1)d',en:'1) The general term aₙ=a₁+(n-1)d',zh:'① 通项公式aₙ=a₁+(n-1)d'},
         head:{ko:'a_1=2,\\;d=3 \\;\\Rightarrow\\; a_5 = 14',en:'a_1=2,\\;d=3 \\;\\Rightarrow\\; a_5 = 14',zh:'a_1=2,\\;d=3 \\;\\Rightarrow\\; a_5 = 14'},

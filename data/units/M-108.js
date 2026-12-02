@@ -22,7 +22,7 @@ window.NM_UNITS['M-108'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'|x−2| 는 수직선에서 x 와 2 사이의 거리입니다. 그래서 |x−2|<3 은 "2 에서 3 보다 가까운 곳"이라는 뜻이고, 답은 2 를 가운데 둔 구간이 됩니다.',
         en:'|x−2| is the distance between x and 2 on a number line. So |x−2|<3 means "closer than 3 to 2", and the answer is an interval centred at 2.',
