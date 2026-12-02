@@ -12,13 +12,15 @@
 
   function lang(){ var l = (document.documentElement.lang || 'ko').slice(0, 2); return l === 'en' || l === 'zh' ? l : 'ko'; }
   function t(ko, en, zh){ var l = lang(); return l === 'en' ? en : l === 'zh' ? zh : ko; }
-  function get(){ if(disabled) return 1; try{ return localStorage.getItem(KEY) === '2' ? 2 : 1; }catch(e){ return 1; } }
+  function hasCutouts(){ var s = sheet(); return !!(s && s.querySelector('.nm-pt-page')); }
+  function get(){ if(disabled || hasCutouts()) return 1; try{ return localStorage.getItem(KEY) === '2' ? 2 : 1; }catch(e){ return 1; } }
   function set(n){ try{ localStorage.setItem(KEY, n === 2 ? '2' : '1'); }catch(e){} }
   function sheet(){ var all = document.querySelectorAll('body>.nm-print-sheet'); return all.length ? all[all.length - 1] : null; }
   function pageCount(){ var s = sheet(); return s ? [].filter.call(s.children, function(e){ return !e.classList.contains('nm-print-wm') && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE'; }).length : 0; }
 
   function apply(){
-    if(get() !== 2 || document.getElementById('ws2upPage')) return;
+    if(get() !== 2){ clear(); return; }
+    if(document.getElementById('ws2upPage')) return;
     /* 맨 뒤에 붙여 exam.js 의 @page{size:A4} 를 이긴다(이름 붙인 @page 는 PDF에서 먹지 않았다) */
     var rule = document.createElement('style'); rule.id = 'ws2upPage'; rule.textContent = '@page{size:A4 landscape;margin:8mm}';
     document.head.appendChild(rule);
@@ -84,23 +86,23 @@
     if(disabled){ print(); return; }
     var old = document.querySelector('.nm-nup-back'); if(old) old.remove();
     var pages = o.pages != null ? o.pages : pageCount();
-    var pick = get();
+    var cutouts = hasCutouts(), pick = get();
     var count = function(n){ if(!pages) return ''; var sheets = n === 2 ? Math.ceil(pages / 2) : pages; return t('A4 ' + (n === 2 ? '가로' : '세로') + ' · ' + sheets + '장', 'A4 ' + (n === 2 ? 'landscape' : 'portrait') + ' · ' + sheets + (sheets === 1 ? ' sheet' : ' sheets'), 'A4' + (n === 2 ? '横向' : '纵向') + ' · ' + sheets + '张'); };
     var back = document.createElement('div'); back.className = 'nm-nup-back';
     var titleId = 'nmNupTitle';
     back.innerHTML = '<div class="nm-nup" role="dialog" aria-modal="true" aria-labelledby="' + titleId + '">' +
       '<h2 id="' + titleId + '">' + t('인쇄', 'Print', '打印') + '</h2>' +
-      '<p>' + t('종이 한 장에 몇 쪽씩 인쇄할지 골라 주세요. 두 쪽이면 글씨가 조금 작아져요.', 'Choose how many pages go on each sheet. With two, the print is a little smaller.', '请选择每张纸印几页。每张两页时字会小一些。') + '</p>' +
+      '<p>' + (cutouts ? t('교구 뒷면을 백지로 남기기 위해 한 장에 한 쪽씩 인쇄합니다. 양면 인쇄도 가능합니다.', 'One page per sheet keeps each cut-out reverse blank. Double-sided printing is supported.', '为保留教具背面的空白，每张纸印一页，也可以双面打印。') : t('종이 한 장에 몇 쪽씩 인쇄할지 골라 주세요. 두 쪽이면 글씨가 조금 작아져요.', 'Choose how many pages go on each sheet. With two, the print is a little smaller.', '请选择每张纸印几页。每张两页时字会小一些。')) + '</p>' +
       '<div class="nm-nup-opts" role="radiogroup" aria-label="' + t('한 장에 몇 쪽', 'Pages per sheet', '每张几页') + '">' +
       [1, 2].map(function(n){
-        return '<button type="button" class="nm-nup-opt" role="radio" data-n="' + n + '" aria-checked="' + (n === pick) + '" tabindex="' + (n === pick ? 0 : -1) + '">' + paperSvg(n) +
+        return '<button type="button" class="nm-nup-opt" role="radio" data-n="' + n + '"' + (cutouts && n === 2 ? ' disabled aria-disabled="true"' : '') + ' aria-checked="' + (n === pick) + '" tabindex="' + (n === pick ? 0 : -1) + '">' + paperSvg(n) +
           '<b>' + (n === 1 ? t('한 장에 한 쪽', '1 page per sheet', '每张1页') : t('한 장에 두 쪽', '2 pages per sheet', '每张2页')) + '</b><small>' + count(n) + '</small></button>';
       }).join('') + '</div>' +
       '<div class="nm-nup-acts"><button type="button" class="nm-nup-no">' + t('취소', 'Cancel', '取消') + '</button><button type="button" class="nm-nup-go">' + t('인쇄', 'Print', '打印') + '</button></div></div>';
     document.body.appendChild(back);
     var opts = [].slice.call(back.querySelectorAll('.nm-nup-opt'));
     var before = document.activeElement;
-    function choose(n, focus){ pick = n; opts.forEach(function(b){ var on = +b.dataset.n === n; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if(on && focus) b.focus(); }); }
+    function choose(n, focus){ if(cutouts && n === 2)return; pick = n; opts.forEach(function(b){ var on = +b.dataset.n === n; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if(on && focus) b.focus(); }); }
     function close(){ back.remove(); document.removeEventListener('keydown', key, true); try{ before && before.focus && before.focus(); }catch(e){} }
     function go(){ set(pick); close(); setTimeout(print, 60); /* 창이 닫힌 화면을 인쇄하도록 한 틱 뒤에 */ }
     function cancel(){ close(); if(typeof o.onCancel === 'function') o.onCancel(); }

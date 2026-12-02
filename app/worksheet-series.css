@@ -6,3 +6,78 @@
 @media print{.nm-print-sheet .nm-series-front{break-after:page;page-break-after:always}.nm-series-front .nm-series-brand img,.nm-series-front-art img{visibility:visible!important}}
 .nm-series-front.nm-series-children .nm-series-front-art .nm-series-math-art{width:56%}.nm-series-front.nm-series-children .nm-series-hero{width:37%;right:0}
 .nm-series-sheet .nm-series-contents .nm-cvw-toc th{border-color:#b59961;color:#7a6f5c}.nm-series-sheet .nm-series-contents .nm-cvw-foot b,.nm-series-sheet .nm-series-contents .nm-cvw-qr-txt b,.nm-series-sheet .nm-series-contents .nm-cvw-qr-txt i{color:#2f6b4a}.nm-series-sheet.nm-series-children .nm-w2-concept-tip::before{content:'함께 생각해요';background:#2f6b4a;color:#fff;font-weight:600}.nm-series-sheet.nm-series-children[lang="en"] .nm-w2-concept-tip::before{content:'Think together'}.nm-series-sheet.nm-series-children[lang="zh"] .nm-w2-concept-tip::before{content:'一起想一想'}
+
+/* Workbook typography, 2026-12-02. Local fonts also work in saved/offline worksheets. */
+@font-face{font-family:'NM Workbook Serif';src:url('../assets/fonts/noto-serif-kr-korean-400-normal.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'NM Workbook Serif';src:url('../assets/fonts/noto-serif-kr-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'NM Workbook Serif';src:url('../assets/fonts/noto-serif-kr-korean-700-normal.woff2') format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'NM Workbook Serif';src:url('../assets/fonts/noto-serif-kr-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.nm-print-sheet.nm-series-sheet{--w2-strong:#191511;--w2-accent:#2f6b4a;--w2-gold:#a87c22;color:#191511;font-family:'NM Series Sans',Pretendard,sans-serif;font-synthesis:none}
+.nm-print-sheet.nm-series-sheet .nm-w2-page{font-weight:400}
+.nm-print-sheet.nm-series-sheet :is(.nm-mn-desc,.nm-mn-book,.nm-w2-concept,.nm-mid-concept,.nm-w2-concept-sentence,.nm-print-ask,.nm-print-choices,.nm-print-word,.nm-print-wordask,.nm-w2-instr,.nm-mn-open-q,.nm-w2-guide-q){font-family:'NM Workbook Serif','Noto Serif CJK SC','Songti SC',serif;font-weight:400;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.nm-print-sheet.nm-series-sheet :is(.nm-mn-desc,.nm-mn-book){font-size:calc(15px * var(--ws-fs,1))}
+.nm-print-sheet.nm-series-sheet :is(.nm-mn-head,.nm-mzs-title,.nm-w2-instr,.nm-print-wordask){font-weight:700}
+.nm-print-sheet.nm-series-sheet .nm-mn-head{font-family:'NM Workbook Serif',serif;line-height:1.5}
+.nm-print-sheet.nm-series-sheet :is(.nm-w2-head,.nm-w2-foot,.nm-mn-tag,.nm-mn-result,.nm-mn-book>b,.nm-cvw-toc,.nm-series-mentor,.nm-w2-concept-badge){font-family:'NM Series Sans',Pretendard,sans-serif;font-weight:500}
+.nm-print-sheet.nm-series-sheet :is(.nm-mn-result,.nm-mn-book>b,.nm-w2-head-mid b,.nm-q-num,.nm-w2-day-heading){font-weight:600}
+.nm-print-sheet.nm-series-sheet :is(b,strong){font-weight:700}
+.nm-print-sheet.nm-series-sheet .nm-w2-page-magic .nm-mzs-title{font-family:'NM Workbook Serif',serif;font-size:calc(25px * var(--ws-fs,1));font-weight:700;line-height:1.35;letter-spacing:-.025em;color:#191511}
+.nm-print-sheet.nm-series-sheet .nm-mn-stage{border-top:1px solid #c9bda2;padding-top:3.5mm}
+.nm-print-sheet.nm-series-sheet .nm-mn-tag{color:#2f6b4a;font-size:calc(12px * var(--ws-fs,1));letter-spacing:0}
+.nm-print-sheet.nm-series-sheet .nm-mn-book{background:#f7f8f3;border:0;border-left:2px solid #9ab09b;border-radius:0;padding:3mm 4mm}
+.nm-print-sheet.nm-series-sheet .nm-mn-book>b{font-size:11px;color:#52644f;letter-spacing:.03em}
+.nm-print-sheet.nm-series-sheet .nm-w2-page-magic .nm-mn-stage::before{display:none}
+.nm-print-sheet.nm-series-sheet .nm-w2-head{border-bottom:1px solid #c9bda2}
+.nm-print-sheet.nm-series-sheet .nm-w2-head-no{background:none;border:0;border-radius:0;color:#2f6b4a;font-size:18px}
+.nm-print-sheet.nm-series-sheet .nm-w2-head-tier{background:none;border:0;border-radius:0}
+.nm-print-sheet.nm-series-sheet .nm-w2-study-day{background:none;border:0;border-radius:0;color:#52644f}
+/* A recognisable course cover: keep approved art and characters; course number and title lead. */
+.nm-print-sheet .nm-series-front{font-synthesis:none}
+.nm-print-sheet .nm-series-front .nm-series-brand{font:500 10px/1.4 'NM Series Sans',Pretendard,sans-serif;letter-spacing:1.2px;padding-bottom:4mm}
+.nm-print-sheet .nm-series-front .nm-series-front-copy{top:42mm;left:14mm;right:14mm}
+.nm-print-sheet .nm-series-front .nm-series-level{font:500 13px/1.4 'NM Series Sans',Pretendard,sans-serif;letter-spacing:0;margin-bottom:4mm}
+.nm-series-course{display:flex;align-items:baseline;gap:3mm;margin:0 0 3mm;font-family:'NM Series Sans',Pretendard,sans-serif;color:#2f6b4a}
+.nm-series-course span{font-size:13px;font-weight:500}
+.nm-series-course strong{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.04em}
+.nm-print-sheet .nm-series-front h1{font:700 43px/1.24 'NM Series Sans',Pretendard,sans-serif;letter-spacing:-.035em;max-width:100%;margin:0}
+.nm-print-sheet .nm-series-front .nm-series-front-art{inset:126mm 14mm 48mm}
+.nm-print-sheet .nm-series-front .nm-series-hero{width:42%;right:0}
+.nm-print-sheet .nm-series-front.nm-series-academic .nm-series-course{color:#d8bd7d}
+.nm-print-sheet .nm-series-front.nm-series-academic h1{color:#fdfbf5}
+.nm-print-sheet .nm-series-front .nm-series-front-bottom{bottom:14mm;padding-top:4mm;font-family:'NM Series Sans',Pretendard,sans-serif}
+.nm-print-sheet .nm-series-front .nm-series-front-bottom span{font-size:11px;letter-spacing:0;color:#7a6f5c}
+.nm-print-sheet .nm-series-front.nm-series-academic .nm-series-front-bottom span{color:#ddd0ae}
+.nm-print-sheet .nm-series-front .nm-series-front-bottom b{font-size:17px;font-weight:500}
+/* A quiet contents page, consistent with the body rather than a second decorated cover. */
+.nm-print-sheet.nm-series-sheet .nm-series-contents{background:#fff}
+.nm-print-sheet.nm-series-sheet .nm-series-contents .nm-cvw-title{font:700 29px/1.35 'NM Workbook Serif',serif;letter-spacing:-.025em}
+.nm-print-sheet.nm-series-sheet .nm-series-contents .nm-cvw-toc{font-size:13px}
+.nm-print-sheet.nm-series-sheet .nm-series-contents .nm-cvw-toc td{border-color:#e2d9c6;padding:2.1mm 2mm}
+.nm-print-sheet.nm-series-sheet .nm-series-contents.nm-cvw-dense .nm-cvw-toc td{padding:1.1mm 2mm}
+.nm-print-sheet.nm-series-sheet .nm-series-contents.nm-cvw-dense2 .nm-cvw-toc td{padding:.7mm 1.6mm}
+.nm-print-sheet.nm-series-sheet .nm-series-mentor{border:0;border-bottom:1px solid #e2d9c6;padding:0 0 3mm;margin-bottom:4mm}
+.nm-print-sheet.nm-series-sheet .nm-series-mentor img{width:12mm;height:12mm}
+.nm-print-sheet.nm-series-sheet .nm-series-mentor b{font-size:13px;font-weight:600}
+.nm-print-sheet.nm-series-sheet .nm-series-mentor p{font-size:12px;font-weight:400}
+/* Blank reverse: no folio, watermark, crop guide, heading or screen-only label inside the page. */
+.nm-print-sheet.nm-series-sheet .nm-w2-page.nm-cutout-back{border:0!important;background:#fff!important}
+.nm-print-sheet.nm-series-sheet .nm-print-answer-key{font-family:'NM Series Sans',Pretendard,sans-serif}
+.nm-nup-opt:disabled{opacity:.45;cursor:not-allowed}
+.nm-print-sheet.nm-series-sheet .nm-w2-page-magic .nm-mzs-band{background:none;border:0;border-bottom:1px solid #c9bda2;border-radius:0;color:#2f6b4a;padding:0 0 2.5mm}
+.nm-print-sheet.nm-series-sheet .nm-w2-page-magic .nm-mzs-no{background:none;color:#2f6b4a;border-radius:0;font-family:'NM Series Sans',Pretendard,sans-serif;font-weight:600}
+
+.nm-print-sheet .nm-series-front.nm-series-children .nm-series-front-art{inset:104mm 14mm 48mm}
+.nm-print-sheet .nm-series-front.nm-series-children .nm-series-math-art{position:absolute;left:0;top:12%;width:60%;height:auto}
+.nm-print-sheet .nm-series-front.nm-series-children .nm-series-hero{width:46%;height:85%;bottom:0}
+/* The running header/footer already identify the book; keep the reading area clear. */
+.nm-print-sheet.nm-series-sheet .nm-w2-wm{display:none}
+.nm-print-sheet.nm-series-sheet :is(.nm-w2-numrow,.nm-w2-num,.nm-nl){font-family:'NM Series Sans',Pretendard,sans-serif}
+.nm-print-sheet.nm-series-sheet .nm-w2-item .nm-w2-num{font-weight:600}
+.nm-print-sheet.nm-series-sheet .nm-w2-item .nm-w2-num{line-height:1}
+/* Use the cell width for the pictured story, rather than a small badge in a large cell. */
+.nm-print-sheet.nm-series-sheet.nm-print-c0 .nm-w2-item .nm-nl-stage:has(.nm-nl-g1315-story){width:100%;box-sizing:border-box}
+.nm-print-sheet.nm-series-sheet.nm-print-c0 .nm-w2-item .nm-nl-g1315-story{font-size:16px;line-height:1.55}
+.nm-print-sheet.nm-series-sheet.nm-print-c0 .nm-w2-item .nm-nl-g1315-story{word-break:keep-all;overflow-wrap:normal}
+.nm-c0-story-title{display:flex;gap:2mm;align-items:center;font-weight:500;margin-bottom:2mm}
+.nm-c0-story-row{display:grid;grid-template-columns:1fr 19mm max-content;gap:2mm;align-items:center;margin:1mm 0;font-weight:400}
+.nm-print-sheet.nm-series-sheet.nm-print-c0 .nm-c0-story-row .nm-nl-g1315-blank{margin:0}

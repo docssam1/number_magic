@@ -460,6 +460,9 @@
 
   /* 오려 쓰는 교구: 실제 조각이 중심, 놀이 순서와 보호자 준비 안내는 아래에 분리. */
   .nm-pt-page { gap:0; scroll-margin-top:80px; }
+  /* A cut-out must have an unprinted reverse, including in the standalone export. */
+  .nm-w2-page.nm-cutout-back { background:#fff!important; border:0!important; padding:0!important; box-shadow:none!important; }
+  .nm-cutout-back::before, .nm-cutout-back::after { display:none!important; content:none!important; }
   .nm-pt-primary .nm-hist-head b { font-size:20px; }
   .nm-pt-intro { display:flex; align-items:center; gap:3mm; flex:0 0 auto; }
   .nm-pt-intro img { width:14mm; height:14mm; object-fit:contain; flex:none; }
@@ -2801,6 +2804,9 @@ function coverPageHtml(items, code, totalCount){
    courseNum 이 없거나 그 과정에 맞는 교구가 없으면 빈 문자열이라 지면이 안 생긴다. */
 // Numeric fractions are set vertically in tool instructions as well as diagrams.
 // Escape first; only digit/digit tokens become markup, never arbitrary HTML.
+function cutoutBackPageHtml(){
+  return '<div class="nm-w2-page nm-cutout-back" data-intentional-blank="cutout-reverse" aria-hidden="true"></div>';
+}
 function paperToolText(text){
   return esc(text).replace(/\b(\d+)\/(\d+)\b/g, (_, n, d) =>
     `<span class="nm-pt-frac" role="math" aria-label="${lk(`${d}분의 ${n}`,`${n} over ${d}`,`${d}分之${n}`)}"><span>${n}</span><span>${d}</span></span>`);
@@ -3171,8 +3177,9 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
   /* 종이 교구가 첫 지면이다(2026-11-10) — 회차 쪽 번호는 그 뒤부터 센다. */
   let paperRow = '';
   if(extra.paper){
+    page += extra.paperAlign || 0;
     paperRow = `<tr><td class="nm-cvw-day"></td><td class="nm-cvw-no"></td><td class="nm-cvw-name">${esc(lk('먼저, 이번 주 종이 교구','First: this week\'s paper tool','先看本周纸教具'))}</td><td></td><td>${pTxt(page, page)}</td><td></td></tr>`;
-    page += 1;
+    page += 2; // cut-out front and its intentionally blank reverse
   }else if(extra.paperNote){
     paperRow = `<tr><td class="nm-cvw-day"></td><td class="nm-cvw-no"></td><td class="nm-cvw-name">${esc(lk('교구 봉투에서 꺼내요','Take out of your tool envelope','从教具袋里取出'))} · ${esc(extra.paperNote)}</td><td></td><td></td><td></td></tr>`;
   }
@@ -7085,7 +7092,7 @@ function renderRoundPagesBody(item, opts){
   // Joining concrete groups needs room for both the pictures and the number model.
   if(problems.some(p=>p.widget==='numberBond'&&p.dir==='join'))Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
   if(problems.some(p=>p.widget==='numberBond'&&p.dir==='split'))Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:0,pitch:100});
-  if(item.c0&&problems.some(p=>/g13Count|mysteryBox|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))){
+  if(item.c0&&problems.some(p=>/g13Count|mysteryBox|storyFill|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))){
     Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:0,pitch:100});
   }
   if(item.c0&&item.thread==='NS2')Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:0,pitch:100});
@@ -7444,7 +7451,7 @@ function renderRoundPagesBody(item, opts){
       let h = w2CellHtml(p, num, item.thread, layout.type === 'vertical', isFirstRamp, layout.type, num - 1, problems.length,
         !!(opts.editorialC4 && examLang() === 'ko'),levelPrintCondition(item.thread,item.level)); num++;
       h = penAnswerAttr(h, p, layout.type);
-      if(item.c0&&/g13Count|mysteryBox|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))h=h.replace('class="nm-w2-item','class="nm-w2-item nm-c0-draw');
+      if(item.c0&&/g13Count|mysteryBox|storyFill|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))h=h.replace('class="nm-w2-item','class="nm-w2-item nm-c0-draw');
       if(item.c0&&(p.widget==='numberTrain'||p.widget==='g13Order'||p.widget==='gridSum'||p.widget==='splitDraw'&&p.skin==='cake'||p.widget==='numberBond'&&/무당벌레/.test(p.prompt?.ko||'')))h=h.replace('class="nm-w2-item','class="nm-w2-item nm-c0-wide');
       if(partialCol){
         const r = (i % rowsPerCol) + 1, c = Math.floor(i / rowsPerCol) + 1;
@@ -7757,12 +7764,13 @@ function renderMixedSheetBody(items, envelopeCode, opts){
      뽑을 때까지 읽을거리를 딸려 보내면 문제보다 읽을거리가 많아진다. */
   const magazineHtml = opts.cover && !opts.pacing && rBand !== 'young'
     ? w2MagazinePageHtml(items, envelopeCode, readingAgeBand(opts, items, allProblems)) : '';
-  const extraPages = (historyHtml ? 1 : 0) + (langHtml ? 1 : 0) + (magazineHtml ? 1 : 0) + (paperHtml ? 1 : 0);
   const series=opts.cover&&window.NM_WORKSHEET_SERIES;
+  const paperAlign = paperHtml && !series ? 1 : 0;
+  const extraPages = (historyHtml ? 1 : 0) + (langHtml ? 1 : 0) + (magazineHtml ? 1 : 0) + (paperHtml ? 2 + paperAlign : 0);
   const totalPages = weeklyPageCount(rounds, { history: extraPages, answerKey: true,series:!!series });
   const studyDays = opts.cover ? assignStudyDays(rounds, opts.cover.studyDays) : 0;
   if(opts.cover && studyDays) opts.cover.studyDays = studyDays;
-  const coverHtml = opts.cover ? (series?series.front(opts.cover,series.model(opts.cover,examLang())):'')+weeklyCoverHtml(opts.cover, rounds, allProblems.length, { history: !!(historyHtml || langHtml), historyLabel: langHtml ? lk('언어사고력','Language & Thinking','语言思考力') : '', magazine: !!magazineHtml, paper: !!paperHtml, paperNote, answerKey: true,series:!!series })
+  const coverHtml = opts.cover ? (series?series.front(opts.cover,series.model(opts.cover,examLang())):'')+weeklyCoverHtml(opts.cover, rounds, allProblems.length, { history: !!(historyHtml || langHtml), historyLabel: langHtml ? lk('언어사고력','Language & Thinking','语言思考力') : '', magazine: !!magazineHtml, paper: !!paperHtml, paperAlign, paperNote, answerKey: true,series:!!series })
     : (getCoverOn() ? coverPageHtml(items, envelopeCode, allProblems.length) : '');
   /* 통산 쪽 번호(2026-09-06) — 회차 발치 왼쪽에 "n / 총". 회차 안 "1/2"는 머리띠에 그대로(편지함 편집기가
      회차 단위로 쓰는 표시). 문자열 후처리라 renderRoundPages 는 모른다. */
@@ -7783,7 +7791,9 @@ function renderMixedSheetBody(items, envelopeCode, opts){
     });
   }
   /* 종이 교구는 표지 바로 다음, 문제보다 먼저(원장 2026-11-10 「교구부터」). 쪽 번호도 이 순서로 찍는다. */
-  const paperStamped = paperHtml ? stampPg(paperHtml) : '';
+  if(paperAlign)pg++;
+  const paperStamped = paperHtml ? (paperAlign ? cutoutBackPageHtml() : '') + stampPg(paperHtml) + cutoutBackPageHtml() : '';
+  if(paperHtml)pg++; // physical page count includes the unnumbered reverse
   const roundsHtml = stampPg(rounds.map(r => r.html).join(''));
   const historyStamped = historyHtml ? stampPg(historyHtml) : '';
   const langStamped = langHtml ? stampPg(langHtml) : '';
@@ -9859,10 +9869,10 @@ ${round.html}
     const old=document.querySelector('.nm-print-sheet');if(old)old.remove();
     const sheet=document.createElement('div');
     sheet.className='nm-print-sheet nm-print-school-elem';sheet.lang=examLang();
-    sheet.innerHTML=tools.map(t=>w2PaperToolPageHtml(null,'TOOL-'+t.key,t)).join('');
+    sheet.innerHTML=tools.map(t=>w2PaperToolPageHtml(null,'TOOL-'+t.key,t)+cutoutBackPageHtml()).join('');
     [...sheet.querySelectorAll('.nm-pt-page')].forEach((page,i)=>{
       if(tools.length>1)page.id='nm-paper-tool-'+tools[i].key;
-      page.querySelector('.nm-w2-foot').insertAdjacentHTML('afterbegin','<span>'+(i+1)+' / '+tools.length+'</span>');
+      page.querySelector('.nm-w2-foot').insertAdjacentHTML('afterbegin','<span>'+(i*2+1)+' / '+(tools.length*2)+'</span>');
     });
     document.body.appendChild(sheet);
     window.NM_LAST_PRINT_READY=Promise.all([document.fonts.ready,...[...sheet.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))]);

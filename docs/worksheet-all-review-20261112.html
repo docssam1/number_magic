@@ -104,7 +104,7 @@ function autoCheck(doc){
  if(!sheet)return{n:0,issues:[{p:0,t:'학습지 본문이 없음'}]};
  const pages=[...sheet.children].filter(e=>e.nodeType===1),issues=[],bad=/undefined|NaN|\[object|\bnull\b|\{\{|\}\}|\$\{/;
  pages.forEach((pg,i)=>{const p=i+1,text=(pg.innerText||'').trim();
-  if(text.length<12)issues.push({p,t:'빈 쪽'});
+  if(text.length<12 && pg.dataset.intentionalBlank!=='cutout-reverse')issues.push({p,t:'빈 쪽'});
   const m=text.match(bad);if(m)issues.push({p,t:'깨진 글 “'+m[0]+'”'});
   if(pg.scrollHeight>pg.clientHeight+3)issues.push({p,t:'아래로 넘침'});
   if(pg.scrollWidth>pg.clientWidth+3)issues.push({p,t:'옆으로 넘침'});

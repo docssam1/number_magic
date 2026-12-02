@@ -81,6 +81,7 @@ server.listen(0, async () => {
         .slice(0, 3).map(e => (e.getAttribute('title') || e.textContent || '').trim().slice(0, 70)));
       if(kerr.length) bad.push(`${c} k${k}: 수식 오류 ${kerr.join(' | ')}`);
       const empty = await page.evaluate(() => [...document.querySelectorAll('.nm-print-sheet .nm-w2-page')].map((p, i) => {
+        if(p.dataset.intentionalBlank === 'cutout-reverse') return 0;
         const body = [...p.children].filter(e => !/nm-w2-(wm|head|foot)\b/.test(e.className || ''));
         return body.some(e => (e.innerText || '').trim() || e.querySelector('svg,img,canvas')) ? 0 : i + 1;
       }).filter(Boolean));

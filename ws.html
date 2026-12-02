@@ -16,13 +16,10 @@
      앱 상태(main.js)는 싣지 않는다. 라이선스 원문 없음 — 전부 생성기 산출물. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" href="assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="app/styles.css?v=20261116-trialsave">
 <style>
-  /* 글꼴: Pretendard(저장소 가변 글꼴 — app/styles.css 맨 위 @font-face, 2026-11-18 CDN에서 옮김) → Noto Sans KR/CJK(Actions 러너에 apt로 설치) → 시스템 한글 순. 표지 이름은 Gowun Batang. */
+  /* 글꼴: Pretendard(저장소 가변 글꼴 — app/styles.css 맨 위 @font-face, 2026-11-18 CDN에서 옮김) → Noto Sans KR/CJK(Actions 러너에 apt로 설치) → 시스템 한글 순. 표지·메타정보는 Pretendard, 인쇄 본문은 로컬 Noto Serif KR. */
   /* app/styles.css 는 앱 셸용이라 html,body{height:100%} + body{overflow:hidden} 을 건다.
      그 시트를 여기서도 불러오기 때문에 학습지 페이지가 통째로 스크롤되지 않았다
      (2026-09-07, 원장 "학습지 html까지는 나오는데 스크롤이 안 된다"). 여기서 되돌린다. */
@@ -65,7 +62,7 @@
     body>.nm-print-sheet .nm-print-answer-key{border-bottom:0} }
 </style>
 <script src="vendor/katex/katex.min.js"></script>
-<script src="app/print-nup.js?v=20261128-gutter"></script>
+<script src="app/print-nup.js?v=20261202-cutout-back"></script>
 </head>
 <body>
 <div class="ws-bar" id="wsBar">
@@ -170,12 +167,12 @@
 <script src="app/g1/7-9.print.js?v=20261025-elementary-review1"></script>
 <script src="app/g1/10-12.print.js?v=20261126-nl54two"></script>
 <script src="app/g1/13-15.print.js?v=20261127-c0en"></script>
-<link rel="stylesheet" href="app/worksheet-series.css?v=20261103-cover1">
-<script src="app/worksheet-series.js?v=20261105-open-points"></script>
+<link rel="stylesheet" href="app/worksheet-series.css?v=20261202-workbook">
+<script src="app/worksheet-series.js?v=20261202-workbook"></script>
 <script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
 <script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261128-pfbox"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261202-cutout-back"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -237,7 +234,7 @@
     if(q.has('dp') || q.has('dv') || !NM_EXAM.renderPaperTool(toolKey,lang)) return fail(text('교구 주소를 확인해 주세요.','Check the tool link.','请检查教具链接。'));
     var currentTool=NM_PAPER_TOOLS.find(function(t){return t.key===toolKey;});
     document.getElementById('wsTitle').textContent=text('수의 마법 · 종이 교구','Numbers of Magic · Paper tools','数的魔法 · 纸教具');
-    sub.textContent=currentTool ? (currentTool.name[lang] || currentTool.name.ko) : text('전체 교구 12종','All 12 tools','全部12种教具');
+    sub.textContent=currentTool ? (currentTool.name[lang] || currentTool.name.ko) : text('전체 교구 '+NM_PAPER_TOOLS.length+'종','All '+NM_PAPER_TOOLS.length+' tools','全部'+NM_PAPER_TOOLS.length+'种教具');
     if(window.NM_PRINT_NUP) NM_PRINT_NUP.disable(); /* 종이 교구는 오려 쓰는 실제 크기 — 늘 한 쪽씩 */
     document.getElementById('wsPrint').onclick=function(){window.print();};
     function fitTool(){document.documentElement.style.setProperty('--ws-zoom',Math.min(1,(document.documentElement.clientWidth-16)/794));}
@@ -336,7 +333,7 @@
   }
   fitWidth();
   window.addEventListener('resize', fitWidth);
-  /* 글꼴(Pretendard·Gowun Batang·KaTeX)이 다 내려온 뒤에 준비 표시 — PDF 생성기가 이 플래그를 기다린다 */
+  /* 글꼴(Pretendard·Noto Serif KR·KaTeX)이 다 내려온 뒤에 준비 표시 — PDF 생성기가 이 플래그를 기다린다 */
   var fontsReady = window.NM_LAST_PRINT_READY || ((document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve());
   var timeout = new Promise(function(r){ setTimeout(r, 8000); });
   Promise.race([fontsReady, timeout]).then(function(){ setTimeout(function(){

@@ -1,0 +1,27 @@
+{
+  "toolPages": 30,
+  "cutoutFronts": 15,
+  "pureWhiteReverses": 15,
+  "a4": true,
+  "worksheetExamples": {
+    "C1": {
+      "pages": 25,
+      "blankPhysicalPages": [
+        4
+      ],
+      "embeddedSerif": true
+    },
+    "C14": {
+      "pages": 27,
+      "blankPhysicalPages": [
+        4
+      ],
+      "embeddedSerif": true
+    },
+    "C38": {
+      "pages": 46,
+      "blankPhysicalPages": [],
+      "embeddedSerif": true
+    }
+  }
+}
