@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-08'] = {
   id:'C-08', tier:'intermediate', level:'C', order:8,
   generator:'ml_overmul',
-  title:{ ko:'더 곱해주고 빼기', en:'Over-Multiply and Subtract', zh:'多乘再减法' },
+  title:{ ko:'분배법칙을 이용한 곱셈', en:'Over-Multiply and Subtract', zh:'多乘再减法' },
   subtitle:{ ko:'6×98 = 6×100 − 6×2: 반올림해서 곱하고 넘친 만큼 빼요', en:'6×98 = 6×100 − 6×2: round up, multiply, subtract the excess', zh:'6×98 = 6×100 − 6×2：先凑整相乘，再减多余的' },
   icon:'🎯',
 

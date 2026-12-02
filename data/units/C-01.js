@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-01'] = {
   id:'C-01', tier:'intermediate', level:'C', order:1,
   generator:'ml11_squares',
-  title:{ ko:'거듭제곱 마법', en:'The Power Magic', zh:'幂运算魔法' },
+  title:{ ko:'제곱수와 거듭제곱', en:'The Power Magic', zh:'幂运算魔法' },
   subtitle:{ ko:'2³=2×2×2=8: 같은 수를 여러 번 곱해요!', en:'2³=2×2×2=8: multiply the same number repeatedly!', zh:'2³=2×2×2=8：把同一个数连乘多次！' },
   icon:'🔺',
 

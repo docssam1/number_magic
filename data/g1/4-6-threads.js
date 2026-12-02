@@ -14,7 +14,7 @@
   };
 
   /* ── G1-4 ─────────────────────────────────────────────── */
-  TH.NL27 = { name: T('홀짝과 조건에 맞는 수', 'Odd, Even & Number Hunt', '奇偶与找数'), gen: 'g46_numset', prereq: ['NL4'],
+  TH.NL27 = { name: T('홀수와 짝수·조건에 맞는 수', 'Odd, Even & Number Hunt', '奇偶与找数'), gen: 'g46_numset', prereq: ['NL4'],
     instr: T('조건에 맞는 수를 찾으시오.', 'Find the numbers that fit.', '找出符合条件的数。'),
     concept: T('둘씩 짝을 지어 하나도 안 남으면 짝수, 하나가 남으면 홀수예요. 3보다 큰 홀수처럼 조건이 있으면 그 조건에 맞는 수만 찾아요.',
       'Pair things up two by two: if none is left over the number is even, if one is left over it is odd. A rule like "odd numbers greater than 3" means we pick only the numbers that fit.',
@@ -74,7 +74,7 @@
       lv(5, '달팽이·뱀 길', 'Snail & snake path', '蜗牛路和蛇路', { mode: 'path', level: 'main' })] };
 
   /* ── G1-5 ─────────────────────────────────────────────── */
-  TH.NL31 = { name: T('양의 수와 순서수', 'How Many vs Which Place', '数量与序数'), gen: 'g46_ordinal', prereq: ['NL8'],
+  TH.NL31 = { name: T('수의 개수와 순서', 'How Many vs Which Place', '数量与序数'), gen: 'g46_ordinal', prereq: ['NL8'],
     instr: T('몇 개인지, 몇째인지 구분하시오.', 'Tell how many from which place.', '分清“有几个”和“第几个”。'),
     concept: T('“모두 5명”처럼 몇 개인지 나타내는 수는 양의 수이고, “앞에서 셋째”처럼 몇째인지 나타내는 수는 순서수예요. 같은 줄에서도 두 가지 수가 함께 나와요.',
       '"Five friends in all" tells how many; "third from the front" tells which place. Both kinds of numbers can show up in the same line.',
@@ -120,7 +120,7 @@
       lv(9, '번호표 규칙(쉬움)', 'Ticket rule (easy)', '号码牌规则(简单)', { mode: 'rule', level: 'practice' }),
       lv(10, '번호표 규칙(어려움)', 'Ticket rule (hard)', '号码牌规则(较难)', { mode: 'rule', level: 'main' })] };
 
-  TH.NL34 = { name: T('수 기계 연쇄와 주고받기', 'Chains & Trading', '连续变化与互相给'), gen: 'g46_machine', prereq: ['NL11'],
+  TH.NL34 = { name: T('연산 규칙과 수의 관계', 'Chains & Trading', '连续变化与互相给'), gen: 'g46_machine', prereq: ['NL11'],
     instr: T('차례대로 바뀐 뒤의 수를 쓰시오.', 'Write the number after each change in turn.', '写出依次变化之后的数。'),
     concept: T('수 기계가 여러 개 이어져 있으면 앞의 결과가 다음 기계의 시작이 돼요. 구슬을 주고받으면 주는 쪽은 줄고 받는 쪽은 늘어나요. 두 줄이 같아지려면 차이의 반을 옮겨요.',
       'When several machines are chained, each result is the start of the next one. Giving takes from one side and adds to the other. To make two rows equal, move half of the difference.',

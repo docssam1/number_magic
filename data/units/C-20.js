@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-20'] = {
   id:'C-20', tier:'intermediate', level:'C', order:20,
   generator:'ml_div_expand',
-  title:{ ko:'부풀려 나눗셈', en:'Inflate-and-Divide', zh:'扩大除法' },
+  title:{ ko:'나누는 수와 나누어지는 수에 같은 수를 곱하기', en:'Inflate-and-Divide', zh:'扩大除法' },
   subtitle:{ ko:'÷5가 어려우면 양쪽을 부풀려 ÷10으로 바꿔요!', en:'÷5 feels hard? Inflate both sides and divide by 10 instead!', zh:'÷5难？两边同时扩大，变成÷10！' },
   icon:'🎈',
 

@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-25'] = {
   id:'A-25', tier:'beginner', level:'A', order:25,
   generator:'addSubGroup2',
-  title:{ ko:'덧셈 뺄셈 끼리끼리 2', en:'Group Additions & Subtractions 2', zh:'加减法分组2' },
+  title:{ ko:'덧셈과 뺄셈의 계산 순서의 활용', en:'Group Additions & Subtractions 2', zh:'加减法分组2' },
   subtitle:{ ko:'긴 혼합식에서 덧셈끼리, 뺄셈끼리 묶어서 계산해요', en:'In long mixed expressions, group the additions and subtractions separately', zh:'在长混合算式中，加法归加法，减法归减法' },
   icon:'🔗',
 

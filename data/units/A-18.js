@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-18'] = {
   id:'A-18', tier:'beginner', level:'A', order:18,
   generator:'addFromFront',
-  title:{ ko:'앞부터 더하기', en:'Add from the Front', zh:'从前往后相加' },
+  title:{ ko:'높은 자리부터 더하기', en:'Add from the Front', zh:'从前往后相加' },
   subtitle:{ ko:'백의 자리부터 차례로 더해 나가요', en:'Add hundreds first, then tens, then ones', zh:'先加百位，再加十位，最后加个位' },
   icon:'⬅️',
 

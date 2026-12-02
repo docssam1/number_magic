@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-09'] = {
   id:'C-09', tier:'intermediate', level:'C', order:9,
   generator:'ml_digit_pred',
-  title:{ ko:'자릿수 예측 마법', en:'Digit Prediction Magic', zh:'位数预测魔法' },
+  title:{ ko:'곱의 자릿수 알아보기', en:'Digit Prediction Magic', zh:'位数预测魔法' },
   subtitle:{ ko:'계산 전에 답이 몇 자리일지 먼저 알아맞혀요!', en:'Predict how many digits the answer has — before computing!', zh:'计算前先预测答案有几位数！' },
   icon:'🔮',
 

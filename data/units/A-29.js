@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-29'] = {
   id:'A-29', tier:'beginner', level:'A', order:29,
   generator:'deficientFrom10',
-  title:{ ko:'10에서 부족한 수', en:'Deficiency from 10', zh:'与10的差' },
+  title:{ ko:'10에서 부족한 수를 이용한 뺄셈', en:'Deficiency from 10', zh:'与10的差' },
   subtitle:{ ko:'빼는 수가 □0에서 얼마나 부족한지로 뺄셈을 계산해요', en:'Use how far the subtrahend falls short of □0 to compute the subtraction', zh:'用减数距整十数的差来计算减法' },
   icon:'🎯',
 

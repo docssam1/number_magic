@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-18'] = {
   id:'C-18', tier:'intermediate', level:'C', order:18,
   generator:'ml_div_decomp',
-  title:{ ko:'분해 나눗셈', en:'Decomposition Division', zh:'分解除法' },
+  title:{ ko:'나누어지는 수를 나누어 계산하기', en:'Decomposition Division', zh:'分解除法' },
   subtitle:{ ko:'312÷3 = (300+12)÷3: 나누기 쉬운 조각으로 쪼개요!', en:'312÷3 = (300+12)÷3: split into easy-to-divide pieces!', zh:'312÷3 = (300+12)÷3：拆成容易除的块！' },
   icon:'🪓',
 

@@ -13,7 +13,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-09'] = {
   id:'A-09', tier:'beginner', level:'A', order:9,
   generator:'jumpAdd',
-  title:{ ko:'새치기 덧셈', en:'Jump the Queue Addition', zh:'插队加法' },
+  title:{ ko:'더하는 순서를 바꾸어 계산하기', en:'Jump the Queue Addition', zh:'插队加法' },
   subtitle:{ ko:'더하기 쉬운 짝을 찾아 순서를 바꿔 먼저 더해요', en:'Find easy pairs and let them jump to the front', zh:'找出好算的配对，让它们排到前面先加' },
   icon:'⚡',
 

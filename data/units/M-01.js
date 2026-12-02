@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['M-01'] = {
   id:'M-01', tier:'middle1', level:'29', order:1,
   generator:'md1_intConcept',
-  title:{ ko:'정수 개념·수직선', en:'Integers & the Number Line', zh:'整数概念与数轴' },
+  title:{ ko:'정수와 수직선', en:'Integers & the Number Line', zh:'整数概念与数轴' },
   subtitle:{ ko:'해발과 해저, 득점과 실점 — 0을 기준으로 반대 방향에 이름을 붙입니다', en:'Above and below sea level, points scored and lost — naming the two directions from 0', zh:'海拔与海拔以下，得分与失分——给0两侧的方向起名字' },
   icon:'🌋',
   symbols:[

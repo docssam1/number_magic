@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-07'] = {
   id:'A-07', tier:'beginner', level:'A', order:7,
   generator:'splitPlace',
-  title:{ ko:'끼리끼리 더해요', en:'Add Same Places Together', zh:'同位相加' },
+  title:{ ko:'자릿값에 따라 나누어 더하기', en:'Add Same Places Together', zh:'同位相加' },
   subtitle:{ ko:'십의 자리끼리, 일의 자리끼리 따로 더해요', en:'Add tens with tens, ones with ones, separately', zh:'十位加十位，个位加个位，分开来加' },
   icon:'🏗️',
 

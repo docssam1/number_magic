@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-30'] = {
   id:'A-30', tier:'beginner', level:'A', order:30,
   generator:'subFromFront',
-  title:{ ko:'앞부터 빼기', en:'Subtract from the Front', zh:'从前往后减' },
+  title:{ ko:'높은 자리부터 빼기', en:'Subtract from the Front', zh:'从前往后减' },
   subtitle:{ ko:'높은 자리수부터 차례로 빼서 결과를 누적해요', en:'Subtract digit by digit from the highest place value, accumulating the result', zh:'从最高位开始逐位相减，累积结果' },
   icon:'⬅️',
 

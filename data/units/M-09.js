@@ -7,7 +7,7 @@ window.NM_UNITS['M-09'] = {
   id:'M-09', tier:'middle1', level:'31', order:15,
   lineage:['nine-next-door'],
   generator:'md9_repeatToFrac',
-  title:{ ko:'순환소수를 분수로', en:'Repeating Decimal to Fraction', zh:'循环小数化分数' },
+  title:{ ko:'순환소수를 분수로 나타내기', en:'Repeating Decimal to Fraction', zh:'循环小数化分数' },
   subtitle:{ ko:'반복 전 자리가 있어도 걱정 마 — 이어붙이고 빼면 분수가 나옵니다', en:'Even with digits before the repeat, concatenate and subtract to get a fraction', zh:'就算前面有不循环的部分，连起来再相减就能得到分数' },
   icon:'🔁',
 

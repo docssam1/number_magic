@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-21'] = {
   id:'A-21', tier:'beginner', level:'A', order:21,
   generator:'subSameSub',
-  title:{ ko:'같은 수 빼서 빼기', en:'Subtract Same from Both, Then Subtract', zh:'同减同减（向下凑整）' },
+  title:{ ko:'두 수에서 같은 수를 빼서 계산하기', en:'Subtract Same from Both, Then Subtract', zh:'同减同减（向下凑整）' },
   subtitle:{ ko:'두 수에서 같은 수를 빼서 빼지는 수를 □0으로 만들어요', en:'Subtract the same number from both so the minuend becomes a round ten', zh:'两数同减一个数，使被减数变成整十数' },
   icon:'➖',
 

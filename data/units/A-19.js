@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-19'] = {
   id:'A-19', tier:'beginner', level:'A', order:19,
   generator:'fillReverse',
-  title:{ ko:'반대로 채우기', en:'Reverse Fill', zh:'反向填空' },
+  title:{ ko:'덧셈을 이용한 뺄셈', en:'Reverse Fill', zh:'反向填空' },
   subtitle:{ ko:'A-B=□ 대신 B+□=A 로 생각해요', en:'Think B + □ = A instead of A - B = □', zh:'把A-B=□想成B+□=A' },
   icon:'🔄',
 

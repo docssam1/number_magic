@@ -145,7 +145,7 @@
   };
 
   TH.NL52 = {
-    name: L3('식 빈칸과 세로셈', 'Equation Blanks & Vertical Sums', '算式空格与竖式'), gen: 'nlg11_eqvert', prereq: ['NL51'],
+    name: L3('빈칸에 알맞은 수와 세로셈', 'Equation Blanks & Vertical Sums', '算式空格与竖式'), gen: 'nlg11_eqvert', prereq: ['NL51'],
     instr: L3('빈칸에 알맞은 수를 쓰시오.', 'Write the right number in each blank.', '在空格里写出合适的数。'),
     concept: L3('별의 수는 전체예요. 더하기 식에서는 부분 + 부분 = 전체, 빼기 식에서는 전체 − 한 부분 = 다른 부분이에요. 모르는 칸이 어디에 있어도 이 관계로 찾아요.',
       'The stars show the whole. In an addition, part + part = whole; in a subtraction, whole − one part = the other part. Use this link to find the blank wherever it is.',
@@ -174,7 +174,7 @@
   };
 
   TH.NL53 = {
-    name: L3('식 만들기와 동전 합·차', 'Make Equations & Coin Sums', '做算式与硬币的和差'), gen: 'nlg11_make', prereq: ['NL52'],
+    name: L3('식 만들기와 돈의 계산', 'Make Equations & Coin Sums', '做算式与硬币的和差'), gen: 'nlg11_make', prereq: ['NL52'],
     instr: L3('카드로 식을 만들거나 동전을 세어 답하시오.', 'Make equations with cards or count coins and answer.', '用卡片做算式，或数硬币作答。'),
     concept: L3('카드를 골라 "수 ＋ 수 = 수"나 "수 － 수 = 수"를 만들어요. 계산이 맞아야 식이 되고, 같은 식을 두 번 세지 않아요. 한 닢이 1원인 동전은 개수가 곧 돈이에요.',
       'Pick cards to make "number + number = number" or "number − number = number". The calculation must be true, and the same equation is not counted twice. With 1-won coins, the number of coins is the amount of money.',
@@ -261,7 +261,7 @@
   };
 
   TH.NL55 = {
-    name: L3('수 묶기', 'Group the Numbers', '圈数字'), gen: 'nlg12_gridgroup', prereq: ['NL54'],
+    name: L3('수의 묶음', 'Group the Numbers', '圈数字'), gen: 'nlg12_gridgroup', prereq: ['NL54'],
     instr: L3('이웃한 수를 묶어 합이 목표가 되게 하시오.', 'Group neighbouring numbers so they add up to the target.', '把相邻的数圈起来，让和等于目标。'),
     concept: L3('격자에서 서로 붙어 있는 칸(옆·위아래·비스듬히)만 한 묶음이 될 수 있어요. 묶은 칸의 수를 모두 더해서 목표가 되면 성공이고, 한 칸은 한 묶음에만 써요.',
       'Only squares that touch (sideways, up-down or diagonally) can be in one group. If the numbers in the group add up to the target, it works. Each square can be in only one group.',

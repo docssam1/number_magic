@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-22'] = {
   id:'C-22', tier:'intermediate', level:'C', order:22,
   generator:'ml_frac_diff',
-  title:{ ko:'분수 덧뺄셈 (다른 분모)', en:'Fractions: Different Denominators', zh:'分数加减法(异分母)' },
+  title:{ ko:'분모가 다른 분수의 덧셈과 뺄셈', en:'Fractions: Different Denominators', zh:'分数加减法(异分母)' },
   subtitle:{ ko:'1/2 + 1/3: 조각 크기를 6등분으로 맞춘 뒤 더해요!', en:'1/2 + 1/3: match the sizes as sixths, then add!', zh:'1/2 + 1/3：先统一成6等分再相加！' },
   icon:'🧮',
 

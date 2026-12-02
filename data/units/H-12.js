@@ -7,7 +7,7 @@ window.NM_UNITS['H-12'] = {
   id:'H-12', tier:'advanced', level:'boost', order:2,
   lineage:['place-magic'],
   generator:'adv_estimate',
-  title:{ ko:'어림하기 곱셈법', en:'Estimate-and-Adjust Multiplication', zh:'估算调整乘法' },
+  title:{ ko:'어림을 이용한 곱셈', en:'Estimate-and-Adjust Multiplication', zh:'估算调整乘法' },
   subtitle:{ ko:'52×48: 50에 가까우니 50×48로 어림하고 보정해요!', en:'52×48: estimate 50×48, then adjust!', zh:'52×48：先按50×48估算，再修正！' },
   icon:'📏',
 

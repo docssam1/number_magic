@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-10'] = {
   id:'A-10', tier:'beginner', level:'A', order:10,
   generator:'subByPlace',
-  title:{ ko:'단위별 따로따로 빼기', en:'Subtract Place by Place', zh:'按位分别相减' },
+  title:{ ko:'자릿값에 따라 나누어 빼기', en:'Subtract Place by Place', zh:'按位分别相减' },
   subtitle:{ ko:'십의 자리 먼저, 일의 자리는 나중에', en:'Tens first, then ones', zh:'先十位，再个位' },
   icon:'✂️',
 

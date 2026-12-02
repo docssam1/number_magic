@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-27'] = {
   id:'A-27', tier:'beginner', level:'A', order:27,
   generator:'countBetween',
-  title:{ ko:'수는 몇 개?', en:'How Many Numbers?', zh:'有多少个数？' },
+  title:{ ko:'일정한 간격으로 놓인 수의 개수', en:'How Many Numbers?', zh:'有多少个数？' },
   subtitle:{ ko:'a부터 b까지 자연수는 b-a+1개예요', en:'Integers from a to b: there are b−a+1 of them', zh:'从a到b的整数个数是b-a+1' },
   icon:'🔢',
 

@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-25'] = {
   id:'C-25', tier:'intermediate', level:'C', order:25,
   generator:'ml_decimal_mul',
-  title:{ ko:'소수를 곱하기', en:'Decimal Multiplication', zh:'小数乘法' },
+  title:{ ko:'소수의 곱셈', en:'Decimal Multiplication', zh:'小数乘法' },
   subtitle:{ ko:'×0.1은 ÷10: 소수점이 왼쪽으로 미끄러져요!', en:'×0.1 means ÷10: the decimal point slides left!', zh:'×0.1就是÷10：小数点向左滑！' },
   icon:'🎿',
 

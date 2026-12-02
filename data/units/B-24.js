@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-24'] = {
   id:'B-24', tier:'intermediate', level:'B', order:24,
   generator:'dv13_group',
-  title:{ ko:'나눗셈의 세 얼굴', en:'The Three Faces of Division', zh:'除法的三副面孔' },
+  title:{ ko:'나눗셈의 뜻과 계산', en:'The Three Faces of Division', zh:'除法的三副面孔' },
   subtitle:{ ko:'똑같이 나누기 · 묶어 세기 · 같은 수 빼기 — 12÷3은 세 가지로 볼 수 있어요', en:'Sharing · grouping · repeated subtraction — 12÷3 can be seen three ways', zh:'平均分 · 分组数 · 连续减——12÷3有三种看法' },
   icon:'🍪',
 

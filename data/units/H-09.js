@@ -7,7 +7,7 @@ window.NM_UNITS['H-09'] = {
   id:'H-09', tier:'advanced', level:'28', order:3,
   lineage:['place-magic'],
   generator:'adv_splitSquare',
-  title:{ ko:'분리 제곱법', en:'Split-Number Squares', zh:'分离平方法' },
+  title:{ ko:'곱셈공식을 이용한 제곱', en:'Split-Number Squares', zh:'分离平方法' },
   subtitle:{ ko:'다섯 자리 수도 앞부분·뒷부분으로 나누면 풀려요!', en:'Even 5-digit numbers split into front and back!', zh:'五位数也能拆成前后两部分来解！' },
   icon:'✂️',
 

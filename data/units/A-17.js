@@ -11,7 +11,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-17'] = {
   id:'A-17', tier:'beginner', level:'A', order:17,
   generator:'splitAdd2Digit',
-  title:{ ko:'끊어서 더하기 2', en:'Split & Add (4-Digit)', zh:'拆分相加 2' },
+  title:{ ko:'세 자리·네 자리 수를 나누어 더하기', en:'Split & Add (4-Digit)', zh:'拆分相加 2' },
   subtitle:{ ko:'앞 두 자리·뒤 두 자리로 나눠 각각 더해요', en:'Split each number into front and back pairs, then add', zh:'把每个数拆成前两位和后两位分别相加' },
   icon:'✂️',
 

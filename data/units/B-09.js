@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-09'] = {
   id:'B-09', tier:'intermediate', level:'B', order:9,
   generator:'ml3_tt69',
-  title:{ ko:'3단·6단 혼합 — 자릿수 합 마법', en:'3s & 6s Mix — Digit Sum Magic', zh:'3和6的口诀混合 — 数位和魔法' },
+  title:{ ko:'3단과 6단의 곱셈구구', en:'3s & 6s Mix — Digit Sum Magic', zh:'3和6的口诀混合 — 数位和魔法' },
   subtitle:{ ko:'자릿수 합이 3의 배수면 3의 배수!', en:'If digit sum is divisible by 3, so is the number!', zh:'数位之和是3的倍数，则该数是3的倍数！' },
   icon:'🔢',
 

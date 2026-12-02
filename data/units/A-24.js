@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-24'] = {
   id:'A-24', tier:'beginner', level:'A', order:24,
   generator:'addSimilarNums',
-  title:{ ko:'크기가 비슷한 수 더하기', en:'Add Numbers of Similar Size', zh:'相近数相加' },
+  title:{ ko:'기준이 되는 수를 이용한 덧셈', en:'Add Numbers of Similar Size', zh:'相近数相加' },
   subtitle:{ ko:'두 수가 같은 □0에 가까우면 □0+□0으로 먼저 계산해요', en:'When both numbers are close to the same round ten, compute □0+□0 first', zh:'两数都接近同一个整十数时，先算整十+整十' },
   icon:'⚖️',
 

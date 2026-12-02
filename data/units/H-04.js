@@ -7,7 +7,7 @@ window.NM_UNITS['H-04'] = {
   id:'H-04', tier:'advanced', level:'27', order:2,
   lineage:['nine-next-door'],
   generator:'adv_1001',
-  title:{ ko:'1001 자릿수 이동법칙', en:'The 1001 Repeat Rule', zh:'1001重复规律' },
+  title:{ ko:'1001을 곱하거나 1001로 나누기', en:'The 1001 Repeat Rule', zh:'1001重复规律' },
   subtitle:{ ko:'123×1001=123123! 1001은 사실 1000+1이에요.', en:'123×1001=123123! 1001 is secretly 1000+1.', zh:'123×1001=123123！1001其实是1000+1。' },
   icon:'🔁',
 

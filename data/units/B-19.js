@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-19'] = {
   id:'B-19', tier:'intermediate', level:'B', order:19,
   generator:'ml5_tensMul',
-  title:{ ko:'몇백 × 한 자리 마법', en:'Hundreds × 1-Digit Magic', zh:'几百 × 一位数魔法' },
+  title:{ ko:'몇백과 한 자리 수의 곱셈', en:'Hundreds × 1-Digit Magic', zh:'几百 × 一位数魔法' },
   subtitle:{ ko:'200×3=600: 2×3=6에 00을 붙여요!', en:'200×3=600: put two 0s after 2×3=6!', zh:'200×3=600：2×3=6后面加两个0！' },
   icon:'💯',
 

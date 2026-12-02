@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-13'] = {
   id:'A-13', tier:'beginner', level:'A', order:13,
   generator:'splitHundred',
-  title:{ ko:'백으로 쪼개서 빼기', en:'Split Off a Hundred', zh:'拆出一个百来减' },
+  title:{ ko:'100을 나누어 빼기', en:'Split Off a Hundred', zh:'拆出一个百来减' },
   subtitle:{ ko:'100 하나를 떼어 빼고, 남은 걸 더해요', en:'Set aside one hundred, subtract, then add back', zh:'拿出一个100来减，再加回来' },
   icon:'💯',
 

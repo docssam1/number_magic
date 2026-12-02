@@ -7,7 +7,7 @@ window.NM_UNITS['H-01'] = {
   id:'H-01', tier:'advanced', level:'26', order:1,
   lineage:['halves-doubles'],
   generator:'adv_gather',
-  title:{ ko:'한쪽으로 모으기', en:'Gathering to One Side', zh:'移到一边' },
+  title:{ ko:'곱하는 두 수의 관계를 이용한 계산', en:'Gathering to One Side', zh:'移到一边' },
   subtitle:{ ko:'48×12 = 288×2 = 576: 곱하는 수를 나눈 만큼 곱해지는 수를 키워요!', en:'48×12 = 288×2 = 576: shrink one, grow the other!', zh:'48×12 = 288×2 = 576：一个变小，另一个就翻倍变大！' },
   icon:'🧲',
 

@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-31'] = {
   id:'A-31', tier:'beginner', level:'A', order:31,
   generator:'subEasyFirst',
-  title:{ ko:'쉬운 것 먼저 빼기', en:'Subtract Easy Parts First', zh:'先减容易的部分' },
+  title:{ ko:'빼기 쉬운 수부터 빼기', en:'Subtract Easy Parts First', zh:'先减容易的部分' },
   subtitle:{ ko:'받아내림 없는 쉬운 부분을 먼저 빼서 부담을 줄여요', en:'Subtract the easy borrow-free part first to reduce the mental load', zh:'先减不需要借位的简单部分，减轻计算负担' },
   icon:'🎈',
 

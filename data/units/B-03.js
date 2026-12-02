@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-03'] = {
   id:'B-03', tier:'intermediate', level:'B', order:3,
   generator:'ml1_double',
-  title:{ ko:'네 배 마법 = 두 배 × 두 배', en:'Quadrupling = Double the Double', zh:'四倍魔法 = 翻倍再翻倍' },
+  title:{ ko:'4를 곱하는 곱셈', en:'Quadrupling = Double the Double', zh:'四倍魔法 = 翻倍再翻倍' },
   subtitle:{ ko:'×4는 ×2를 두 번 하면 돼요!', en:'×4 means doubling twice!', zh:'×4就是翻两次倍！' },
   icon:'⁴⃣',
 

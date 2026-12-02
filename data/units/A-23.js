@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-23'] = {
   id:'A-23', tier:'beginner', level:'A', order:23,
   generator:'moveAndSub',
-  title:{ ko:'이사시켜 빼기', en:'Move Up & Subtract', zh:'向上凑整再相减' },
+  title:{ ko:'수를 옮겨 계산하는 뺄셈', en:'Move Up & Subtract', zh:'向上凑整再相减' },
   subtitle:{ ko:'두 수에 같은 수를 더해 빼지는 수를 다음 □0으로 올려요', en:'Add the same to both so the minuend rounds up to the next multiple of ten', zh:'两数同加，把被减数向上凑成下一个整十数' },
   icon:'🏠',
 

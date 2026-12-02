@@ -7,7 +7,7 @@ window.NM_UNITS['M-08'] = {
   id:'M-08', tier:'middle1', level:'31', order:14,
   lineage:['ten-friends'],
   generator:'md8_terminating',
-  title:{ ko:'유한소수 판별', en:'Terminating or Repeating?', zh:'判断有限小数' },
+  title:{ ko:'유한소수로 나타낼 수 있는 분수', en:'Terminating or Repeating?', zh:'判断有限小数' },
   subtitle:{ ko:'분모 속 2와 5만 있으면 끝나는 소수, 다른 수가 숨어 있으면 영원히 반복됩니다', en:'Only 2s and 5s in the denominator? It ends. Any other prime hiding there? It repeats forever', zh:'分母只有2和5就会结束，藏着别的质因数就会永远循环' },
   icon:'♾️',
 

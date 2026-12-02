@@ -87,7 +87,7 @@
     ] };
 
   /* ── G1-14 ─────────────────────────────────────────────── */
-  T.NL61 = { name: t3('규칙 표와 숫자 기차', 'Rule Tables & Number Trains', '规律表与数字火车'), gen: 'g14_rules', prereq: ['NL16'],
+  T.NL61 = { name: t3('표와 수의 규칙', 'Rule Tables & Number Trains', '规律表与数字火车'), gen: 'g14_rules', prereq: ['NL16'],
     instr: t3('규칙을 찾아 빈 칸에 올 수를 구하시오.', 'Find the rule and give the missing number.', '找出规律，求出空格里的数。'),
     concept: t3('표의 윗줄들에서 앞 칸들이 뒤 칸과 어떤 관계인지 찾아요. 3, 2, 5와 4, 4, 8을 보면 앞의 두 수를 더한 값이 셋째 칸이에요.',
       'Look at the finished rows of the table to see how the first columns relate to the last. In 3, 2, 5 and 4, 4, 8 the first two numbers add up to the third.',
@@ -115,7 +115,7 @@
       { id: 7, label: t3('막대 기호 덧셈', 'Add rod signs', '棒形符号加法'), params: { mode: 'rod', level: 'add' } }
     ] };
 
-  T.NL62 = { name: t3('약속과 모양수', 'Secret Rules & Picture Numbers', '约定与图形数'), gen: 'g14_symbols', prereq: ['NL11'],
+  T.NL62 = { name: t3('규칙에 따라 나타낸 수', 'Secret Rules & Picture Numbers', '约定与图形数'), gen: 'g14_symbols', prereq: ['NL11'],
     instr: t3('약속이나 그림이 나타내는 수를 구하시오.', 'Find the rule or the number a picture stands for.', '求出约定或图案代表的数。'),
     concept: t3('기호 ◆는 두 수로 계산하는 약속이에요. 규칙이 보이면 그대로 계산하고, 숨어 있으면 예시에서 앞 수와 뒤 수가 어떻게 결과가 되는지 찾아요.',
       'A sign like ◆ is a rule that uses two numbers. If the rule is shown, just follow it; if it is hidden, look at the examples to see how the two numbers make the result.',
@@ -140,7 +140,7 @@
       { id: 7, label: t3('합과 차 이야기', 'Sum & difference pictures', '和与差的图案'), params: { mode: 'shapenum', kind: 'sumdiff' } }
     ] };
 
-  T.NL63 = { name: t3('화살표 사슬', 'Arrow Chains', '箭头链'), gen: 'g14_chain', prereq: ['NL11'],
+  T.NL63 = { name: t3('연산 규칙에 따른 계산', 'Arrow Chains', '箭头链'), gen: 'g14_chain', prereq: ['NL11'],
     instr: t3('화살표 규칙대로 빈 원을 채우거나 규칙을 구하시오.', 'Fill the blank circles by the arrow rule, or find the rule.', '按箭头规则填空圆，或求出规则。'),
     concept: t3('원과 원 사이 화살표는 수를 바꾸는 규칙이에요. 실선이 "3 큰 수"이면 4에서 7로, 점선이 "2 작은 수"이면 7에서 5로 가요.',
       'An arrow between circles changes the number. If a solid arrow means 3 more, 4 becomes 7; if a dashed arrow means 2 less, 7 becomes 5.',
@@ -163,7 +163,7 @@
           '箭头围成一个环时，走一圈会回到起点的数。升上去多少，就降下来多少。') }
     ] };
 
-  T.NL64 = { name: t3('모든 가르기와 수열', 'All Splits & Number Patterns', '所有分法与数列'), gen: 'g14_order', prereq: ['NL2', 'NL4'],
+  T.NL64 = { name: t3('수의 가르기와 규칙', 'All Splits & Number Patterns', '所有分法与数列'), gen: 'g14_order', prereq: ['NL2', 'NL4'],
     instr: t3('가르는 방법을 모두 찾거나 수열의 빈 칸을 채우시오.', 'Find every way to split, or fill the pattern.', '找出所有分法，或填数列的空格。'),
     concept: t3('6을 두 수로 가르는 방법은 1과 5, 2와 4, 3과 3이에요. 같은 두 수를 순서만 바꾼 것(5와 1)은 같은 방법이에요. 빠짐없이 하나씩 찾아요.',
       'The ways to split 6 into two numbers are 1 and 5, 2 and 4, 3 and 3. The same two numbers in another order (5 and 1) count as the same way. Find them all, one by one.',

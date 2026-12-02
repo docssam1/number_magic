@@ -14,7 +14,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-04'] = {
   id:'A-04', tier:'beginner', level:'A', order:4,
   generator:'stairAdd',
-  title:{ ko:'계단식 덧셈', en:'Staircase Addition', zh:'阶梯加法' },
+  title:{ ko:'더하는 수를 나누어 계산하기', en:'Staircase Addition', zh:'阶梯加法' },
   subtitle:{ ko:'십의 자리부터, 일의 자리는 나중에 — 계단처럼 오르기', en:'Tens first, ones later — climb like a staircase', zh:'先十位，后个位——像爬楼梯一样' },
   icon:'🪜',
 

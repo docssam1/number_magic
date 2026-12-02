@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-11'] = {
   id:'A-11', tier:'beginner', level:'A', order:11,
   generator:'restSubtract',
-  title:{ ko:'쉬었다 빼기', en:'Rest, Then Subtract', zh:'歇一下再减' },
+  title:{ ko:'뺄 수를 나누어 차례로 빼기', en:'Rest, Then Subtract', zh:'歇一下再减' },
   subtitle:{ ko:'몇 십까지 먼저 빼고, 잠깐 쉬었다 나머지를 빼요', en:'Subtract to a ten first, then rest and subtract the rest', zh:'先减到整十，歇一下再减剩下的' },
   icon:'🛌',
 

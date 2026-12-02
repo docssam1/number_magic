@@ -7,7 +7,7 @@ window.NM_UNITS['H-08'] = {
   id:'H-08', tier:'advanced', level:'28', order:2,
   lineage:['place-magic'],
   generator:'adv_sqcube',
-  title:{ ko:'제곱·세제곱 계산법', en:'Adjustable-Anchor Squares & Cubes', zh:'平方立方捷算法' },
+  title:{ ko:'제곱과 세제곱', en:'Adjustable-Anchor Squares & Cubes', zh:'平方立方捷算法' },
   subtitle:{ ko:'★를 내가 골라서 어려운 제곱·세제곱도 쉽게!', en:'Pick your own ★ to make tough squares and cubes easy!', zh:'自己挑★，再难的平方立方也变简单！' },
   icon:'⭐',
 

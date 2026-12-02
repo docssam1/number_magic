@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-33'] = {
   id:'C-33', tier:'intermediate', level:'C', order:33,
   generator:'ml_decimal_div',
-  title:{ ko:'소수를 나누기', en:'Decimal Division', zh:'小数除法' },
+  title:{ ko:'소수의 나눗셈', en:'Decimal Division', zh:'小数除法' },
   subtitle:{ ko:'나누는 수를 자연수로 만들면 나눗셈이 쉬워져요', en:'Turn the divisor into a whole number and division gets easy', zh:'把除数变成整数，除法就简单了' },
   icon:'🎢',
 

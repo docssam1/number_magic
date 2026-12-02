@@ -7,7 +7,7 @@ window.NM_UNITS['C-24'] = {
   id:'C-24', tier:'intermediate', level:'C', order:24,
   lineage:['rainbow-sum'],
   generator:'ml_diff2sq',
-  title:{ ko:'차가 2인 두 수의 곱', en:'Products of Numbers 2 Apart', zh:'相差2的两数之积' },
+  title:{ ko:'차가 2인 두 수의 곱셈', en:'Products of Numbers 2 Apart', zh:'相差2的两数之积' },
   subtitle:{ ko:'12×14 = 13²−1: 가운데 수의 제곱에서 1만 빼요!', en:'12×14 = 13²−1: the middle number squared, minus one!', zh:'12×14 = 13²−1：中间数的平方减1！' },
   icon:'👯',
 

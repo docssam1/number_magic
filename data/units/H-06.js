@@ -7,7 +7,7 @@ window.NM_UNITS['H-06'] = {
   id:'H-06', tier:'advanced', level:'27', order:4,
   lineage:['place-magic'],
   generator:'adv_divNear',
-  title:{ ko:'100에 가까운 수의 나눗셈', en:'Division Near 100', zh:'接近100的除法' },
+  title:{ ko:'10·100·1000에 가까운 수로 나누기', en:'Division Near 100', zh:'接近100的除法' },
   subtitle:{ ko:'98로 나눌 땐 100으로 나눈 척 어림하고 보정해요!', en:'Dividing by 98? Pretend it\'s 100, then correct!', zh:'除以98？先假装除以100，再修正！' },
   icon:'🎯',
 

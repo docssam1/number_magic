@@ -7,7 +7,7 @@ window.NM_UNITS['M-25'] = {
   id:'M-25', tier:'highmath1', level:'39', order:25,
   lineage:['place-magic'],
   generator:'md25_factorAdvanced',
-  title:{ ko:'인수분해 심화', en:'Advanced Factoring', zh:'因式分解进阶' },
+  title:{ ko:'여러 가지 식의 인수분해', en:'Advanced Factoring', zh:'因式分解进阶' },
   subtitle:{ ko:'곱셈공식을 거꾸로 읽고, 치환으로 낯선 식을 익숙한 모양으로', en:'Read multiplication formulas backward, and substitute to turn unfamiliar shapes familiar', zh:'把乘法公式反着读，用换元把陌生的式子变熟悉' },
   icon:'🧩',
 

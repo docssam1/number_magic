@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-20'] = {
   id:'B-20', tier:'intermediate', level:'B', order:20,
   generator:'ml5_tensMul',
-  title:{ ko:'몇십 × 몇십 — 두 0의 마법', en:'Tens × Tens — The Double-Zero Magic', zh:'几十 × 几十 — 两个零的魔法' },
+  title:{ ko:'몇십끼리의 곱셈', en:'Tens × Tens — The Double-Zero Magic', zh:'几十 × 几十 — 两个零的魔法' },
   subtitle:{ ko:'30×40=1200: 3×4=12에 00을 붙여요!', en:'30×40=1200: 3×4=12 plus two zeros!', zh:'30×40=1200：3×4=12后面加两个0！' },
   icon:'✖️',
 

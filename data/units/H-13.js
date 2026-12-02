@@ -7,7 +7,7 @@ window.NM_UNITS['H-13'] = {
   id:'H-13', tier:'advanced', level:'boost', order:3,
   lineage:['ten-friends'],
   generator:'adv_bigscale',
-  title:{ ko:'큰 수 정복', en:'Conquering Big Numbers', zh:'征服大数' },
+  title:{ ko:'큰 수의 곱셈과 나눗셈', en:'Conquering Big Numbers', zh:'征服大数' },
   subtitle:{ ko:'1000 × 1000만은 얼마일까요?? 0을 세면 답이 보여요!', en:'1000 × 10,000,000 — what is it?? Count the zeros!', zh:'1000 × 1000万是多少？？数一数0就知道了！' },
   icon:'🏔️',
 

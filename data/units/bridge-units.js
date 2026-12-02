@@ -522,7 +522,7 @@ window.NM_UNITS['T-FR2'] = {
 window.NM_UNITS['T-FR3'] = {
   id:'T-FR3', tier:'bridge', level:'T', order:108,
   generator:'fr5_simplify', edu:'5-1',
-  title:{ ko:'약분 마법', en:'Simplifying Magic', zh:'约分魔法' },
+  title:{ ko:'약분', en:'Simplifying Magic', zh:'约分魔法' },
   subtitle:{ ko:'분자·분모를 같은 수로 나눠도 크기는 그대로!', en:'Divide top and bottom by the same number — the size stays!', zh:'分子分母同除一个数，大小不变！' },
   icon:'✂️',
   practice:{ generator:'fr5_simplify', level:'practice', count:4, params:{},

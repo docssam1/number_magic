@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-05'] = {
   id:'A-05', tier:'beginner', level:'A', order:5,
   generator:'comp100',
-  title:{ ko:'100의 보수 찾기', en:'Find Pairs to 100', zh:'找出凑百数' },
+  title:{ ko:'더하여 100이 되는 두 수', en:'Find Pairs to 100', zh:'找出凑百数' },
   subtitle:{ ko:'더해서 100이 되는 짝을 먼저 묶어요', en:'Group pairs that sum to 100 and add first', zh:'先把凑成100的配对圈起来' },
   icon:'💯',
 

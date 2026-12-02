@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-21'] = {
   id:'C-21', tier:'intermediate', level:'C', order:21,
   generator:'ml_frac_same',
-  title:{ ko:'분수 덧뺄셈 (같은 분모)', en:'Fractions: Same Denominator', zh:'分数加减法(同分母)' },
+  title:{ ko:'분모가 같은 분수의 덧셈과 뺄셈', en:'Fractions: Same Denominator', zh:'分数加减法(同分母)' },
   subtitle:{ ko:'분모가 같으면 분자끼리만! 2/7 + 3/7 = 5/7', en:'Same denominator? Just add the numerators! 2/7 + 3/7 = 5/7', zh:'分母相同就只加分子！2/7 + 3/7 = 5/7' },
   icon:'📏',
 

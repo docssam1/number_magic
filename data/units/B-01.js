@@ -7,7 +7,7 @@ window.NM_UNITS['B-01'] = {
   id:'B-01', tier:'intermediate', level:'B', order:1,
   lineage:['halves-doubles'],
   generator:'ml1_double',
-  title:{ ko:'두 배 마법', en:'The Doubling Magic', zh:'翻倍魔法' },
+  title:{ ko:'두 배 알아보기', en:'The Doubling Magic', zh:'翻倍魔法' },
   subtitle:{ ko:'두 배는 같은 수를 두 번 더한 수예요', en:'Double any number! n × 2 = n + n', zh:'任意数翻倍！n × 2 = n + n' },
   icon:'×2️⃣',
 

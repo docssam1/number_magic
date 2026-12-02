@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-26'] = {
   id:'A-26', tier:'beginner', level:'A', order:26,
   generator:'galaxy999',
-  title:{ ko:'은하철도 999', en:'Galaxy Express 999', zh:'银河铁道999' },
+  title:{ ko:'100·1000·10000에서 수 빼기', en:'Galaxy Express 999', zh:'银河铁道999' },
   subtitle:{ ko:'□+999는 □+1000-1로! 1000을 더하고 1을 빼요', en:'□+999 = □+1000−1: add 1000 then subtract 1', zh:'□+999=□+1000−1：先加1000再减1' },
   icon:'🚂',
 

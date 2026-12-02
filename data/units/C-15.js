@@ -7,7 +7,7 @@ window.NM_UNITS['C-15'] = {
   id:'C-15', tier:'intermediate', level:'C', order:15,
   lineage:['place-magic'],
   generator:'ml_placeshift',
-  title:{ ko:'자리이동 곱셈', en:'Place-Shift Multiplication', zh:'移位乘法' },
+  title:{ ko:'자릿값을 이용한 곱셈', en:'Place-Shift Multiplication', zh:'移位乘法' },
   subtitle:{ ko:'23×44: 23×4를 구한 뒤 한 칸 밀어 자기와 더해요!', en:'23×44: find 23×4, shift it one place, add to itself!', zh:'23×44：先算23×4，错开一位加自己！' },
   icon:'↔️',
 

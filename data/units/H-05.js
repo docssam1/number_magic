@@ -7,7 +7,7 @@ window.NM_UNITS['H-05'] = {
   id:'H-05', tier:'advanced', level:'27', order:3,
   lineage:['nine-next-door'],
   generator:'adv_repeatDec',
-  title:{ ko:'순환소수 나눗셈', en:'Repeating-Decimal Division', zh:'循环小数除法' },
+  title:{ ko:'순환소수를 이용한 나눗셈', en:'Repeating-Decimal Division', zh:'循环小数除法' },
   subtitle:{ ko:'1÷9=0.111…! 나누어 떨어지지 않아도 규칙이 있어요.', en:'1÷9=0.111…! Even without ending, there\'s a pattern.', zh:'1÷9=0.111…！除不尽也有规律。' },
   icon:'♾️',
 

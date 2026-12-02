@@ -7,7 +7,7 @@ window.NM_UNITS['H-02'] = {
   id:'H-02', tier:'advanced', level:'26', order:2,
   lineage:['nine-next-door'],
   generator:'adv_comp100',
-  title:{ ko:'100 보수 곱', en:'Complement-of-100 Multiplication', zh:'100补数乘法' },
+  title:{ ko:'기준이 되는 수를 이용한 곱셈', en:'Complement-of-100 Multiplication', zh:'100补数乘法' },
   subtitle:{ ko:'96×93 = 89 | 28: 100에서 모자란 만큼으로 계산해요!', en:'96×93 = 89 | 28: use how far each is from 100!', zh:'96×93 = 89 | 28：用离100还差多少来算！' },
   icon:'💯',
 

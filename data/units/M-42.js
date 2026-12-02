@@ -7,7 +7,7 @@ window.NM_UNITS['M-42'] = {
   id:'M-42', tier:'algebra', level:'43', order:4,
   lineage:['rainbow-sum'],
   generator:'md42_sigmaSum',
-  title:{ ko:'Σ(시그마) 계산', en:'Sigma Notation', zh:'Σ(求和符号)计算' },
+  title:{ ko:'합의 기호와 수열의 합', en:'Sigma Notation', zh:'Σ(求和符号)计算' },
   subtitle:{ ko:'무지개 덧셈법이 새 기호 옷을 입었습니다', en:'The rainbow-sum trick, wearing a new symbol', zh:'彩虹加法法换上了新符号的外衣' },
   icon:'🌈',
   symbols:[

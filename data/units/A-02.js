@@ -13,7 +13,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-02'] = {
   id:'A-02', tier:'beginner', level:'A', order:2,
   generator:'move10',
-  title:{ ko:'수를 이사시켜요', en:'Move the Numbers', zh:'把数字搬过去' },
+  title:{ ko:'수를 나누어 10을 만드는 덧셈', en:'Move the Numbers', zh:'把数字搬过去' },
   subtitle:{ ko:'부족한 만큼 이웃 수에서 빌려와 10을 만들기', en:'Borrow just enough from the other number to make 10', zh:'从旁边的数借一点凑成10' },
   icon:'🚚',
 

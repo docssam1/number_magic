@@ -54,7 +54,7 @@ if(T.NL8){
 }
 
 /* ── 새 스레드 ── */
-T.NL17 = { name: L3('여러 가지로 나타낸 수', 'One Number, Many Ways', '数的多种表示'), gen: 'g13_n1', prereq: ['NL1'],
+T.NL17 = { name: L3('여러 가지 방법으로 수 나타내기', 'One Number, Many Ways', '数的多种表示'), gen: 'g13_n1', prereq: ['NL1'],
   instr: L3('같은 수끼리 이어 보시오.', 'Match the same numbers.', '把相同的数连起来。'),
   concept: L3('같은 수도 여러 모양으로 나타낼 수 있어요. 숫자 5, 점 다섯 개, 10칸 틀에 다섯 칸, 손가락 다섯 개, 그리고 "다섯"이라는 말이 모두 같은 수예요.',
     'One number can look many ways: the digit 5, five dots, five boxes in a ten-frame, five fingers, and the word "five" all mean the same number.',
@@ -115,7 +115,7 @@ T.NL20 = { name: L3('가까운 수와 표시', 'Near Numbers & Marking', '相近
     lv(4, L3('핀볼 길 찾기', 'Pinball path', '弹珠路径'), G2(['pinball'], 'main'),
       L3('1에서 시작해 이웃한 칸을 한 칸씩 지나요. ●는 지날 수 없고, 한 번 지난 칸은 다시 지날 수 없어요.', 'Start at 1 and step to a neighboring box each time. You cannot pass a ● or visit a box twice.', '从1出发，每次走到相邻的格子。不能经过●，走过的格子也不能再走。'))] };
 
-T.NL21 = { name: L3('크기 비교와 정렬', 'Compare & Order', '比较大小与排序'), gen: 'g13_n3', prereq: ['NL8'],
+T.NL21 = { name: L3('수의 크기 비교와 순서', 'Compare & Order', '比较大小与排序'), gen: 'g13_n3', prereq: ['NL8'],
   instr: L3('수의 크기를 비교하여 쓰시오.', 'Compare the numbers and write your answer.', '比较数的大小，写出答案。'),
   concept: L3('두 수를 비교할 때는 큰 쪽이 더 많은 쪽이에요. 부등호는 벌어진 쪽이 큰 수를 향해요. 7 > 6은 "7은 6보다 큽니다"예요.',
     'When you compare two numbers, the bigger one is the one with more. The sign opens toward the bigger number: 7 > 6 reads "7 is bigger than 6".',

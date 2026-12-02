@@ -7,7 +7,7 @@ window.NM_UNITS['C-05'] = {
   id:'C-05', tier:'intermediate', level:'C', order:5,
   lineage:['rainbow-sum'],
   generator:'ml_gauss',
-  title:{ ko:'가우스 덧셈 마법', en:'Gauss Addition Magic', zh:'高斯加法魔法' },
+  title:{ ko:'짝지어 더하기와 곱셈', en:'Gauss Addition Magic', zh:'高斯加法魔法' },
   subtitle:{ ko:'1+2+…+100=5050: 쌍을 지어 더해요!', en:'1+2+…+100=5050: pair them up to add!', zh:'1+2+…+100=5050：配对相加！' },
   icon:'🔢',
 

@@ -13,7 +13,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-16'] = {
   id:'A-16', tier:'beginner', level:'A', order:16,
   generator:'splitAddByDigit',
-  title:{ ko:'끊어서 더하기 1', en:'Add by Place Value', zh:'按位相加 1' },
+  title:{ ko:'두 자리 수를 나누어 더하기', en:'Add by Place Value', zh:'按位相加 1' },
   subtitle:{ ko:'자리마다 따로 더한 뒤, 마지막에 다 더해요', en:'Add each place separately, then combine', zh:'每位分别相加，最后合起来' },
   icon:'✂️',
 

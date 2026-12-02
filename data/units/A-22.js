@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-22'] = {
   id:'A-22', tier:'beginner', level:'A', order:22,
   generator:'splitSubtract',
-  title:{ ko:'쪼개서 빼기', en:'Split & Subtract', zh:'拆分相减' },
+  title:{ ko:'뺄 수를 나누어 계산하기', en:'Split & Subtract', zh:'拆分相减' },
   subtitle:{ ko:'빼는 수를 □0 + 나머지로 쪼개서 두 번에 나눠 빼요', en:'Split the subtrahend into a round ten plus remainder, then subtract twice', zh:'把减数拆成整十数加余数，分两步相减' },
   icon:'🔪',
 

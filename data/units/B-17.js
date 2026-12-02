@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-17'] = {
   id:'B-17', tier:'intermediate', level:'B', order:17,
   generator:'ml4_ttMix',
-  title:{ ko:'역구구 — □ 채우기 마법', en:'Reverse Tables — Fill the □', zh:'逆向口诀 — 填□魔法' },
+  title:{ ko:'곱셈구구를 이용한 나눗셈', en:'Reverse Tables — Fill the □', zh:'逆向口诀 — 填□魔法' },
   subtitle:{ ko:'□ × 3 = 21이면 □ = 7! 거꾸로 푸는 구구', en:'□ × 3 = 21 means □ = 7! Solving backwards', zh:'□ × 3 = 21，则□ = 7！反向求口诀' },
   icon:'🔍',
 
