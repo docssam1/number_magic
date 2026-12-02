@@ -137,14 +137,20 @@ const COURSE_SPEC = [
     magic[i] 와 creative[i] 가 짝이다. 레벨은 전부 @ 로 고정해 과정 사이 자동 오르기가 순서를 흔들지 않게 했다. */
  {id:1, tier:'level1', title:{ko:'100까지의 수와 받아올림 시작',en:'Numbers to 100 & First Carrying',zh:'100以内的数与进位入门'},
    drills:['NS1@7','NS3@2', 'AD2@1','AD10@1', 'AD3@1','NS4@1', 'SB2@1','SB3@1', 'AD4@1','AD3@2'], minSessions:5,
+   /* 두 자리 수를 세 수로 가르기(NL54@9, 원장 2026-11-26) — 세 수 덧셈 회차에 셋째 드릴로 */
+   perSessionDrills:[['NS1@7','NS3@2'],['AD2@1','AD10@1','NL54@9'],['AD3@1','NS4@1'],['SB2@1','SB3@1'],['AD4@1','AD3@2']],
    magic:[['A-01'],['A-02'],['A-03'],['A-10'],['A-04']],
    creative:['AD8@1','AD11@1','AD9@1','SB8@1','AD12@1']},
  {id:2, tier:'level1', title:{ko:'받아내림과 1학년 마무리',en:'Borrowing & Grade 1 Wrap-up',zh:'退位与一年级总结'},
    drills:['AD2@2','SB3@2', 'AD10@2','SB2@2', 'AD3@5','SB3@3', 'NS5@1','AD10@3', 'EL1@4','NS5@2'], minSessions:5,
+   /* 두 자리 수를 세 수(NL54@10, 두 자리 가로셈 회차)·네 수(NL54@11, 네 수 연이은 덧뺄 회차)로 가르기 */
+   perSessionDrills:[['AD2@2','SB3@2'],['AD10@2','SB2@2'],['AD3@5','SB3@3','NL54@10'],['NS5@1','AD10@3','NL54@11'],['EL1@4','NS5@2']],
    magic:[['A-11'],['A-19'],[],[],['A-05']],
    creative:['SB8@2','SB9@1','AD8@2','SB5@1','AD11@2','WP1@1','WP1@2','WP2@1']},
  {id:3, tier:'level1', title:{ko:'세 자리 수와 두 자리 덧뺄셈',en:'Three-digit Numbers & Two-digit ±',zh:'三位数与两位数加减'},
    drills:['NS1@1','AD4@2', 'AD5@1','SB4@1', 'AD5@2','NS1@4', 'SB4@2','AD5@3', 'AD5@4','SB4@3', 'AD5@5','SB4@4', 'AD5@7','NS4@2'], minSessions:7,
+   /* 두 자리 수(50까지)를 네 수로 가르기(NL54@12) — 몇십 덧뺄 회차에 */
+   perSessionDrills:[['NS1@1','AD4@2','NL54@12'],['AD5@1','SB4@1'],['AD5@2','NS1@4'],['SB4@2','AD5@3'],['AD5@4','SB4@3'],['AD5@5','SB4@4'],['AD5@7','NS4@2']],
    magic:[['A-06'],['A-07'],['A-08'],['A-20'],['A-09'],['A-21'],['A-12']],
    creative:['AD8@3','AD13@1','AD11@3','SB12@1','AD8@4','SB12@2','MX7@1']},
  {id:4, tier:'level1', title:{ko:'곱셈구구',en:'Times Tables',zh:'乘法口诀'},
@@ -315,16 +321,22 @@ const COURSE_SPEC = [
       → 최대공약수·최소공배수 → 정수·유리수 덧뺄셈 순서를 따른다. */
    /* Book 1-1A p.4: prime/composite → powers → factor/prime factor → factorization
       → GCD/LCM → signed addition/subtraction. Branch ids 4~6 are pinned on purpose. */
-   drills:['DV8@4','DV8@5','DV8@6','DV8@1','DV8@2','DV8@3','DV7@2','DV7@3','DV7@2','DV7@3',
-     'MD1','MD82','MD2','MD1@2','MD82@2','MD2@2','MD3','MD1@3','MD82@3','MD2@3',
-     'MD3@2','MD1@4','MD2@4','MD3@3','MD2@4','MD3@3','MD2@5'],
+   /* 2026-11-25 디딤돌 개념연산 중1-1A 44유형 대조로 빠진 유형을 차례 자리에 넣었다(원장 「시중 교재와 너무 차이」):
+      나눗셈 소인수분해(DV8@7)·제곱인 수(@8) · 소인수분해·나눗셈으로 최대공약수/최소공배수(DV7@4~7)·관계(@8) ·
+      부호(MD1@5)·정수/유리수 분류(@6·7)·부등호(@8)·절댓값의 성질(@2) · 덧셈 법칙(MD2@6)·관계(@7)·절댓값 두 수(@8)·
+      소수 섞인 유리수(MD3@4). 같은 단계를 두 번 싣던 자리(DV7@2·3, MD2@4, MD3@3)는 새 유형이 받는다. */
+   drills:['DV8@4','DV8@5','DV8@6','DV8@1','DV8@7','DV8@2','DV8@8','DV8@3',
+     'DV7@2','DV7@4','DV7@6','DV7@3','DV7@5','DV7@7','DV7@8',
+     'MD1@5','MD1@6','MD1@7','MD1','MD82','MD1@2','MD1@3','MD1@8','MD82@2',
+     'MD2','MD2@2','MD2@6','MD3','MD82@3','MD2@3','MD2@7','MD3@2','MD1@4','MD2@4','MD3@3','MD3@4','MD2@8','MD2@5'],
    minSessions:15, magic:[[],[],[],['M-01'],['M-82'],['M-02'],['M-03']],
    /* MD89(정수의 활용 — 기온·해발과 해저·수위)는 이 과정의 적용 회차다(2026-09-25). */
-   creative:['DV7@1','MD89@1','MD3@3','MD89@2','MD82@3','MD89@3']},
+   creative:['DV7@1','DV7@9','MD89@1','DV7@10','MD3@3','MD89@2','MD82@3','MD89@3']},
  /* 30 — 중1-1A의 정수·유리수 곱나눗셈과 거듭제곱을 마친 뒤 31에서 문자식으로 넘어간다. */
  {id:30, tier:'middle1', title:{ko:'부호의 규칙과 유리수의 곱셈·나눗셈',en:'Signs & Rational Multiplication',zh:'符号与有理数乘除'},
-   drills:['MD4','MD5','MD6','MD4@2','MD5@2','MD6@2','MD4@3','MD5@3','MD6@3','MD4@4','MD5@4','MD4@5',
-     'MD7','MD7@2','MD7@3','MD7@4'], minSessions:10, magic:[['M-04'],['M-05'],['M-06'],['M-07']],
+   /* 2026-11-25 곱셈 법칙(MD4@6)·분배법칙(@7)·역수(MD7@5)·거듭제곱과 괄호가 있는 혼합 계산(MD6@4)을 교재 차례 자리에 */
+   drills:['MD4','MD4@6','MD5','MD6','MD4@2','MD5@2','MD6@2','MD4@3','MD4@7','MD5@3','MD6@3','MD4@4','MD5@4','MD4@5',
+     'MD7@5','MD7','MD7@2','MD7@3','MD7@4','MD6@4'], minSessions:10, magic:[['M-04'],['M-05'],['M-06'],['M-07']],
    creative:['MD6@3','MD7@3','MD7@4']},
  /* 31 — 중1-1B의 문자식 → 일차방정식 → 활용 → 좌표·비례 그래프 순서.
     MD51의 값 계산 뒤에 MD69의 그래프가 이어진다. */
@@ -569,7 +581,7 @@ const COURSE_SPEC = [
 const APPLY_THREADS = { WP1:1, WP2:1, WP3:1, WP4:1, WP5:1, WP6:1, WP7:1, WP8:1, WP9:1, WP10:1,
   MD70:1, MD71:1, MD72:1, MD76:1, MD77:1, MD89:1, MD90:1 };
 /* 스레드 전체가 아니라 그 레벨만 적용인 것 — params.mode 로 확인했다 */
-const APPLY_LEVELS = { 'MD19@4':1, 'MD19@5':1, 'MD11@5':1 };
+const APPLY_LEVELS = { 'MD19@4':1, 'MD19@5':1, 'MD11@5':1, 'DV7@9':1, 'DV7@10':1 };
 /* 창의수연 전략 유닛(A·B·C·H)에 걸리지 않았지만 이름 그대로 전략인 드릴 */
 /* SB5(더 빼고 돌려받기)는 초급 F-2 이사시켜 빼기(A-23)를 통합한 전략이다(설계 §2-2 M3 ③, 2026-09-26 추가) */
 const STRATEGY_THREADS = { AD8:1, AD9:1, SB5:1, DC6:1, NL5:1, NL11:1, NL12:1, ML10:1 };
@@ -689,15 +701,15 @@ const COUNT_CAP = {
   'ML25@2':24,   // 서로 다른 문항 32
   'ML25@3':24,   // 서로 다른 문항 32
   'ML25@4':24,   // 서로 다른 문항 32
-  'ML2@1':30,   // 서로 다른 문항 34
-  'ML2@2':30,   // 서로 다른 문항 34
-  'ML2@4':30,   // 서로 다른 문항 34
-  'ML3@1':30,   // 서로 다른 문항 34
-  'ML3@2':30,   // 서로 다른 문항 34
-  'ML3@4':30,   // 서로 다른 문항 34
+  'ML2@1':24,   // 서로 다른 문항 34
+  'ML2@2':24,   // 서로 다른 문항 34
+  'ML2@4':24,   // 서로 다른 문항 34
+  'ML3@1':18,   // 서로 다른 문항 34 — 곱셈구구 단이 ML2·ML3 레벨끼리 겹쳐, 한 회차에 함께 실리면 1.25·1.5배에서 모자랐다(2026-11-25, 하루 20문항 뒤 C4-S4·S8)
+  'ML3@2':24,   // 서로 다른 문항 34
+  'ML3@4':18,   // 서로 다른 문항 34 — 곱셈구구 단이 ML2·ML3 레벨끼리 겹쳐, 한 회차에 함께 실리면 1.25·1.5배에서 모자랐다(2026-11-25, 하루 20문항 뒤 C4-S4·S8)
   'ML3@5':18,   // 서로 다른 문항 32 중 8개가 ML3@4(4·8단)와 같다(7×8·9×8 …). 과정 4 8회차는 두 레벨이 한 장에 실려 ML3@4 가 24문항을 쓰므로
                 //  ML3@5 에 남는 새 문항은 24개 — 예시·따라 풀기 4를 빼고 18(2026-10-18, check-amount-sheets C4 · main 에서도 실패하던 것)
-  'ML2@5':30,   // 3·6단 — 1.5배(36)에서 서로 다른 문항이 모자랐다(2026-10-18, check-amount-sheets C4)
+  'ML2@5':24,   // 3·6단 — 1.5배(36)에서 서로 다른 문항이 모자랐다(2026-10-18, check-amount-sheets C4)
   'ML6@1':30,   // 서로 다른 문항 34
   'ML6@4':30,   // 서로 다른 문항 34
   'NL11@1':18,   // 서로 다른 문항 24
@@ -713,6 +725,20 @@ const COUNT_CAP = {
   'NL6@1':12,   // 서로 다른 문항 16
   'NL7@1':18,   // 서로 다른 문항 24
   'SB1@1':30,   // 서로 다른 문항 36
+  /* 2026-11-25 하루 20문항으로 교과 칸이 늘면서 다시 잰 값(scripts/report-count-cap.js, 생성 20000회) */
+  'DV20@2':18,
+  'DV8@1':30,
+  'FR4@3':18,
+  'ML11@6':30,
+  'NL30@1':18,
+  'NL34@1':24,
+  'NL36@1':24,
+  'NL36@6':24,
+  'NL37@8':30,
+  'NL54@3':24,
+  /* 두 자리 수 가르기(2026-11-26) — 교과 두 갈래 옆에 붙는 셋째 드릴이라 12문항까지(회차가 3일을 넘지 않게) */
+  'NL54@9':12, 'NL54@10':12, 'NL54@11':12, 'NL54@12':12,
+  'MD77@3':12,   // 적용(모형) 칸에서만 쓰인다 — 중고등 하루 20문항으로 18까지 늘리자 1배에서도 같은 문제가 났다(2026-11-25, check-amount-sheets C37-S4)
 };
 const SESSION_SEC = 1800;
 /* 유아(5~7세)는 20분 — 시간을 재지 않는 단계이고 한 번에 앉아 있는 시간이 짧다(원장 확인 필요, GPT 보고에 적음) */
@@ -772,7 +798,161 @@ function planCounts(ss, tier, maxLevel){
     const c = more.slice().sort((a, b) => a.count - b.count).find(d => d.count + 6 <= Math.min(cap(d), 18));
     if(!c) break; c.count += 6;
   }
+  /* 하루 20문항(2026-11-25, 원장 「하루에 20문항씩은 공부해야지 · 구몬이나 시중 교재와 너무 차이가 나잖아」).
+     초등은 회차 시간(30분)으로 공부하는 날 수를 먼저 정하고(예전처럼 10분에 하루), 그 날 수 × 20문항이 될 때까지
+     교과부터 6씩 더한다(유형 상한 COUNT_CAP·36 안에서) — 날 수와 과정 진도는 그대로, 하루 분량만 늘어난다.
+     교과가 상한에 막히면 문장제·독셈 칸을 늘린다. 유아(과정 0)는 이미 60문항·3일이라 이 길을 타지 않는다. */
+  if(DAILY_MIN_TIERS[tier]){
+    const days = Math.max(1, Math.ceil(total() / 600));
+    for(let guard = 0; guard < 60 && sessionCount(ss) < DAILY_MIN * days; guard++) if(!growSession(ss)) break;
+    ss.studyDays = days;
+  }
   ss.minutes = Math.round(total() / 60);
+}
+const DAILY_MIN = 20;
+const DAILY_MIN_TIERS = { level1:1, level2:1, level3:1, challenge:1 };
+const sessionCount = ss => [...ss.school, ...ss.strategy.practice, ...ss.application].reduce((a, d) => a + d.count, 0);
+/* 하루 20문항 채우기 한 걸음 — 한 칸을 6 늘리면 true(초등 회차 · 중고등 학습 묶음이 같이 쓴다).
+   차례: 교과(적은 것부터, 같으면 어려운 것) → 적용·독셈(그리기 제외) → 복습(18까지). */
+function growSession(ss, moreMax, wide){
+  const cap = d => (wide && LESSON_WIDE_CAP[d.t + '@' + d.lv]) || COUNT_CAP[d.t + '@' + d.lv] || 36;
+  const threadMax = wide ? 84 : 42;
+  const all = [...ss.school, ...ss.strategy.practice, ...ss.application];
+  const own = ss.school.filter(d => !d.review);
+  const more = [...ss.application.filter(d => d.kind !== 'drawing'), ...ss.strategy.practice];
+  /* 같은 스레드의 여러 레벨(ML3 L4·L5 — 곱셈구구 같은 단)은 서로 같은 문제를 낼 수 있어, 한 회차 안 그 스레드의 합도 42까지만(문장제 6 포함) */
+  const threadSum = t => all.filter(x => x.t === t).reduce((a, x) => a + x.count, 0);
+  /* 쉬운 유형은 어려운 유형보다 많아지지 않게(check-session-roles 「어려운 유형이 쉬운 유형보다 적게」) */
+  const hard = own.filter(d => d.difficulty === 'hard'), hardMin = hard.length ? Math.min(...hard.map(d => d.count)) : Infinity;
+  const room = d => d.count + 6 <= cap(d) && threadSum(d.t) + 6 <= threadMax && !(d.difficulty === 'easy' && d.count + 6 > hardMin);
+  /* 그래도 모자라면 복습 칸을 18까지 늘린다 — 교과·적용·독셈이 모두 상한에 막힌 회차(과정 26~28 등) */
+  const reviews = ss.school.filter(d => d.review);
+  const c = own.slice().sort((a, b) => a.count - b.count || (b.difficulty === 'hard') - (a.difficulty === 'hard')).find(room)
+    || more.slice().sort((a, b) => a.count - b.count).find(d => room(d) && !(d.count + 6 > (moreMax || Infinity)))
+    || reviews.slice().sort((a, b) => a.count - b.count).find(d => d.count + 6 <= Math.min(wide ? 30 : 18, cap(d)) && threadSum(d.t) + 6 <= threadMax);
+  if(!c) return false;
+  c.count += 6; return true;
+}
+function sessionSeconds(ss, tier){
+  const sec = SEC_BY_TIER[tier] || 45;
+  const cost = d => d.kind === 'drawing' ? 90 : d.kind === 'word' ? sec * 1.6 : sec;
+  return [...ss.school, ...ss.strategy.practice].reduce((a, d) => a + d.count * sec * (ss.strategy.practice.indexOf(d) >= 0 ? 1.2 : 1), 0)
+    + ss.application.reduce((a, d) => a + d.count * cost(d), 0);
+}
+/* 중·고등 하루 20문항(2026-11-25, 원장 「만들어」 — 초등 하루 20문항의 다음 걸음).
+   중고등 학습지는 회차가 아니라 학습 묶음(studyPlan lesson, 1~4회차) 하나가 한 장이고, 주 1회면 한 묶음을 5일에 푼다.
+   그래서 묶음마다 5일 × 20 = 100문항이 될 때까지, 그 묶음 회차 중 가장 적은 회차부터 한 칸씩 6 늘린다(초등과 같은 growSession).
+   묶음 나누기(high-pacing.js)는 채우기 전 시간(baseMinutes)으로 하므로 몇 번 불러도 같은 묶음이다. */
+const LESSON_DAILY_DAYS = 5;
+/* 중고등 묶음 채우기 두 번째 단계의 칸 상한 = (서로 다른 문항 수 − 예시·따라 풀기 4)를 6의 배수로 내림, 72까지.
+   생성 6000회로 잰 값(2026-11-26, 같은 방법 scripts/report-count-cap.js) — 100문항에 못 닿던 묶음의 교과 칸만. */
+const LESSON_WIDE_CAP = {
+  'MD113@3':72,
+  'MD119@3':72,
+  'MD32@3':72,   // C51-4 복습 칸(두 번째 단계 30까지)
+  'MD124@3':72,
+  'MD127@3':72,
+  'MD129@3':72,
+  'MD13@4':72,
+  'MD13@5':72,
+  'MD13@6':72,
+  'MD143@3':72,
+  'MD144@3':72,
+  'MD151@3':72,
+  'MD153@2':72,
+  'MD153@3':72,
+  'MD154@1':72,
+  'MD154@2':72,
+  'MD154@3':72,
+  'MD155@1':72,
+  'MD156@2':72,
+  'MD157@1':72,
+  'MD157@2':72,
+  'MD158@1':72,
+  'MD158@2':72,
+  'MD15@1':72,
+  'MD15@2':72,
+  'MD15@3':72,
+  'MD15@4':72,
+  'MD15@5':72,
+  'MD15@6':72,
+  'MD16@1':72,
+  'MD16@2':72,
+  'MD16@3':72,
+  'MD17@1':72,
+  'MD17@2':72,
+  'MD17@3':72,
+  'MD19@1':72,
+  'MD19@2':72,
+  'MD19@3':66,
+  'MD20@1':72,
+  'MD20@2':72,
+  'MD20@3':36,
+  'MD24@3':72,
+  'MD30@3':72,
+  'MD43@1':72,
+  'MD43@2':72,
+  'MD43@3':72,
+  'MD44@1':72,
+  'MD44@2':72,
+  'MD44@3':72,
+  'MD44@4':72,
+  'MD44@5':72,
+  'MD45@1':72,
+  'MD45@2':72,
+  'MD46@1':72,
+  'MD46@2':72,
+  'MD46@3':72,
+  'MD58@1':72,
+  'MD58@2':72,
+  'MD59@1':72,
+  'MD59@2':72,
+  'MD60@2':72,
+  'MD63@3':72,
+  'MD64@4':72,
+  'MD67@1':72,
+  'MD67@2':72,
+  'MD67@3':72,
+  'MD79@2':42,
+  'MD79@3':72,
+  'MD79@4':42,
+  'MD84@2':72,
+  'MD84@3':72,
+  'MD84@4':72,
+  'MD84@5':72,
+  'MD84@6':72,
+  'MD88@3':72,
+  'MD88@4':54,
+  'MD88@5':72,
+  'MD92@3':72,
+  'MD9@2':72,
+  'MD9@3':72,
+  'MD9@4':72,
+};
+function fillLessonDaily(course, sourceIndices){
+  const tier = course && course.tier;
+  const list = (sourceIndices || []).map(i => course.sessions[i]).filter(ss => ss && !ss.test && ss.school && ss.strategy && ss.application);
+  if(!list.length) return 0;
+  const target = DAILY_MIN * LESSON_DAILY_DAYS;
+  const lessonCount = () => list.reduce((a, ss) => a + sessionCount(ss), 0);
+  for(let guard = 0; guard < 400 && lessonCount() < target; guard++){
+    /* 중고등 적용·독셈 칸은 18까지만 — 적용 칸은 서로 다른 문항이 교과보다 적어 30이면 1배에서도 같은 문제가 났다(C33 MD71 L3 · C37 MD77 L3) */
+    const grew = list.slice().sort((a, b) => sessionCount(a) - sessionCount(b)).some(ss => growSession(ss, 18));
+    if(!grew) break;
+  }
+  /* 그래도 모자라면(한 회차가 한 스레드의 여러 레벨로만 짜였거나, 칸이 36에 막힘) 서로 다른 문항을 잰 상한
+     LESSON_WIDE_CAP 까지 칸을 늘리고 같은 스레드 합은 84까지 — 레벨끼리 겹치는 문항이 거의 없음을 잰 뒤다(2026-11-26).
+     첫 단계로 이미 100에 닿은 묶음은 이 단계를 타지 않아 예전 그대로다. */
+  for(let guard = 0; guard < 400 && lessonCount() < target; guard++){
+    const grew = list.slice().sort((a, b) => sessionCount(a) - sessionCount(b)).some(ss => growSession(ss, 18, true));
+    if(!grew) break;
+  }
+  list.forEach(ss => {
+    if(ss.baseMinutes == null) ss.baseMinutes = ss.minutes;
+    ss.minutes = Math.round(sessionSeconds(ss, tier) / 60);
+    ss.lessonDaily = { target, lessonDays:LESSON_DAILY_DAYS, group:sourceIndices.slice() };
+  });
+  return lessonCount();
 }
 
 function composeSession(ss, i, spec, lists, maxLevel){
@@ -1154,7 +1334,10 @@ function buildCourses(NM_THREADS){
     // The cumulative boss retains previously learned threads not practised here.
     const pool = spec.assessmentPins ? spec.assessmentPins.map(raw=>{
       const d=parsePin(raw);
-      if(!sessions.some(s=>(s.drills||[]).concat(s.creative||[]).some(p=>p.t===d.t&&p.lv===d.pin)))
+      /* 스레드 표(threads.js) 없이 제목만 쓰려고 이 파일을 부른 화면(characters.html)에서는 회차 드릴이 모두 빠지고
+         (위 perSession 의 NM_THREADS 걸러내기) 레벨도 1로 잘린다 — 그때 이 검사는 편성이 아니라 빠진 표를 탓하게 된다
+         (2026-11-18 「Untaught assessment C71 MD44@4」). 표에 있는 스레드만 검사한다. 표를 불러오면 검사는 그대로다. */
+      if(NM_THREADS[d.t]&&!sessions.some(s=>(s.drills||[]).concat(s.creative||[]).some(p=>p.t===d.t&&p.lv===d.pin)))
         throw new Error('Untaught assessment C'+spec.id+' '+raw);
       return {t:d.t,lv:d.pin,n:spec.assessmentCount||8};
     }) : poolThreads.map(t => ({t, lv:courseLevel[t] || homeLevel[t], n: spec.boss ? 6 : 8}));
@@ -1183,11 +1366,64 @@ function buildCourses(NM_THREADS){
       ownDrills.forEach(d => { if(!seenPool[d.t]){ seenPool[d.t]=true; priorPool.push(d.t); poolBand[d.t]=BAND_OF[spec.tier]; } });
   });
 
+  fillDailyLessons(OUT);
   return OUT;
+}
+
+/* 중·고등 학습 묶음 나누기 — data/high-pacing.js attach 와 **같은 나누기**(묶음 수 6·8 / 2·4, 시간 고르게 나누는 DP)를
+   채우기 전 시간으로 계산해, 그 묶음마다 하루 20문항을 채운다. high-pacing.js 는 원본 회차를 바꾸지 않는 보기라
+   채우기는 여기(원본을 만드는 곳)에서 한다. 두 나누기가 같은지는 check-session-roles H 가 본다. */
+const PACE_TEST_SECONDS = {middle1:40, middle2:45, middle3:50, highmath1:60, highmath2:60, algebra:65, calculus1:70};
+function paceWeight(course, ss){
+  if(!ss.test || ss.minutes != null) return Number(ss.minutes) > 0 ? Number(ss.minutes) : 0;
+  const sec = PACE_TEST_SECONDS[course.tier];
+  return sec ? (ss.pool || []).reduce((n, d) => n + (Number(d.n) > 0 ? Number(d.n) : 8), 0) * sec / 60 : 0;
+}
+function paceGroups(course, count){
+  const n = course.sessions.length; if(!n) return [];
+  count = Math.min(count, n);
+  const weights = course.sessions.map(ss => paceWeight(course, ss));
+  if(!weights.some(Boolean)) weights.fill(1);
+  const prefix = [0]; weights.forEach(x => prefix.push(prefix[prefix.length - 1] + x));
+  const target = prefix[n] / count;
+  const dp = Array.from({length:count + 1}, () => Array(n + 1).fill(null));
+  dp[0][0] = {max:0, sq:0, cuts:[]};
+  for(let g = 1; g <= count; g++) for(let end = g; end <= n; end++) for(let from = g - 1; from < end; from++){
+    const prev = dp[g - 1][from]; if(!prev) continue;
+    const load = prefix[end] - prefix[from];
+    const cand = {max:Math.max(prev.max, load), sq:prev.sq + (load - target) ** 2, cuts:prev.cuts.concat(end)};
+    const best = dp[g][end];
+    if(!best || cand.max < best.max - 1e-9 || Math.abs(cand.max - best.max) < 1e-9 && cand.sq < best.sq - 1e-9) dp[g][end] = cand;
+  }
+  const out = []; let from = 0;
+  dp[count][n].cuts.forEach(to => { out.push(Array.from({length:to - from}, (_, i) => from + i)); from = to; });
+  return out;
+}
+function fillDailyLessons(OUT){
+  const list = Object.values(OUT).filter(c => c && !c.comingSoon && Array.isArray(c.sessions) && c.sessions.length);
+  const total = c => c.sessions.reduce((n, ss) => n + (Number(ss.minutes) > 0 ? Number(ss.minutes) : 0), 0);
+  const size = c => c.sessions.reduce((n, ss) => n + (ss.magic || []).length + (ss.drills || []).length + (ss.creative || []).length + (ss.pool || []).length, 0);
+  const groups = [];
+  ['highmath1', 'highmath2', 'algebra'].forEach(tier => {
+    const band = list.filter(c => c.tier === tier).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    if(!band.length) return;
+    const extraPairs = Math.max(0, Math.min(band.length, (24 - band.length * 2) / 2));
+    const larger = band.slice().sort((a, b) => b.sessions.length - a.sessions.length || total(b) - total(a) || size(b) - size(a)
+      || (Number(a.order) || 0) - (Number(b.order) || 0));
+    const four = new Set(larger.slice(0, Math.floor(extraPairs)));
+    band.forEach(c => paceGroups(c, four.has(c) ? 4 : 2).forEach(g => groups.push([c, g])));
+  });
+  ['middle1', 'middle2', 'middle3'].forEach(tier => {
+    list.filter(c => c.tier === tier).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+      .forEach((c, i) => paceGroups(c, i === 2 ? 8 : 6).forEach(g => groups.push([c, g])));
+  });
+  list.filter(c => c.tier === 'calculus1').forEach(c => c.sessions.forEach((_, i) => groups.push([c, [i]])));
+  groups.forEach(([c, g]) => fillLessonDaily(c, g));
 }
 
 window.NM_COURSE_SPEC = COURSE_SPEC;   // 검증 하네스·향후 편집용 원본 노출
 window.NM_COUNT_CAP = COUNT_CAP;       // 학습량 배수(exam.js)도 같은 상한을 지킨다
+window.NM_FILL_LESSON_DAILY = fillLessonDaily;   // 중고등 학습 묶음 하루 20문항(high-pacing.js attach)
 window.NM_COURSES = buildCourses(window.NM_THREADS);
 
 if(typeof module!=='undefined'&&module.exports)module.exports={COURSE_SPEC,buildCourses,NM_COURSES:window.NM_COURSES};

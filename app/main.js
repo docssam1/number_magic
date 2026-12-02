@@ -305,12 +305,61 @@ const SLOT_COUNT=3, SLOT_ACTIVE_KEY=REVIEW?'nm_review_active_slot_'+review.usern
 // Each tab may save only the profile and revision it actually loaded. A sibling
 // switch or a newer write in another tab must never be overwritten by stale S.
 let stateStorageRaw=null,stateStorageSlot=null,stateStorageReady=false,stateStorageBlocked=false;
+/* 체험 → 가입 이어 담기(원장 2026-11-16 「과정 저장·문자 전송은 가입하도록」 → 「꼬이지 않도록 · 가입이 장벽일 수도」).
+   무료 체험 기록은 그 방문 동안만 남는다(access.js freshPreviewVisit). 가입하면 체험 기록을 새 계정으로 옮겨 담는데,
+   가입 길이 여러 갈래라 어느 길로 와도 같은 결과가 나와야 한다:
+   ① 체험 창 안에서 가입(이메일 인증번호) ② 메일의 링크를 다른 창·다른 앱에서 열어 가입 ③ 체험 중 옷장에서 로그인.
+   그래서 표시는 탭이 아니라 기기(localStorage nm_preview_carry_v1)에 두고 12시간 안이면 옮긴다.
+   표시는 체험 화면 안에서 가입·로그인을 시작할 때만 붙인다(위 「가입하면 저장」·옷장 문자 칸·첫 캐릭터 화면의 가입,
+   체험 중 옷장의 이메일 로그인·인증번호) — 대문(access.html)의 「보호자 로그인」으로 들어오는 기존 회원에게는
+   체험 기록이 끼어들지 않는다(새 기기의 기존 회원 기록은 서버에 있다).
+   옮기는 조건: 그 계정의 이 기기 기록이 아직 없을 것(기록 있는 계정에는 섞지 않는다) · 체험 캐릭터를 만들었을 것.
+   계정으로 처음 열 때 표시는 옮기든 말든 지운다(두 번째 계정에 또 담기지 않게).
+   체험 원본은 지우지 않고 그대로 둔다 — 체험 창이 아직 열려 있어도 꼬이지 않게(다음 방문 때 _previous로 밀려난다).
+   소유·승인·연락처 표시는 옮기지 않는다 — 새 계정의 이용권·연락처는 서버가 정한다. */
+const PREVIEW_CARRY_KEY='nm_preview_carry_v1',PREVIEW_CARRIED_KEY='nm_preview_carried_v1',PREVIEW_CARRY_MS=12*3600000;
+let previewCarried=false;
+const PREVIEW_MODE=!REVIEW&&window.NM_ENTRY?.mode==='preview';
+function markPreviewCarry(){if(PREVIEW_MODE)try{localStorage.setItem(PREVIEW_CARRY_KEY,String(Date.now()));}catch(e){}}
+function carryPreviewIntoAccount(raw){
+  let at=0;
+  try{at=Number(localStorage.getItem(PREVIEW_CARRY_KEY))||0;localStorage.removeItem(PREVIEW_CARRY_KEY);}catch(e){return raw;}
+  const age=Date.now()-at;
+  if(raw!==null||!at||age<0||age>PREVIEW_CARRY_MS)return raw;
+  try{
+    const previewRaw=localStorage.getItem(NM_LEARNER_STORAGE.PREVIEW_KEY);
+    const state=previewRaw&&JSON.parse(previewRaw);
+    if(!state||typeof state!=='object'||Array.isArray(state)||!state.onboarded)return raw;
+    ['cloudOwnerId','cloudLinked','guardianManaged','account','notifyReg','notifyBannerLater','adminPlan'].forEach(k=>delete state[k]);
+    const carried=JSON.stringify(state);
+    localStorage.setItem(KEY,carried);
+    if(localStorage.getItem(KEY)!==carried)return raw;
+    const stats=localStorage.getItem('nm_thread_stats_v1_scope_preview'),statsTo='nm_thread_stats_v1_scope_'+encodeURIComponent('guardian:'+stateOwnerId+':local');
+    if(stats!==null&&localStorage.getItem(statsTo)===null)localStorage.setItem(statsTo,stats);
+    localStorage.setItem(PREVIEW_CARRIED_KEY,String(Date.now())); // 열려 있는 체험 창에 알린다(아래 storage 듣기)
+    previewCarried=true;
+    return carried;
+  }catch(e){return raw;}
+}
+/* 체험 화면에서 가입으로. 아이가 하던 것은 그대로 두고, 가입은 언제든 「체험으로 돌아가기」로 미룰 수 있다. */
+function startSignupFromPreview(){
+  markPreviewCarry();
+  stopVoice();guardianEntry=true;guardianContactEditing=false;render();
+}
+/* 가입을 시작했지만 아직 다 하지 않음(비밀번호·휴대폰·동의 남음). 이때도 아이 학습은 막지 않는다 —
+   체험과 같은 범위로 계속 하고, 기록은 그 계정 이름으로 이 기기에 남는다. 위 단추 「가입 마저 하기」로 이어서 한다. */
+function signupUnfinished(){
+  const g=!REVIEW&&guardianAuth&&guardianAuth.peek();
+  if(!g||g.user.id!==stateOwnerId)return false;
+  return !!((guardianAuth.requiresPassword&&guardianAuth.requiresPassword())||(membership&&!membership.contactReady()));
+}
 function load(){
   let raw=null;
   try{
     const selected=REVIEW?{ok:true,raw:localStorage.getItem(KEY)}:NM_LEARNER_STORAGE.read(localStorage,stateOwnerId);
     if(!selected.ok){stateStorageReady=false;return defaults();}
     raw=selected.raw;
+    if(!REVIEW&&stateOwnerId)raw=carryPreviewIntoAccount(raw);
     stateStorageRaw=raw;stateStorageSlot=localStorage.getItem(SLOT_ACTIVE_KEY);stateStorageReady=true;
     const r=JSON.parse(raw);
     if(r&&typeof r==='object'&&!Array.isArray(r)){
@@ -621,7 +670,8 @@ function renderNotifyBanner(){
   const contact=membership&&membership.snapshot&&membership.snapshot().contact;
   const registered=!!S.notifyReg||!!(contact&&contact.registered&&contact.smsConsent);
   const need=!REVIEW&&booted&&!!membership&&!!guardianAuth?.peek()&&!(guardianAuth.requiresPassword&&guardianAuth.requiresPassword())
-    &&!registered&&!guardianEntry&&S.view!=='closet'&&!document.getElementById('nmConsentBanner')&&(Date.now()-later>7*86400000);
+    &&!registered&&!guardianEntry&&S.view!=='closet'&&!document.getElementById('nmConsentBanner')&&(Date.now()-later>7*86400000)
+    &&!signupUnfinished(); // 가입 도중이면 위 줄 「가입 마저 하기」가 같은 일을 한다(띠가 위 줄을 가리지 않게)
   if(!need){if(old){old.remove();if(!document.getElementById('nmConsentBanner'))document.documentElement.style.removeProperty('--nm-consent-h');}return;}
   const lk=(k,e,z)=>S.lang==='ko'?k:S.lang==='en'?e:z;
   const hasPhone=!!(contact&&contact.registered);
@@ -1341,12 +1391,14 @@ function render(){
   app.innerHTML=`<div class="nm-top">
     <div class="nm-brand">${charChipHTML()}</div>
     <div class="nm-top-right">
+      ${signupPillHTML()}
       <span class="nm-coins">🪙 <b>${S.coins}</b></span>
       <button class="nm-attendance-open" id="attendanceBtn" aria-label="${S.lang==='ko'?'출석 도장':S.lang==='en'?'Attendance stamps':'出勤印章'}">${S.lang==='ko'?'출석':S.lang==='en'?'Stamps':'出勤'}</button>
       <button class="nm-lang" id="langBtn">${t('langName')}</button>
     </div>
   </div><div id="screen"></div>`;
   $('#langBtn').onclick=cycleLang;
+  if($('#previewSignupBtn'))$('#previewSignupBtn').onclick=startSignupFromPreview;
   $('#attendanceBtn').onclick=e=>showAttendanceBook(e.currentTarget);
   $('#charChipBtn').onclick=()=>{S.view='closet';save();render();};
   if(S.view==='town')screenTown();
@@ -1355,6 +1407,7 @@ function render(){
   else if(S.view==='checkup')screenCheckup();
   else if(S.view==='placement')screenPlacement();
   else if(S.view==='startpick')screenStartPick();
+  else if(S.view==='startchoice')screenStartChoice();
   else if(S.view==='minigame')screenMiniGame(S.miniGameId||'make10');
   else if(S.view==='gradecourse')screenGradeCourse();
   else if(S.view==='mailbox')screenMailbox();
@@ -1376,18 +1429,40 @@ function cycleLang(){stopVoice();const o=['ko','en','zh'];S.lang=o[(o.indexOf(S.
    온보딩 — 캐릭터+이름 선택 → "짠!" 구름 등장 연출 → 마을 입장
    완전 신규 설치(localStorage 없던 상태)에서만 1회 등장(hadSave 참고)
    ============================================================ */
+/* 위 줄의 가입 단추 — 체험 중이면 「가입하면 저장」, 가입을 시작만 했으면 「가입 마저 하기」. 둘 다 아니면 없음. */
+function signupPillHTML(){
+  const lk=(ko,en,zh)=>S.lang==='en'?en:S.lang==='zh'?zh:ko;
+  const trial=PREVIEW_MODE&&!guardianAuth?.peek(),unfinished=!trial&&signupUnfinished();
+  if(!trial&&!unfinished)return '';
+  const long=trial?lk('가입하면 저장','Register to save','注册后保存'):lk('가입 마저 하기','Finish signing up','完成注册');
+  const short=trial?lk('가입','Sign up','注册'):lk('가입 마치기','Finish','完成注册');
+  const tip=trial?lk('무료 체험 기록은 이번 방문에만 남아요. 가입하면 저장돼요.','Trial progress lasts only this visit. Register to save it.','免费体验记录只保留本次访问，注册后即可保存。')
+    :lk('비밀번호·휴대폰 등록이 남았어요. 마치면 기록이 계정에 저장되고 모든 단원이 열려요.','Password or phone registration is left. Finish to save progress to the account and open every unit.','还需设置密码或登记手机号。完成后记录将保存到账号并开放全部单元。');
+  return `<button class="nm-preview-pill" id="previewSignupBtn" title="${esc(tip)}" aria-label="${esc(long)}"><span class="nm-pp-long">${esc(long)}</span><span class="nm-pp-short">${esc(short)}</span></button>`;
+}
 function screenGuardianEntry(){
   const lk=(ko,en,zh)=>S.lang==='en'?en:S.lang==='zh'?zh:ko;
-  $('#screen').innerHTML=`<div class="nm-step-body nm-closet-wrap"><button class="nm-btn ghost" id="nmGuardBack">${lk('학습 화면으로','Learning screen','学习界面')}</button><h1>${lk('보호자 이메일로 이어하기','Continue with guardian email','使用监护人邮箱继续')}</h1><div id="nm-guardian-slot"></div><div id="nm-idcard-slot"></div><div id="nm-account-slot"></div></div>`;
+  const fromTrial=PREVIEW_MODE&&!guardianAuth?.peek();
+  $('#screen').innerHTML=`<div class="nm-step-body nm-closet-wrap"><button class="nm-btn ghost" id="nmGuardBack">${lk('학습 화면으로','Learning screen','学习界面')}</button><h1>${lk('보호자 이메일로 이어하기','Continue with guardian email','使用监护人邮箱继续')}</h1>${fromTrial?`<div class="nm-idcard nm-trial-save"><p>${lk('무료 체험 기록은 이번 방문에만 남아요. 보호자 이메일로 가입하면 지금까지 한 기록이 저장되고, 매주 학습지 링크를 문자로 받을 수 있어요.','Free-trial progress lasts only this visit. Register with a guardian email to save what you have done so far and get the weekly worksheet link by text.','免费体验记录只保留本次访问。用监护人邮箱注册后，目前的学习记录会被保存，并可每周通过短信收到学习单链接。')}</p></div>`:''}<div id="nm-guardian-slot"></div><div id="nm-idcard-slot"></div><div id="nm-account-slot"></div></div>`;
   const canContinue=()=>stateStorageReady&&!learnerTransition&&!!stateOwnerId&&guardianAuth?.peek()?.user.id===stateOwnerId&&!guardianAuth.requiresPassword()&&membership?.contactReady();
   if(!canContinue())$('#nmGuardBack').textContent=lk('승인·로그인으로','Approval / login','审批·登录');
-  $('#nmGuardBack').onclick=()=>{if(!canContinue()){location.assign('access.html');return;}guardianEntry=false;S.view='title';render();};
+  if(fromTrial)$('#nmGuardBack').textContent=lk('체험으로 돌아가기','Back to the trial','返回体验');
+  else if(signupUnfinished())$('#nmGuardBack').textContent=lk('나중에 마저 하고 학습 계속','Finish later and keep learning','稍后完成，继续学习');
+  $('#nmGuardBack').onclick=()=>{
+    if(!canContinue()){
+      // 가입이 아이 학습을 막지 않는다: 체험 중이거나 가입을 시작만 했으면 하던 학습으로 돌아간다.
+      if(PREVIEW_MODE&&!guardianAuth?.peek()){guardianEntry=false;render();return;}
+      if(signupUnfinished()&&stateStorageReady&&!learnerTransition){guardianEntry=false;if(S.onboarded)S.view='title';render();return;}
+      location.assign('access.html');return;
+    }
+    guardianEntry=false;S.view='title';render();};
   renderIdCard();renderAccountCard();
 }
 function refreshEntryContinue(){
   const b=document.getElementById('nmGuardBack');if(!b)return;
   const ready=stateStorageReady&&!learnerTransition&&!!stateOwnerId&&guardianAuth?.peek()?.user.id===stateOwnerId&&!guardianAuth.requiresPassword()&&membership?.contactReady();
-  b.textContent=ready?(S.lang==='ko'?'학습 화면으로':S.lang==='en'?'Learning screen':'学习界面'):(S.lang==='ko'?'승인·로그인으로':S.lang==='en'?'Approval / login':'审批·登录');
+  const trial=PREVIEW_MODE&&!guardianAuth?.peek(),later=!ready&&!trial&&signupUnfinished();
+  b.textContent=ready?(S.lang==='ko'?'학습 화면으로':S.lang==='en'?'Learning screen':'学习界面'):trial?(S.lang==='ko'?'체험으로 돌아가기':S.lang==='en'?'Back to the trial':'返回体验'):later?(S.lang==='ko'?'나중에 마저 하고 학습 계속':S.lang==='en'?'Finish later and keep learning':'稍后完成，继续学习'):(S.lang==='ko'?'승인·로그인으로':S.lang==='en'?'Approval / login':'审批·登录');
 }
 function screenWelcome(){
   const scr=$('#screen');
@@ -1418,7 +1493,7 @@ function screenWelcome(){
       b.onclick=()=>{ ob.avatar=b.dataset.av; stepAvatar(); };
     });
     $('#obAvNext').onclick=()=>{ if(ob.avatar) stepGrade(); };
-    $('#obGuardian').onclick=()=>{guardianEntry=true;render();};
+    $('#obGuardian').onclick=startSignupFromPreview;
   }
 
   /* 2단계 — 학년(2026-09-16 원장 "나이도 입력해야 돼").
@@ -1573,6 +1648,9 @@ function screenWelcome(){
     S.onboarded = true;
     if(ob.claimedOwner&&isGuardianOwner(ob.claimedOwner)){S.cloudLinked=true;S.cloudOwnerId=ob.claimedOwner;}
     save();
+    /* 처음 들어오면 시작 방법부터(원장 2026-11-17 「처음에는 진단하고 … 일정 안내」 → 「진단하여 진행할까요 아니면 지금 배운
+       교재 이후부터 학습할까요를 안내해야지」): 진단하고 시작 / 하던 교재 다음부터 — screenStartChoice. */
+    if(!(S.placement&&S.placement.course)&&window.NM_PLACEMENT_UI){S.view='startchoice';save();render();return;}
     render();
   }
 
@@ -1794,6 +1872,7 @@ function screenTown(){
   ['townCourseRoad','townDex','townMagazine','townMail','townReport'].forEach(id=>{const button=scr.querySelector('#'+id);const label=document.createElement('span');label.textContent=button.title;button.appendChild(label);});
   TOWN_GATES.forEach(g=>{const button=document.createElement('button');button.type='button';button.className='nm-iconbtn';button.dataset.townGate=g.id;button.textContent=g.icon+' '+L(g.name);button.onclick=()=>showGateLinksModal(g);list.appendChild(button);});
   list.appendChild(scr.querySelector('.nm-town-hud.ctrls'));
+  {const c=document.createElement('a');c.className='nm-iconbtn nm-town-credits';c.href='assets/town3d/credits.html';c.target='_blank';c.rel='noopener';c.textContent=S.lang==='ko'?'지도 그림 출처':S.lang==='en'?'Map art credits':'地图素材来源';list.appendChild(c);}
   toolbox.addEventListener('keydown',e=>{if(e.key==='Escape'){toolbox.open=false;toolbox.querySelector('summary').focus();}});
   toolbox.addEventListener('focusout',e=>{if(e.relatedTarget&&!toolbox.contains(e.relatedTarget))toolbox.open=false;});
   $('#townLeave').onclick=()=>{S.view='title';S.unitReturn=null;S._fromRoadmap=false;S._fromCourseRoad=false;save();render();};
@@ -5376,8 +5455,9 @@ function screenPlacement(){
   // A saved adaptive run cannot be interpreted as a fixed 6/10/4 plan.
   if(!S._diag||S._diag.version!==ui.version){S._diag=ui.initial();save();}
   if(S._diag.phase==='setup')assessmentChooseMethod=false;
-  ui.render({root:scr,state:S._diag,lang:S.lang,currentCadence:S.roadCadence,save,renderMath,close,
+  ui.render({root:scr,state:S._diag,lang:S.lang,currentCadence:S.roadCadence,save,renderMath,close,character:S.character,
     chooseMethod:assessmentChooseMethod,checkHistory:()=>S.achievementChecks||[],
+    speedHistory:()=>S.speedChecks||[],onSpeed:rec=>{S.speedChecks=(S.speedChecks||[]).concat(rec).slice(-12);save();}, /* 1분 계산 속도 기록(2026-11-18) — 진단을 새로 해도 남는다 */
     onAttemptStart:()=>{assessmentChooseMethod=false;},
     onMethodChoose:phase=>{assessmentChooseMethod=false;S._diag.phase=phase;S._diag.questionStartedAt=Date.now();save();render();},
     planSettings:Object.assign({speed:S.roadSpeed||1,pace:S.roadPace||'p2'},(S.roadCadenceChosen||S.adminPlan)?{cadence:S.roadCadence||'w1'}:{}), /* 직접 고르지 않았으면 과정별 기본(초등 주1·중고등 표준)을 로드맵이 정한다 */
@@ -5749,6 +5829,101 @@ function placementAgeNoteHtml(d,lk){
    늘어놓는다. 예시 문제는 고정 시드(pick+과정키)라 새로고침해도 같은
    문제 — "미리보기"라는 인상을 주려는 것이지 실제로 풀 필요는 없다.
    ============================================================ */
+/* ============================================================
+   처음 시작 고르기(2026-11-17, 원장 「진단하여 진행할까요 아니면 지금 배운 교재 이후부터 학습할까요를 안내해야지」)
+   ① 진단하고 시작 → startPlacement()(결과에 과정마다 끝나는 날짜 · 8세 이하 소마·필즈 비교 그래프)
+   ② 하던 교재 다음부터 → 교재(기적의 계산법·소마셈·두뇌로·구몬수학)와 끝낸 권(단계)을 고르면
+      그다음 권의 새 계산이 처음 나오는 과정부터 시작(data/consult-ladder.js — 시작점 상담과 같은 단계표).
+      저장은 「학년으로 골라 바로 시작」과 같은 꼴(S.placement.self) + source:'book'.
+   ============================================================ */
+const START_BOOKS=[['miracle','기적의 계산법','Miracle Calculation','奇迹计算法'],['soma','소마셈','Soma-sem','Soma算'],['dunoro','두뇌로','Dunoro','Dunoro'],['kumon','구몬수학','Kumon Math','公文数学']];
+let startChoice={open:false,book:'',step:''};
+function loadConsultLadder(done){
+  if(window.NM_CONSULT_LADDER)return done();
+  const el=document.createElement('script');el.src='data/consult-ladder.js?v=20261125-mid1types';el.onload=done;el.onerror=done;document.head.appendChild(el);
+}
+function bookStartCourse(book,stepId){
+  const LD=window.NM_CONSULT_LADDER||{},steps=(LD.ladders||{})[book]||[],i=steps.findIndex(x=>x.id===stepId);if(i<0)return null;
+  const num=k=>Number(String(k||'').slice(1)),C=window.NM_COURSES||{};
+  /* 단계표가 미리 계산한 다음 시작점(과정 + 회차, scripts/build-consult-ladder.js addAfter) — 2026-11-18 회차까지 잘게 */
+  const at=steps[i].after;
+  if(at&&C[at.course]&&!C[at.course].comingSoon){
+    const n=C[at.course].sessions.length,session=Math.min(Math.max(1,at.session||1),n);
+    const lc=LD.courses&&LD.courses[at.course],bundle=lc&&lc.b?lc.b[session-1]:null;
+    return {key:at.course,session,bundle,next:steps[i+1]||null,step:steps[i]};
+  }
+  const keys=Object.keys(C).filter(k=>/^C\d+$/.test(k)&&!C[k].comingSoon).map(num).sort((a,b)=>a-b);
+  const done=Math.max(...steps[i].skills.map(k=>num(k.course)).filter(n=>Number.isFinite(n)),0);
+  const next=steps[i+1]?steps[i+1].skills.map(k=>num(k.course)).filter(n=>Number.isFinite(n)&&n>=0):[];
+  let n=next.length?Math.min(...next):done+1;
+  if(!keys.includes(n))n=keys.find(k=>k>=n)??keys[keys.length-1];
+  return {key:'C'+n,session:1,bundle:null,next:steps[i+1]||null,step:steps[i]};
+}
+function screenStartChoice(){
+  /* 창 하나에 한 질문(원장 2026-11-18 「대화형으로 하나씩」 「너무 ai야」 「창에 한 질문씩 나와서 클릭할 수 있도록」).
+     고르면 다음 질문, 「이전 질문」으로 되돌림. 진단 기준 고르기(placement-ui.js talk)와 같은 꼴. */
+  if(townCleanup){townCleanup();townCleanup=null;}
+  const scr=$('#screen'),ko=S.lang==='ko',en=S.lang==='en',lk=(k,e,z)=>ko?k:en?e:z,tr=o=>o?(ko?o.ko:en?o.en:o.zh)||o.ko:'';
+  const c=startChoice,LD=(window.NM_CONSULT_LADDER||{}).ladders||{};
+  const steps=c.book&&LD[c.book]?LD[c.book]:[];
+  const pick=c.book&&c.step?bookStartCourse(c.book,c.step):null;
+  const course=pick?(window.NM_COURSES||{})[pick.key]:null;
+  /* 창 하나에 한 질문(원장 2026-11-18 「창에 한 질문씩 나와서 클릭할 수 있도록」) — 지난 답은 쌓지 않고 「← 이전」. */
+  /* 단추 = 굵은 한 줄 + (있으면) 작은 둘째 줄. 가운뎃점(·)으로 잇지 않는다(frontend-design 「흔한 생성 화면」). */
+  const picks=(key,opts,long)=>`<div class="nm-sc-picks${long?' long':''}">${opts.map(o=>`<button type="button" data-pick="${key}" data-val="${esc(o[0])}"><b>${esc(o[1])}</b>${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('')}</div>`;
+  let q='',body='',back='',no=1,note='';
+  if(!c.open){
+    q=lk('진단부터 할까요, 하던 교재 다음부터 이어 갈까요?','Take the check first, or continue after the book you finished?','先做测评，还是从已学教材之后继续？');
+    body=picks('way',[['diag',lk('진단부터 할게요','Check first','先测评'),lk('20문제를 풀고 시작 과정을 정해요','20 questions decide the starting stage','做20道题，确定起始课程')],['book',lk('하던 교재 다음부터 할게요','Continue after my book','从已学教材之后继续'),lk('끝낸 권을 고르면 바로 시작해요','Pick the last finished volume and start','选好已完成的一册就开始')]]);
+    note=lk('진단을 하면 어느 과정에서 시작해 언제 어디까지 끝나는지 일정표가 나와요.','The check also gives a schedule of when each stage finishes.','测评后会给出从哪门课程开始、何时完成的时间表。');
+  }else if(!c.book){
+    no=2;back='way';q=lk('어떤 연산 교재를 했나요?','Which arithmetic book?','学了哪本运算教材？');
+    body=picks('book',START_BOOKS.map(b=>[b[0],lk(b[1],b[2],b[3])]));
+  }else if(!steps.length){
+    no=3;back='book';q=lk('교재 차례를 불러오고 있어요…','Loading the book list…','正在加载教材目录…');
+  }else if(!c.step){
+    no=3;back='book';q=lk('마지막으로 끝낸 권은 어디인가요?','Which volume was finished last?','最后完成的是哪一册？');
+    body=picks('step',steps.map(x=>[x.id,tr(x.title),x.topic||'']),true);
+    note=lk(START_BOOKS.find(b=>b[0]===c.book)[1],START_BOOKS.find(b=>b[0]===c.book)[2],START_BOOKS.find(b=>b[0]===c.book)[3]);
+  }else if(pick&&course){
+    no=4;back='step';
+    const at=pick.bundle?lk('학습 묶음 '+pick.bundle,'study bundle '+pick.bundle,'学习组'+pick.bundle):lk(pick.session+'회차','lesson '+pick.session,'第'+pick.session+'课次');
+    q=lk('여기서 시작하면 돼요.','Start here.','从这里开始。');
+    /* 시작 자리는 한 덩어리로 — 과정 번호(작게) · 과정 이름(크게) · 회차 */
+    var place=`<div class="nm-sc-place"><small>${lk('과정 ','Course ','课程')}${pick.key.slice(1)}</small><b>${esc(L(course.title))}</b><span>${esc(lk(at+'부터',at,at+'起'))}</span></div>`;
+    note=(pick.session>1?lk('앞 회차는 교재에서 이미 한 내용이에요. ','Earlier lessons repeat what the book covered. ','前面的课次是教材里已学过的内容。'):'')+(pick.next?lk('다음 권 「'+tr(pick.next.title)+'」에서 새로 배우는 계산이 여기서 처음 나와요.','The new calculations of the next volume ('+tr(pick.next.title)+') start here.','下一册「'+tr(pick.next.title)+'」的新计算从这里开始。'):'');
+    body=place+`<div class="nm-sc-picks"><button type="button" class="nm-sc-start" id="scBookGo">${lk('여기서 시작할게요','Start here','从这里开始')}</button><button type="button" id="scDiagInstead">${lk('그래도 진단해 볼게요','Take the check instead','还是先测评')}</button></div>`;
+  }
+  /* 위 줄: 왼쪽 「이전 질문」, 오른쪽 4칸 진행 막대(교재 길은 실제로 네 질문 — 첫 질문에서는 길이 정해지지 않아 안 그림) */
+  const prog=c.open?`<span class="nm-sc-prog" role="img" aria-label="${lk(no+'번째 질문, 모두 4개',`Question ${no} of 4`,`第${no}题，共4题`)}">${[1,2,3,4].map(i=>`<i${i<=no?' class="on"':''}></i>`).join('')}</span>`:'';
+  const html=`${back||prog?`<div class="nm-sc-top">`:'<div class="nm-sc-top" hidden>'}${back?`<button type="button" class="nm-sc-back" data-undo="${back}">${lk('이전 질문','Previous question','上一题')}</button>`:'<span></span>'}${prog}</div>
+    <h1 class="nm-sc-q">${esc(q)}</h1>${note?`<p class="nm-sc-note">${esc(note)}</p>`:''}${body}`;
+  scr.innerHTML=`<div class="nm-sc"><section class="nm-sc-card1" aria-live="polite">${html}</section>
+    <button class="nm-sc-later" id="scLater">${lk('나중에 정하고 마을로 가기','Decide later and go to the village','以后再定，先去村庄')}</button></div>`;
+  const toDiag=()=>{startChoice={open:false,book:'',step:''};startPlacement();};
+  $('#scLater').onclick=()=>{S.view='town';save();render();};
+  if($('#scDiagInstead'))$('#scDiagInstead').onclick=toDiag;
+  scr.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.pick,v=b.dataset.val;
+    if(k==='way'){if(v==='diag'){toDiag();return;}c.open=true;}
+    else if(k==='book'){c.book=v;c.step='';loadConsultLadder(()=>screenStartChoice());}
+    else if(k==='step')c.step=v;
+    screenStartChoice();
+    scr.scrollTop=0;
+  });
+  scr.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.undo;
+    if(k==='way'){c.open=false;c.book='';c.step='';}else if(k==='book'){c.book='';c.step='';}else if(k==='step')c.step='';
+    screenStartChoice();
+  });
+  const go=$('#scBookGo');if(go&&pick)go.onclick=()=>{
+    S.placement={at:Date.now(),course:pick.key,session:pick.session,self:true,source:'book',book:c.book,stepId:c.step,asked:0,correct:0,profile:[],weak:[],slow:[]};
+    startChoice={open:false,book:'',step:''};S._diag=null;
+    /* 회차까지 학습 위치로 — 저장하지 못하는 체험·학원 진도에서는 과정만(시작점 표시) 남는다 */
+    if(!S.adminPlan)applyLearningSettings({courseKey:pick.key,sessionIndex:pick.session});
+    S._roadFocus=pick.key;S.view='courseroad';save();render();
+  };
+}
 function screenStartPick(){
   if(townCleanup){townCleanup();townCleanup=null;}
   clearInterval(mgTimer);mgTimer=null;
@@ -6376,7 +6551,7 @@ function screenMailbox(){
     <div class="nm-step-body nm-wsh-wrap">
       <div class="nm-card nm-gate-card-inline">
         <div class="nm-card-h">🔒 ${lk('가입·이용기간을 확인해 주세요','Check registration and membership','请确认注册和使用期限')}</div>
-        <p class="nm-wsh-sentence">${lk('가입 후 30일 체험할 수 있어요. 이후에는 학원에서 6개월·1년 이용을 승인해요.','Registration includes a 30-day trial. Your academy can then approve 6 months or 1 year.','注册后可体验30天，之后可由学院开通6个月或1年。')}</p>
+        <p class="nm-wsh-sentence">${lk('지금은 무료 베타 서비스예요. 보호자 이메일로 가입하면 정보 등록·학습 기록 저장·매주 문자 안내를 가입일부터 1개월 동안 무료로 써요.','Free beta service. Sign up with a parent email to register, save progress and get weekly text messages free for 1 month from sign-up.','目前为免费公测服务。用家长邮箱注册后，自注册日起1个月内可免费登记信息、保存学习记录并接收每周短信。')}</p>
         <button class="nm-btn full" id="mbGate">${lk('가입·이용 상태 보기','View registration and membership','查看注册及使用状态')}</button>
       </div>
     </div>`;
@@ -6711,6 +6886,15 @@ function initTownWorld(scr){
   const W=TOWN_WORLD_W,H=TOWN_WORLD_H;
   let cam={x:0,y:0,scale:1},minS=1,maxS=3,cameraReady=false;
   const BBOX=computeContentBBox(W,H,.04);
+  /* 살아 있는 지도(2026-11-08, 원장 「동물의 숲 같이 … 2d느낌의 3d」) — app/town-live.js 가 같은 장면을
+     #townWorld 맨 아래 캔버스에 그려 파도·풍차·나무가 움직인다. 시점 고정이라 이름표·걷기 좌표는 그대로.
+     WebGL 이 없거나 ?live=0 이면 assets/map.jpg(같은 장면의 그림)가 그대로 보인다. */
+  let liveCtl=null,liveGone=false;
+  if(!/[?&]live=0\b/.test(location.search))import('./town-live.js?v=20261108-live1').then(m=>liveGone?null:m.mountTownLive(world)).then(ctl=>{
+    if(!ctl)return;
+    if(liveGone||!world.isConnected){ctl.dispose();return;}
+    liveCtl=ctl;vp.classList.add('is-live-map');
+  }).catch(e=>console.warn('[town-live] still map',e));
 
   /* 지도를 화면 가득 채운다. 좁은 세로 화면의 바깥 건물은 드래그하거나
      측면 메뉴의 장소 목록으로 입장한다. 캐릭터 이동은 필요하지 않다. */
@@ -6971,6 +7155,7 @@ function initTownWorld(scr){
   };
 
   return function cleanup(){
+    liveGone=true;if(liveCtl){liveCtl.dispose();liveCtl=null;}
     if(cameraReady&&vp.clientWidth&&vp.clientHeight)illustratedTownVisits.set(visitOwner,{
       zoom:cam.scale/minS,center:{x:(vp.clientWidth/2-cam.x)/cam.scale,y:(vp.clientHeight/2-cam.y)/cam.scale},
       follow,party:nbs.slice(0,2).map(n=>({x:n.x,y:n.y}))
@@ -7418,7 +7603,10 @@ function stepDiscover(body,u){
       loading="lazy" onerror="this.closest('.nm-story-art').remove()"></figure>`;
   /* 수학사 네 컷 만화(data/story-comics.js) — 등록된 유닛은 🏛 한 줄 대신 만화.
      캡션이 이야기를 다 전하므로 산문 history는 그 유닛에선 그리지 않는다. */
-  const comic=window.NM_COMICS&&NM_COMICS[u.id];
+  /* 네 컷 그림은 개념 노트에 싣지 않는다(원장 2026-11-10 「쓸데없는 말이 안 되는 그림 없애고」) —
+     숫자·화살표 조각 그림이라 수업 내용과 이어지지 않았다. 이야기 글(st.history)은 그대로 보인다.
+     네 컷 순서 맞히기 놀이(renderHistQuiz)는 따로이며 여기서 건드리지 않는다. */
+  const comic=null;
   const histHtml=comic
     ?`<div class="nm-comic-h">${kid?'📖 '+(S.lang==='ko'?'네 컷 이야기':S.lang==='en'?'A Story in 4 Panels':'四格故事')
         :'🏛 '+(S.lang==='ko'?'네 컷 수학사':S.lang==='en'?'Math History in 4 Panels':'四格数学史')}</div>
@@ -7496,7 +7684,7 @@ function stepDiscover(body,u){
       onStatus:status=>{const next=body.querySelector('#toCheck');if(next)next.disabled=!(status.complete&&status.saved);},
       onTown:()=>{S.view='town';save();render();}
     }:{};
-    import('./living-lesson.js?v=20261014-arrival').then(m=>m.mount(livingHost,u.id,lang,journeyOptions)).catch(()=>{
+    import('./living-lesson.js?v=20261109-touch1').then(m=>m.mount(livingHost,u.id,lang,journeyOptions)).catch(()=>{
       if(livingHost.isConnected)livingHost.textContent=lang==='ko'?'교구를 불러오지 못했습니다. 아래 개념으로 계속 학습할 수 있습니다.':lang==='en'?'The pieces could not load. Continue with the concept below.':'教具加载失败。可以继续学习下方概念。';
     });
   }
@@ -7702,7 +7890,7 @@ function mzArticles(){ return (window.NM_MAGAZINE && window.NM_MAGAZINE.articles
 function mzRich(text){ return window.NM_MAGAZINE && typeof NM_MAGAZINE.rich === 'function' ? NM_MAGAZINE.rich(text) : esc(String(text || '')).replace(/&lt;(\/?)b&gt;/g, '<$1b>'); }
 function mzReferences(article){
   return (article.references || []).filter(r => /^https:\/\//.test(r.url || ''))
-    .map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label)}</a>`).join(' · ');
+    .map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r[S.lang]||r.label)}</a>`).join(' · ');
 }
 function mzRead(id){ return !!((S.magazine||{}).read||{})[id]; }
 function mzMarkRead(id){
@@ -8578,6 +8766,13 @@ function renderNotifyCard(){
   const guardian=guardianAuth&&guardianAuth.peek();
   if(!guardian||(guardianAuth.requiresPassword&&guardianAuth.requiresPassword())||!S.cloudLinked||S.cloudOwnerId!==guardian.user.id){
     div.textContent=lk('문자 알림은 보호자 이메일과 학생 기록을 연결한 뒤 등록할 수 있어요.','Connect a guardian email and learner profile before registering text alerts.','关联监护人邮箱和学生记录后，即可登记短信通知。');
+    if(PREVIEW_MODE&&!guardian){
+      /* 무료 체험 — 문자 받기와 기록 저장은 가입한 보호자만(원장 2026-11-16). */
+      div.textContent=lk('무료 체험 중이에요. 매주 학습지 문자를 받거나 기록을 저장하려면 보호자 이메일로 가입해 주세요.','You are on the free trial. Register with a guardian email to get weekly worksheet texts and save progress.','目前为免费体验。注册监护人邮箱后，才能每周接收学习单短信并保存记录。');
+      const go=document.createElement('button');go.className='nm-btn';go.id='nmTrialSignup';
+      go.textContent=lk('가입하고 저장하기','Register and save','注册并保存');go.onclick=startSignupFromPreview;
+      div.appendChild(go);
+    }
     slot.appendChild(div);return;
   }
   if(membership){
@@ -8663,19 +8858,19 @@ function renderAccountCard(){
   if(REVIEW)return;
   const slot=$('#nm-account-slot');
   if(!slot)return;
-  if(membership&&!guardianAuth?.peek()&&(S.guardianManaged||S.account?.status!=='active')){
+  if(membership&&!guardianAuth?.peek()&&(PREVIEW_MODE||S.guardianManaged||S.account?.status!=='active')){
     const lk=(ko,en,zh)=>S.lang==='en'?en:S.lang==='zh'?zh:ko;
-    slot.innerHTML=`<div class="nm-idcard"><div class="nm-idcard-t">${lk('이메일 가입 · 이용권','Email registration · Membership','邮箱注册 · 使用权')}</div><p>${lk('위에서 이메일로 로그인해 주세요. 처음 가입하면 30일 체험하고, 이후에는 6개월·1년 이용권을 학원에서 승인해 드려요.','Sign in above with your email. New registration includes a 30-day trial; your academy then approves a 6-month or 1-year plan.','请在上方使用邮箱登录。首次注册可体验30天，之后由学院开通6个月或1年使用权。')}</p></div>`;
+    slot.innerHTML=`<div class="nm-idcard"><div class="nm-idcard-t">${lk('이메일 가입 · 이용권','Email registration · Membership','邮箱注册 · 使用权')}</div><p>${lk('위에서 이메일로 로그인해 주세요. 지금은 무료 베타 서비스라, 가입하면 정보 등록·학습 기록 저장·매주 문자 안내를 가입일부터 1개월 동안 무료로 써요.','Sign in above with your email. During the free beta, sign-up gives you registration, saved progress and weekly text messages free for 1 month from sign-up.','请在上方使用邮箱登录。免费公测期间，注册后自注册日起1个月内可免费登记信息、保存学习记录并接收每周短信。')}</p></div>`;
     return;
   }
   const ko=S.lang==='ko', en=S.lang==='en';
   if(membership&&guardianAuth?.peek()){
     const state=membership.snapshot(),m=state.membership;
     const lk=(a,b,c)=>ko?a:en?b:c;
-    const label=!m?lk('가입 정보 확인','Checking registration','确认注册信息'):m.status==='trial'?lk('30일 무료 체험','30-day free trial','30天免费体验'):m.status==='paid'?(m.plan==='six_month'?lk('6개월 이용권','6-month plan','6个月使用权'):lk('1년 이용권','1-year plan','1年使用权')):m.status==='revoked'?lk('이용권 해지','Plan revoked','使用权已撤销'):lk('이용 기간 만료','Access period ended','使用期已结束');
+    const label=!m?lk('가입 정보 확인','Checking registration','确认注册信息'):m.status==='trial'?lk('무료 베타 · 1개월','Free beta · 1 month','免费公测 · 1个月'):m.status==='paid'?(m.plan==='six_month'?lk('6개월 이용권','6-month plan','6个月使用权'):lk('1년 이용권','1-year plan','1年使用权')):m.status==='revoked'?lk('이용권 해지','Plan revoked','使用权已撤销'):lk('이용 기간 만료','Access period ended','使用期已结束');
     const end=m&&(m.status==='trial'?m.trialEndsAt:m.endsAt);
     const until=end?new Date(end).toLocaleString(ko?'ko-KR':en?'en-US':'zh-CN',{timeZone:'Asia/Seoul'}):'';
-    slot.innerHTML=`<div class="nm-idcard"><div class="nm-idcard-t">${esc(label)}</div>${until?`<p>${lk('이용 기한','Valid until','有效期至')}: ${esc(until)} (KST)</p>`:''}<p>${lk('정식 이용권은 6개월·1년 중 학원에서 승인해 드려요. 학습 기록은 이용 기간이 끝나도 보존돼요.','Your academy approves a 6-month or 1-year plan. Study records are kept after access ends.','学院可开通6个月或1年使用权。使用期结束后仍保留学习记录。')}</p><button class="nm-btn ghost" id="nmMemberRefresh">${lk('이용권 다시 확인','Refresh membership','刷新使用权')}</button></div>`;
+    slot.innerHTML=`<div class="nm-idcard"><div class="nm-idcard-t">${esc(label)}</div>${until?`<p>${lk('이용 기한','Valid until','有效期至')}: ${esc(until)} (KST)</p>`:''}<p>${lk('지금은 무료 베타 서비스예요. 가입일부터 1개월 동안 학습 기록 저장과 매주 문자 안내가 무료예요. 학습 기록은 기간이 끝나도 보존돼요.','Free beta service: saved progress and weekly text messages are free for 1 month from sign-up. Study records are kept after that.','目前为免费公测服务：自注册日起1个月内免费保存学习记录并接收每周短信。期满后仍保留学习记录。')}</p><button class="nm-btn ghost" id="nmMemberRefresh">${lk('이용권 다시 확인','Refresh membership','刷新使用权')}</button></div>`;
     $('#nmMemberRefresh').onclick=()=>membership.refresh(true);return;
   }
   const acc=S.account||{status:'trial'};
@@ -8834,7 +9029,7 @@ function renderGuardianCard(){
     return;
   }
   slot.innerHTML=`<div class="nm-idcard nm-guard-card"><div class="nm-idcard-t">${lk('보호자 이메일로 기록 연결','Connect records with a guardian email','用监护人邮箱关联记录')}</div>
-    <p>${lk('학생마다 이메일을 따로 사용해요. 형제는 보호자 전화번호가 같아도 돼요. 가입 후 30일 동안 체험할 수 있어요.','Use a separate email for each learner. Siblings may share a guardian phone. Registration includes a 30-day trial.','每位学生使用不同邮箱，兄弟姐妹可共用监护人手机号。注册后可体验30天。')}</p>
+    <p>${lk('학생마다 이메일을 따로 사용해요. 형제는 보호자 전화번호가 같아도 돼요. 지금은 무료 베타 서비스라 가입일부터 1개월 동안 학습 기록 저장·매주 문자 안내가 무료예요.','Use a separate email for each learner. Siblings may share a guardian phone. During the free beta, saved progress and weekly text messages are free for 1 month from sign-up.','每位学生使用不同邮箱，兄弟姐妹可共用监护人手机号。免费公测期间，自注册日起1个月内免费保存学习记录并接收每周短信。')}</p>
     <div class="nm-guard-field"><label for="nmGuardEmail">${lk('보호자 이메일','Guardian email','监护人邮箱')}</label>
     <input id="nmGuardEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
     <section class="nm-guard-sec" aria-labelledby="nmGuardLoginTitle"><h4 id="nmGuardLoginTitle">${lk('비밀번호가 있어요','I already have a password','我已有密码')}</h4>
@@ -8864,7 +9059,7 @@ function renderGuardianCard(){
     return lk('로그인하지 못했어요. 잠시 후 다시 시도해 주세요.','Could not sign in. Try again later.','无法登录，请稍后重试。');
   };
   $('#nmGuardLoginForm').onsubmit=async ev=>{
-    ev.preventDefault();
+    ev.preventDefault();markPreviewCarry();
     const btn=$('#nmGuardLogin'),pwEl=$('#nmGuardLoginPassword'),msg=$('#nmGuardLoginMsg');
     if(btn.disabled)return;
     if(!guardianAuth){msg.textContent=lk('인증 도구를 불러오지 못했어요. 새로고침해 주세요.','Reload to load email sign-in.','请刷新页面以加载邮箱登录。');return;}
@@ -8883,13 +9078,15 @@ function renderGuardianCard(){
     if(msg.isConnected){pwEl.value='';btn.disabled=false;}
   };
   async function request(verify){
+    markPreviewCarry();
     const btn=$(verify?'#nmGuardVerify':'#nmGuardSend'),email=$('#nmGuardEmail').value.trim(),token=$('#nmGuardToken').value.trim();
     if(!guardianAuth){message().textContent=lk('인증 도구를 불러오지 못했어요. 새로고침해 주세요.','Reload to load email verification.','请刷新页面以加载邮箱验证。');return;}
     btn.disabled=true;
     message().textContent=lk('이메일 인증을 확인하고 있어요…','Processing email verification…','正在处理邮箱验证…');
     try{
       if(verify){await guardianAuth.verifyEmail(email,token);}
-      else{await guardianAuth.sendEmail(email);message().textContent=lk('메일로 받은 인증번호를 위에 입력하고 ‘이메일 인증’을 눌러 주세요.','Enter the code from your email above, then select Verify email.','请在上方输入邮件中的验证码，然后点击验证邮箱。');}
+      else{await guardianAuth.sendEmail(email);message().textContent=lk('메일로 받은 인증번호를 위에 입력하고 ‘이메일 인증’을 눌러 주세요.','Enter the code from your email above, then select Verify email.','请在上方输入邮件中的验证码，然后点击验证邮箱。')
+        +(PREVIEW_MODE?' '+lk('메일 안의 링크보다 번호를 여기에 넣는 쪽이 체험 기록이 확실하게 옮겨져요(링크를 다른 앱에서 열면 이 기기 기록이 안 보일 수 있어요).','Typing the code here is the surest way to keep the trial progress (a link opened in another app may not see this device’s progress).','在此输入验证码最能确保体验记录被转移（在其他应用中打开链接可能看不到本设备的记录）。'):'');}
     }catch(e){
       const msg=message();if(msg)msg.textContent=e.code==='storage'?lk('이 기기에 인증 정보를 저장하지 못했어요. 브라우저의 저장 공간·설정을 확인해 주세요.','Could not save sign-in. Check this browser’s storage and settings.','无法保存登录信息，请检查浏览器的存储和设置。'):e.status===429?lk('요청이 많아요. 잠시 후 다시 시도해 주세요.','Too many requests. Try again later.','请求过多，请稍后重试。'):lk('이메일·인증번호 또는 연결 상태를 확인하고 다시 시도해 주세요.','Check your email, code and connection, then try again.','请检查邮箱、验证码和网络连接，然后重试。');
     }finally{btn.disabled=false;}
@@ -8905,7 +9102,9 @@ function renderIdCard(){
   const ko=S.lang==='ko', en=S.lang==='en';
   const guardian=guardianAuth&&guardianAuth.peek();
   if(!guardian){
-    slot.innerHTML=`<div class="nm-idcard">${ko?'학습 기록은 이 기기에 저장돼요. 보호자 이메일을 인증하면 기록을 연결할 수 있어요.':en?'Learning records are saved on this device. Verify a guardian email to connect them.':'学习记录保存在本设备上。验证监护人邮箱后即可关联记录。'}</div>`;
+    slot.innerHTML=`<div class="nm-idcard">${PREVIEW_MODE
+      ?(ko?'무료 체험 기록은 이번 방문에만 남아요. 위에서 보호자 이메일로 가입하면 지금까지 한 기록이 저장돼요.':en?'Free-trial progress lasts only this visit. Register with a guardian email above to save what you have done so far.':'免费体验记录只保留本次访问。在上方用监护人邮箱注册后，目前的学习记录会被保存。')
+      :(ko?'학습 기록은 이 기기에 저장돼요. 보호자 이메일을 인증하면 기록을 연결할 수 있어요.':en?'Learning records are saved on this device. Verify a guardian email to connect them.':'学习记录保存在本设备上。验证监护人邮箱后即可关联记录。')}</div>`;
     return;
   }
   if(guardianAuth.requiresPassword&&guardianAuth.requiresPassword()){
@@ -9000,7 +9199,7 @@ function screenExam(){
     <div class="nm-step-body nm-wsh-wrap">
       <div class="nm-card nm-gate-card-inline">
         <div class="nm-card-h">🔒 ${ko?'가입·이용기간을 확인해 주세요':en?'Check registration and membership':'请确认注册和使用期限'}</div>
-        <p class="nm-wsh-sentence">${ko?'이메일 인증 후 30일 체험할 수 있어요. 이후에는 학원에서 6개월 또는 1년 이용을 승인해요.':en?'Verify your email for a 30-day trial. Your academy can then approve 6 months or 1 year.':'验证邮箱后可体验30天，之后可由学院批准6个月或1年的使用期。'}</p>
+        <p class="nm-wsh-sentence">${ko?'지금은 무료 베타 서비스예요. 이메일 인증으로 가입하면 정보 등록·학습 기록 저장·매주 문자 안내를 가입일부터 1개월 동안 무료로 써요.':en?'Free beta service. Verify your email to sign up — registration, saved progress and weekly text messages are free for 1 month from sign-up.':'目前为免费公测服务。验证邮箱注册后，自注册日起1个月内可免费登记信息、保存学习记录并接收每周短信。'}</p>
         <button class="nm-btn full" id="examGate">${ko?'가입·이용 상태 보기':en?'View registration and membership':'查看注册及使用状态'}</button>
       </div>
     </div>`;
@@ -9116,6 +9315,22 @@ function screenWorksheetHelper(wsId){
   renderMath(scr);
 }
 
+/* 체험 기록을 가입한 계정으로 옮겼다는 알림 — 짧은 toast(1.1초)로는 못 읽어서 따로 5초 둔다. */
+/* 메일 링크를 다른 창에서 열어 가입을 마쳤을 때, 아직 열려 있는 체험 창에 알린다 —
+   여기서 계속 하면 저장되지 않으니 가입한 창(또는 보호자 로그인)으로 이어 가라고. 체험은 막지 않는다. */
+if(PREVIEW_MODE)addEventListener('storage',e=>{
+  if(e.key!==PREVIEW_CARRIED_KEY||!e.newValue||document.getElementById('nmCarriedElsewhere'))return;
+  const lk=(ko,en,zh)=>S.lang==='en'?en:S.lang==='zh'?zh:ko;
+  const bar=document.createElement('div');bar.id='nmCarriedElsewhere';bar.className='nm-consent-banner';bar.setAttribute('role','status');
+  bar.innerHTML=`<p>${lk('보호자 가입이 끝나 체험 기록을 계정에 저장했어요. 이 창은 체험이라 여기서 하는 것은 저장되지 않아요.','Signup is done and the trial progress is saved to the account. This window is still the trial, so nothing more is saved here.','监护人注册已完成，体验记录已保存到账号。此窗口仍是体验，在这里的学习不会保存。')}</p><a class="nm-btn" href="access.html?lang=${encodeURIComponent(S.lang)}">${lk('계정으로 이어 하기','Continue in the account','用账号继续')}</a><button type="button" class="nm-btn ghost" id="nmCarriedClose">${lk('닫기','Close','关闭')}</button>`;
+  document.body.appendChild(bar);
+  bar.querySelector('#nmCarriedClose').onclick=()=>bar.remove();
+});
+function showCarriedNotice(){
+  const el=document.createElement('div');el.className='nm-toast ok nm-carried-toast';el.setAttribute('role','status');
+  el.textContent=S.lang==='en'?'Your free-trial progress has moved to this account.':S.lang==='zh'?'免费体验期间的记录已转到此账号。':'무료 체험하며 한 기록을 이 계정으로 옮겼어요.';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),5000);
+}
 /* A deliberate login/preview entry opens the mode selector. Reloads are handled
    by entry.js and always return to approval/login. */
 function maybeShowTitle(){
@@ -9132,6 +9347,7 @@ function boot(){
   if(guardianAuth&&guardianAuth.pendingLink&&guardianAuth.pendingLink()){guardianEntry=!S.onboarded;S.view='closet';}
   else maybeShowTitle();
   render();
+  if(previewCarried)showCarriedNotice();
   const details=$('.nm-closet-settings');if(details&&guardianAuth&&guardianAuth.pendingLink&&guardianAuth.pendingLink())details.open=true;
   reverifyAccountIfNeeded(); // 승인번호 회수 동기화 — 실패해도 조용히 무시(오프라인에서 안 잠금)
 }
