@@ -32,11 +32,24 @@ function loadDigits(){
 const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
-const KEY = (() => { const p = new URLSearchParams(location.search); p.delete('auto'); p.delete('l'); return 'nm_pen_v1:' + p.toString(); })();
+const savedParams = new URLSearchParams(qs);
+['auto', 'l', 'boxes'].forEach(key => savedParams.delete(key));
+const oldKey = 'nm_pen_v1:' + savedParams.toString();
+const newKey = 'nm_pen_v2:' + savedParams.toString();
+const originalData = load(oldKey);
+const hasOriginalInk = Object.values(originalData.pages).some(strokes => strokes && strokes.length)
+  || Object.keys(originalData.fix).length > 0 || Object.keys(originalData.self).length > 0;
+// Coordinates of earlier strokes belong to the sheet on which they were written.
+window.NM_ORIGINAL_ANSWER_BOXES = qs.get('boxes') === 'original'
+  || (!qs.has('boxes') && qs.get('auto') !== '0' && hasOriginalInk && !hasSavedLayout(newKey));
+const KEY = window.NM_ORIGINAL_ANSWER_BOXES ? oldKey : newKey;
+function hasSavedLayout(key){
+  try{ return localStorage.getItem(key) !== null; }catch(e){ return false; }
+}
 const INK = '#1b2340', RED = '#d93025';
 
 let on = false, tool = 'pen', penSeen = false, pages = [], data = load(), undo = [], results = {};
-function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if(v && v.pages) return { pages: v.pages, fix: v.fix || {}, self: v.self || {} }; }catch(e){} return { pages: {}, fix: {}, self: {} }; }
+function load(key = KEY){ try{ const v = JSON.parse(localStorage.getItem(key) || 'null'); if(v && v.pages) return { pages: v.pages, fix: v.fix || {}, self: v.self || {} }; }catch(e){} return { pages: {}, fix: {}, self: {} }; }
 let saveT = 0;
 function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){ note(t('이 기기에 저장 공간이 모자라 펜 글씨를 저장하지 못했어요.', 'Not enough storage to keep the pen writing.', '存储空间不足，无法保存笔迹。')); } }, 300); }
 

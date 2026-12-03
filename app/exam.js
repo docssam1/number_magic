@@ -1701,6 +1701,7 @@
 .nm-mid-concept .nm-mid-worked li { display:grid; grid-template-columns:1.55em minmax(0,44%) minmax(0,1fr); gap:.6em; align-items:center; padding:3px 0; line-height:1.38; border-bottom:1px solid #dce5eb; word-break:keep-all; }
 .nm-mid-worked .nm-line-no { text-align:center; font:700 .87em/1.55 system-ui; color:#215687; border:1px solid #93afc6; border-radius:50%; }
 .nm-print-sheet.nm-print-fs-xl [data-ws-topic="MD86"] :is(.nm-w2-guide-item,.nm-w2-item) { --ws-fs:1; }
+.nm-print-sheet.nm-print-fs-xl :is([data-ws-topic="MD123"],[data-ws-topic="MD127"]) .nm-w2-guide.has-wide-answers .nm-w2-guide-item { --ws-fs:1; }
 .nm-print-sheet.nm-print-fs-xl :is([data-ws-topic="MD69"],[data-ws-topic="MD79"],[data-ws-topic="MD87"]) .nm-w2-item-vis { --ws-fs:1; }
 .nm-mid-worked .nm-line-math { padding-bottom:3px; color:#194f79; text-align:center; font-size:min(1.07em,17px); }
 .nm-print-sheet .nm-mid-worked .nm-w2-tex { display:inline-block; font-size:17px; padding:1px 0; }
@@ -1886,6 +1887,7 @@
 .nm-w2-guide-chain { display:flex; flex-wrap:wrap; align-items:center; column-gap:6px; row-gap:.45em; font-size:calc(12.5px * var(--ws-fs, 1));
   color:#000; margin-top:3px; padding-left:18px; }
 .nm-w2-guide-arrow { color:#000; }
+.nm-w2-guide-step { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; }
 /* 한 줄 따라 풀기(2026-11-21) — (가) 사슬 → 문제 식을 한 줄에, 칸은 크게(WRITE_BOX_BIG) */
 .nm-w2-ex-steps.is-line { color:inherit; column-gap:10px; }
 .nm-w2-guide-item.is-line { display:flex; align-items:center; gap:10px; padding-top:6px; padding-bottom:6px; }
@@ -5082,9 +5084,9 @@ const WRITE_BOX_YOUNG = '\\boxed{\\rule[-0.85em]{0pt}{2.5em}\\kern{0.8em}\\phant
 /* 풀이 과정의 한 줄 식은 큰 네모가 글줄을 자르므로 같은 자리에 쓰기 밑줄을 둔다.
    분수 속 빈칸은 위치 구별이 중요해 기존 번호 상자를 유지한다. */
 const TRAIN_WRITE_LINE = '\\underline{\\phantom{0000}}';
-function trainTexDisplay(tex){
-  const rendered = texDisplay(tex);
-  return /\\[dt]?frac/.test(String(tex)) ? rendered : rendered.split(WRITE_BOX_YOUNG).join(TRAIN_WRITE_LINE).split(WRITE_BOX).join(TRAIN_WRITE_LINE);
+function trainTexDisplay(tex, bigBox, problem){
+  const rendered = texDisplay(tex, bigBox, problem);
+  return /\\[dt]?frac/.test(String(tex)) ? rendered : rendered.replace(/\\boxed\{\\rule\[[^\]]*\]\{0pt\}\{[^}]*\}(?:\\kern\{[^}]*\})?\\phantom\{00\}(?:\\kern\{[^}]*\})?\}/g, () => TRAIN_WRITE_LINE);
 }
 /* ── 분수 안의 빈칸 (2026-09-21, 원장 "단 분수인 경우 정확히 어디부터 쓰는지 가이드 선이
    있어야 돼 해당 박스를 표시하던지") ──
@@ -5102,9 +5104,32 @@ function trainTexDisplay(tex){
    우리가 만든 tex 만 그리므로 안전하고, trust 가 없으면 클래스만 조용히 빠진다). */
 const WRITE_BOX_EXP = '\\kern{0.12em}\\boxed{\\rule[-0.3em]{0pt}{1.3em}\\kern{0.25em}\\phantom{0}\\kern{0.25em}}';
 const WRITE_BOX_ROOM = '{\\vphantom{\\rule[-0.9em]{0pt}{2.9em}}' + WRITE_BOX + '}';
+function handwritingLength(answer){
+  const text = String(answer ?? '');
+  return /^-?\d+(?:\.\d+)?$/.test(text) ? Math.min(text.length, 10) : 1;
+}
+function blankWidths(tex, problem){
+  const count = (tex.match(/\\square\b/g) || []).length;
+  if(!count || !problem || window.NM_ORIGINAL_ANSWER_BOXES) return [];
+  const {answer, sameBlank, answerShape} = problem;
+  if(Array.isArray(answer)){
+    if(answer.length === count || (answerShape === 'mixed' && count === 2 && answer.length === 3)){
+      return answer.slice(0, count).map(handwritingLength);
+    }
+    if(count === 1 && answerShape) return [Math.max(...answer.map(handwritingLength))];
+    return [];
+  }
+  return count === 1 || sameBlank ? Array(count).fill(handwritingLength(answer)) : [];
+}
+function writingBox(base, length){
+  // Keep the height and make room for each extra handwritten character.
+  return length > 1 ? base.replace(/\\kern\{([\d.]+)em\}/g,
+    (_, padding) => '\\kern{' + (Number(padding) + (length - 1) * 0.30).toFixed(2) + 'em}') : base;
+}
 const WB_ORDER = ['①','②','③','④','⑤','⑥'];   /* 이 글자는 CSS(.nm-wb*::before)에도 같은 순서로 있다 */
-function writeBoxFrac(i){
-  return i < WB_ORDER.length ? `\\htmlClass{nm-wb nm-wb${i + 1}}{${WRITE_BOX_ROOM}}` : WRITE_BOX_ROOM;
+function writeBoxFrac(i, length){
+  const room = WRITE_BOX_ROOM.replace(WRITE_BOX, () => writingBox(WRITE_BOX, length));
+  return i < WB_ORDER.length ? '\\htmlClass{nm-wb nm-wb' + (i + 1) + '}{' + room + '}' : room;
 }
 /* 이 문항의 빈칸에 순번이 붙는가 — texDisplay 와 정답지가 **같은 판정**을 써야 둘이 어긋나지
    않는다. 조건: 분수이고 빈칸이 둘 이상(가로로 늘어선 빈칸은 읽는 순서가 이미 분명하다). */
@@ -5124,7 +5149,7 @@ function fractionContainsBlank(tex){
   }
   return false;
 }
-function texDisplay(tex, bigBox){
+function texDisplay(tex, bigBox, problem){
   // 이미 기약분수이면 약분 단계가 없다. 예시의 중복 등호는 빼고 연습용 빈칸은 보존한다.
   if(typeof tex==='string' && tex.includes('\\text{약분}')){
     tex=tex.replace(/\\frac\{(\d+)\}\{(\d+)\}\s*=\s*(\\frac\{(?:\\color\{#d33\}\{(\d+)\}|\\square)\}\{\2\})\s*\\quad\s*\(\\text\{약분\}\)/g,
@@ -5141,8 +5166,21 @@ function texDisplay(tex, bigBox){
   let k = 0;
   /* 지수 자리의 빈칸(2^□)은 작은 칸(2026-11-25) — 큰 쓰기 칸을 위첨자에 넣으면 칸이 줄 위로 솟고 앞의 「= 7」이 아래로 밀렸다
      (DV8 L5 거듭제곱 · 소인수분해 거듭제곱 꼴). 위첨자 안이라 KaTeX가 0.7배로 줄인 위에서도 손글씨 한 자는 들어간다. */
-  const src2 = src.replace(/\^\{\s*\\square\s*\}/g, '^{' + WRITE_BOX_EXP + '}');
-  const t = src2.replace(/\\square/g, () => isFrac ? writeBoxFrac(k++) : innerBlank ? WRITE_BOX_ROOM : W2_YOUNG ? WRITE_BOX_YOUNG : bigBox === true ? WRITE_BOX_BIG : WRITE_BOX);
+  const lengths = blankWidths(src, problem);
+  const box = W2_YOUNG ? WRITE_BOX_YOUNG : bigBox === true ? WRITE_BOX_BIG : WRITE_BOX;
+  if(window.NM_ORIGINAL_ANSWER_BOXES){
+    const legacy = src.replace(/\^\{\s*\\square\s*\}/g, '^{' + WRITE_BOX_EXP + '}')
+      .replace(/\\square/g, () => isFrac ? writeBoxFrac(k++) : innerBlank ? WRITE_BOX_ROOM : box);
+    return /\\frac|\\sqrt|\^|_/.test(legacy) ? '\\displaystyle ' + legacy : legacy;
+  }
+  const t = src.replace(/\^\{\s*\\square\s*\}|\\square\b/g, token => {
+    const index = k++;
+    const length = lengths[index];
+    if(token[0] === '^') return '^{' + writingBox(WRITE_BOX_EXP, length) + '}';
+    if(isFrac) return writeBoxFrac(index, length);
+    if(innerBlank) return WRITE_BOX_ROOM.replace(WRITE_BOX, () => writingBox(WRITE_BOX, length));
+    return writingBox(box, length);
+  });
   return /\\frac|\\sqrt|\^|_/.test(t) ? '\\displaystyle ' + t : t;
 }
 
@@ -5485,7 +5523,7 @@ function trainCellPlan(p, idx, n){
   const src0 = bare ? [] : trainStepsOf(p);
   const src = fromSteps ? trainTidySteps(p, src0) : src0;
   const V = trainChainValue(p);
-  const steps = src.map(x => ({ tex:String(x.tex), eq:trainStepChains(x, V),
+  const steps = src.map(x => ({ tex:String(x.tex), blank:x.blank, eq:trainStepChains(x, V),
     fill:cpFill(x.orig != null ? x.orig : x.tex, x.blank) }));
   let ans = true;
   const last = src[src.length - 1];
@@ -5536,9 +5574,9 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
       /* 원래 식을 그대로 되풀이하는 줄(「= 0.2 + 0.8 = 1」)은 뺀다(2026-11-18, 원장 「어색한 식」) — 빈칸이 든 줄은 늘 남긴다 */
       const sameAsExpr = li => !/\\square/.test(String(P.lines[li])) && cpSameTex(P.chain[li], P.expr);
       const lines = P.lines.map((t, li) => sameAsExpr(li) ? '' :
-        `<div class="nm-w2-train-step">${trainStepChains({ tex:P.chain[li] }, Vp) ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(String(t)))}"></span></div>`).join('');
+        `<div class="nm-w2-train-step">${trainStepChains({ tex:P.chain[li] }, Vp) ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(String(t), false, p))}"></span></div>`).join('');
       return `<div class="${cls} nm-w2-item-train nm-w2-item-process" data-process="${P.form}"${slotAttrP}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span></span>${askP ? `<div class="nm-print-ask nm-w2-process-ask">${esc(askP)}</div>` : ''}
-  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(P.expr))}"></span></div>
+  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(P.expr, false, p))}"></span></div>
   ${lines}<div class="nm-w2-train-dots"><i></i></div></div>`;
     }
     /* 칸의 짜임(식·풀이 줄·"=" 로 이을지·답 줄)은 trainCellPlan 한 곳에서 — 높이 추정·검사기와 같은 판정 */
@@ -5570,16 +5608,16 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
     const stepLines = st.map((x, si) => {
       let t = String(x.tex).replace(/\\square/g, box);
       if(tintStep && si === (T.key || 0)) t = tintStep(t);
-      return `<div class="nm-w2-train-step${x.eq ? '' : ' nm-w2-train-sidestep'}">${x.eq ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(t))}"></span></div>`;
+      return `<div class="nm-w2-train-step${x.eq ? '' : ' nm-w2-train-sidestep'}">${x.eq ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(t, false, {answer:x.blank}))}"></span></div>`;
     }).join('');
     /* 답 줄 — 마지막 줄의 빈칸이 곧 답이거나 문제 식 안에 답 칸이 있으면 두지 않는다. 둘 때는 진짜 쓰기 상자로
        (전엔 \square 를 texDisplay 없이 넘겨 상자 없는 작은 "= □" 글자가 찍혔다) */
-    const ansLine = !plan.ans ? '' : `<div class="nm-w2-train-step nm-w2-train-ans">${TRAIN_EQUAL}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(box))}"></span></div>`;
+    const ansLine = !plan.ans ? '' : `<div class="nm-w2-train-step nm-w2-train-ans">${TRAIN_EQUAL}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(box, false, p))}"></span></div>`;
     const dots = bare ? '<i></i><i></i><i></i>' : '<i></i>';
     const askHtmlT = condition ? printConditionHtml(condition) : printAskText(p,threadId) ? `<div class="nm-print-ask">${esc(printAskText(p,threadId))}</div>` : '';
     const slotAttrT = slotAttrP + (T && PVt ? ` data-cptint="${T.kind}"` : '');
     return `<div class="${cls} nm-w2-item-train"${slotAttrT}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span></span>${askHtmlT}
-  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(raw))}"></span></div>
+  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(raw, false, p))}"></span></div>
   ${stepLines}${ansLine}<div class="nm-w2-train-dots">${dots}</div></div>`;
   }
   const ask = printAskText(p,threadId);
@@ -5595,10 +5633,10 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
   } else if(p.scatterPlot){
     cls += ' nm-w2-item-vis nm-w2-item-scatter';
     /* 산점도 아래 식도 그래프 문항처럼 texChainHtml — 「⇒ □」가 다음 줄로 내려갈 수 있게(2026-11-26, 과정 37 영어·중국어판 칸 가로 넘침) */
-    inner = scatterPlotHtml(p,false) + `<div class="nm-w2-graph-tex">${texChainHtml(texDisplay(String(p.tex||'')))}</div>`;
+    inner = scatterPlotHtml(p,false) + `<div class="nm-w2-graph-tex">${texChainHtml(texDisplay(String(p.tex||''), false, p))}</div>`;
   } else if(p.graph){
     cls += ' nm-w2-item-vis';
-    inner = graphSvg(p.graph) + `<div class="nm-w2-graph-tex">${texChainHtml(texDisplay(String(p.tex||'')))}</div>`;
+    inner = graphSvg(p.graph) + `<div class="nm-w2-graph-tex">${texChainHtml(texDisplay(String(p.tex||''), false, p))}</div>`;
   } else if(p.base10 || p.numline){
     cls += ' nm-w2-item-vis';
     inner = p.base10 ? base10Html(p.base10) : numlineSvg(p.numline);
@@ -5615,9 +5653,11 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
        클래스 .nm-print-word-blank 는 check-print.js 가 "풀 수 있는 문장제" 판정에 쓰므로 유지. */
     const unit = p.wordUnit ? pickL(p.wordUnit) : '';
     /* 보기 고르기 문항(WP1 등)은 식을 세우는 문제가 아니다 — "식:" 칸을 빼고 답 칸만(2026-09-17) */
+    const answerLength = handwritingLength(p.wordAnswerTex ?? p.answer);
+    const wordWidth = window.NM_ORIGINAL_ANSWER_BOXES ? 22 : 22 + Math.max(0, answerLength - 3) * 3.5;
     const blankLine = getSolveMode() ? '' : `<div class="nm-print-word-blank">`
       + (wc ? '' : `<span>${esc(lk('식','Equation','算式'))}: <span class="nm-w2-blank" style="width:42mm"></span></span>`)
-      + `<span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-blank" style="width:22mm"></span>${unit ? ' ' + esc(unit) : ''}</span>`
+      + `<span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-blank" style="width:${wordWidth}mm"></span>${unit ? ' ' + esc(unit) : ''}</span>`
       + `</div>`;
     inner = `<div class="nm-print-word">${wordHtml(pickL(p.word), 'nm-w2-tex')}</div>`
       + (p.wordAsk ? `<div class="nm-print-wordask">${esc(pickL(p.wordAsk))}</div>` : '')
@@ -5696,18 +5736,24 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
           : pvKind === 'key' ? PVm.spanKey(esc(seg), texStr)
           : seg.split(/(\d+)/).map(x => /^\d+$/.test(x) ? PVm.spanDigits(x) : esc(x)).join('');
         /* □ 자리마다 큰 답 상자(끝이든 가운데든) */
-        const bigHtml = plain.split('□').map(seg2).join('<span class="nm-w2-abox nm-w2-abox-big"></span>');
+        const lengths = blankWidths(texStr, p);
+        const bigHtml = plain.split('□').map((seg, i) => {
+          if(!i) return seg2(seg);
+          const length = lengths[i-1];
+          const width = length > 1 ? ' style="width:' + (22 + (length - 1) * 3.8) + 'mm"' : '';
+          return '<span class="nm-w2-abox nm-w2-abox-big"' + width + '></span>' + seg2(seg);
+        }).join('');
         inner = `<span class="nm-w2-big">${bigHtml}</span>`;
       } else {
         const tinted = wantTint ? PVm.tint(texStr) : texStr;
-        inner = texChainHtml(texDisplay(tinted)) + abox;
+        inner = texChainHtml(texDisplay(tinted, false, p)) + abox;
       }
     }
   }
   const steps = printSteps(p);
   const stepsHtml = steps
     ? `<div class="nm-print-steps">${steps.map(s =>
-        `<div class="nm-print-step"><span class="nm-w2-tex" data-tex="${esc(texDisplay(s.tex||''))}"></span></div>`).join('')}</div>`
+        `<div class="nm-print-step"><span class="nm-w2-tex" data-tex="${esc(texDisplay(s.tex||'', false, {answer:s.blank}))}"></span></div>`).join('')}</div>`
     : '';
   /* 알약은 램프 첫 문항 하나(§build 6). 문구는 "여기부터 도전" — 개념 패널의 "뒤 N문항"과
      맞아떨어지게(한 문항만 어렵다고 읽히지 않도록, 2026-09-06). */
@@ -6462,7 +6508,7 @@ function w2DropHeadRepeat(steps, headTex){
    `80 ÷ 2 = □` 아래에 `80 = □ + □`를 따로 두던 것을 `80 = □ + □ → 80 ÷ 2 = □` 한 줄로 놓는다
    (문제 식이 사슬의 마지막 칸이 된다). 짧고 쉬운 식일 때만: 줄 2~3개, 분수·근호·지수·글자 없음,
    빈칸 4개까지, 한 줄에 들어갈 길이. 아니면 null 을 돌려 예전 두 줄 배치 그대로. */
-function w2OneLineChain(p, steps, headTex){
+function w2OneLineChain(p, steps, headTex, forWriting){
   if(!p || p.word || p.graph || p.scatterPlot || p.base10 || p.numline || p.divBox) return null;
   if(!Array.isArray(steps) || steps.length < 2 || steps.length > 3) return null;
   const head = String(headTex || '');
@@ -6474,6 +6520,7 @@ function w2OneLineChain(p, steps, headTex){
     if(/\\d?frac|\\sqrt|\\text|\\boxed|[\^_{}]|[가-힣a-zA-Z]/.test(t.replace(/\\(square|times|div|cdots|to|rightarrow)\b/g, ''))) return null;
     const n = (t.match(/\\square/g) || []).length; blanks += n;
     /* 폭 어림(em) — 칸 하나 3.3, 글자·기호 하나 0.62, 사슬 화살표 1.6 */
+    if(forWriting) units += blankWidths(t, {answer:st.blank}).reduce((sum, length) => sum + .60 * (length - 1), 0);
     units += n * 3.3 + t.replace(/\\[a-zA-Z]+/g, 'x').replace(/\s+/g, '').length * 0.62;
   }
   units += (steps.length - 1) * 1.6;
@@ -6681,19 +6728,22 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
     const raw = String(p.tex || '');
     const c0Beads=W2_C0&&window.NM_C0_CONCRETE&&NM_C0_CONCRETE.html(p,false,threadId,examLang());
     const qTex = c0Beads?'':raw;   /* 그림의 답칸과 같은 식을 반복하지 않는다. */
-    const qHtml = qTex.trim() ? texChainHtml(texDisplay(qTex)) : '';
+    const qHtml = qTex.trim() ? texChainHtml(texDisplay(qTex, false, p)) : '';
     const condHtml = printConditionHtml(levelPrintCondition(threadId,lv) || printAskText(p,threadId));
     const picHtml = `${p.scatterPlot ? `<div class="nm-teach-graph">${scatterPlotHtml(p,false)}</div>` : p.graph ? `<div class="nm-teach-graph">${graphSvg(p.graph)}</div>` : ''}${concreteTeachingHtml(p,false,threadId)}${(i === 0 && !young) ? divPictureHtml(p, {compact:true}) : ''}`;
     /* 사슬이 문제 식으로 끝나고 그림·조건 글이 없으면 한 줄(큰 칸) — w2OneLineChain */
-    const oneLine = (!c0Beads && !W2_C0 && !condHtml && !picHtml.trim()) ? w2OneLineChain(p, stepSrc, raw) : null;
+    const oneLine = (!c0Beads && !W2_C0 && !condHtml && !picHtml.trim()) ? w2OneLineChain(p, stepSrc, raw, true) : null;
     const lineHtml = oneLine ? `<div class="nm-w2-guide-item is-line">
   <div class="nm-w2-guide-q"><span class="nm-w2-guide-label">(${esc(labs[i])})</span></div>
-  <div class="nm-w2-guide-chain">${oneLine.map(s => `<span class="nm-w2-tex" data-tex="${esc(texDisplay(String(s.tex || ''), true))}"></span>`).join('<span class="nm-w2-guide-arrow">→</span>')}</div>
+  <div class="nm-w2-guide-chain">${oneLine.map(s => `<span class="nm-w2-tex" data-tex="${esc(texDisplay(String(s.tex || ''), true, {answer:s.blank}))}"></span>`).join('<span class="nm-w2-guide-arrow">→</span>')}</div>
 </div>` : '';
     const teachingSteps=w2DropHeadRepeat((stepSrc||[]).filter(s=>!W2_C0||!['AD1','SB1'].includes(threadId)||String(s.tex||'').trim()!==raw.trim()), raw);
     const chainHtml = c0Beads?'':(teachingSteps.length)
-      ? teachingSteps.map(s => texChainHtml(texDisplay(String(s.tex || ''))))
-          .join('<span class="nm-w2-guide-arrow">→</span>')
+      ? teachingSteps.map((s, j) => {
+          const math = texChainHtml(texDisplay(String(s.tex || ''), false, {answer:s.blank}));
+          const arrow = j ? '<span class="nm-w2-guide-arrow">→</span>' : '';
+          return window.NM_ORIGINAL_ANSWER_BOXES ? arrow + math : '<span class="nm-w2-guide-step">' + arrow + math + '</span>';
+        }).join('')
       : W2_C0&&['AD1','SB1'].includes(threadId)?'':(p.word && p.choices && !p.tex)
       ? `<ul class="nm-print-choices" style="flex-basis:100%;margin:0">${(pickChoices(p) || []).map((c, j) => `<li>${j + 1}) ${esc(c)}</li>`).join('')}</ul><span class="nm-w2-guide-blank">${esc(lk('답','Answer','答'))}: ____</span>`
       : `<span class="nm-w2-guide-blank">${esc(lk('답','Answer','答'))}: ____</span>`;
@@ -6709,7 +6759,7 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
   /* 한 줄 배치는 세 문제가 모두 될 때만 — 하나만 한 줄이면 (가)(나)(다)의 모양이 갈린다(ML3 L2 실측). */
   const allLine = itemPairs.every(x => x.line);
   const itemHtmls = itemPairs.map(x => allLine ? x.line : x.html);
-  const wrap = items => `<div class="nm-w2-guide${(window.NM_MIDDLE_CONCEPTS || {})[threadId] ? ' nm-mid-guide' : ''}">
+  const wrap = items => `<div class="nm-w2-guide${window.NM_ORIGINAL_ANSWER_BOXES ? '' : ' has-wide-answers'}${(window.NM_MIDDLE_CONCEPTS || {})[threadId] ? ' nm-mid-guide' : ''}">
     <div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('따라 풀어 보세요.','Try it the same way.','照着做一做。'))}</div>
     ${items.join('')}</div>`;
   const c0Beads=!!(W2_C0&&threadId==='AD1'&&window.NM_C0_CONCRETE);
@@ -7517,10 +7567,12 @@ function renderRoundPagesBody(item, opts){
   // Wide choices and prime-factor answer boxes need a wider/taller writing grid.
   if(!['solve','train','word'].includes(layout.type)){
     const xl=getFontSize()==='xl';
-    if((item.thread==='DV8'&&item.level===4)||(xl&&item.thread==='MD78'&&item.level===4))
+    if((item.thread==='DV8'&&item.level===4)||((xl || !window.NM_ORIGINAL_ANSWER_BOXES)&&item.thread==='MD78'&&item.level===4))
       Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:2,pitch:39});
     if(item.thread==='DV8'&&[6,7].includes(item.level))
       Object.assign(layout,{cols:2,rows:4,perPage:8,firstRows:1,pitch:55});
+    if(xl && !window.NM_ORIGINAL_ANSWER_BOXES && item.thread==='MD124' && item.level===3)
+      Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:1,pitch:53});
     if(xl&&item.thread==='MD85'&&item.level===3)
       Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
   }
@@ -7708,6 +7760,8 @@ function renderRoundPagesBody(item, opts){
   }
   /* DC3·MD118은 따라 풀기가 높아 첫 장에 문항을 싣지 않는다 — 문장제만인 회차는 따라 풀기가 없어 빈 장이 됐다(C23 DC3, 2026-11-18) */
   if((pictureWorked&&exampleHtml)||(['DC3','MD118'].includes(item.thread)&&!noTeach&&!wordOnly))firstRows=0;
+  // The wider ML7 guide wraps above the vertical work. Give that work its full writing height.
+  if(!window.NM_ORIGINAL_ANSWER_BOXES && guided.html && item.thread==='ML7' && item.level===1 && layout.type==='vertical') firstRows=0;
   /* 합칠지는 이 회차 글씨 밴드의 잰 값으로 본다 — 여러 회차를 묶은 학습지의 「세 밴드 중 가장 좁은 값」(worstBand)은
      중등 회차에도 유아 큰 글씨 값을 써서 아무것도 합치지 못했다. 혹시 넘치면 fitOverflowingPages 가 받는다. */
   const midGuideBand = headRow && (headRow[{ young:0, mid:1, senior:2 }[band]] || headBand);

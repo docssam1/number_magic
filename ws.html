@@ -181,7 +181,7 @@
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
 <script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
 <script src="data/middle-examples-b.js?v=20261203-selfstudy"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-selfstudy2"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-answer-width"></script><script src="app/pen-sheet.js?v=20261204-answer-width"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -403,7 +403,7 @@
     if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
    if(q.get('marks') === '1'){
-     var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261122-ansbox';
+     var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261204-answer-width';
      ph.onload = function(){ try{ NM_PHOTO_GRADE.mount({ marksOnly: q.get('auto') === '0' }); }catch(e){} ready(); };
      ph.onerror = ready; document.head.appendChild(ph);
    } else ready();

@@ -142,6 +142,24 @@ function digitsCheck(){
     assert.equal(await p.locator('#wsPen').count(), 0, 'no pen button for PDF generator');
     await p.goto(`${base}?w=2026-W47&c=C16&n=t&r=1&l=en`); await p.waitForFunction(() => window.NM_WS_READY && document.getElementById('wsPen'));
     assert.match(await p.textContent('#wsPen'), /Solve with pen|Pen off/);
+    // 10 세 자리·네 자리 답칸, 중간식 한 자리 답칸, 기존 펜 기록.
+    const c5 = base + '?c=C5&r=5&w=2026-W49&l=ko';
+    async function guideWidths(suffix){
+      await p.goto(c5 + suffix);
+      await p.waitForFunction(() => window.NM_WS_READY === true);
+      return p.locator('.nm-w2-guide-item').filter({
+        has: p.locator('[data-tex*="148 + 385"],[data-tex*="647 + 696"]')
+      }).locator('.fbox').evaluateAll(boxes => boxes.map(box => box.getBoundingClientRect().width));
+    }
+    const originalWidths = await guideWidths('&boxes=original');
+    const newWidths = await guideWidths('&boxes=wide');
+    assert.equal(newWidths.length,8);
+    assert.ok(newWidths[4] > newWidths[0] && newWidths[0] > originalWidths[0], '3 and 4 digits have progressively wider boxes');
+    assert.equal(newWidths[1],originalWidths[1], 'one digit keeps its original width');
+    await p.evaluate(() => localStorage.setItem('nm_pen_v1:c=C5&r=5&w=2026-W49',
+      JSON.stringify({pages:{4:[{p:[[250,175],[270,190]],w:2}]}})));
+    assert.deepEqual(await guideWidths(''),originalWidths, 'saved pen stays aligned with the original sheet');
+    report.answerWidths = {checked:true, originalInk:true};
     assert.deepEqual(errors, [], 'page errors'); assert.deepEqual(external, [], 'no external requests');
     await ctx.close();
     console.log('PEN_SHEET_BROWSER_OK', JSON.stringify(report));

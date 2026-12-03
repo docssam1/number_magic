@@ -18,7 +18,7 @@ const PEN_V = '20261116-pen1';
 const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
-const KEY = (() => { const p = new URLSearchParams(location.search); ['auto', 'l', 'marks', 'debug'].forEach(k => p.delete(k)); return 'nm_photo_v1:' + p.toString(); })();
+const KEY = (() => { const p = new URLSearchParams(location.search); ['auto', 'l', 'marks', 'debug', 'boxes'].forEach(k => p.delete(k)); return (window.NM_ORIGINAL_ANSWER_BOXES ? 'nm_photo_v1:' : 'nm_photo_v2:') + p.toString(); })();
 const WC = 1400;            // 편 종이에서 좌·우 귀퉁이 표시 사이의 폭(px)
 const PAD = 24;             // 표시 바깥 여유
 const OK_CONF = 0.7;         // 이 확신 아래면 정답과 같게 읽혀도 「확인」으로
@@ -337,7 +337,7 @@ function css(){
   .nm-ph-btn.quiet{background:#fff;color:${NAVY};border-color:#cfd6e6}
   .nm-ph-btn:disabled{opacity:.55}
   .nm-ph-btn:focus-visible,.nm-ph-text:focus-visible,.nm-ph-chip button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
-  .nm-ph-foot{margin-top:14px;text-align:right}
+  .nm-ph-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
   .nm-ph-debug{width:100%;height:auto;margin-top:10px;border:1px solid ${LINE}}
   .nm-ph-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid ${LINE};box-shadow:0 -8px 24px rgba(27,35,64,.08);font-family:Pretendard,system-ui,sans-serif;color:${INK};word-break:keep-all}
   .nm-ph-dock .grow{flex:1;min-width:0}
@@ -512,11 +512,22 @@ function renderPanel(msg){
       : `<button type="button" class="nm-ph-btn" data-shoot="${i}">${t('찍기', 'Take photo', '拍照')}</button>`;
     return `${head}<div class="nm-ph-row"><div class="grow"><b>${pg.pageName} ${pg.title}</b><small>${done ? (d || t('모두 맞았어요', 'All correct', '全部正确')) : t('아직 안 찍었어요', 'Not photographed yet', '尚未拍摄')}${done ? ` <button type="button" class="nm-ph-text" data-shoot="${i}" style="padding:0 0 0 8px;font-size:13px">${t('다시 찍기', 'Retake', '重拍')}</button>` : ''}</small></div>${right}</div>`;
   }).join('');
+  const alternate = new URL(location.href);
+  const original = window.NM_ORIGINAL_ANSWER_BOXES;
+  alternate.searchParams.delete('auto');
+  alternate.searchParams.set('boxes', original ? 'wide' : 'original');
+  const layoutLink = document.createElement('a');
+  layoutLink.className = 'nm-ph-text';
+  layoutLink.href = alternate.href;
+  layoutLink.textContent = original
+    ? t('새 답칸 양식 열기', 'Open the wider answer boxes', '打开加宽的答题框')
+    : t('이전 양식으로 찍기', 'Grade a sheet printed with the old layout', '批改旧版打印练习');
   sheet.innerHTML = `<div class="nm-ph-top"><h3>${t('사진으로 채점', 'Grade from a photo', '拍照评分')}</h3><button type="button" class="nm-ph-text" data-close="1">${t('닫기', 'Close', '关闭')}</button></div>
     <div class="nm-ph-how">${HOW_SVG}<p>${t('푼 쪽을 한 장씩 찍어 주세요. 네 귀퉁이의 검은 네모가 모두 보여야 해요.', 'Photograph one solved page at a time. All four black corner squares must be in view.', '请一页一页地拍。纸张四角的黑色方块都要拍进去。')}<small>${t('사진은 이 휴대폰에만 있고 어디로도 보내지 않아요.', 'Photos stay on this phone and are never sent anywhere.', '照片只保存在本机，不会发送到任何地方。')}</small></p></div>
     ${msg ? `<p class="nm-ph-say" role="alert">${msg}</p>` : ''}
     ${rows}
     <div class="nm-ph-foot"><button type="button" class="nm-ph-text" data-copy="1">${t('결과 복사', 'Copy results', '复制结果')}</button></div>`;
+  sheet.querySelector('.nm-ph-foot').prepend(layoutLink);
   if(qs.get('debug') === '1'){ const last = pages.filter(p => p.result).pop(); if(last){ const cv = cropCanvas(last.result, { x: 0, y: 0, w: last.result.W, h: last.result.H }); cv.className = 'nm-ph-debug'; sheet.appendChild(cv); } }
 }
 /* 아래 줄: 방금 본 쪽의 결과 + 다음에 할 일 하나 */
