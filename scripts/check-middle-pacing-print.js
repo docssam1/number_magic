@@ -38,7 +38,7 @@ function inspectSheet(){
   if(out)fs.mkdirSync(out,{recursive:true});
   try{
     browser=await chromium.launch(process.env.NM_CHROMIUM?{executablePath:process.env.NM_CHROMIUM}:{});
-    const page=await browser.newPage({viewport:{width:1100,height:1100}});
+    const page=await browser.newPage({viewport:{width:1100,height:1100},serviceWorkers:'block'});
     page.setDefaultTimeout(45000);
     await page.route('**/*',r=>!['GET','HEAD'].includes(r.request().method())||/supabase|google-analytics/.test(r.request().url())?r.abort():r.continue());
     // Same local inspection fixture as check-middle-extension-browser: exercise
@@ -90,14 +90,15 @@ function inspectSheet(){
       }catch(e){report.failures.push({...target,error:e.message});}
     }
     await style.evaluate(e=>e.remove());await page.emulateMedia({media:'screen'});
+    await page.addLocatorHandler(page.locator('#nmUnlockOverlayClose'),el=>el.click(),{noWaitAfter:true});
     for(const width of [1440,390]){
       try{
         await page.setViewportSize({width,height:1050});
         await page.goto(url+'/index.html?enter=1',{waitUntil:'networkidle',timeout:60000});
         await page.waitForFunction(()=>window.NM_EXAM&&window.NM_MIDDLE_PACING);
-        await page.addLocatorHandler(page.locator('#nmUnlockOverlayClose'),el=>el.click(),{noWaitAfter:true});
-        if(await page.locator('#ttRoad').isVisible())await page.locator('#ttRoad').click();
-        if(await page.locator('#townCourseRoad').isVisible())await page.locator('#townCourseRoad').click();
+        const road = page.locator('#ttRoad:visible,.nm-title3d [data-id=road]:visible,#townCourseRoad:visible');
+        await road.or(page.locator('#middlePacing1:visible')).first().waitFor();
+        if(await road.first().isVisible()) await road.first().click();
         await page.waitForSelector('#middlePacing1');
         await page.locator('#middlePacing1 summary').click();
         /* 그리기가 있는 첫 회차(옛 판의 M1-S13 반비례 자리) */
@@ -117,6 +118,9 @@ function inspectSheet(){
         if(out)await page.screenshot({path:path.join(out,'pacing-preview-'+width+'.png')});
         await page.evaluate(()=>{window.NM_NO_AUTOPRINT=false;});
         await page.locator('#nm-pe-print').click();
+        await page.locator('.nm-nup-opt[data-n="1"]').click();
+        assert.equal(await page.evaluate(()=>window.__printCalls),0,'Print started before confirmation');
+        await page.locator('.nm-nup-go').click();
         await page.waitForFunction(()=>window.__printCalls===1);
         await page.evaluate(()=>{window.NM_NO_AUTOPRINT=true;});
         assert.equal(await page.locator('.nm-print-sheet .nm-w2-item').count(),target.questions);

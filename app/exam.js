@@ -1696,6 +1696,32 @@
 .nm-w2-concept-tip p b { color:#0E2C57; margin-right:6px; font-size:1.08em; }
 .nm-w2-concept-tip p { font-size:calc(12.5px * var(--ws-fs, 1)); }
 .nm-w2-tip-brief { margin:0 0 6px; background:#F7F6F2; }
+.nm-mid-concept .nm-mid-worked { list-style:none; margin:3px 0; padding:0; font-family:inherit; }
+.nm-mid-concept .nm-mid-worked li { display:grid; grid-template-columns:1.55em minmax(0,44%) minmax(0,1fr); gap:.6em; align-items:center; padding:3px 0; line-height:1.38; border-bottom:1px solid #dce5eb; word-break:keep-all; }
+.nm-mid-worked .nm-line-no { text-align:center; font:700 .87em/1.55 system-ui; color:#215687; border:1px solid #93afc6; border-radius:50%; }
+.nm-print-sheet.nm-print-fs-xl [data-ws-topic="MD86"] :is(.nm-w2-guide-item,.nm-w2-item) { --ws-fs:1; }
+.nm-print-sheet.nm-print-fs-xl :is([data-ws-topic="MD69"],[data-ws-topic="MD79"],[data-ws-topic="MD87"]) .nm-w2-item-vis { --ws-fs:1; }
+.nm-mid-worked .nm-line-math { padding-bottom:3px; color:#194f79; text-align:center; font-size:min(1.07em,17px); }
+.nm-print-sheet .nm-mid-worked .nm-w2-tex { display:inline-block; font-size:17px; padding:1px 0; }
+.nm-mid-worked li:last-child .nm-line-math { color:#086c69; }
+.nm-mid-worked .nm-line-reason { border-left:2px solid #cedde7; padding-left:.7em; }
+.nm-mid-concept:has(.nm-mid-worked) .nm-mid-rule { padding:4px; background:#f1f6fa; }
+.nm-elem-model { margin:5px 0; color:#223747; font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.4; }
+.nm-place { display:flex; align-items:center; justify-content:space-evenly; gap:10px; text-align:center; font-size:15px; word-break:keep-all; padding:5px 2px; border-block:1px solid #c9dcd6; }
+.nm-place > div { min-width:0; }
+.nm-place strong { display:block; font-size:23px; letter-spacing:.03em; margin-bottom:3px; }
+.nm-place .nm-pv-0 { color:#086c69; }
+.nm-place .nm-pv-1 { color:#a34622; }
+.nm-place .nm-pv-2 { color:#374c91; }
+.nm-row-model { display:flex; align-items:center; justify-content:center; gap:6px; margin:2px 0; }
+.nm-exchange { display:inline-flex; border:1px solid #9cb5b3; border-radius:6px; overflow:hidden; }
+.nm-exchange > span { min-width:30px; display:grid; line-height:1.28; font-size:20px; }
+.nm-exchange > span + span { border-left:1px solid #c9dcd6; }
+.nm-exchange small { font-size:14px; background:#edf6f3; border-bottom:1px solid #c9dcd6; }
+.nm-dot-set { display:grid; grid-template-columns:repeat(5,13px); gap:4px; padding:6px; border:1.5px solid #a34622; border-radius:9px; }
+.nm-dot-set i { position:relative; width:13px; height:13px; border:2px solid #086c69; border-radius:50%; background:#086c69; box-sizing:border-box; print-color-adjust:exact; }
+.nm-dot-set.rust i,.nm-dot-set.ten i:nth-child(n+9) { background:white; border-color:#a34622; }
+.nm-dot-set.crossed i:after { content:''; position:absolute; width:17px; top:4px; left:-4px; border-top:2px solid #a34622; transform:rotate(-45deg); }
 .nm-mid-concept { border-bottom:1px solid #ccd7d9; padding:10px 12px; margin:0 0 10px; background:#fff; color:#20343b; font-size:calc(14px * var(--ws-fs,1)); line-height:1.65; }
 .nm-mid-concept h3 { margin:0 0 7px; font-size:1.12em; color:#254c57; }
 .nm-mid-concept p { margin:5px 0; overflow-wrap:anywhere; }
@@ -2266,7 +2292,7 @@ function runSessionTabs(container, items, meta){
     const bestHtml = best!=null
       ? `<span class="nm-grid-best">${esc(lk('최고','Best','最高'))} ${Math.round(best*100)}%</span>` : '';
     const round0Code = NM_EXAM.worksheetCode({thread:t.cfg.thread, level:t.cfg.level, count:t.cfg.count, seed:t.cfg.seed});
-    const conceptHtml = t.cfg.noTeach||t.cfg.skipConcept?'':w2ConceptPanelHtml(t.cfg.thread, t.cfg.level,{levelOnly:t.cfg.levelOnly,levelConcept:t.cfg.levelConcept,levelTitle:t.cfg.levelTitle});
+    const conceptHtml = t.cfg.noTeach||t.cfg.skipConcept?'':w2ConceptPanelHtml(t.cfg.thread, t.cfg.level,{c0:t.cfg.c0,levelOnly:t.cfg.levelOnly,levelConcept:t.cfg.levelConcept,levelTitle:t.cfg.levelTitle});
     const exampleHtml = t.cfg.noTeach?'':w2ExampleHtml(t.cfg.thread, t.cfg.level, round0Code);
     /* 따라 풀기(§4/§build 7) — 인쇄와 같은 마크업을 화면에도 그대로(읽기 전용,
        탭을 오갈 때마다 같은 시드로 다시 만들므로 매번 같은 3문제). */
@@ -6114,16 +6140,21 @@ function w2ConceptPanelHtml(threadId, level, extra){
     const sentence=pickConcept(extra.levelConcept||(lvObj&&lvObj.concept))||'';
     return `<section class="nm-w2-concept nm-level-only-concept" data-level-only="${esc(threadId+'@'+level)}"><h3>${esc(pickL(extra.levelTitle)||pickL(lvObj&&lvObj.label)||nm)}</h3><p>${escEmph(sentence)}</p></section>`;
   }
-  const visual = window.NM_CONCEPT_VISUALS ? NM_CONCEPT_VISUALS.html(threadId, level, examLang()) : '';
-  const middle = examLang() === 'ko' && (window.NM_MIDDLE_CONCEPTS || {})[threadId];
+  const existing = window.NM_CONCEPT_VISUALS?.html(threadId, level, examLang()) || '';
+  const model = !existing && !extra.c0 && examLang()==='ko' &&
+    (window.NM_PLACE_MODEL?.(threadId,level)||window.NM_ELEM_MODELS?.html(threadId,level));
+  const visual = existing || (model ? `<div class="nm-elem-model" data-model="${esc(threadId+'@'+level)}">${model}</div>` : '');
+  let middle = examLang() === 'ko' && (window.NM_MIDDLE_CONCEPTS || {})[threadId];
   if(middle){
+    if(middle.levelExamples?.[level])middle={...middle,...middle.levelExamples[level]};
     // 레벨의 목표를 공통 개념으로 덮어쓰지 않는다. 원본 재구성 설명은 한국어만 제공한다.
-    const focus = pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
+    const focus = middle.focus || pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
     return `<section class="nm-w2-concept nm-mid-concept" aria-label="개념 이해" data-middle-concept="${esc(threadId)}">
-      <h3><span class="nm-mission">Today’s Mission</span> · ${esc(nm)}</h3>
+      <h3>${esc(nm)}</h3>
       <p><b>왜 이렇게 할까요?</b> ${escEmph(middle.why)}</p>
       <div class="nm-mid-rule"><span class="nm-w2-tex" data-tex="${esc(middle.rule)}"></span></div>
-      <ol>${middle.steps.map(s => `<li>${escEmph(s)}</li>`).join('')}</ol>
+      ${middle.worked ? `<ol class="nm-mid-worked" aria-label="풀이와 이유">${middle.worked.map(([expr,reason],i)=>`<li><span class="nm-line-no">${i+1}</span><span class="nm-line-math"><span class="nm-w2-tex" data-tex="${esc(expr.replace(/\\frac/g,'\\dfrac'))}"></span></span><span class="nm-line-reason">${escEmph(reason)}</span></li>`).join('')}</ol>` :
+        `<ol>${middle.steps.map(s => `<li>${escEmph(s)}</li>`).join('')}</ol>`}
       ${middle.tip ? `<p class="nm-mid-tip"><b>풀이 팁</b> ${escEmph(middle.tip)}</p>` : ''}
       <p class="nm-mid-caution"><b>헷갈리지 않기</b> ${escEmph(middle.caution)}</p>
       ${focus ? `<p class="nm-mid-focus"><b>이번 단계에서는</b> ${escEmph(focus)}</p>` : ''}
@@ -6133,8 +6164,8 @@ function w2ConceptPanelHtml(threadId, level, extra){
   }
   /* extra.skipSentence — 공부 전략 띠가 이미 같은 문장을 썼을 때(풀이형). 한 쪽에
      같은 문장이 두 번 찍히면 읽는 사람이 둘 중 하나를 못 읽은 것으로 여긴다. */
-  const sentence = extra.skipSentence ? ''
-    : pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
+  const sentence = extra.skipSentence ? '' : model && window.NM_PLACE_INTRO?.(threadId,level)
+    ? NM_PLACE_INTRO(threadId,level) : pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
   const stages = !(lvObj&&lvObj.concept) && (info.unit && info.unit.discover && Array.isArray(info.unit.discover.stages))
     ? info.unit.discover.stages.slice(0, 2) : [];
   const stageLines = stages.map((s, i) => {
@@ -6155,7 +6186,7 @@ function w2ConceptPanelHtml(threadId, level, extra){
   const rule = lvObj&&lvObj.rule ? pickL(lvObj.rule) : lvObj&&lvObj.concept ? '' : (info.unit && info.unit.discover && info.unit.discover.rule)
     ? pickL(info.unit.discover.rule) : '';
   const tipHtml = mathTipHtml(threadId, undefined, level);
-  if(!sentence && !stageLines && !rule && !tipHtml) return '';
+  if(!sentence && !stageLines && !rule && !tipHtml && !visual) return '';
   /* 칠판(참고 학습지 '창의수연', 2026-09-18) — 제목·개념 문장·단계는 초록 칠판에 흰 글씨, 왼쪽에 마스코트.
      '마법의 규칙'은 칠판 아래 "!" 쪽지로(①②③를 줄로 나눠), 팁은 초록 메모장으로. */
   const ruleLines = splitRuleLines(rule);
@@ -6163,7 +6194,7 @@ function w2ConceptPanelHtml(threadId, level, extra){
   <div class="nm-w2-board">
     <img class="nm-w2-board-mascot" src="assets/characters/docssam.png" alt="">
     <div class="nm-w2-board-body">
-      <div class="nm-mn-kicker"><span class="nm-mission">Today’s Mission</span> · ${esc(nm)}</div>
+      <div class="nm-mn-kicker"><span class="nm-mission">${examLang()==='ko'?'오늘 배울 내용':'Today’s Mission'}</span> · ${esc(nm)}</div>
       ${sentence ? `<p class="nm-w2-concept-sentence">${escEmph(sentence)}</p>` : ''}
       ${visual ? '' : stageLines}
     </div>
@@ -7406,6 +7437,16 @@ function renderRoundPagesBody(item, opts){
   if((['MD84','MD86'].includes(item.thread)||(item.compactHigh&&item.thread==='MD78'))&&!['solve','train','visual','word'].includes(layout.type)){
     Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:3,pitch:39});
   }
+  // Wide choices and prime-factor answer boxes need a wider/taller writing grid.
+  if(!['solve','train','word'].includes(layout.type)){
+    const xl=getFontSize()==='xl';
+    if((item.thread==='DV8'&&item.level===4)||(xl&&item.thread==='MD78'&&item.level===4))
+      Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:2,pitch:39});
+    if(item.thread==='DV8'&&[6,7].includes(item.level))
+      Object.assign(layout,{cols:2,rows:4,perPage:8,firstRows:1,pitch:55});
+    if(xl&&item.thread==='MD85'&&item.level===3)
+      Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
+  }
   // 유리화는 분자/분모 쓰기 상자가 두 층이다. 짧은 문자열 길이만으로 높이를 판정하지 않는다.
   if(item.thread==='MD83'&&item.level===5&&!['solve','train','word'].includes(layout.type)){
     Object.assign(layout,getFontSize()==='xl'?{cols:2,rows:2,perPage:4,pitch:100}:{cols:2,rows:5,perPage:10,pitch:40});
@@ -7492,7 +7533,7 @@ function renderRoundPagesBody(item, opts){
   const middleLesson = examLang() === 'ko' && !!(window.NM_MIDDLE_CONCEPTS || {})[item.thread];
   const strategyHtml = !noTeach && !middleLesson && getSolveMode() ? w2StrategyBandHtml(item.thread, item.level) : '';
   const conceptHtml = (wordOnly || noTeach || item.skipConcept || ancientLesson) ? ''
-    : w2ConceptPanelHtml(item.thread, item.level, {rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle});
+    : w2ConceptPanelHtml(item.thread, item.level, {c0:item.c0,rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle});
   const exampleMeta={};
   const pictureWorked = pictureOnly && !opts.suppressPictureWorked && hasPaperPictureExample(item.thread);
   const exampleExclude=pictureWorked?new Set([...(opts.pictureTeachingKeys||[]),...exclude]):exclude;
@@ -7509,7 +7550,10 @@ function renderRoundPagesBody(item, opts){
     overrides:item.overrides, guideSeed:item.guideSeed,exampleSkip:item.exampleSkip,guideSkips:item.guideSkips});
   /* 잰 머리(개념·예시·따라 풀기) 높이가 한 장을 넘으면 따라 풀기를 제 장으로 뗀다(2026-09-25) — 저학년 큰 글씨·
      고등 긴 개념에서 문항 없는 첫 장이 종이보다 길었다(MD19 L6 473mm, 주간 학습지 36쪽). */
-  const headTooTall = !!(headBand && headBand[1] != null && headBand[1] * fsR > 250);
+  // Head measurements predate the illustrated strips and the paired reasoning rows.
+  const teachingExtraMm = conceptHtml.includes('class="nm-elem-model"') ? 29 :
+    conceptHtml.includes('class="nm-mid-worked"') ? 12 : 0;
+  const headTooTall = !!(headBand && headBand[1] != null && headBand[1] * fsR + teachingExtraMm > 250);
   const editorialExamplePage=opts.editorialC4&&examLang()==='ko'&&item.thread==='ML1'&&item.level===1&&['l','xl'].includes(getFontSize());
   let separateGuide = (item.thread==='FR2' || (item.c0&&item.thread==='AD1') || middleLesson || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || headTooTall || (item.thread==='MD83' && item.level===5)) && !!guided.html;
   const otherGuideSplit = (item.thread==='FR2' || (item.c0&&item.thread==='AD1') || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || (headTooTall && !middleLesson) || (item.thread==='MD83' && item.level===5));
@@ -7574,7 +7618,7 @@ function renderRoundPagesBody(item, opts){
     const minFirst = midPage ? Math.ceil(Math.min(6, problems.length) / layout.cols) : 1;
     firstRows = Math.max(minFirst, Math.min(firstRows, fitRows));
   } else if(headBand && headBand[0] != null && firstRows > 0){
-    let avail = headBand[0] - headBand[1] * (fsR - 1);
+    let avail = headBand[0] - headBand[1] * (fsR - 1) - teachingExtraMm;
     if(problems.length <= firstRows * layout.cols && !item.pacing) avail -= (window.NM_PRINT_HEAD_QR || 0);
     /* Training Course(독셈)는 잰 한 줄 높이가 드릴 칸 기준이라 맞지 않는다 — 제 줄 간격(pitch)으로 */
     const fitRows = Math.floor(avail / (layout.type === 'train' ? (layout.pitch || 78) : (rowNeed || layout.pitch || 20)));
@@ -7594,10 +7638,10 @@ function renderRoundPagesBody(item, opts){
      생겼다(원장 2026-11-23 「한 페이지 맞추기로 했잖아」, C37 MD78: 53% + 41%). 첫 장에 문항이 없고(firstRows 0),
      따라 풀기가 한 장뿐이며, 잰 높이(data/print-head.js [7] 따라 풀기 · [8] 개념·예시 · [9] 종이 바닥)로 둘이 한 장에
      들어가면 한 장에 싣는다. 다른 까닭(그래프·큰 글씨·너무 긴 머리 등)으로 떼는 것은 그대로. */
-  if(separateGuide && middleLesson && !otherGuideSplit && !separateExample && firstRows === 0 && guidePages.length === 1
+  if(separateGuide && middleLesson && !(item.thread==="MD7" && item.level===5) && !otherGuideSplit && !separateExample && firstRows === 0 && guidePages.length === 1
     && midGuideBand && midGuideBand[7] != null && midGuideBand[8] != null && midGuideBand[9] != null
     /* 여유 8mm — 3mm로는 인쇄할 때 두 쪽(C37 MD78 L2·C36 MD19 L8)이 넘쳐 96%로 줄었다 */
-    && (midGuideBand[8] + midGuideBand[7]) * fsR + 8 <= midGuideBand[9]){
+    && (midGuideBand[8] + midGuideBand[7]) * fsR + teachingExtraMm + 8 <= midGuideBand[9]){
     separateGuide = false;
     guidePages = [];
   }
@@ -7767,7 +7811,7 @@ function renderRoundPagesBody(item, opts){
     const editorialC4 = !!(first && headOnly && opts.editorialC4 && conceptHtml && examLang() === 'ko');
     const editorialFeature = editorialC4 && item.thread === 'ML1' && item.level === 1;
     const editorialStudy = editorialC4 && !editorialFeature ? w2C4StudyFeatureHtml(item.thread, item.level) : '';
-    return `<div class="nm-w2-page${first && item.thread === 'MD119' ? ' nm-w2-tangent-intro' : ''}${middleSix ? ' nm-mid-six' : ''}${editorialC4 ? ' nm-w2-teaching-page' : ''}${editorialFeature || editorialStudy ? ' nm-w2-teaching-feature' : ''}"${item.creative ? ` data-cre="${esc(item.role || 'creative')}"` : ''}>
+    return `<div class="nm-w2-page${first && item.thread === 'MD119' ? ' nm-w2-tangent-intro' : ''}${middleSix ? ' nm-mid-six' : ''}${editorialC4 ? ' nm-w2-teaching-page' : ''}${editorialFeature || editorialStudy ? ' nm-w2-teaching-feature' : ''}" data-ws-topic="${esc(item.thread)}"${item.creative ? ` data-cre="${esc(item.role || 'creative')}"` : ''}>
   <div class="nm-w2-wm" aria-hidden="true">${esc(printStudentName() ? printStudentName() + ' · Numbers of Magic' : 'Numbers of Magic')}</div>
   ${w2HeadHtml(item, code, `${pi+1}/${totalPages}`, count, {roundNo: opts.roundNo, name: opts.name, first})}
   ${editorialC4 ? `<div class="nm-w2-lesson-body">${strategyHtml}${conceptHtml}${editorialFeature ? w2C4EditorialFeatureHtml() : editorialStudy}${separateExample?'':exampleHtml}${separateGuide ? '' : guided.html}</div>`
