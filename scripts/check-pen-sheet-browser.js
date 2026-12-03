@@ -3,7 +3,7 @@
 // 로컬 서버만 쓴다(외부 요청 없음). 화면 사진: NM_PEN_ARTIFACTS=<절대 경로>
 //  1 숫자 읽기: 획으로 그린 0~9 400개 + 여러 자리·빼기 부호
 //  2 학습지(C16 네모 칸·C1 세로셈·C60 음수 과정): 정답을 써 넣으면 ○
-//  3 틀린 답 → ✕ 「○○로 읽었어요 · 고치기」 → 눌러 고치면 ○(고침) · 안 쓴 문항은 「답 없음」 · 스스로 ○✕ 칩
+//  3 다른 답 → 확인 → 그대로면 ✕, 고치면 다시 채점 · 안 쓴 문항은 「답 없음」 · 스스로 ○✕ 칩
 //  4 채점 뒤 그 문항에 더 쓰면 표시가 걷힘 · 지우개 · 되돌리기
 //  5 새로고침 → 펜 글씨·고친 답이 남아 있음 · 6 펜을 쓴 뒤 손가락(손바닥) 획은 글씨로 안 침
 //  7 인쇄 화면에는 펜 글씨·표시가 안 나옴 · 8 PDF 생성용 주소(auto=0)에는 펜 단추가 없음 · 9 영어 화면
@@ -32,23 +32,28 @@ function digitsCheck(){
 (async () => {
   const report = { digits: digitsCheck() };
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  const base = 'http://127.0.0.1:' + server.address().port + '/number_magic/ws.html';
+  const origin = process.env.NM_MODE_HOST || 'http://127.0.0.1:' + server.address().port;
+  const base = origin + '/number_magic/ws.html';
   const browser = await chromium.launch();
   try{
     const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 } });
     const p = await ctx.newPage(), errors = [];
     p.on('pageerror', e => errors.push(e.message));
-    await ctx.route('**/*', r => r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort());
-    const external = []; p.on('request', r => { const u = r.url(); if(!u.startsWith('http://127.0.0.1') && !/^https:\/\/(fonts\.googleapis\.com\/|cdn\.jsdelivr\.net\/gh\/orioncactus\/pretendard@)/.test(u)) external.push(r.method() + ' ' + u); });  // 학습지 글꼴 말고는 밖으로 나가는 요청이 없어야 한다(펜 글씨는 기기 안에서만)
+    await ctx.route('**/*', r => r.request().url().startsWith(origin + '/') ? r.continue() : r.abort());
+    const external = []; p.on('request', r => { const u = r.url(); if(!u.startsWith(origin + '/') && !/^https:\/\/(fonts\.googleapis\.com\/|cdn\.jsdelivr\.net\/gh\/orioncactus\/pretendard@)/.test(u)) external.push(r.method() + ' ' + u); });  // 학습지 글꼴 말고는 밖으로 나가는 요청이 없어야 한다(펜 글씨는 기기 안에서만)
     async function write(text, x, y, h){
       const w = h * 0.62; let cx = x;
       for(const ch of String(text)){ for(const s of P[ch]){ await p.mouse.move(cx + s[0][0] / 100 * w, y + s[0][1] / 140 * h); await p.mouse.down(); for(let i = 1; i < s.length; i++) await p.mouse.move(cx + s[i][0] / 100 * w, y + s[i][1] / 140 * h, { steps: 4 }); await p.mouse.up(); } cx += w * 1.25; }
     }
-    const geo = i => p.evaluate(i => { const el = document.querySelectorAll('.nm-w2-page .nm-w2-item[data-pen-ans]')[i]; el.scrollIntoView({ block: 'center' }); const R = x => { const r = x.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }; const ln = el.querySelector('.nm-print-word-blank,.nm-print-solve-ans'); return { spec: JSON.parse(el.dataset.penAns), item: R(el), boxes: [...el.querySelectorAll('.fbox')].map(R), line: ln && R(ln) }; }, i);
+    const geo = i => p.evaluate(i => { const el = document.querySelectorAll('.nm-w2-page .nm-w2-item[data-pen-ans]')[i]; el.scrollIntoView({ block: 'center' }); const R = x => { const r = x.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }; const ln = el.querySelector('.nm-print-word-blank,.nm-print-solve-ans'); return { spec: JSON.parse(el.dataset.penAns), item: R(el), boxes: [...el.querySelectorAll('.fbox')].map(R), line: ln && R(ln), vertical:el.querySelector('.nm-print-vp-bot:last-child') && R(el.querySelector('.nm-print-vp-bot:last-child')) }; }, i);
     async function answer(i, value){
       const g = await geo(i), a = value != null ? [value] : g.spec.a;
       if(g.boxes.length && g.boxes.length === a.length && a.length > 1){ for(let k = 0; k < a.length; k++){ const b = g.boxes[k]; await write(a[k], b.x + 2, b.y + b.h * 0.12, b.h * 0.75); } }
       else if(g.boxes.length){ const b = g.boxes[0]; await write(a[0], b.x + 2, b.y + b.h * 0.12, Math.min(b.h * 0.75, 28)); }
+      else if(g.vertical){
+        const b = g.vertical, h = Math.min(b.h * .84,b.w / (String(a[0]).length * .8));
+        await write(a[0],b.x + b.w - h * .8 * String(a[0]).length,b.y + 2,h);
+      }
       else if(g.line) await write(a[0], g.line.x + g.line.w * 0.35, g.line.y - 14, 22);
       else await write(a[0], g.item.x + g.item.w * 0.3, g.item.y + g.item.h - 30, 22);
       return g.spec;
@@ -83,11 +88,15 @@ function digitsCheck(){
     if(selfIdx >= 0){ const gs = await geo(selfIdx); await write(7, gs.item.x + gs.item.w * 0.5, gs.item.y + gs.item.h * 0.5, 20); }
     await grade(); let R = await results();
     const kr = await keyOf(right), kw = await keyOf(wrong), kb = await keyOf(blank);
-    assert.equal(R[kr], 'o'); assert.equal(R[kw], 'x:' + bad); assert.equal(R[kb], 'blank');
-    const chip = p.locator(`.nm-pen-chip[data-key="${kw}"]`); assert.match(await chip.textContent(), new RegExp(bad + '로 읽었어요'));
+    assert.equal(R[kr], 'o'); assert.equal(R[kw], 'ask'); assert.equal(R[kb], 'blank');
+    const chip = p.locator(`.nm-pen-chip[data-key="${kw}"]`); assert.match(await chip.textContent(), new RegExp(bad + ' · 확인'));
     if(out){ await chip.scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(out, 'pen-wrong.png') }); }
     await chip.click(); await p.waitForSelector('.nm-pen-pad input');
     if(out) await p.screenshot({ path: path.join(out, 'pen-fix-pad.png') });
+    assert.equal(await p.inputValue('.nm-pen-pad input'), String(bad));
+    await p.click('.nm-pen-pad button[type=submit]');
+    assert.equal((await results())[kw], 'x:' + bad, 'wrong only after confirming the read');
+    await chip.click();
     await p.fill('.nm-pen-pad input', String(wspec.spec.a[0])); await p.click('.nm-pen-pad button[type=submit]');
     R = await results(); assert.equal(R[kw], 'fixed-o', 'fixed answer graded right');
     const selfKey = Object.keys(R).find(k => R[k].startsWith('self'));
@@ -164,7 +173,7 @@ function digitsCheck(){
     // 11 A real Chromium touch sequence on a narrow HiDPI viewport. Pinch
     // near an answer, keep its ink and position, write again, rotate, reset.
     const mobile = await browser.newContext({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:2 });
-    await mobile.route('**/*', r => r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort());
+    await mobile.route('**/*', r => r.request().url().startsWith(origin + '/') ? r.continue() : r.abort());
     const m = await mobile.newPage();
     m.on('pageerror', e => errors.push(e.message));
     await m.goto(c5 + '&mode=pen&pg=4');
@@ -225,6 +234,111 @@ function digitsCheck(){
     assert.equal((await state()).count,2, 'mode and pg do not create duplicate ink records');
     await mobile.close();
     report.pinch = { from:first.ratio, to:zoomed.ratio, rotate:rotated.ratio, retained:rotated.count };
+    // 12 C5, session 5, item (12). Carries alone leave the answer blank.
+    // Both handwritten 7s have a short return hook made with a separate stroke.
+    await p.goto(c5 + '&boxes=wide&mode=pen');
+    await p.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn());
+    const sum = p.locator('.nm-w2-page .nm-w2-item[data-pen-ans]').nth(11);
+    assert.match((await sum.textContent()).replace(/\s+/g,''), /868\+839/);
+    await sum.evaluate(el => el.scrollIntoView({block:'center'}));
+    await p.click('[data-pen=plus]');
+    await p.click('[data-pen=plus]');
+    await p.click('[data-pen=plus]');
+    await p.click('[data-pen=plus]');
+    // Pan to the right column with the move tool so all digits are on screen.
+    const moveX = await sum.locator('.nm-print-vp-bot').evaluate(el => {
+      const r=el.getBoundingClientRect(); return window.innerWidth/2 - r.left - r.width/2;
+    });
+    await p.click('[data-pen=move]');
+    await p.mouse.move(moveX<0 ? 760 : 60,560); await p.mouse.down();
+    await p.mouse.move((moveX<0 ? 760 : 60) + moveX,560,{steps:4}); await p.mouse.up();
+    await p.click('[data-pen=pen]');
+    const row = await sum.locator('.nm-print-vp-line').boundingBox(), answerKey = await keyOf(11);
+    async function stroke(points){
+      const toClient = ([x,y]) => [row.x + x * row.width / 215, row.y + y * row.width / 215];
+      await p.mouse.move(...toClient(points[0])); await p.mouse.down();
+      for(const pt of points.slice(1)) await p.mouse.move(...toClient(pt), {steps:3});
+      await p.mouse.up();
+    }
+    await stroke([[83,-274],[56,-158]]); await stroke([[152,-283],[128,-204]]); await stroke([[162,-201],[159,-153]]);
+    await grade();
+    assert.equal((await results())[answerKey],'blank','do not read carries above the operands');
+    const handwriting = [
+      [[18,24],[17,44],[17,65]],
+      [[37,51],[33,24]], [[33,24],[62,23],[58,57],[58,79],[61,102]],
+      [[111,46],[118,34],[132,36],[138,47],[140,67],[132,78],[119,79],[111,70],[109,54],[113,41],[121,34]],
+      [[176,42],[175,11]], [[175,11],[184,9],[201,11],[198,49],[199,89],[195,96]]
+    ];
+    for(const s of handwriting) await stroke(s);
+    await grade();
+    const reading = await p.evaluate(k => NM_PEN_SHEET._state().results[k],answerKey);
+    assert.equal(reading.text,'1707', JSON.stringify(reading));
+    assert.equal(reading.ok,true);
+    await p.click('[data-pen=fit]'); await grade();
+    assert.equal((await results())[answerKey],'o');
+    report.vertical = { carriesOnly:'blank', splitHooks:reading.text };
+    // 13 Partial products (two rows) are never the final multiplication answer.
+    await p.goto(base + '?c=C9&r=9&w=2026-W49&mode=pen');
+    await p.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn());
+    const mul = p.locator('.nm-w2-page .nm-w2-item[data-pen-ans]').first();
+    assert.match((await mul.textContent()).replace(/\s+/g,''), /83×11/);
+    await mul.evaluate(el => el.scrollIntoView({block:'center'}));
+    const partial = await mul.locator('.nm-print-vp-bot').nth(1).boundingBox(), mulKey = await keyOf(0);
+    await write(83,partial.x+5,partial.y+2,partial.height*.8);
+    await grade(); assert.equal((await results())[mulKey],'blank');
+    await answer(0);
+    await grade(); assert.equal((await results())[mulKey],'o');
+    report.vertical.partialProductOnly = 'blank';
+    // 14 Crossed or curved x in an integer-answer row needs human review.
+    // Test reversed stroke direction/order, shears, case sizes and a mixed expression.
+    await p.goto(c5 + '&mode=pen&n=symbol');
+    await p.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn() && window.NM_PEN_DIGITS);
+    const symbols = [
+      [[[5,10],[95,90]],[[5,90],[95,10]]],
+      [[[22,5],[78,96]],[[77,5],[21,95]]],
+      [[[0,10],[28,9],[48,52],[75,87],[97,90]],[[94,6],[76,10],[53,49],[22,91],[6,90]]],
+      [[[6,5],[25,10],[40,28],[49,51],[30,85],[7,95]],[[90,4],[70,17],[52,47],[68,81],[88,93]]],
+      [[[0,0],[100,100],[50,50],[100,0],[0,100]]],
+      [[[0,0],[49,49]],[[51,51],[100,100]],[[0,100],[100,0]]],
+      [[[0,0],[100,100]],[[0,100],[100,0]],[[135,15],[145,0],[145,100]]]
+    ];
+    const crossCases = symbols.flatMap(strokes => [-.16,0,.16].map((slant,i) => {
+      const paths = i === 2 ? strokes.slice().reverse().map(s => s.slice().reverse()) : strokes;
+      return paths.map(s => s.map(([x,y]) => [(x + slant * (y - 50)) * (i===1 ? .65:1), y * (i===1 ? .65:1)]));
+    }));
+    const tests = crossCases.concat([P[4],P[7],P[9]]);
+    const observed = await p.evaluate(cases => {
+      const all = [...document.querySelectorAll('.nm-w2-page .nm-w2-item[data-pen-ans]')];
+      const keys = cases.map((strokes,i) => {
+        const el = all[i], pg = el.closest('.nm-w2-page'), L = pg.querySelector('.nm-pen-layer');
+        const row = el.querySelector('.nm-print-vp-bot:last-child').getBoundingClientRect();
+        const fire = (type,[x,y]) => L.dispatchEvent(new PointerEvent(type, {pointerType:'pen',pointerId:1,button:0,
+          clientX:row.left+6+x*.18, clientY:row.top+2+y*.18,bubbles:true,cancelable:true}));
+        for(const stroke of strokes){
+          fire('pointerdown',stroke[0]);
+          stroke.slice(1).forEach(pt=>fire('pointermove',pt));
+          fire('pointerup',stroke[stroke.length-1]);
+        }
+        return [...document.querySelectorAll('.nm-w2-page')].indexOf(pg)+':'+[...pg.querySelectorAll('.nm-w2-item[data-pen-ans]')].indexOf(el);
+      });
+      NM_PEN_SHEET.grade();
+      return keys.map(k => NM_PEN_SHEET._state().results[k]);
+    },tests);
+    observed.slice(0,crossCases.length).forEach((r,i) => assert.ok(r.ask && r.symbol && r.ok === undefined, 'x case '+i+' '+JSON.stringify(r)));
+    assert.deepEqual(observed.slice(-3).map(r => r.text),['4','7','9']);
+    const symKey = await keyOf(0), symChip = p.locator(`.nm-pen-chip[data-key="${symKey}"]`);
+    assert.equal(await symChip.textContent(),'기호 확인');
+    await symChip.click();
+    const fix = p.locator('.nm-pen-pad input');
+    assert.equal(await fix.inputValue(),'');
+    for(const invalid of ['x','0x10','1e2','3,4']){
+      await fix.fill(invalid); await p.click('.nm-pen-pad button[type=submit]');
+      assert.equal(await fix.evaluate(el => el.validity.valid),false);
+      assert.equal((await results())[symKey],'ask');
+    }
+    await fix.fill(String(observed[0].spec.a[0])); await p.click('.nm-pen-pad button[type=submit]');
+    assert.equal((await results())[symKey],'fixed-o');
+    report.symbols = { review:crossCases.length, digits:[4,7,9], fixed:true };
     assert.deepEqual(errors, [], 'page errors'); assert.deepEqual(external, [], 'no external requests');
     await ctx.close();
     console.log('PEN_SHEET_BROWSER_OK', JSON.stringify(report));

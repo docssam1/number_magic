@@ -9,7 +9,7 @@
    「필기 채점」:
      · 정답이 정수인 문항(exam.js penAnswerSpec → 칸의 data-pen-ans)은 답 칸(네모)에 쓴 글씨를 읽는다
        (app/pen-digits.js). 네모가 없으면 그 문항 칸의 맨 아랫줄 글씨(세로셈의 답 줄, 「답:」 줄)를 읽는다.
-     · 맞으면 빨간 ○, 다르면 ✕와 함께 「○○로 읽었어요 · 고치기」 — 잘못 읽었으면 아이가 눌러 고친다.
+     · 맞으면 빨간 ○, 다르면 읽은 값을 보여 주고 확인받는다. 확인한 답이 다를 때만 ✕.
        자신 없게 읽은 것은 ○✕를 하지 않고 「다시 읽기」로 묻는다. 아무것도 안 쓴 문항은 「답 없음」.
      · 분수·식·그림·고르기 답은 「스스로 ○✕」 — 학습지 맨 뒤 정답지와 비교해 아이가 눌러 표시한다.
    인쇄·PDF에는 펜 글씨와 채점 표시가 나오지 않는다(@media print 에서 숨김).
@@ -17,7 +17,7 @@
 (function(){
 'use strict';
 /* 숫자 읽기(모델 73KB)는 처음 「펜으로 풀기」를 누를 때만 받는다 — 보거나 인쇄만 하는 사람은 안 받는다 */
-const PEN_V = '20261116-pen1';
+const PEN_V = '20261204-handwriting';
 let D = window.NM_PEN_DIGITS || null, dReady = null;
 function loadDigits(){
   if(D) return Promise.resolve(D);
@@ -321,6 +321,101 @@ function overlapRatio(s, r){
   return ix > 0 && iy > 0 ? (ix * iy) / ((w + 1) * (h + 1)) : 0;
 }
 function grow(r, k){ const dx = r.w * k, dy = r.h * k; return { x: r.x - dx, y: r.y - dy, w: r.w + 2 * dx, h: r.h + 2 * dy }; }
+// The last ruled row holds the answer. Carries, borrowing and the
+// two intermediate rows of long multiplication are working space.
+function verticalAnswer(pg, el){
+  const row = el.querySelector('.nm-print-vp-bot:last-child');
+  if(!row) return null;
+  const r = rectUnits(pg, row), rule = row.previousElementSibling;
+  const top = rule?.matches('.nm-print-vp-line') ? rectUnits(pg, rule).y : r.y;
+  return { x: r.x - r.w * .2, w: r.w * 1.4, y: top, h: r.y + r.h * 1.2 - top };
+}
+// The digit classifier only knows 0..9. A letter or multiplication sign can
+// therefore get a confident digit score. Check geometry before reading an
+// integer, independently of the answer key and of the pen-lift order.
+function looksLikeX(paths){
+  const b = D.bbox(paths);
+  if(!b.h || b.w < .28*b.h || b.w > 2.1*b.h) return false;
+  // Unequal arms often put the crossing well off centre. For two strokes
+  // whose chords form opposite diagonals, check their interior intersection.
+  if(paths.length === 2){
+    const [a,c] = paths.map(path => {
+      const [x,y] = path[0], [x1,y1] = path[path.length-1];
+      const u=x1-x, v=y1-y;
+      if(Math.abs(u)<.14*b.w || Math.abs(v)<.35*b.h) return null;
+      const straight = path.every(([px,py]) => Math.abs((px-x)*v-(py-y)*u) < .25*(u*u+v*v));
+      return straight ? {x,y,u,v} : null;
+    });
+    if(a && c && a.u*a.v*c.u*c.v < 0){
+      const det=a.u*c.v-c.u*a.v, dx=c.x-a.x, dy=c.y-a.y;
+      const i=(dx*c.v-dy*c.u)/det, j=(dx*a.v-dy*a.u)/det;
+      if(i>.06 && i<.94 && j>.06 && j<.94) return true;
+    }
+  }
+  const rows = [.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75].map(y => ({ y, xs:[] }));
+  let arms = 0, joins = 0;
+  for(const path of paths){
+    let px, py;
+    for(const [sx, sy] of path){
+      const x = (sx-b.x0)/b.w, y = (sy-b.y0)/b.h;
+      if(y < .34) arms |= x < .32 ? 1 : x > .68 ? 2 : 0;
+      if(y > .66) arms |= x < .32 ? 4 : x > .68 ? 8 : 0;
+      if(px != null){
+        // Closed loops above AND below the waist are typical of 8.
+        if((px < .5) !== (x < .5)){
+          const cy = py + (.5-px)*(y-py)/(x-px);
+          if(cy < .25) joins |= 1;
+          if(cy > .75) joins |= 2;
+        }
+        for(const row of rows){
+          if((py < row.y) !== (y < row.y)) row.xs.push(px + (row.y-py)*(x-px)/(y-py));
+        }
+      }
+      px=x; py=y;
+    }
+  }
+  if(paths.length === 1 && joins){
+    const p=paths[0], a=p[0], z=p[p.length-1];
+    // A single looped 8 can have a small opening at the top.
+    if(Math.abs(a[1]-z[1]) < .24*b.h && Math.abs(a[0]-z[0]) < .65*b.w) return false;
+  }
+  // In one-stroke cursive the pen may travel up one or both sides.
+  // Diagonals exchange left/right positions on either side of the waist.
+  function exchange(n,i,j,margin){
+    const gaps=rows.filter(row => row.xs.length===n).map(row => row.xs[i]-row.xs[j]);
+    return gaps.length >= 4 && Math.min(...gaps) < -margin && Math.max(...gaps) > margin;
+  }
+  if(paths.length===2 && !joins && exchange(2,0,1,.15)) return true;
+  if(paths.length===1){
+    const p=paths[0], a=p[0], z=p[p.length-1];
+    if(Math.abs(a[1]-z[1])>.55*b.h && !joins && exchange(3,0,2,.15)) return true;
+    if(Math.abs(a[0]-z[0])>.7*b.w && Math.abs(a[1]-z[1])<.3*b.h && exchange(4,1,2,.06)) return true;
+  }
+  // Four arms must meet or nearly meet, including curved, back-to-back arcs.
+  return arms === 15 && joins !== 3 && rows.some(({ xs,y }) => y>=.35 && y<=.65 && xs.length >= 2 &&
+    Math.min(...xs) > .22 && Math.max(...xs) < .78 && Math.max(...xs)-Math.min(...xs) < .25);
+}
+function containsX(paths){
+  const {groups,H} = D.clusters(paths);
+  if(groups.length < 2) return looksLikeX(paths);
+  // Do not treat adjacent numerals (e.g. 14) as one crossed symbol.
+  // Two curved half-strokes, however, may meet without overlapping.
+  return groups.some((g,i) => {
+    const ink = g.items.map(p => p.s);
+    if(looksLikeX(ink)) return true;
+    const next=groups[i+1];
+    if(!next || next.x0-g.x1 > .2*H) return false;
+    if(next.x0 > g.x1){
+      // Only combine horizontally separated strokes when they bow toward
+      // one another, as in the handwritten lowercase x made with two arcs.
+      if(ink.length !== 1 || next.items.length !== 1) return false;
+      const a=ink[0], b=next.items[0].s;
+      if(g.x1-Math.max(a[0][0],a[a.length-1][0]) < .1*H ||
+         Math.min(b[0][0],b[b.length-1][0])-next.x0 < .1*H) return false;
+    }
+    return looksLikeX(ink.concat(next.items.map(p => p.s)));
+  });
+}
 /* 한 문항: 읽을 획 고르기 → 읽기 */
 function readItem(pg, el, spec){
   const box = rectUnits(pg, el), mine = data.pages[pg.idx].filter(s => centerIn(s, box, 2));
@@ -338,10 +433,19 @@ function readItem(pg, el, spec){
     const line = el.querySelector('.nm-print-word-blank, .nm-print-solve-ans');
     if(line){ const r = grow(rectUnits(pg, line), 0.35), g = mine.filter(s => overlapRatio(s, r) > 0.25); if(g.length) groups = [g]; }
   }
+  if(!groups){
+    const row = verticalAnswer(pg, el);
+    if(row){
+      const written = mine.filter(s => centerIn(s, row, 0) && overlapRatio(s, row) > .25);
+      if(!written.length) return { blank: true };
+      groups = [written];
+    }
+  }
   if(!groups){ const rows = D.rows(mine.map(pts)), low = rows.reduce((a, b) => b.y1 > a.y1 ? b : a); groups = [low.strokes.map(p => ({ p }))]; }
+  const at = sb(groups.flat().flatMap(pts));   // 읽은 글씨 자리 — 표시를 그 옆에 붙인다
+  if(groups.some(g => containsX(g.map(pts)))) return { symbol:true, at };
   const reads = groups.map(g => D.readNumber(g.map(pts)));
   if(reads.some(r => !r)) return { blank: true };
-  const at = sb(groups.flat().flatMap(pts));   // 읽은 글씨 자리 — 표시를 그 옆에 붙인다
   return { reads, at, text: reads.map(r => r.text).join(', '), conf: Math.min.apply(null, reads.map(r => r.conf)) };
 }
 function judge(spec, values){ return values.length === spec.a.length && values.every((v, i) => v === spec.a[i]); }
@@ -360,8 +464,9 @@ function grade(){
       else{
         const r = readItem(pg, el, spec);
         if(r.blank){ res = { blank: true }; blank++; }
-        else if(r.conf < 0.6){ res = { ask: true, text: r.text, at: r.at }; ask++; }
-        else{ res = { text: r.text, at: r.at, ok: judge(spec, r.reads.map(v => v.value)) }; res.ok ? o++ : x++; }
+        else if(r.symbol){ res = { ask: true, symbol: true, at: r.at }; ask++; }
+        else if(r.conf < 0.8 || !judge(spec,r.reads.map(v => v.value))){ res = { ask: true, text: r.text, at: r.at }; ask++; }
+        else{ res = { text: r.text, at: r.at, ok: true }; o++; }
       }
       res.spec = spec; results[key] = res; paintMark(pg, el, key, res);
     });
@@ -377,9 +482,10 @@ function paintMark(pg, el, key, res){
   let label, cls = '';
   if(res.self){ label = res.mark === 'o' ? t('○ 스스로 맞음', '○ marked right', '○ 自评正确') : res.mark === 'x' ? t('✕ 스스로 틀림', '✕ marked wrong', '✕ 自评错误') : t('정답지와 비교해 ○✕', 'Check the answer key: ○/✕', '对照答案 ○✕'); cls = 'self'; }
   else if(res.blank){ label = t('답 없음', 'No answer', '未作答'); cls = 'blank'; }
-  else if(res.ask){ label = t(`${res.text}? · 다시 읽기`, `${res.text}? · confirm`, `${res.text}？· 确认`); cls = 'ask'; }
+  else if(res.symbol){ label = t('기호 확인', 'Check symbol', '确认符号'); cls = 'ask'; }
+  else if(res.ask){ label = t(`${res.text} · 확인`, `${res.text}? · confirm`, `${res.text}？· 确认`); cls = 'ask'; }
   else if(res.ok){ label = res.fixed ? t(`${res.text} (고침)`, `${res.text} (fixed)`, `${res.text}（已改）`) : res.text; }
-  else{ label = t(`${res.text}로 읽었어요 · 고치기`, `Read as ${res.text} · fix`, `识别为 ${res.text} · 修改`); cls = 'x'; }
+  else{ label = t(`${res.text} · 고치기`, `Read as ${res.text} · fix`, `识别为 ${res.text} · 修改`); cls = 'x'; }
   // 읽은 글씨가 있으면 그 오른쪽(자리가 없으면 왼쪽)에, 없으면 문항 칸 오른쪽 위에 붙인다
   const at = res.at, pw = pg.el.offsetWidth;
   const pos = at ? (at.x1 + 140 < pw ? { left: (at.x1 + 6) + 'px', top: ((at.y0 + at.y1) / 2 - 12) + 'px' } : { left: (at.x0 - 6) + 'px', top: ((at.y0 + at.y1) / 2 - 12) + 'px', transform: 'translateX(-100%)' })
@@ -395,17 +501,20 @@ function cycleSelf(pg, el, key){
 function askFix(pg, el, key, res){
   const spec = res.spec, many = spec.a.length > 1;
   const wrap = document.createElement('div'); wrap.className = 'nm-pen-pad';
-  wrap.innerHTML = `<form><p>${many ? t(`쓴 답을 차례대로 넣어 주세요(칸마다 쉼표).`, 'Type what you wrote, in order (comma between boxes).', '按顺序输入你写的答案（每格用逗号隔开）。') : t('내가 쓴 답을 넣어 주세요.', 'Type the answer you wrote.', '请输入你写的答案。')}</p>
+  wrap.innerHTML = `<form><p>${res.symbol ? t('x나 ×처럼 보여요. ', 'This looks like x or ×. ', '看起来像 x 或 ×。') : ''}${many ? t(`쓴 답을 차례대로 넣어 주세요(칸마다 쉼표).`, 'Type what you wrote, in order (comma between boxes).', '按顺序输入你写的答案（每格用逗号隔开）。') : res.text ? t('내가 쓴 수와 같은지 확인해요. 다르면 고쳐 주세요.', 'Check that this is what you wrote. Edit it if needed.', '核对你写的数，如有不同请修改。') : t('내가 쓴 답을 넣어 주세요.', 'Type the answer you wrote.', '请输入你写的答案。')}</p>
     <input inputmode="${many ? 'text' : 'numeric'}" autocomplete="off" aria-label="${t('내가 쓴 답', 'My answer', '我的答案')}" value="${res.text ? String(res.text).replace(/[^\d,\- ]/g, '') : ''}">
     <div class="row"><button type="button" data-act="cancel">${t('그만두기', 'Cancel', '取消')}</button><button type="submit">${t('이걸로 채점', 'Grade this', '用这个评分')}</button></div></form>`;
   document.body.appendChild(wrap);
   const input = wrap.querySelector('input'); input.focus(); input.select();
   wrap.querySelector('[data-act=cancel]').onclick = () => wrap.remove();
   wrap.onclick = e => { if(e.target === wrap) wrap.remove(); };
+  input.oninput = () => input.setCustomValidity('');
   wrap.querySelector('form').onsubmit = e => {
     e.preventDefault();
-    const v = input.value.split(/[,\s]+/).filter(Boolean).map(Number);
-    if(!v.length || v.some(n => !Number.isInteger(n))){ input.setCustomValidity(t('정수만 넣어 주세요.', 'Whole numbers only.', '请只输入整数。')); input.reportValidity(); return; }
+    const parts = input.value.trim().split(/[,\s]+/);
+    const v = parts.map(Number);
+    if(parts.some(s => !/^-?\d+$/.test(s)) || v.some(n => !Number.isSafeInteger(n))){ input.setCustomValidity(t('정수만 넣어 주세요.', 'Whole numbers only.', '请只输入整数。')); input.reportValidity(); return; }
+    if(v.length !== spec.a.length){ input.setCustomValidity(t('답칸마다 수를 하나씩 넣어 주세요.', 'Enter one number per box.', '每格输入一个数。')); input.reportValidity(); return; }
     data.fix[key] = v; save(); wrap.remove();
     const r = { fixed: true, text: v.join(', '), ok: judge(spec, v), spec, at: res.at }; results[key] = r; paintMark(pg, el, key, r); recount();
   };
@@ -419,19 +528,20 @@ function summary(o, x, ask, blank, self){
   let el = document.getElementById('nmPenSum');
   if(!el){ el = document.createElement('div'); el.id = 'nmPenSum'; el.className = 'nm-pen-sum'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   const auto = o + x;
-  el.innerHTML = t(`<b>맞음 ${o}</b> / 읽어서 채점 ${auto}` + (ask ? ` · 다시 읽기 ${ask}` : '') + (blank ? ` · 답 없음 ${blank}` : '') + (self ? ` · 스스로 ○✕ ${self}` : '') + `<br><small>✕가 잘못 읽은 것이면 눌러서 고쳐요.</small>`,
-    `<b>${o} right</b> / ${auto} read` + (ask ? ` · confirm ${ask}` : '') + (blank ? ` · blank ${blank}` : '') + (self ? ` · self-check ${self}` : '') + `<br><small>If a ✕ was misread, tap it to fix.</small>`,
-    `<b>正确 ${o}</b> / 自动评分 ${auto}` + (ask ? ` · 待确认 ${ask}` : '') + (blank ? ` · 未作答 ${blank}` : '') + (self ? ` · 自评 ${self}` : '') + `<br><small>如果 ✕ 是识别错误，点一下修改。</small>`);
+  el.innerHTML = t(`<b>맞음 ${o}</b> · 틀림 ${x}` + (ask ? ` · 확인 ${ask}` : '') + (blank ? ` · 답 없음 ${blank}` : '') + (self ? ` · 스스로 ○✕ ${self}` : '') + `<br><small>표시된 수를 누르면 내가 쓴 답을 확인하거나 고칠 수 있어요.</small>`,
+    `<b>${o} right</b> / ${auto} read` + (ask ? ` · confirm ${ask}` : '') + (blank ? ` · blank ${blank}` : '') + (self ? ` · self-check ${self}` : '') + `<br><small>Tap a number to confirm or correct the reading.</small>`,
+    `<b>正确 ${o}</b> / 自动评分 ${auto}` + (ask ? ` · 待确认 ${ask}` : '') + (blank ? ` · 未作答 ${blank}` : '') + (self ? ` · 自评 ${self}` : '') + `<br><small>点击数字核对或修改识别结果。</small>`);
   placeSum(el); clearTimeout(summary.t); el.hidden = false; summary.t = setTimeout(() => { el.hidden = true; }, 6000);
 }
 function placeSum(el){ const b = document.getElementById('wsBar'); el.style.top = ((b ? b.getBoundingClientRect().bottom : 0) + 8) + 'px'; }
 /* 채점한 뒤에 그 문항에 더 쓰거나 지우면 그 문항의 채점 표시를 걷는다(다시 「필기 채점」) */
 function staleAround(pg, strokes){
-  if(!Object.keys(results).length) return;
+  if(!Object.keys(results).length && !Object.keys(data.fix).length) return;
   items(pg).forEach((el, i) => {
-    const key = itemKey(pg, i); if(!results[key] || results[key].self) return;
+    const key = itemKey(pg, i); if((!results[key] && !data.fix[key]) || results[key]?.self) return;
+    const vertical = verticalAnswer(pg, el);
     const r = rectUnits(pg, el);
-    if(strokes.some(s => s && centerIn(s, r, 2))){ delete results[key]; delete data.fix[key]; pg.marks.querySelectorAll(`[data-key="${key}"]`).forEach(n => n.remove()); }
+    if(strokes.some(s => s && centerIn(s, r, 2) && (!vertical || centerIn(s, vertical, 0)))){ delete results[key]; delete data.fix[key]; pg.marks.querySelectorAll(`[data-key="${key}"]`).forEach(n => n.remove()); }
   });
 }
 

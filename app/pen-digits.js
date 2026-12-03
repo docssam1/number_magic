@@ -136,24 +136,170 @@ function rows(strokes){
   });
   return out.map(r => ({ strokes: r.items.map(i => i.s), y0: r.y0, y1: r.y1 }));
 }
+// A handwritten 7 may start with a short vertical upstroke. When the
+// writer lifts the pen at the top corner, x-overlap alone reads it as 17.
+// Only normalize an open, near-touching hook, bar and descending stem.
+// No expected answer or expected digit count is used here.
+function sevenBody(hook, body){
+  const h = body.h, w = body.w;
+  if(!h || w < .21*h || w > .9*h || hook.h < .12*h || hook.h > .46*h ||
+     hook.w > .14*h || hook.w > .38*w ||
+     Math.abs(hook.y0-body.y0) > .09*h || hook.y1 > body.y0+.49*h) return false;
+  const path = body.s[0][1] < body.s[body.s.length-1][1] ? body.s : body.s.slice().reverse();
+  const [x,y] = path[0];
+  if(y > body.y0+.10*h || x > body.x0+.14*w ||
+     !hook.s.some(p => Math.hypot(p[0]-x,p[1]-y) <= .075*h)) return false;
+  let turned=false, right=x, bottom=y;
+  for(const [px,py] of path){
+    if(!turned){
+      if(py > body.y0+.14*h || px < right-.09*h) return false;
+      right=Math.max(right,px);
+      if(px >= body.x0+.78*w) turned=true;
+    }else{
+      // A return across the middle could close a 9 or form a 3.
+      if(py < bottom-.1*h || (py < body.y0+.55*h && px < body.x0+.48*w)) return false;
+      bottom=Math.max(bottom,py);
+    }
+  }
+  if(!turned) return false;
+  const candidate=classify(rasterize([body.s]));
+  return candidate.digit===7 && candidate.p>=.72;
+}
+function normalizeSevens(list){
+  // A large scribble should not trigger a combinatorial stroke search.
+  if(list.length>48)return list;
+  // A continuous hooked 7 can look like a 9 to the bitmap classifier.
+  // Check the same geometry at its upper left turn, in either direction.
+  const parts=list.map(st=>{
+    if(st.s.length<4 || !st.h || st.w<.21*st.h || st.w>st.h)return st;
+    const path=st.s[0][1]<st.s[st.s.length-1][1]?st.s:st.s.slice().reverse();
+    if(path[0][1]<st.y0+.12*st.h || path[0][1]>st.y0+.49*st.h)return st;
+    let i=0;
+    for(let j=1; j<path.length && path[j][0]<=st.x0+.22*st.w; j++)
+      if(path[j][1]<path[i][1])i=j;
+    if(!i)return st;
+    const body=info(path.slice(i));
+    return sevenBody(info(path.slice(0,i+1)),body)?{...body,hooked:true}:st;
+  });
+  // Each body consumes at most one hook. A separate leading 1 stays intact.
+  const used=new Set();
+  // Some writers lift twice (hook, horizontal bar, downstroke). Join
+  // the right corner only when the left hook also confirms the shape.
+  for(const bar of parts){
+    if(used.has(bar) || bar.hooked || !bar.w || bar.h>.35*bar.w)continue;
+    const top=bar.s[0][0]<bar.s[bar.s.length-1][0]?bar.s:bar.s.slice().reverse();
+    const end=top[top.length-1], matches=[];
+    for(const stem of parts){
+      if(used.has(stem)||stem.hooked||stem===bar||stem.h<bar.w||stem.h>5*bar.w)continue;
+      const down=stem.s[0][1]<stem.s[stem.s.length-1][1]?stem.s:stem.s.slice().reverse();
+      if(Math.hypot(end[0]-down[0][0],end[1]-down[0][1])>.075*stem.h)continue;
+      const body=info(top.concat(down));
+      for(const hook of parts)
+        if(hook!==bar && hook!==stem && !used.has(hook) && !hook.hooked && sevenBody(hook,body))
+          matches.push({body,hook,stem});
+    }
+    if(matches.length===1){
+      const {body,hook,stem}=matches[0];
+      used.add(hook); used.add(stem); Object.assign(bar,body,{hooked:true});
+    }
+  }
+  for(const body of parts){
+    if(body.hooked || used.has(body) || body.w<.21*body.h || !body.h)continue;
+    const nearby=parts.filter(hook=>hook!==body && !used.has(hook) && !hook.hooked &&
+      Math.abs(hook.cx-body.x0)<.18*body.h && sevenBody(hook,body));
+    if(nearby.length===1){used.add(nearby[0]);body.hooked=true;}
+  }
+  return parts.filter(st=>!used.has(st));
+}
+// A two-stroke open 4 may end its crossbar just short of the upright.
+// The top bar of a 5 can likewise extend past its curved body.
+function joinsDigit(g, b){
+  if(g.items.length!==1 || g.items[0].hooked || b.hooked)return false;
+  const a=g.items[0], h=Math.max(a.y1,b.y1)-Math.min(a.y0,b.y0);
+  if(!h || b.x0-a.x1>.15*h || b.x1-a.x0>1.15*h)return false;
+  const start=a.s[0], end=a.s[a.s.length-1];
+  const near=(p,s)=>s.some((q,i)=>i && segDist(...p,...s[i-1],...q)<.15*h);
+  const foot=start[1]>end[1]?start:end;
+  let digit;
+  if(b.h>.44*h && b.w<.50*h && b.y1-a.y1>.18*h && b.y0<a.y1 &&
+     a.h>.25*h && a.w>.14*h && foot[0]>a.x1-.12*h && foot[1]>a.y1-.14*h &&
+     near(foot,b.s))digit=4;
+  else if(b.w>.25*h && b.h<.23*h && b.y1<a.y0+.22*h &&
+          near(start[1]<end[1]?start:end,b.s))digit=5;
+  else return false;
+  const c=classify(rasterize([a.s,b.s]));
+  return c.digit===digit && c.p>=.75;
+}
 /* 한 줄의 획 → 글자 묶음(왼쪽부터) */
 function clusters(strokes){
   const list = strokes.filter(s => s && s.length).map(info);
   if(!list.length) return { groups: [], H: 0 };
   const H = Math.max(1, Math.max.apply(null, list.map(i => i.h)), bbox(list.map(i => i.s)).h * 0.6);
   // 소수점·잡티 같은 아주 작은 점은 버린다
-  const kept = list.filter(i => Math.max(i.w, i.h) >= 0.14 * H).sort((a, b) => a.x0 - b.x0), groups = [];
+  const kept = normalizeSevens(list.filter(i => Math.max(i.w, i.h) >= 0.14 * H)).sort((a, b) => a.x0 - b.x0), groups = [];
   kept.forEach(st => {
     const g = groups[groups.length - 1];
     if(g){
       const ov = Math.min(g.x1, st.x1) - Math.max(g.x0, st.x0), narrow = Math.max(0.18 * H, Math.min(g.x1 - g.x0, st.w));
       // 가는 세로획(4의 세로줄·7의 가운데 줄)은 폭이 거의 없어 겹침으로 못 잡는다 — 가운데가 앞 글자 안쪽(양끝 10% 뺌)이면 같은 글자
       const gw = g.x1 - g.x0, inside = st.w < 0.25 * H && st.cx > g.x0 + 0.1 * gw && st.cx < g.x1 - 0.1 * gw;
-      if(ov > 0.35 * narrow || inside){ g.items.push(st); g.x0 = Math.min(g.x0, st.x0); g.x1 = Math.max(g.x1, st.x1); g.y0 = Math.min(g.y0, st.y0); g.y1 = Math.max(g.y1, st.y1); return; }
+      if(ov > 0.35 * narrow || inside || joinsDigit(g,st)){ g.items.push(st); g.x0 = Math.min(g.x0, st.x0); g.x1 = Math.max(g.x1, st.x1); g.y0 = Math.min(g.y0, st.y0); g.y1 = Math.max(g.y1, st.y1); return; }
     }
     groups.push({ items: [st], x0: st.x0, x1: st.x1, y0: st.y0, y1: st.y1 });
   });
   return { groups, H };
+}
+// A long leftward foot can make a 9 look like a 3 in the bitmap. Check
+// whether the pen first drew a loop. Only try trimming the foot when the
+// loop closes and the stem descends on its right. Never use the answer key.
+function loopOrThree(st, whole){
+  const {s,h,w,y0}=st;
+  if(s.length<5 || !h || w<.25*h || w>1.6*h)return whole;
+  const path=s[0][1]<s[s.length-1][1]?s:s.slice().reverse();
+  const [x,y]=path[0], end=path[path.length-1];
+  let left=x, right=x, area=0, gap=Infinity, i=1;
+  for(;i<path.length && path[i][1]<y0+.52*h;i++){
+    const [a,b]=path[i-1], [c,d]=path[i];
+    left=Math.min(left,c); right=Math.max(right,c);
+    area+=(a-x)*(d-y)-(b-y)*(c-x);
+    // Twice the signed area closed back to the start. A retraced
+    // horizontal bar or a tiny initial curl is not a loop.
+    if(right-left>.25*w && Math.abs(area)>.055*h*h)
+      gap=Math.min(gap,Math.hypot(c-x,d-y));
+  }
+  if(gap>.17*h || i===path.length)return whole;
+  const ask={...whole,p:Math.min(whole.p,.55)};
+  if(gap>.08*h || end[1]<y0+.80*h || end[0]>right-.25*w)return ask;
+  // A true 3 indents at its waist. Keep that part of the original shape.
+  for(;i<path.length && path[i][1]<y0+.8*h;i++){
+    if(path[i][0]<right-.23*w || path[i][1]<y0+.45*h)return ask;
+  }
+  if(i>=path.length-1)return ask;
+  const body=classify(rasterize([path.slice(0,i+1)]));
+  return body.digit===9 && body.p>=.92?body:ask;
+}
+function readDigit(g){
+  const img=rasterize(g.items.map(i=>i.s));
+  if(!img)return {digit:0,p:0};
+  const whole=classify(img);
+  if(g.items.length===1 && whole.digit===3)return loopOrThree(g.items[0],whole);
+  // A crossed 7 can resemble a 2 with a raised baseline. Require a
+  // separate mid-height bar extending on both sides of the descending leg.
+  if(g.items.length===2 && [2,3,7].includes(whole.digit)){
+    const [a,b]=g.items.slice().sort((l,r)=>r.h-l.h);
+    if(b.h<.32*b.w && b.y0>a.y0+.29*a.h && b.y1<a.y0+.77*a.h){
+      for(let i=1;i<a.s.length;i++){
+        const [x,y]=a.s[i-1], [xx,yy]=a.s[i];
+        if((y<b.cy)===(yy<b.cy))continue;
+        const at=x+(xx-x)*(b.cy-y)/(yy-y);
+        if(at<b.x0+.12*b.w || at>b.x1-.12*b.w)continue;
+        const body=classify(rasterize([a.s]));
+        if(body.digit===7 && body.p>=.85)return body;
+        break;
+      }
+    }
+  }
+  return whole;
 }
 /* 한 줄의 획을 수로 읽는다 → {text, value, conf, digits} · 글씨가 없으면 null */
 function readNumber(strokes){
@@ -162,10 +308,7 @@ function readNumber(strokes){
   let sign = '', start = 0;
   const g0 = groups[0], h0 = g0.y1 - g0.y0, w0 = g0.x1 - g0.x0;
   if(groups.length > 1 && g0.items.length === 1 && h0 < 0.3 * H && w0 > 1.6 * Math.max(h0, 1)){ sign = '-'; start = 1; }
-  const digits = groups.slice(start).map(g => {
-    const img = rasterize(g.items.map(i => i.s));
-    return img ? classify(img) : { digit: 0, p: 0 };
-  });
+  const digits = groups.slice(start).map(readDigit);
   if(!digits.length) return null;
   const text = sign + digits.map(d => d.digit).join('');
   return { text, value: Number(text), conf: Math.min.apply(null, digits.map(d => d.p)), digits };

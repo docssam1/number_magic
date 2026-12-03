@@ -18,6 +18,13 @@ const server = http.createServer((req, res) => { const f = path.resolve(root, '.
 // 아이 글씨를 흉내 낸 숫자 획(100×140 칸) — check-pen-sheet-browser.js 와 같은 모양
 const P = { 0: [[[50,5],[20,25],[12,70],[22,120],[50,135],[78,118],[88,70],[78,22],[50,5]]], 1: [[[40,25],[55,5],[55,135]]], 2: [[[15,35],[30,10],[60,5],[82,25],[78,55],[15,130],[88,130]]], 3: [[[15,20],[45,5],[78,20],[75,55],[45,68],[80,85],[82,118],[50,135],[15,120]]], 4: [[[60,5],[12,95],[88,95]],[[65,40],[65,135]]], 5: [[[80,8],[25,8],[20,62],[55,55],[82,80],[78,118],[48,135],[15,122]]], 6: [[[75,10],[40,30],[18,80],[25,122],[52,135],[78,115],[75,82],[48,72],[22,90]]], 7: [[[12,8],[88,8],[45,135]]], 8: [[[50,68],[22,45],[30,12],[55,5],[78,25],[72,52],[50,68],[22,90],[25,125],[52,135],[80,120],[78,88],[50,68]]], 9: [[[78,40],[60,10],[30,8],[18,35],[35,62],[65,55],[78,40],[75,135]]], '-': [[[10,70],[90,70]]] };
 
+// Independent strokes. X, curved x and multiplication signs need human review.
+P.X = [[[8,8],[92,132]],[[90,8],[10,132]]];
+P.x = [[[10,37],[33,42],[65,96],[89,102]],[[86,36],[68,39],[30,99],[12,103]]];
+P['×'] = [[[10,29],[90,111]],[[90,29],[10,111]]];
+P.H = [[[28,48],[28,8],[73,8],[70,128]]];
+P.K = [[[28,48],[28,8]],[[47,8],[73,8],[70,128]]];
+P.R = [[[6,11],[6,124]],[[35,11],[98,11],[58,128]]];
 /* 쪽에 답을 써 넣고(획), 기울여 찍는다. answers: 문항마다 써 넣을 글자(없으면 정답, null 이면 비움). 돌려주는 값: PNG */
 async function shoot(p, pageIdx, opt){
   await p.evaluate(({ pageIdx, P, write, tilt, hide }) => {
@@ -161,6 +168,13 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     assert.ok(!r.error && gradable(r).every(i => i.state === 'ok'), 'C4 vertical sums → ○: ' + JSON.stringify(r.error || gradable(r).filter(i => i.state !== 'ok')));
     report.c4 = { items: gradable(r).length, ms: r.ms };
 
+    // The reader must use the ink even when it differs from the reference answer.
+    const symbols = ['X','x','×','H','K','R','4','7','9'];
+    r = await grade(p,c4,await shoot(p,c4,{write:symbols}));
+    const reads = r.items.slice(0,symbols.length).map(i=>String(i.read));
+    assert.deepEqual(reads,['×','×','×','7','7','17','4','7','9']);
+    assert.ok(r.items.slice(0,3).every(i=>i.state==='check'));
+
     // 6 인쇄 · PDF 생성용
     await p.emulateMedia({ media: 'print' });
     assert.ok(await p.locator('.nm-ph-mark').first().isVisible(), 'marks print');
@@ -172,6 +186,17 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     await p.emulateMedia({ media: 'screen' });
     await open(p, 'w=2026-W39&c=C16&n=check&k=1&cad=w2&marks=1&auto=0');
     assert.ok(await p.locator('.nm-ph-mark').count() >= 16, 'marks in the PDF build'); assert.equal(await p.locator('#wsPhoto').count(), 0, 'no button in the PDF build');
+    // A vertical product can include two partial products above the actual answer.
+    await open(p,'w=2026-W49&c=C9&r=9');
+    assert.ok(await p.evaluate(()=>{
+      const G=NM_PHOTO_GRADE;
+      const pg=G._pages().find(x=>x.its.some(e=>e.querySelector('.nm-print-vp-2row')));
+      const i=pg.its.findIndex(e=>e.querySelector('.nm-print-vp-2row'));
+      const rows=pg.its[i].querySelectorAll('.nm-print-vp-bot');
+      const g=G._geometry(pg);
+      return rows.length===3 && Math.abs(g.items[i].zones[0].y*g.unitPx+g.tl[1]-rows[2].getBoundingClientRect().top)<.5;
+    }), 'photo reads the product, not the first partial product');
+
     // 7 Core/full must not switch when a high-school QR is opened. Printed
     // circled answer labels ① ② in a multi-part question are not handwritten answers.
     await open(p, 'w=2026-W49&c=C60&r=1');

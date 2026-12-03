@@ -14,7 +14,7 @@
    ============================================================ */
 (function(){
 'use strict';
-const PEN_V = '20261116-pen1';
+const PEN_V = '20261204-handwriting';
 const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
@@ -175,7 +175,10 @@ function readZone(img, W, H, zone, type, neg){
     let run = 0, best = 0; for(let x = 0; x < w; x++){ if(dark[y * w + x]){ run++; if(run > best) best = run; } else run = 0; }
     if(best >= needH) rowLine[y] = 1;
   }
-  for(let y = 0; y < h; y++){ if(!rowLine[y]) continue; const a = y; while(y + 1 < h && rowLine[y + 1]) y++; if(y - a <= 9) rowBands.push([a - 2, y + 2]); }   // 9px보다 두꺼우면 글씨일 수 있어 둔다
+  for(let y = 0; y < h; y++){ if(!rowLine[y]) continue; const a = y; while(y + 1 < h && rowLine[y + 1]) y++; // Thick top rule of a large vertical calculation. Interior bars may be handwriting.
+    const cap=type==='bottom' && Math.abs(a-zy)<tolY ? Math.max(9,zone.h*.06) : 9;
+    if(y-a <= cap)rowBands.push([a-2,y+2]);
+  }
   if(type === 'fbox'){
     const colLine = new Uint8Array(w), needV = zone.h * 0.6;
     for(let x = 0; x < w; x++){
@@ -221,6 +224,36 @@ function readZone(img, W, H, zone, type, neg){
     if(g){ const ov = Math.min(g.x1, c.x1) - Math.max(g.x0, c.x0); if(ov > 0.45 * Math.min(g.x1 - g.x0, c.x1 - c.x0)){ g.x0 = Math.min(g.x0, c.x0); g.y0 = Math.min(g.y0, c.y0); g.x1 = Math.max(g.x1, c.x1); g.y1 = Math.max(g.y1, c.y1); g.ids.push(c.id); continue; } }
     groups.push({ x0: c.x0, y0: c.y0, x1: c.x1, y1: c.y1, ids: [c.id] });
   }
+  // Some handwritten 7s look like a narrow inverted U with a long right stem.
+  // Require a flat top, a SHORT left cap and an open centre below the bar.
+  // A loop (9, 0), a crossbar (4) or a full-height 1 must not be folded into it.
+  function openHook(g){
+    const gw = g.x1-g.x0, gh = g.y1-g.y0;
+    if(gw < 9 || gh < 18 || gw < .29*gh || gw > .72*gh)return false;
+    let cap=0, bar=0, rightRows=0;
+    for(let y=g.y0; y<g.y1; y++){
+      const fy=(y-g.y0)/gh;
+      let right=false, run=0;
+      for(let x=g.x0; x<g.x1; x++){
+        if(!g.ids.includes(lab[y*w+x])){ run=0; continue; }
+        const fx=(x-g.x0)/gw;
+        if(fy < .18)bar=Math.max(bar,++run);
+        if(fy >= .18 && fy < .70 && fx > .42 && fx < .58)return false;
+        if(fx <= .42)cap=fy;
+        if(fx >= .58)right=true;
+      }
+      if(right)rightRows++;
+    }
+    return bar >= .5*gw && cap > .20 && cap < .46 && rightRows >= .91*gh;
+  }
+  // If the short cap was a separate pen stroke, join it only when it hugs
+  // the start of the long bar and the composite passes the same shape check.
+  for(let i=groups.length-1; i>0; i--){
+    const r=groups[i], l=groups[i-1], rh=r.y1-r.y0;
+    if(l.y1-l.y0 >= .46*rh || r.x0-l.x1 > .09*rh || Math.abs(l.y0-r.y0) > .09*rh)continue;
+    const joined={x0:l.x0,y0:Math.min(l.y0,r.y0),x1:r.x1,y1:r.y1,ids:l.ids.concat(r.ids)};
+    if(openHook(joined))groups.splice(i-1,2,joined);
+  }
   const Hmax = Math.max(...groups.map(g => g.y1 - g.y0));
   let sign = '', from = 0;
   const g0 = groups[0];
@@ -228,13 +261,28 @@ function readZone(img, W, H, zone, type, neg){
   const imgs = [];
   for(const g of groups.slice(from)){
     const gw = g.x1 - g.x0, gh = g.y1 - g.y0, s = 20 / Math.max(gw, gh), tw = Math.max(1, Math.round(gw * s)), th = Math.max(1, Math.round(gh * s));
+    // Normalise only the classifier input. The photo shown for review is unchanged.
+    const shortenCap = openHook(g);
     const small = new Float32Array(tw * th); let mass = 0, mx = 0, my = 0;
     for(let ty = 0; ty < th; ty++) for(let tx = 0; tx < tw; tx++){
+      if(shortenCap && tx < tw*.48 && ty >= th*.18 && ty < th*.50)continue;
       // 넓이 평균(줄일 때 획이 끊기지 않게)
       const sx0 = g.x0 + tx / s, sx1 = g.x0 + (tx + 1) / s, sy0 = g.y0 + ty / s, sy1 = g.y0 + (ty + 1) / s; let acc = 0, n = 0;
       for(let yy = Math.floor(sy0); yy < Math.min(h, Math.max(Math.floor(sy0) + 1, Math.ceil(sy1))); yy++) for(let xx = Math.floor(sx0); xx < Math.min(w, Math.max(Math.floor(sx0) + 1, Math.ceil(sx1))); xx++){
         n++; if(g.ids.includes(lab[yy * w + xx])){ const v = (0.95 - img[(y0 + yy) * W + x0 + xx]) / 0.5; acc += v < 0 ? 0 : v > 1 ? 1 : v; } }
       const v = n ? acc / n : 0; small[ty * tw + tx] = v; mass += v; mx += v * tx; my += v * ty;
+    }
+    // Close only a short break in the flat top of a verified hook.
+    if(shortenCap && g.ids.length > 1){
+      for(let ty=0;ty<th*.14;ty++){
+        const row=small.subarray(ty*tw,(ty+1)*tw);
+        const first=row.findIndex(v=>v>.5), last=row.reduce((k,v,i)=>v>.5?i:k,-1);
+        if(first<0 || last-first < tw*.6)continue;
+        for(let x=first+1;x<last;x++){
+          const delta=Math.max(0,0.8-row[x]);
+          row[x]+=delta; mass+=delta; mx+=x*delta; my+=ty*delta;
+        }
+      }
     }
     if(mass <= 0) continue;
     let ox = Math.round(14 - (mx / mass + 0.5)), oy = Math.round(14 - (my / mass + 0.5));
@@ -252,6 +300,33 @@ function readZone(img, W, H, zone, type, neg){
    geom:  {aspect: (아래 표시 y − 위 표시 y) / (오른쪽 표시 x − 왼쪽 표시 x),
            items: [{a: [정답…] | null, type, zones: [{x,y,w,h}]}]}  — 자리는 왼쪽 위 표시 가운데를 (0,0), 좌·우 표시 사이를 1로 한 좌표
    돌려주는 값: {error} 또는 {W, H, img(편 종이), quality:{pageW, sharp, low}, items:[{state:'ok'|'check'|'blank'|'self', read:[글자…], conf, crop:{x,y,w,h}}]} */
+// A digit-only model cannot return ×. Look for two open pairs of arms
+// converging in the middle; closed loops or a horizontal bar fail this test.
+function isPhotoCross(img){
+  return hasOpenArms(img,false) || hasOpenArms(img,true);
+}
+function hasOpenArms(img,transpose){
+  const rows=[];
+  for(let y=0; y<28; y++){
+    const xs=[];
+    for(let x=0; x<28; x++)if(img[transpose ? x*28+y : y*28+x]>.23)xs.push(x);
+    if(xs.length)rows.push({xs,lo:xs[0],hi:xs[xs.length-1]});
+  }
+  if(rows.length<7)return false;
+  const width=Math.max(...rows.map(r=>r.hi))-Math.min(...rows.map(r=>r.lo));
+  if(width<6)return false;
+  function arms(end){
+    for(let i=0;i<end.length*.5;i++){
+      const wide=end[i], span=wide.hi-wide.lo, mid=(wide.lo+wide.hi)/2;
+      if(span<width*.44 || span<5) continue;
+      if(!end.slice(0,i+1).some(r=>r.xs.some(x=>Math.abs(x-mid)<Math.max(.7,width*.07))))return wide;
+    }
+    return null;
+  }
+  const top=arms(rows), bottom=arms(rows.slice().reverse());
+  return !!(top && bottom && rows.slice(rows.indexOf(top)+1,rows.indexOf(bottom)).some(r => r.hi-r.lo < .47*width
+    && r.lo > Math.max(top.lo,bottom.lo) && r.hi < Math.min(top.hi,bottom.hi)));
+}
 function analyze(photo, geom, digits){
   const w = photo.width, h = photo.height;
   const norm = normalize(toGray(photo.data, w * h), w, h);
@@ -272,7 +347,7 @@ function analyze(photo, geom, digits){
       const zz = { numbered:z.numbered, x: PAD + z.x * WC, y: PAD + z.y * WC, w: z.w * WC, h: z.h * WC };
       const r = readZone(img, W, H, zz, it.type, it.a.some(v => v < 0));
       if(r.blank){ blanks++; reads.push(''); continue; }
-      const ds = r.imgs.map(im => digits.classify(im));
+      const ds = r.imgs.map(im => isPhotoCross(im) ? {digit:'×',p:0} : digits.classify(im));
       reads.push(r.sign + ds.map(d => d.digit).join('')); conf = Math.min(conf, ...ds.map(d => d.p)); boxes.push(r.box);
     }
     if(blanks === zones.length) return { state: 'blank' };
@@ -311,6 +386,7 @@ function css(){
     body:not([data-ws-mode=print]):not(.nm-ph-legacy) .nm-ph-mark{visibility:hidden}
     body[data-ws-mode=print] .nm-ph-print .nm-w2-head-run{padding-inline:27px 104px}
     body[data-ws-mode=print] .nm-ph-print .nm-w2-head-row{padding-right:144px}
+    body[data-ws-mode=print] .nm-print-fs-xl .nm-ph-print .nm-w2-head-mid b{font-size:21px;line-height:calc(24.15px * var(--ws-fs,1))}
     body[data-ws-mode=print] .nm-ph-print .nm-w2-head-mid{min-height:var(--ph-title-h,0px);justify-content:center}
     body[data-ws-mode=print] .nm-ph-print .nm-w2-head-mid b{zoom:var(--ph-title-zoom,1)}
     body[data-ws-mode=print] .nm-ph-print .nm-w2-foot{padding-inline:18px}
@@ -318,6 +394,7 @@ function css(){
   @media print{
     html:not(.ws-nup2) .nm-ph-print .nm-w2-head-run{padding-inline:27px 104px}
     html:not(.ws-nup2) .nm-ph-print .nm-w2-head-row{padding-right:144px}
+    html:not(.ws-nup2) .nm-print-fs-xl .nm-ph-print .nm-w2-head-mid b{font-size:21px;line-height:calc(24.15px * var(--ws-fs,1))}
     html:not(.ws-nup2) .nm-ph-print .nm-w2-head-mid{min-height:var(--ph-title-h,0px);justify-content:center}
     html:not(.ws-nup2) .nm-ph-print .nm-w2-head-mid b{zoom:var(--ph-title-zoom,1)}
     html:not(.ws-nup2) .nm-ph-print .nm-w2-foot{padding-inline:18px}
@@ -502,7 +579,7 @@ function geometry(pg){
   const R = e => { const r = e.getBoundingClientRect(); return { x: (r.left - tl[0]) / unit, y: (r.top - tl[1]) / unit, w: r.width / unit, h: r.height / unit }; };
   const items = pg.its.map(e => {
     let spec = null; try{ spec = JSON.parse(e.getAttribute('data-pen-ans')); }catch(err){}
-    const fb = [...e.querySelectorAll('.fbox,.nm-w2-abox-big')], ln = e.querySelector('.nm-print-word-blank,.nm-print-solve-ans'), bt = e.querySelector('.nm-print-vp-bot');
+    const fb = [...e.querySelectorAll('.fbox,.nm-w2-abox-big')], ln = e.querySelector('.nm-print-word-blank,.nm-print-solve-ans'), bt = [...e.querySelectorAll('.nm-print-vp-bot')].pop();
     let type = '', zones = [];
     if(fb.length){ type = 'fbox'; zones = fb.map(box => box.closest('.nm-wb') ? {...R(box),numbered:true} : R(box)); }
     else if(ln){ const bl2 = ln.querySelectorAll('.nm-w2-blank,.nm-print-solve-line'); type = 'line'; const z = R(bl2.length ? bl2[bl2.length - 1] : ln);   // 「식:」 칸이 아니라 마지막 「답:」 빈칸
