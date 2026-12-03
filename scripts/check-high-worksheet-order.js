@@ -1,5 +1,5 @@
-// Real Korean common worksheets. Optional --baseline=<git ref> compares the rendered
-// practice objects (including answers and seeds) and note answer keys before/after.
+// Real Korean common worksheets. Use --core to check the default shorter book.
+// Use --baseline=<git ref> to compare the full book's problems, answers and seeds.
 // No account, external request or production test hooks are needed.
 'use strict';
 const assert = require('node:assert/strict');
@@ -12,6 +12,8 @@ const {serve} = require('./showreel/lib');
 
 const root = path.resolve(__dirname, '../..');
 const baseline = process.argv.find(a => a.startsWith('--baseline='))?.slice(11);
+const core = process.argv.includes('--core');
+assert(!(core && baseline), 'Run snapshot parity on the full practice edition');
 const selected = process.argv.slice(2).filter(a => /^C\d+$/.test(a));
 const git = (...args) => execFileSync('git', args, {cwd:root,maxBuffer:32<<20});
 const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
@@ -53,7 +55,7 @@ async function open(browser, base, revision) {
 
 async function read(page, base, course, lesson) {
   await page.emulateMedia({media:'screen'});
-  await page.goto(base+'/number_magic/ws.html?c='+course+'&r='+lesson+'&w=2026-W43&auto=0&l=ko');
+  await page.goto(base+'/number_magic/ws.html?c='+course+'&r='+lesson+'&w=2026-W43&auto=0&l=ko'+(core?'':'&view=full'));
   await page.waitForFunction(()=>window.NM_WS_READY===true);
   await page.emulateMedia({media:'print'});
   await page.addStyleTag({content:'html,body,.nm-print-sheet{width:190mm!important}'});
@@ -62,6 +64,7 @@ async function read(page, base, course, lesson) {
     const sheet=document.querySelector('.nm-print-sheet');
     const pages=[...sheet.querySelectorAll('.nm-w2-page')].filter(p=>p.querySelector('.nm-w2-study-day'));
     return {
+      core:document.querySelector('.ws-editions a[aria-current="page"]')?.textContent==='핵심 학습',
       plans:Object.values(NM_COURSES).filter(c=>['highmath1','highmath2','algebra','calculus1'].includes(c.tier))
         .map(c=>['C'+c.order,c.studyPlan.lessons.length]),
       units:NM_COURSES[course].sessions.flatMap(s=>s.magic||[]),
@@ -91,6 +94,7 @@ async function read(page, base, course, lesson) {
 }
 
 function inspect(sheet, id) {
+  assert.equal(sheet.core,core,id+' requested worksheet edition');
   const {rounds,pages}=sheet;
   assert.equal(sheet.errors,0,id+' formula errors');
   assert.deepEqual(sheet.brokenLinks,[],id+' contents links');

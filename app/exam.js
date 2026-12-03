@@ -3303,6 +3303,20 @@ function linkHighContents(sheet){
     if(bar)window.scrollBy(0,-bar.getBoundingClientRect().height-4);
   });
 }
+function studyPlanSummary(cover,totalCount){
+  if(cover.studyDays<=1 || !cover.studyDays)return '';
+  const days=cover.studyDays;
+  let label=lk(`하루 약 ${Math.round(totalCount/days)}문항씩 · ${days}일 학습`,
+    `About ${Math.round(totalCount/days)} problems a day · ${days} days`,
+    `每天约${Math.round(totalCount/days)}题 · 共${days}天`);
+  if(cover.compactHigh){
+    label=lk(`${days}일 학습 · 연습 ${totalCount}문항`, `${days} days · ${totalCount} practice problems`, `${days}天 · ${totalCount}道练习题`);
+    if(!cover.corePractice && cover.lessonMinutes>0){
+      label+=' · '+lk(`예상 ${cover.lessonMinutes}분`, `About ${cover.lessonMinutes} min`, `约${cover.lessonMinutes}分钟`);
+    }
+  }
+  return `<p class="nm-cvw-daily">${esc(label)}</p>`;
+}
 function weeklyCoverHtml(cv, rounds, totalCount, extra){
   extra = extra || {};
   let page = extra.series ? 3 : 2; // 시리즈 표지 + 주간 학습 안내
@@ -3375,7 +3389,7 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
     <div class="nm-cv-rule"></div>
     <p class="nm-cvw-course">${cv.name ? `<b>${esc(cv.name)}</b> · ` : ''}${cv.courseNum ? esc(lk(`과정 ${cv.courseNum}`, `Course ${cv.courseNum}`, `课程 ${cv.courseNum}`)) + ' · ' : ''}${esc(cv.courseTitle||'')}</p>
   </div>
-  ${cv.studyDays > 1 ? `<p class="nm-cvw-daily">${esc(cv.compactHigh?lk(`${cv.studyDays}일 학습 · 연습 ${totalCount}문항 · 예상 ${cv.lessonMinutes}분`, `This lesson: about ${cv.lessonMinutes} min across ${cv.studyDays} days · about ${Math.round(totalCount/cv.studyDays)} problems a day · about ${Math.ceil(cv.weeklyMinutes/5)} min/day over 5 days a week`, `本课约${cv.lessonMinutes}分钟，分${cv.studyDays}天 · 每天约${Math.round(totalCount/cv.studyDays)}题 · 每周5天则每天约${Math.ceil(cv.weeklyMinutes/5)}分钟`):lk(`하루 약 ${Math.round(totalCount/cv.studyDays)}문항씩 · ${cv.studyDays}일 학습`, `About ${Math.round(totalCount/cv.studyDays)} problems a day · ${cv.studyDays} days`, `每天约${Math.round(totalCount/cv.studyDays)}题 · 共${cv.studyDays}天`))}</p>` : ''}
+  ${studyPlanSummary(cv,totalCount)}
   <table class="nm-cvw-toc">
     <thead><tr><th>${esc(lk('하루','Day','天'))}</th><th></th><th>${esc(lk('유형','Type','题型'))}</th><th>${esc(lk('문항','Items','题数'))}</th><th>${esc(lk('쪽','Page','页'))}</th><th>${esc(lk('완료','Done','完成'))}</th></tr></thead>
     <tbody>${rows.join('')}</tbody>
@@ -8575,6 +8589,24 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   return {...first,wsId,items,units,cover,k,cad:cover.cadence,lesson,sourceSessions:sourceIndices.map(i=>i+1),
     compactHigh:true,courseSessions:course.sessions.filter(s=>!s.test).length};
 }
+function coreHighWorksheet(envelope){
+  const seenTypes=new Set();
+  const items=[];
+  for(const item of envelope.items){
+    if(item.magicUnit || item.noTeach || item.kind==='drawing' || !item.thread){
+      items.push(item);
+      continue;
+    }
+    const type=JSON.stringify([item.thread,item.wordType,item.role,item.kind,item.threadMix]);
+    if(seenTypes.has(type))continue;
+    seenTypes.add(type);
+    // Start with the first level assigned to each skill. Later levels are in the full edition.
+    const count=Math.min(6,item.count || item.n || 6);
+    items.push({...item,count});
+  }
+  const wsId=envelope.wsId+'-core';
+  return {...envelope,items,wsId,cover:{...envelope.cover,code:wsId,corePractice:true}};
+}
 /* 시작일 이후의 예정 회차만 배정한다. 달력은 실제 학습 완료 기록을 바꾸지 않는다. */
 function scheduledHighEnvelope(course, courseKey, weekKey, opts){
   const pacing=window.NM_HIGH_PACING, courses=window.NM_COURSES||{};
@@ -10203,6 +10235,7 @@ ${round.html}
 
   // The lesson and printed note use identical mathematical models and prose tokens.
   noteProseHtml(raw){ return noteTextHtml(raw); },
+  coreHighWorksheet,
   highFoundationHtml(id,lang){
     const prior=paperToolPreviewLang;paperToolPreviewLang=normLang(lang||document.documentElement.lang);
     try{return highFoundationHtml(id,'all');}finally{paperToolPreviewLang=prior;}

@@ -38,6 +38,10 @@
   .ws-bar.has-photo #wsPrint{background:#fff;border-color:#cfd6e6;color:#243184}
   .ws-bar button:disabled{opacity:.5}
   .ws-bar select{width:84px;min-height:44px;border:1px solid #cfd6e6;border-radius:12px;padding:0 10px;color:#243184;background:white;font:600 15px Pretendard,sans-serif}
+  .ws-editions{display:flex;gap:4px;align-items:center}
+  .ws-editions a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:#2e6250;font-size:14px;font-weight:600;text-underline-offset:3px}
+  .ws-editions a[aria-current=page]{background:#eaf2ed;border-radius:8px;text-decoration:none}
+  @media(max-width:600px){.ws-editions{flex-basis:100%}}
   .ws-err{margin:40px auto;max-width:520px;padding:20px;background:#fff;border-radius:12px;color:#7a2e2e;line-height:1.6}
   .ws-tools{min-height:44px;display:inline-flex;align-items:center;padding:8px;color:#6b7391;font-size:14px;font-weight:600;text-underline-offset:3px}
   @media screen{body.ws-tool-page{background:#f1ece1!important}body.ws-tool-page::before,body.ws-tool-page::after{display:none!important}}
@@ -174,7 +178,7 @@
 <script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
 <script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-high-order"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-high-core"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -306,12 +310,18 @@
         lesson: compact ? round - 1 : undefined, startSession: compact ? null : round, sessionIdx: compact ? course.studyPlan.lessons[round - 1].startSession - 1 : round - 1 })
     : NM_EXAM.weeklyEnvelope(course, c, w, { k: k, name: name, cad: cad, standard: true, sessionIdx: isNaN(sParam) ? null : sParam - 1, startSession:q.get('p')==='1'?sParam:null, compactHigh:q.get('p')!=='1'||q.get('hp')==='1', highStartDate:q.get('hp')==='1'?q.get('hs'):null, highSpeed:Number(q.get('hv')||1), legacySession:q.get('p')==='1'&&q.get('hp')!=='1' });
   if(!wk) return fail(q.get('hs') ? text('이 주에 배정된 학습지가 없어요. 시작일과 학습 속도를 확인해 주세요.','No worksheet is scheduled for this week. Check the start date and pace.','本周未安排学习单，请确认开始日期和学习速度。') : text('이 과정에는 아직 학습지가 없어요.','No worksheet is available for this course yet.','本课程暂时没有学习单。'));
+  // Keep explicitly assigned amounts and old numbered delivery links on their original set.
+  var hasEdition = round && wk.cover.compactHigh && !wk.cover.compactMiddle && !q.has('amt');
+  var core = hasEdition && q.get('view') !== 'full' && q.get('marks') !== '1';
+  if(core)wk=NM_EXAM.coreHighWorksheet(wk);
   var items = wk.items, wsId = wk.wsId, cover = wk.cover, units = wk.units, title = wk.title;
   if(round && cover){
     /* 학습 안내 쪽 첫 줄에 「N회차 · 연습량」만 붙인다. 날짜(월·주차)는 쓰지 않는다 — 2026-10-24 원장 「과정만 쓰면 되지」
        (표지·학습 안내에 월호·달력 월·주차 금지, gfield-textbook-design 스킬). 날짜는 문자에만. 묶음 과정은 제목에 「수업 N」이 이미 있다. */
     var parts = []; if(!compact) parts.push(text(round + '회차', 'Round ' + round, '第' + round + '次'));   // 영어·중국어판에 「8회차」가 한국어로 찍혔다(2026-11-22)
-    if(cover.amount != null && cover.amount > 1) parts.push(text('문제 UP','Problems UP','题量 UP'));   // 1.25배 판(원장 「많은 연습량 말고 문제 up」)
+    if(core)parts.push(text('핵심 학습','Core practice','核心练习'));
+    else if(hasEdition && q.get('view') === 'full')parts.push(text('전체 연습','Full practice','完整练习'));
+    else if(cover.amount != null && cover.amount > 1) parts.push(text('문제 UP','Problems UP','题量 UP'));   // 1.25배 판(원장 「많은 연습량 말고 문제 up」)
     cover = Object.assign({}, cover, { roundLabel: parts.join(' · ') });
   }
   if(personalPlan)window.NM_WS_ENVELOPE=wk;
@@ -323,6 +333,22 @@
   try{
     NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions });
   }catch(e){ return fail(text('학습지를 만드는 중 문제가 생겼어요: ','Could not create the worksheet: ','生成学习单时出现问题：') + (e && e.message || e)); }
+  if(hasEdition && q.get('marks') !== '1'){
+    var editions=document.createElement('nav');
+    editions.className='ws-editions';
+    editions.setAttribute('aria-label',text('학습지 분량','Worksheet length','学习单题量'));
+    [['core',text('핵심 학습','Core practice','核心练习')],['full',text('전체 연습','Full practice','完整练习')]].forEach(function(entry){
+      var link=document.createElement('a'),url=new URL(location.href);
+      url.searchParams.set('view',entry[0]);
+      url.searchParams.set('auto','0');
+      url.hash='';
+      link.href=url.href;
+      link.textContent=entry[1];
+      if((entry[0]==='core')===core)link.setAttribute('aria-current','page');
+      editions.appendChild(link);
+    });
+    printBtn.after(editions);
+  }
   /* renderPrintMulti 는 시트를 body 직속으로 붙인다. 인쇄 CSS가 body>*:not(.nm-print-sheet)를 숨기므로
      다른 요소 안으로 옮기면 인쇄(PDF)가 백지가 된다 — 그대로 둔다(2026-09-05 확인). */
   setupNup();
