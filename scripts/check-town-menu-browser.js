@@ -50,6 +50,7 @@ const server=http.createServer((req,res)=>{
    for(const id of ['townCourseRoad','roadEnter','gradeEnter','townMe'])assert(await page.locator('#'+id).isVisible(),'top-level route '+id);
    assert.equal(await page.locator('[data-place]:visible').count(),6,'no extra submenu to reach cropped buildings');
    assert.equal(await page.locator('[data-place][data-topic]').count(),4);
+   if(lang==="ko")assert.equal(await page.locator("[data-place=intermediate]").getAttribute("data-topic"),"곱셈·나눗셈");
    assert(await page.locator('[data-place][data-topic]').evaluateAll(es=>es.every(e=>{
     const spot=document.querySelector('[data-spot="'+e.dataset.place+'"]');
     return e.dataset.topic && spot.querySelector('small').textContent===e.dataset.topic &&

@@ -91,12 +91,12 @@ window.NM_CURRICULUM = {
     /* ===== ADVANCE · 창의수연 중급 (창의 전략 8단계 + 선택 구구 복습) ===== */
     {
       id:'intermediate', name:'ADVANCE', grade:'ADVANCE', order:2,
-      title:'ADVANCE', subtitle:{ko:'창의 전략의 마을 · 창의수연 중급',en:'Village of Creative Strategies · Intermediate',zh:'创意策略之村·中级'},
+      title:'ADVANCE', subtitle:{ko:'독셈',en:'Doc-T Math',zh:'巧算'},
       ageFrom:7, ageLabel:'7세+',
       color:'#5a4a8a', accent:'#EAC996',
-      desc:{ko:'창의수연 중급의 분해·조합·패턴 전략을 배워요. 구구가 필요하면 아래 준비 학습에서 복습할 수 있어요.',
-        en:'Learn intermediate strategies for splitting, combining, and spotting patterns. Review times tables in the optional preparation section.',
-        zh:'学习中级的拆分、组合与规律策略。需要复习乘法口诀时，可使用下方准备学习。'},
+      desc:{ko:'수를 나누고 묶어 보며 계산하기 쉬운 방법을 찾아요. 곱셈구구는 아래에서 따로 복습할 수 있어요.',
+        en:'Split and group numbers to find an easier way to calculate. Review times tables in the optional preparation section.',
+        zh:'试着拆分和组合数字，找出更简便的算法。需要复习乘法口诀时，可使用下方准备学习。'},
       levels:[
         /* ── 구구 기초 (B-01~B-24) — 필요할 때 선택하는 준비 학습 ── */
         { id:'구구A', available:true,

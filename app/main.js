@@ -1785,7 +1785,7 @@ function screenTown(){
   const topics={
     numberland:L({ko:'수 세기',en:'Counting',zh:'数数'}),
     beginner:L({ko:'덧셈·뺄셈',en:'Add & subtract',zh:'加减法'}),
-    intermediate:L({ko:'창의수연 중급',en:'Patterns',zh:'拆分与规律'}),
+    intermediate:L({ko:'곱셈·나눗셈',en:'Multiply & divide',zh:'乘除法'}),
     advanced:L({ko:'경시 문제',en:'Contest math',zh:'竞赛题'})
   };
   let zones='';
@@ -7298,7 +7298,7 @@ function screenTier(){
       lastTrack=lvl.track;
       html+=`<div class="nm-level-group-title">${esc(lvl.track==='foundation'
         ?lk('구구 기초 · 필요할 때 복습','Times tables · optional review','乘法口诀 · 按需复习')
-        :lk('창의수연 중급 전략','Intermediate creative strategies','中级创意策略'))}</div>`;
+        :lk('독셈','Doc-T Math','巧算'))}</div>`;
     }
     const units=(lvl.units||[]).filter(u=>UNITS[u]);
     if(lvl.available&&units.length)availIdx++;
