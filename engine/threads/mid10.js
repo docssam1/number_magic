@@ -514,7 +514,7 @@ NM_TGEN['md73_functionValue'] = function (params, rng) {
   if (mode === 'findCoef') {
     const f1 = a + b, f2 = 2 * a + b;
     return {
-      prompt: { ko: `두 함숫값을 빼면 a가, 그 a를 되넣으면 b가 나옵니다 — 작은 순서대로 a, b를 입력합니다`,
+      prompt: { ko: `a = f(2) − f(1)을 구한 뒤 b = f(1) − a를 구하세요. a, b 순서로 쓰세요.`,
         en: `Subtracting the two values gives a; putting a back gives b — enter a first, then b`,
         zh: `两个函数值相减得a，把a代回去得b——先输入a，再输入b` },
       tex: `f(1) = ${f1}, \\quad f(2) = ${f2} \\quad\\Rightarrow\\quad f(x) = \\square x + \\square`,

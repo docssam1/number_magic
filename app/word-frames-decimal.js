@@ -203,7 +203,9 @@
     var who = pickName(ctx);
     var nameJ = ctx.kJosa(who.ko, '이는', '는');
     return {
-      ko: nameJ + ' ' + ctx.kJosa(item.ko, '을', '를') + ' ' + NU(desc.a, unit.ko) +
+      ko: item.kind === 'distance'
+        ? nameJ + ' 어제 ' + NU(desc.a, unit.ko) + '를 걸었어요. 오늘은 어제 걸은 거리의 ' + desc.b + '배를 걸었어요. 오늘 걸은 거리는 몇 ' + unit.ko + '일까요?'
+        : nameJ + ' ' + ctx.kJosa(item.ko, '을', '를') + ' ' + NU(desc.a, unit.ko) +
           ' 가지고 있어요. 그 양의 ' + desc.b + '배는 몇 ' + unit.ko + '일까요?',
       en: who.en + ' has ' + desc.a + ' ' + unit.en + ' of ' + item.en + '. What is ' + desc.b +
           ' times that amount, in ' + unit.en + '?',

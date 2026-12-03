@@ -603,7 +603,7 @@ NM_TGEN['md67_quadVertex'] = function (params, rng) {
     const ga = pick(rng, [1, -1]);
     const gp = R(rng, -3, 3), gq = R(rng, -4, 4);
     return {
-      prompt: { ko: `포물선이 꺾이는 한 점이 꼭짓점입니다 — 그래프에서 좌표를 읽습니다`,
+      prompt: { ko: `포물선에서 가장 낮거나 가장 높은 점이 꼭짓점입니다. x좌표, y좌표 순서로 쓰세요.`,
         en: `The single point where the parabola turns is the vertex — read its coordinates off the graph`,
         zh: `抛物线转折的那一点就是顶点——从图象上读出它的坐标` },
       tex: `\\text{꼭짓점} \\left(\\square,\\, \\square\\right)`,

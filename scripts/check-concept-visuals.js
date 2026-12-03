@@ -24,7 +24,7 @@ for(const [key,m] of Object.entries(V.models)){
 }
 assert.equal(V.html('DC1',1),'');
 const root=path.resolve(__dirname,'..');
-for(const page of ['index.html','drill.html','ws.html'])assert.match(fs.readFileSync(path.join(root,page),'utf8'),/src="data\/concept-visuals.js"/);
+for(const page of ['index.html','drill.html','ws.html'])assert.match(fs.readFileSync(path.join(root,page),'utf8'),/src="data\/concept-visuals\.js(?:\?v=[\w-]+)?"/);
 const {chromium}=require('./lib/playwright');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{

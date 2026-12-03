@@ -1696,6 +1696,7 @@
 .nm-w2-concept-tip p b { color:#0E2C57; margin-right:6px; font-size:1.08em; }
 .nm-w2-concept-tip p { font-size:calc(12.5px * var(--ws-fs, 1)); }
 .nm-w2-tip-brief { margin:0 0 6px; background:#F7F6F2; }
+.nm-print-sheet .nm-w2-example .nm-explain-how { color:#215c60; font-size:15px; line-height:1.5; word-break:keep-all; }
 .nm-mid-concept .nm-mid-worked { list-style:none; margin:3px 0; padding:0; font-family:inherit; }
 .nm-mid-concept .nm-mid-worked li { display:grid; grid-template-columns:1.55em minmax(0,44%) minmax(0,1fr); gap:.6em; align-items:center; padding:3px 0; line-height:1.38; border-bottom:1px solid #dce5eb; word-break:keep-all; }
 .nm-mid-worked .nm-line-no { text-align:center; font:700 .87em/1.55 system-ui; color:#215687; border:1px solid #93afc6; border-radius:50%; }
@@ -5749,6 +5750,8 @@ function penAnswerAttr(h, p, layoutType){
   return h.replace(/^(\s*<div\b)/, `$1 data-pen-ans="${self}"`);
 }
 function w2AnswerValueHtml(p){
+  const rem=p.meaning==='repsub' && String(p.tex).match(/\\cdots\s*(\d+)/);
+  if(rem) return esc(p.answer+lk('번, 나머지 ',' times, remainder ','次，余 ')+rem[1]);
   /* 분수·소수 문장제(2026-09-08): 빈칸 값(분자 2)이 아니라 온전한 값(2/3 · 1.2)을 적는다 —
      문장제 답은 "몇 m"이지 "빈칸에 들어갈 수"가 아니다. */
   if(p.word && p.wordAnswerTex){
@@ -6471,6 +6474,55 @@ function w2OneLineChain(p, steps, headTex){
   if(blanks > 4 || units > 22) return null;
   return steps;
 }
+/* A worked example must explain its own numbers. Never insert an unrelated
+   numerical sentence pulled from a thread, or change the draw/exclusion set. */
+function arithmeticReason(p,threadId){
+  if(examLang()!=='ko')return '';
+  const t=String(p.tex||'').trim(),v=parseVert(t);
+  if(threadId==='NS3'&&typeof p.answer==='number'&&/\b10\b/.test(t)&&p.answer>=0&&p.answer<=10)
+    return '빈칸에 들어갈 수를 10에서 찾아요. 10 − '+(10-p.answer)+' = '+p.answer+'. 두 수를 더해 10이 되는지 확인해요.';
+  if(!v||typeof p.answer!=='number')return '';
+  const a=+v.a,b=+v.b;
+  if(v.op==='×' && /^(ML|DC)/.test(threadId)){
+    if(!Number.isInteger(a)||!Number.isInteger(b)){
+      const digits=x=>(x.split('.')[1]||'').length;
+      const n=digits(v.a)+digits(v.b);
+      const x=Number(v.a.replace('.','')),y=Number(v.b.replace('.',''));
+      return x+' × '+y+' = '+(x*y)+'. 소수점 아래 자릿수의 합이 '+n+'자리이므로 곱에서 오른쪽부터 '+n+'자리 앞에 소수점을 찍어요.';
+    }
+    if(a<10&&b<10){
+      if(b<2)return b?'한 묶음에 '+a+'개 있어요. 한 묶음이니 그대로 '+a+'개예요.':'묶음이 0개이므로 전체도 0개예요.';
+      const k=b>5?5:b-1;
+      return a+'개씩 '+k+'묶음과 '+(b-k)+'묶음으로 나눠 세어요. '+(a*k)+' + '+(a*(b-k))+' = '+(a*b);
+    }
+    const split=b>=10?b:a, other=b>=10?a:b;
+    const terms=String(split).split('').map((d,i)=>Number(d)*10**(String(split).length-1-i)).filter(Boolean);
+    if(terms.length===1){
+      const z=String(split).length-1;
+      return other+' × '+split/10**z+' = '+(other*split/10**z)+'. 여기에 '+(10**z)+'을 곱해요.';
+    }
+    return split+' = '+terms.join(' + ')+'. 각 수에 '+other+([2,4,5,9].includes(other%10)?'를':'을')+' 곱한 뒤 더해요. '+terms.map(x=>x*other).join(' + ')+' = '+a*b;
+  }
+  if(!/^(AD|SB|EL2)/.test(threadId)||!Number.isInteger(a)||!Number.isInteger(b)||!['+','−'].includes(v.op))return '';
+  const sub=v.op==='−';
+  if(a<10&&b<10){
+    if(!sub&&a+b>=10)return b+' = '+(10-a)+' + '+(a+b-10)+'. 먼저 '+a+' + '+(10-a)+' = 10을 만들어요. 10 + '+(a+b-10)+' = '+(a+b);
+    return a+'에서 '+b+'만큼 '+(sub?'거꾸로':'이어서')+' 세어 봐요.';
+  }
+  // Count in units of the current place, including any previous exchange.
+  let carry=0;
+  const steps=[];
+  for(let i=0;i<String(Math.max(a,b)).length;i++){
+    const x=Math.floor(a/10**i)%10,y=Math.floor(b/10**i)%10;
+    if(i>4)return '';
+    const value=sub?x-carry-y:x+y+carry,borrow=value<0;
+    const left=sub?String(x-carry+(borrow?10:0))+'−'+y:x+'+'+y+(carry?'+1':'');
+    steps.push(['일','십','백','천','만'][i]+' '+left+'='+(borrow?value+10:value));
+    carry=+(borrow||value>=10);
+  }
+  return '일의 자리부터 계산해요. '+steps.join(' → ');
+}
+
 function w2ExampleHtml(threadId, level, code, exclude, young, exactSkip, meta){
   const rng = NM_RNG.mulberry32(NM_RNG.hashSeed('ex' + code));
   const p = drawUnique(threadId, level, rng, exclude, 12, exactSkip);
@@ -6509,11 +6561,11 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     const values=Array.isArray(p.answer)?p.answer:[p.answer],template=String(pickL(p.wordEqn)||'');
     if((template.match(/□/g)||[]).length!==values.length)throw new Error('Story equation blank/answer mismatch');
     let i=0;const filled=template.replace(/○/g,p.wp.op).replace(/□/g,()=>String(values[i++]));
-    return `<div class="nm-w2-example" data-worked-word="equation"><span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span><div class="nm-w2-ex-story">${esc(pickL(p.word))} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-w2-ex-line" data-word-template>${esc(template)}</div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(filled)}</div></div>`;
+    return `<div class="nm-w2-example" data-worked-word="equation"><span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span><div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-w2-ex-line" data-word-template>${esc(template)}</div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(filled)}</div></div>`;
   }
   if(p.word&&p.scene&&p.wp){
     const equation=`${p.wp.n1} ${p.wp.op} ${p.wp.n2} = ${p.answer}`;
-    return `<div class="nm-w2-example nm-paper-worked" data-worked-widget="wpScene"><span class="nm-w2-ex-badge">${esc(lk('예시 · 먼저 함께 풀어요','Example · Let’s solve one','示例·一起做一题'))}</span><div class="nm-w2-ex-story">${esc(pickL(p.word))} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-pe-panels"><section><h4>${esc(lk('문제를 봐요','Look at the problem','看题目'))}</h4>${wpSceneHtml(p)}</section><section><h4>${esc(lk('이렇게 풀어요','Work it out','这样解答'))}</h4>${wpCompletedSceneHtml(p)}</section></div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(equation)}</div></div>`;
+    return `<div class="nm-w2-example nm-paper-worked" data-worked-widget="wpScene"><span class="nm-w2-ex-badge">${esc(lk('예시 · 먼저 함께 풀어요','Example · Let’s solve one','示例·一起做一题'))}</span><div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-pe-panels"><section><h4>${esc(lk('문제를 봐요','Look at the problem','看题目'))}</h4>${wpSceneHtml(p)}</section><section><h4>${esc(lk('이렇게 풀어요','Work it out','这样解答'))}</h4>${wpCompletedSceneHtml(p)}</section></div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(equation)}</div></div>`;
   }
   /* 보기 고르기 문항(WP1처럼 식이 없는 것) — 이야기·보기·답 번호와 그 문장.
      식 자리에 " = 2"가 찍히는 것을 막는다(2026-09-17). */
@@ -6522,14 +6574,18 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     const note = p.answerNote ? pickL(p.answerNote) : '';
     return `<div class="nm-w2-example">
   <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
-  <div class="nm-w2-ex-story">${esc(pickL(p.word))}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>
+  <div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>
   <ul class="nm-print-choices">${ch.map((c, i) => `<li>${i + 1}) ${esc(c)}</li>`).join('')}</ul>
   <div class="nm-w2-ex-line"><span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${esc(String(p.answer))}${note ? ') ' + esc(note) : ''}</span></span></div>
 </div>`;
   }
   /* steps(드릴 위젯용) 또는 solution(예시 전용 풀이 — 중·고등 생성기가 2026-09-04부터 제공,
      위젯·인쇄 채점에는 쓰이지 않는다) 둘 중 있는 것을 풀이 줄로 쓴다. */
-  const stepSrc = (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
+  let stepSrc = (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
+  if(threadId==='ML19' && stepSrc?.length===4){
+    const [one,cross,ten]=stepSrc.map(s=>s.blank);
+    stepSrc=stepSrc.slice(0,3).concat({tex:ten+'\\times100+'+cross+'\\times10+'+one+'=\\square',blank:p.answer});
+  }
   const hasSteps = !!(stepSrc && stepSrc.length);
   let bodyHtml;
   const c0Beads=W2_C0&&window.NM_C0_CONCRETE&&NM_C0_CONCRETE.html(p,true,threadId,examLang());
@@ -6558,7 +6614,7 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     /* 이야기가 있는 문항은 답에 단위를 붙여 한 번 더(식만 보면 "8"이 무엇의 8인지 모른다) */
     const unitAns = (p.word && p.wordUnit)
       /* wordAnswerTex(3√2 같은 온전한 값)가 있으면 정답지와 같은 함수로 — 없으면 "3, 2cm"로 찍혔다(2026-09-25) */
-      ? `<div class="nm-w2-ex-line"><span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${p.wordAnswerTex ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + (pickL(p.wordUnit) || ''))}</span></span></div>`
+      ? `<div class="nm-w2-ex-line"><span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${(p.wordAnswerTex || p.meaning==='repsub') ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + (pickL(p.wordUnit) || ''))}</span></span></div>`
       : '';
     bodyHtml = (exLine ? '' : completedHtml)
       + `<div class="nm-w2-ex-steps${exLine ? ' is-line' : ''}">${stepParts.join('<span class="nm-w2-ex-arrow">→</span>')}</div>` + unitAns;
@@ -6580,10 +6636,12 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     const th = (window.NM_THREADS||{})[threadId] || {};
     const sentence = th.concept ? pickL(th.concept) : '';
     const digitSentence = sentence.split(/(?:[.!?](?=\s|$))|\n/).map(s=>s.trim()).find(s => /\d/.test(s));
-    if(digitSentence&&!p.word) bodyHtml += `<div class="nm-w2-ex-note">${esc(digitSentence)}</div>`;
+    const how=!W2_C0&&!p.word&&arithmeticReason(p,threadId);
+    if(how)bodyHtml+=`<div class="nm-w2-ex-note nm-explain-how">${esc(how)}</div>`;
+    else if(digitSentence&&!p.word) bodyHtml += `<div class="nm-w2-ex-note">${esc(digitSentence)}</div>`;
   }
   const storyHtml = p.word
-    ? `<div class="nm-w2-ex-story">${esc(pickL(p.word))}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
+    ? `<div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
     : '';
   return `<div class="nm-w2-example">
   <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
@@ -6635,7 +6693,7 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
       : `<span class="nm-w2-guide-blank">${esc(lk('답','Answer','答'))}: ____</span>`;
     /* 이야기가 있는 문항(DV12·13 등)은 식 앞에 이야기, 사슬 앞에 뜻 그림(2026-09-17) */
     const storyHtml = p.word
-      ? `<div class="nm-w2-guide-story">${esc(pickL(p.word))}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
+      ? `<div class="nm-w2-guide-story">${wordHtml(pickL(p.word),'nm-w2-tex')}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
       : '';
     return { line: lineHtml, html: `<div class="nm-w2-guide-item">
   <div class="nm-w2-guide-q"><span class="nm-w2-guide-label">(${esc(labs[i])})</span><span>${condHtml}${storyHtml}${qHtml}</span></div>
@@ -6730,10 +6788,23 @@ function w2WordExampleHtml(threadId, level, code, exclude, young, exactSkip, met
   if(exclude) exclude.add(problemKey(p));
   /* 생성기가 이야기를 직접 낸 문항(DV12·13)은 새로 문장을 입히지 않는다 — 원래 이야기와
      뜻 그림·풀이 사슬이 그대로 예시가 된다(2026-09-17). */
-  if(p.word && Array.isArray(p.solution) && p.solution.length) return w2ExampleBodyHtml(p, threadId, young);
+  if(p.word) return w2ExampleBodyHtml(p, threadId, young);
   const wrng = NM_RNG.mulberry32(NM_RNG.hashSeed('exw' + code));
-  const w = wordifyProblem(p, wrng);
+  const w = wordifyProblem(p, wrng, {names:new Set(),items:new Set()});
   const v = parseVert(p.tex || '');
+  if(w?.answerTex){
+    const d=parseFracExpr(p.tex)||parseDecExpr(p.tex)||parseAvgExpr(p.tex)||parsePercentExpr(p.tex);
+    if(d){
+      const reason=d.kind==='avg'?(d.blankIndex<0?'자료의 값을 모두 더한 뒤 자료의 개수로 나누어요.':'평균과 자료의 개수를 곱하면 전체 합이에요. 여기서 알고 있는 값들의 합을 빼요.')
+        :d.kind==='pct'?(d.mode==='base'?'비교하는 양을 비율로 나누면 기준량이에요.':'기준량에 비율을 곱하면 비교하는 양이에요.')
+        :d.kind==='frac'?({'+':'같은 크기의 조각끼리 더해요. 자연수 부분이 있으면 따로 더해요.','−':'조각의 크기를 같게 맞춘 뒤 조각 수를 빼요.','×':'자연수는 분모가 1인 분수로 나타낼 수 있어요. 분자끼리, 분모끼리 곱하고 약분해요.','÷':'나누는 분수의 분자와 분모를 바꾸어 곱해요.'})[d.op]
+        :d.op==='×'?arithmeticReason(p,threadId):d.op==='÷'?'나누는 수가 자연수가 되도록 두 수의 소수점을 똑같이 옮겨요.':'소수점을 맞추면 같은 자리끼리 계산할 수 있어요.';
+      const extended={...p,word:w,wordUnit:w.unit,wordAnswerTex:w.answerTex};
+      const body=w2ExampleBodyHtml(extended,threadId,young);
+      const answer=!(p.steps?.length||p.solution?.length)?`<div class="nm-w2-ex-line nm-w2-ex-ans">${w2AnswerValueHtml(extended)}</div>`:'';
+      return body.replace(/<\/div>$/,()=>`${examLang()==='ko'&&reason?`<div class="nm-w2-ex-note nm-explain-how">${esc(reason)}</div>`:''}${answer}</div>`);
+    }
+  }
   if(!w || !v) return '';
   const unit = pickL(w.unit) || '';
   const eq = `${v.a} ${v.op} ${v.b} = ${fmtAns(p.answer)}`;
@@ -6746,7 +6817,7 @@ function w2WordExampleHtml(threadId, level, code, exclude, young, exactSkip, met
   <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
   <div class="nm-print-word" style="font-size:12.5px">${esc(pickL(w))}</div>
   <div class="nm-w2-ex-line"><span>${esc(lk('식','Equation','算式'))}: <span class="nm-w2-ex-ans">${esc(eq)}</span></span>
-    <span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${p.wordAnswerTex ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + unit)}</span></span></div>
+    <span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${(p.wordAnswerTex || p.meaning==='repsub') ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + unit)}</span></span></div>
   <div class="nm-w2-ex-note">${esc(hint)}</div>
 </div>`;
 }

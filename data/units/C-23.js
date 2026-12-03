@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-23'] = {
   id:'C-23', tier:'intermediate', level:'C', order:23,
   generator:'ml_veda',
-  title:{ ko:'일의 자리 숫자가 1인 두 수의 곱셈', en:'VEDA Cross Multiplication', zh:'VEDA交叉乘法' },
+  title:{ ko:'두 자리 수의 곱셈 · 교차로 곱하기', en:'VEDA Cross Multiplication', zh:'VEDA交叉乘法' },
   subtitle:{ ko:'인도의 옛 수학 마법: 일→교차→십 세 걸음으로!', en:'Ancient Indian maths magic: ones → cross → tens, in three moves!', zh:'古印度数学魔法：个→交叉→十，三步完成！' },
   icon:'🕉️',
 
