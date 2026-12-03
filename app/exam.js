@@ -194,18 +194,23 @@
      같은 크기여야 모눈이 모눈으로 보이기 때문이다. flex 칸 안에서 눌리지 않게 flex:0 0 auto.
      (이 블록은 JS 템플릿 문자열 안이라 역따옴표를 쓰면 안 된다 — 한 번 깨뜨렸다.) */
   .nm-gp { height: auto; flex: 0 0 auto; margin: 3px auto 2px; display: block; max-width: 100%; }
-  .nm-gp .nm-gp-frame { fill: #fff; stroke: #555; stroke-width: .7; }
-  .nm-gp .nm-gp-grid { fill: none; stroke: #707070; stroke-width: .45; }
+  .nm-gp .nm-gp-frame { fill: #fff; stroke: #777; stroke-width: .4; }
+  .nm-gp .nm-gp-grid { fill: none; stroke: #999; stroke-width: .28; }
   .nm-gp .nm-gp-axis { stroke: #000; stroke-width: 1.2; stroke-linecap: square; }
   .nm-gp .nm-gp-arrow { fill: #000; }
   .nm-gp .nm-gp-tickbig { stroke: #000; stroke-width: 1.2; }
   .nm-gp .nm-gp-ticksm { stroke: #000; stroke-width: .7; }
-  .nm-gp .nm-gp-curve { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* Ten SVG units form one grid cell. Thin textbook strokes must stay
+     subordinate to the grid cell even in an enlarged concept figure. */
+  .nm-gp .nm-gp-curve { fill: none; stroke: #000; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
   .nm-gp .nm-gp-pt { fill: #000; stroke: #000; stroke-width: 1.6; }
+  .nm-gp:not(.nm-gp-nl) .nm-gp-axis { stroke-width: .7; }
+  .nm-gp:not(.nm-gp-nl) .nm-gp-pt { stroke-width: .55; }
   .nm-gp text { font-family: sans-serif; fill: #000; }
-  .nm-gp .nm-gp-tick { font-size: 8px; font-weight: 600; }
-  .nm-gp .nm-gp-ax { font-size: 9px; font-weight: 700; }
+  .nm-gp .nm-gp-tick { font-size: 8px; font-weight: 400; }
+  .nm-gp .nm-gp-ax { font-size: 9px; font-weight: 400; font-style: italic; }
   .nm-gp .nm-gp-pt-open { fill:#fff; }
+  .nm-gp:not(.nm-gp-nl):not(.nm-gp-boxplot) :is(path,line,rect,circle) { vector-effect:non-scaling-stroke; }
   .nm-note-model{margin:4mm 0;padding:3mm 0;border-block:1px solid #d7ccb7;break-inside:avoid}
   .nm-fraction-row{display:grid;grid-template-columns:36mm minmax(0,1fr);align-items:center;gap:3mm;margin:2.3mm 0}
   .nm-fraction-label{font-family:Pretendard,sans-serif;font-size:16px;line-height:1.5;text-align:center}
@@ -1208,7 +1213,7 @@
     border:1px solid #d4dfdb; background:#fbfcfa; max-width:100%; break-inside:avoid; }
   .nm-mn-graph .nm-gp { width:65mm !important; max-width:100%; height:auto; }
   .nm-mn-graph figcaption { font-size:calc(11.5px * var(--ws-fs, 1)); line-height:1.4; color:#245b60; text-align:center; }
-  .nm-gp .nm-gp-asymptote { stroke:#b4512e; stroke-width:1.4; stroke-dasharray:5 4; }
+  .nm-gp .nm-gp-asymptote { stroke:#b4512e; stroke-width:.65; stroke-dasharray:4 3; }
   .nm-mn-board { flex:0 0 auto; margin-bottom:7px; }
   .nm-mn-kicker { font-size:calc(10px * var(--ws-fs, 1)); color:#245b60; font-weight:800; letter-spacing:1px; margin-bottom:3px; }
   .nm-mn-board .nm-w2-concept-badge { font-size:calc(23px * var(--ws-fs, 1)); }
@@ -3687,7 +3692,7 @@ function numberLineSvg(g, cellMm){
     role="img" aria-label="${esc(lk('수직선','Number line','数轴'))}">${s}</svg>`;
 }
 
-function graphSvg(g){
+function graphSvg(g, widthMm){
   if(!g) return '';
   if(g.kind === 'numberline') return numberLineSvg(g, GP_CELL_MM);
   if(g.kind === 'boxPlot') return boxPlotSvg(g);
@@ -3711,11 +3716,13 @@ function graphSvg(g){
     const x=Array.isArray(pt)?pt[0]:pt.x,y=Array.isArray(pt)?pt[1]:pt.y;
     const open=pt.open===true||(Array.isArray(pt)&&pt[2]?.open===true);
     if(!Number.isFinite(x)||!Number.isFinite(y)||x<xr[0]||x>xr[1]||y<gm.yr[0]||y>gm.yr[1])return;
-    s += `<circle class="nm-gp-pt${open?' nm-gp-pt-open':''}" data-point-kind="${open?'open':'closed'}" cx="${X(x)}" cy="${Y(y)}" r="3"/>`;
+    // Concept figures have a fixed physical width; keep their dots small in mm.
+    const radius=widthMm ? ((open ? 0.5 : 0.35)*W/widthMm).toFixed(2) : (open?1.6:1.1);
+    s += `<circle class="nm-gp-pt${open?' nm-gp-pt-open':''}" data-point-kind="${open?'open':'closed'}" cx="${X(x)}" cy="${Y(y)}" r="${radius}"/>`;
   });
   /* 폭을 mm 로 직접 준다 — 한 칸이 늘 같은 크기(GP_CELL_MM)여야 모눈이 모눈으로 보인다.
      높이는 aspect-ratio 가 따라온다(flex 칸 안에서 height:auto 만으로는 눌린다). */
-  const wMm = (gm.xs * GP_CELL_MM + 2 * pd * GP_CELL_MM / CELL).toFixed(1);
+  const wMm = (widthMm || gm.xs * GP_CELL_MM + 2 * pd * GP_CELL_MM / CELL).toFixed(1);
   return `<svg class="nm-gp" viewBox="0 0 ${W} ${H}" style="width:${wMm}mm;aspect-ratio:${W}/${H}"
     role="img" aria-label="${esc(lk('좌표평면 그래프','Graph on a coordinate plane','坐标平面上的图象'))}">${s}</svg>`;
 }
@@ -6702,7 +6709,7 @@ function renderMagicNotePageBody(item, opts){
     const result = st.figure?.caption?'':pickL(st.result) || '';
     /* 교과서 말(유닛 stage.book) — 앱의 개념 노트에는 있었는데 종이에는 빠져 있었다(2026-09-25 매거진형) */
     const book = noteTextHtml(pickL(st.book) || '');
-    const graph=st.graph ? `<figure class="nm-mn-graph">${graphSvg(st.graph)}<figcaption>${escEmph(pickL(st.graphLabel)||'')}</figcaption></figure>` : '';
+    const graph=st.graph ? `<figure class="nm-mn-graph">${graphSvg(st.graph,65)}<figcaption>${escEmph(pickL(st.graphLabel)||'')}</figcaption></figure>` : '';
     return `<div class="nm-mn-stage">
   <div class="nm-mn-tag">${noteTextHtml(tag)}</div>
   <div class="nm-mn-body">
