@@ -1215,6 +1215,28 @@
   .nm-mn-graph figcaption { font-size:calc(11.5px * var(--ws-fs, 1)); line-height:1.4; color:#245b60; text-align:center; }
   .nm-high-foundation { font-size:calc(16px * var(--ws-fs,1)); line-height:1.65; color:#26362e; min-width:0; }
   .nm-hf-intro:has(.nm-hf-graph) { display:grid; grid-template-columns:minmax(0,1fr) 45mm; gap:5mm; align-items:center; }
+  .nm-high-foundation { word-break:keep-all; }
+  .nm-w2-function-concept .nm-w2-concept-stage .nm-w2-stage-desc .nm-w2-tex { display:inline-block; font-size:1em; vertical-align:baseline; }
+  .nm-high-guided-only > .nm-w2-guide { flex:1 0 auto; display:flex; flex-direction:column; }
+  .nm-high-guided-only .nm-w2-guide-item { flex:1 0 auto; }
+  .nm-high-graph-example > .nm-w2-concept { margin-block:auto; }
+  .nm-high-graph-example > .nm-w2-example { margin-block:auto; }
+  .nm-print-fs-m .nm-high-graph-example > :is(.nm-w2-concept,.nm-w2-example) { --ws-fs:1.14; }
+  .nm-hf-task { font-weight:600; color:#233c34; }
+  .nm-hf-question { border-left:3px solid #497765; padding:.35em .65em; background:#f3f7f4; }
+  .nm-high-foundation .nm-hf-caution p { display:inline; margin-left:.6em; }
+  .nm-high-foundation-page .nm-hf-steps li { padding:.48em 0; }
+  .nm-high-foundation-page .nm-hf-caution { margin-top:.45em; }
+  .nm-hf-next { font-weight:700; color:#2f6b4a; padding:2mm 0; border-bottom:1px solid #cbbd9f; }
+  .nm-high-days { display:flex; gap:2mm; margin:1mm 0 4mm; }
+  .nm-high-days a { flex:1; border-top:2px solid #497765; padding:2mm 0; text-align:center; color:#214d3c; background:#f3f7f4; font:600 14px/1.5 Pretendard,sans-serif; text-decoration:none; }
+  .nm-high-days small { display:block; font-weight:500; }
+  .nm-cvw-dense .nm-high-days { margin:0 0 1mm; }
+  .nm-cvw-dense .nm-high-days a { padding:0; font-size:11px; }
+  .nm-cvw-name a { color:inherit; text-decoration:none; word-break:keep-all; }
+  .nm-high-return { font:600 12px Pretendard,sans-serif; color:#245b60; }
+  @media screen { .nm-cvw-name a { text-decoration:underline; text-underline-offset:3px; text-decoration-color:#aebfb5; } }
+  @media print { .nm-high-return { display:none!important; } }
   .nm-high-foundation h3 { margin:0 0 .5em; font:700 1.12em/1.4 Pretendard,sans-serif; color:#2f6b4a; }
   .nm-high-foundation p { margin:.4em 0 .85em; overflow-wrap:anywhere; }
   .nm-hf-principle { border-left:2px solid #a88b50; padding-left:12px; }
@@ -1413,7 +1435,7 @@
   .nm-draw-answer-page .nm-draw-key-item .nm-gp { height:44mm!important; }
   .nm-draw-rubric { margin:2mm 0; line-height:1.5; }
   .nm-ak-subhead { margin:0 0 6px; font-size:13px; color:#0E2C57; border-bottom:1px solid #C9A227; padding-bottom:3px; }
-  .nm-ak-subcode { font-family:monospace; font-size:10px; color:#555; margin-left:8px; font-weight:400; }
+  .nm-ak-subcode { font-family:monospace; font-size:10px; color:#555; margin-left:8px; font-weight:400; overflow-wrap:anywhere; }
   /* 따라 풀기 (가)(나)(다)는 제 줄에 — 번호 답 (1)이 새 줄에서 시작해야 열을 따라 읽힌다 */
   .nm-ak-guide { grid-column:1 / -1; display:flex; gap:14px; flex-wrap:wrap; }
   /* 학습지 쪽마다 정답 격자 하나(renderRoundPages 의 pageSizes) — 정답지가 학습지 쪽 순서를
@@ -3180,7 +3202,7 @@ function weeklyPageCount(rounds, extra){
 }
 /* 주간 회차를 10분 안팎의 날짜별 묶음으로 안내한다. 페이지를 자르거나 문항을 바꾸지 않고,
    순서가 이어지는 회차 단위로 나누어 표지 목차와 각 문제 쪽에 같은 날짜를 표시한다. */
-function assignStudyDays(rounds, requestedDays){
+function assignStudyDays(rounds, requestedDays, countReading=false){
   const practice = rounds.filter(r => (r.problems || []).length > 0);
   if(!practice.length || !(requestedDays > 0)) return 0;
   const dayCount = Math.min(practice.length, Math.max(1, Math.floor(requestedDays)));
@@ -3212,7 +3234,14 @@ function assignStudyDays(rounds, requestedDays){
   });
   const units=pages.filter(p=>p.n>0),days=Math.min(units.length,Math.max(1,Math.floor(requestedDays)));
   if(!days)return 0;
-  const prefix=[0];units.forEach(p=>prefix.push(prefix.at(-1)+p.n));
+  // Allow time for reading and worked examples. Keep each run of teaching
+  // pages with its first exercise page. Only the balancing weight changes.
+  const prefix=[0];let reading=0;
+  pages.forEach(p=>{
+    if(!p.n){if(countReading)reading+=2;return;}
+    prefix.push(prefix.at(-1)+p.n+reading);reading=0;
+  });
+  prefix[prefix.length-1]+=reading;
   const target=prefix.at(-1)/days,dp=Array.from({length:days+1},()=>Array(units.length+1).fill(null));
   dp[0][0]={max:0,sq:0,cuts:[]};
   for(let d=1;d<=days;d++)for(let end=d;end<=units.length;end++)for(let from=d-1;from<end;from++){
@@ -3234,6 +3263,46 @@ function assignStudyDays(rounds, requestedDays){
    문장제 회차가 빠진 사실은 표지에 적지 않는다(2026-09-07) — 학부모에게 가는 표지에 태그라인의 약속과
    "없어요"가 한 장에 실렸고 '문장으로 바꿀 수 없는 유형'은 내부 용어다. 운영자용 신호는
    renderMixedSheet 의 console.warn + 시트의 data-nm-dropped-word 로 간다. */
+function linkHighContents(sheet){
+  const toc=sheet.querySelector('.nm-cvw');
+  if(!toc)return;
+  toc.id='nm-study-contents';
+  const days=new Map();
+  for(const page of sheet.children){
+    const num=parseInt(page.querySelector('.nm-w2-pg')?.textContent,10);
+    if(!num)continue;
+    page.id='nm-study-page-'+num;
+    const blocks=[...page.children].filter(e=>!e.matches('.nm-w2-head,.nm-w2-foot,.nm-w2-wm'));
+    if(blocks.length===1&&blocks[0].matches('.nm-w2-guide'))page.classList.add('nm-high-guided-only');
+    if(blocks.length===2&&blocks[0].matches('.nm-w2-function-concept')&&blocks[1].matches('.nm-w2-example'))page.classList.add('nm-high-graph-example');
+    const day=page.querySelector('.nm-w2-study-day')?.textContent;
+    if(!day)continue;
+    if(!days.has(day))days.set(day,{from:num,n:0});
+    const plan=days.get(day);plan.to=num;plan.n+=page.querySelectorAll('.nm-w2-item').length;
+    page.querySelector('.nm-w2-pg').insertAdjacentHTML('afterend','<a class="nm-high-return" href="#nm-study-contents">목차로</a>');
+  }
+  const guide=toc.querySelector('.nm-series-mentor p');
+  if(guide)guide.textContent='개념과 예제를 읽고, 풀이의 빈칸을 채운 뒤 혼자 풀어 보세요.';
+  const table=toc.querySelector('.nm-cvw-toc');
+  if(days.size)table.insertAdjacentHTML('beforebegin',`<nav class="nm-high-days" aria-label="일차별 시작 쪽">${Array.from(days,([day,{from,to,n}])=>`<a href="#nm-study-page-${from}">${esc(day)}<small>${from}–${to}쪽 · ${n}문항</small></a>`).join('')}</nav>`);
+  for(const row of table.tBodies[0].rows){
+    const num=parseInt(row.cells[4].textContent,10);
+    if(!num||!sheet.querySelector('#nm-study-page-'+num))continue;
+    const cell=row.cells[2];
+    cell.innerHTML=`<a href="#nm-study-page-${num}">${esc(cell.textContent)}</a>`;
+  }
+  // The worksheet preview is zoomed; subtract the sticky toolbar in screen pixels.
+  sheet.addEventListener('click',event=>{
+    const a=event.target.closest('a[href^="#nm-study-"]');
+    const target=a&&sheet.querySelector(a.getAttribute('href'));
+    if(!target)return;
+    event.preventDefault();
+    target.tabIndex=-1;target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+    const bar=document.querySelector('.ws-bar');
+    if(bar)window.scrollBy(0,-bar.getBoundingClientRect().height-4);
+  });
+}
 function weeklyCoverHtml(cv, rounds, totalCount, extra){
   extra = extra || {};
   let page = extra.series ? 3 : 2; // 시리즈 표지 + 주간 학습 안내
@@ -3242,10 +3311,12 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
   const contents=[];
   rounds.forEach(r=>{
     const previous=contents[contents.length-1];
+    const topic=cv.compactHigh && pickL(window.NM_UNITS?.[r.__magic?.item.magicUnit||window.NM_THREADS?.[r.thread]?.unit]?.title);
     if(cv.compactHigh && r.sourceSession && previous && previous.sourceSession===r.sourceSession){
+      if(topic&&!previous.topics.includes(topic))previous.topics.push(topic);
       previous.html+=r.html;previous.problems.push(...r.problems);
       previous.studyDays.push(...r.studyDays||[]);
-    }else contents.push({...r,problems:r.problems.slice(),studyDays:(r.studyDays||[]).slice(),
+    }else contents.push({...r,topics:topic?[topic]:[],problems:r.problems.slice(),studyDays:(r.studyDays||[]).slice(),
       thName:cv.compactHigh?(r.sessionLabel||r.thName):r.thName});
   });
   /* 종이 교구가 첫 지면이다(2026-11-10) — 회차 쪽 번호는 그 뒤부터 센다. */
@@ -3258,6 +3329,14 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
     paperRow = `<tr><td class="nm-cvw-day"></td><td class="nm-cvw-no"></td><td class="nm-cvw-name">${esc(lk('교구 봉투에서 꺼내요','Take out of your tool envelope','从教具袋里取出'))} · ${esc(extra.paperNote)}</td><td></td><td></td><td></td></tr>`;
   }
   const rows = contents.map((r, i) => {
+    if(cv.compactHigh && examLang()==='ko'){
+      const check=r.__redo?.item.noTeach && /점검/.test(r.__redo.item.topicName||'');
+      if(check)r.thName='과정 점검';
+      else if(r.topics.length){
+        const count=contents.length<8?2:1;
+        r.thName=r.topics.slice(0,count).join(' · ')+(r.topics.length>count?` 외 ${r.topics.length-count}개`:'');
+      }else if(/^학습 /.test(r.thName))r.thName=r.__redo?.item.topicName||'복습';
+    }
     const n = r.problems.length, from = page, to = page + w2PagesOf(r) - 1; page = to + 1;
     const ds = (r.studyDays || []).filter((d, j, a) => a.indexOf(d) === j);
     const days = ds.length ? (ds.length === 1 ? dayLabel(ds[0]) : `${dayLabel(ds[0])}–${dayLabel(ds[ds.length-1])}`) : '';
@@ -3296,7 +3375,7 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
     <div class="nm-cv-rule"></div>
     <p class="nm-cvw-course">${cv.name ? `<b>${esc(cv.name)}</b> · ` : ''}${cv.courseNum ? esc(lk(`과정 ${cv.courseNum}`, `Course ${cv.courseNum}`, `课程 ${cv.courseNum}`)) + ' · ' : ''}${esc(cv.courseTitle||'')}</p>
   </div>
-  ${cv.studyDays > 1 ? `<p class="nm-cvw-daily">${esc(cv.compactHigh?lk(`이번 수업 약 ${cv.lessonMinutes}분 · ${cv.studyDays}일로 나누기 · 하루 약 ${Math.round(totalCount/cv.studyDays)}문항 · 주 5일이면 하루 약 ${Math.ceil(cv.weeklyMinutes/5)}분`, `This lesson: about ${cv.lessonMinutes} min across ${cv.studyDays} days · about ${Math.round(totalCount/cv.studyDays)} problems a day · about ${Math.ceil(cv.weeklyMinutes/5)} min/day over 5 days a week`, `本课约${cv.lessonMinutes}分钟，分${cv.studyDays}天 · 每天约${Math.round(totalCount/cv.studyDays)}题 · 每周5天则每天约${Math.ceil(cv.weeklyMinutes/5)}分钟`):lk(`하루 약 ${Math.round(totalCount/cv.studyDays)}문항씩 · ${cv.studyDays}일 학습`, `About ${Math.round(totalCount/cv.studyDays)} problems a day · ${cv.studyDays} days`, `每天约${Math.round(totalCount/cv.studyDays)}题 · 共${cv.studyDays}天`))}</p>` : ''}
+  ${cv.studyDays > 1 ? `<p class="nm-cvw-daily">${esc(cv.compactHigh?lk(`${cv.studyDays}일 학습 · 연습 ${totalCount}문항 · 예상 ${cv.lessonMinutes}분`, `This lesson: about ${cv.lessonMinutes} min across ${cv.studyDays} days · about ${Math.round(totalCount/cv.studyDays)} problems a day · about ${Math.ceil(cv.weeklyMinutes/5)} min/day over 5 days a week`, `本课约${cv.lessonMinutes}分钟，分${cv.studyDays}天 · 每天约${Math.round(totalCount/cv.studyDays)}题 · 每周5天则每天约${Math.ceil(cv.weeklyMinutes/5)}分钟`):lk(`하루 약 ${Math.round(totalCount/cv.studyDays)}문항씩 · ${cv.studyDays}일 학습`, `About ${Math.round(totalCount/cv.studyDays)} problems a day · ${cv.studyDays} days`, `每天约${Math.round(totalCount/cv.studyDays)}题 · 共${cv.studyDays}天`))}</p>` : ''}
   <table class="nm-cvw-toc">
     <thead><tr><th>${esc(lk('하루','Day','天'))}</th><th></th><th>${esc(lk('유형','Type','题型'))}</th><th>${esc(lk('문항','Items','题数'))}</th><th>${esc(lk('쪽','Page','页'))}</th><th>${esc(lk('완료','Done','完成'))}</th></tr></thead>
     <tbody>${rows.join('')}</tbody>
@@ -6733,6 +6812,7 @@ function highFoundationHtml(id,part){
       <div class="nm-hf-principle"><h3>이렇게 푸는 까닭</h3><p>${noteTextHtml(lesson.why)}</p></div></div>
       ${lesson.graph?`<figure class="nm-hf-graph">${graphSvg(lesson.graph)}<figcaption>${noteTextHtml(lesson.graphLabel||'')}</figcaption></figure>`:''}</div>`:''}
     ${example?`<div class="nm-hf-example"><h3>예제 · 한 줄씩 이해하기</h3>
+      <div class="nm-hf-task">${noteTextHtml(lesson.task||'')}</div>
       <div class="nm-hf-question">${highFoundationQuestionHtml(lesson.question)}</div>
       <ol class="nm-hf-steps">${lesson.steps.map(s=>`<li><div><div class="nm-hf-math">${highFoundationQuestionHtml(s.tex)}</div><p>${noteTextHtml(s.note)}</p></div></li>`).join('')}</ol>
       <aside class="nm-hf-caution"><b>헷갈리지 않기</b><p>${noteTextHtml(lesson.caution)}</p></aside></div>`:''}
@@ -6877,11 +6957,11 @@ function renderMagicNotePageBody(item, opts){
   const totalNotePages=foundationParts.length+groups.length;
   const foundationHtml=foundationParts.map((part,i)=>`<div class="nm-w2-page nm-w2-page-magic nm-high-foundation-page">${wm}
     ${w2HeadHtml(headItem,code,(i+1)+'/'+totalNotePages,null,{roundNo:opts.roundNo,name:opts.name,first:i===0})}
-    ${i===0?boardHtml:''}${highFoundationHtml(item.magicUnit,part)}${foot}</div>`).join('');
+    ${i===0?boardHtml:`<div class="nm-hf-next">${noteTextHtml(title)} · 예제</div>`}${highFoundationHtml(item.magicUnit,part)}${foot}</div>`).join('');
   const html = foundationHtml+groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${d.printLayout==='illustrated'?' nm-illustrated-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
   ${wm}
   ${w2HeadHtml(headItem, code, (foundationParts.length+pi+1) + '/' + totalNotePages, null, {roundNo: opts.roundNo, name: opts.name, first: pi === 0&&foundationParts.length===0})}
-  ${pi === 0 ? boardHtml : ''}
+  ${foundation ? `<div class="nm-hf-next">${noteTextHtml(title)} · ${pi===groups.tail?'핵심 확인':'유형별 풀이'}</div>` : pi === 0 ? boardHtml : ''}
   ${d.printLayout==='illustrated'?`<div class="nm-note-route" aria-label="${esc(lk('공부 순서','Learning sequence','学习顺序'))}"><span${pi===0?' class="is-current"':''}>1 ${esc(lk('개념 이해','Understand','理解概念'))}</span><i>→</i><span${pi>0?' class="is-current"':''}>2 ${esc(lk('예시로 확인','See the example','看例子'))}</span><i>→</i><span${(pi===groups.tail||inlineChecks&&g.some(i=>d.checkAfterStage.includes(i)))?' class="is-current"':''}>3 ${esc(lk('직접 확인','Try it','自己试一试'))}</span></div>`:''}
   ${g.length ? `<div class="nm-mn-stages"${g[0] ? ` style="counter-reset:mzc ${g[0]}"` : ''}>${g.map(i => stageParts[i]).join('')}</div>` : ''}
   ${pi === groups.tail ? tailHtml : ''}
@@ -7321,6 +7401,11 @@ function renderRoundPagesBody(item, opts){
   // 한 쪽 12문항과 최소 6문항 규칙을 함께 지킨다(18·24문항 실측, 2026-09-26).
   if(item.thread==='MD58'&&item.level===3&&!['solve','train','word','visual'].includes(layout.type)){
     Object.assign(layout,{cols:2,rows:6,perPage:12,firstRows:3,pitch:42});
+  }
+  // MD156 L2 (monotonicity) and MD159 L2 (integral limits) combine a
+  // multiline condition with tall math. Eight rows overlap in C72/C73.
+  if(['MD156','MD159'].includes(item.thread)&&item.level===2&&layout.type==='long'){
+    Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:3,pitch:39});
   }
   /* 장마다 줄 수를 **잰 높이**로 줄인다(2026-09-25, data/print-head.js — scripts/build-print-head.js).
      판정별 고정표의 줄 수가 그 레벨 문항의 실제 높이보다 많으면 1fr 로 나눈 줄이 내용보다 낮아져
@@ -7961,7 +8046,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
   const paperAlign = paperHtml && !series ? 1 : 0;
   const extraPages = (historyHtml ? 1 : 0) + (langHtml ? 1 : 0) + (magazineHtml ? 1 : 0) + (paperHtml ? 2 + paperAlign : 0);
   const totalPages = weeklyPageCount(rounds, { history: extraPages, answerKey: true,series:!!series });
-  const studyDays = opts.cover ? assignStudyDays(rounds, opts.cover.studyDays) : 0;
+  const studyDays = opts.cover ? assignStudyDays(rounds, opts.cover.studyDays, !!opts.cover.compactHigh) : 0;
   if(opts.cover && studyDays) opts.cover.studyDays = studyDays;
   const coverHtml = opts.cover ? (series?series.front(opts.cover,series.model(opts.cover,examLang())):'')+weeklyCoverHtml(opts.cover, rounds, allProblems.length, { history: !!(historyHtml || langHtml), historyLabel: langHtml ? lk('언어사고력','Language & Thinking','语言思考力') : '', magazine: !!magazineHtml, paper: !!paperHtml, paperAlign, paperNote, answerKey: true,series:!!series })
     : (getCoverOn() ? coverPageHtml(items, envelopeCode, allProblems.length) : '');
@@ -8015,6 +8100,7 @@ ${magazineStamped}
 ${rounds.filter(r=>r.drawing).map(r=>`<div class="nm-print-answer-key nm-draw-answer-key">${drawingAnswerKeyHtml(r)}</div>`).join('')}`;
 
   if(series)series.decorate(sheet,opts.cover);
+  if(opts.cover?.compactHigh && examLang()==='ko'&&!opts.pacing)linkHighContents(sheet);
   if(W2_C0&&window.NM_C0_PAPER)NM_C0_PAPER.decorate(sheet,W2_C0,examLang());
   document.body.appendChild(sheet);
   sheet.querySelectorAll('.nm-w2-tex, .nm-cp-tex').forEach(el => renderKaTeX(el.dataset.tex || '', el));
@@ -8063,6 +8149,7 @@ ${rounds.filter(r=>r.drawing).map(r=>`<div class="nm-print-answer-key nm-draw-an
     const over=()=>current.scrollHeight>current.clientHeight+1;
     const newPage=()=>{
       const next=answerRoot.cloneNode(false);
+      next.removeAttribute('id');
       next.classList.add('nm-answer-continuation');
       next.append(answerHead.cloneNode(true),answerFoot.cloneNode(true));
       current.after(next);current=next;pages.push(next);sectionCount=0;
@@ -8090,7 +8177,14 @@ ${rounds.filter(r=>r.drawing).map(r=>`<div class="nm-print-answer-key nm-draw-an
       current.insertBefore(section,current.lastElementChild);
       if(over()&&sectionCount){newPage();current.insertBefore(section,current.lastElementChild);}
       sectionCount++;
-      if(over()){const rest=splitSection(section);if(rest){newPage();place(rest);}}
+      if(over()){
+        // Fonts and print media trigger further pagination. Splitting an
+        // original section loses its continuation on the next pass.
+        const copy=section.cloneNode(true);
+        section.replaceWith(copy);
+        const rest=splitSection(copy);
+        if(rest){newPage();place(rest);}
+      }
     };
     answerSections.forEach(place);
     if(!opts.pacing){
@@ -8384,6 +8478,34 @@ function stageCheckItem(course, courseKey, seedBase){
 
 /* 중·고등 수업 묶음은 정규 회차의 참조다. 원본 회차·진도 번호는 바꾸지 않는다. */
 function highLessons(course){ return course && course.studyPlan && course.studyPlan.lessons || null; }
+/* A high-school source session may introduce several topics. Its matching notes
+   can be several sessions (even a whole printed lesson) later. Place each note
+   once, directly before its first drill. Keep the canonical sessions, drill
+   order and generator seeds intact for printed, personal and scheduled sets. */
+function highSchoolItems(course,sessionNo,school,makeNote){
+  const threads=window.NM_THREADS||{},first=new Map(),before=new Map();
+  course.sessions.forEach((s,i)=>{
+    if(s.test)return;
+    (s.school||s.drills||[]).forEach((d,j)=>{
+      const id=threads[d.t]?.unit;
+      if(id&&!first.has(id))first.set(id,{session:i+1,index:j});
+    });
+  });
+  course.sessions.forEach((s,i)=>{
+    if(s.test)return;
+    (s.magic||[]).forEach((uid,mi)=>{
+      // A standalone concept without a matching drill stays in its own session.
+      const slot=first.get(uid)||{session:i+1,index:0};
+      if(slot.session!==sessionNo)return;
+      const note=makeNote(uid,mi,i+1);
+      if(!note)return;
+      if(!before.has(slot.index))before.set(slot.index,[]);
+      before.get(slot.index).push(note);
+    });
+  });
+  if(!school.length)return before.get(0)||[];
+  return school.flatMap((item,j)=>[...(before.get(j)||[]),item]);
+}
 function compactHighEnvelope(course, courseKey, weekKey, opts){
   const pacing=window.NM_HIGH_PACING, lessons=highLessons(course);
   if(!pacing || !lessons || !opts.compactHigh || opts.legacySession)return null;
@@ -8397,7 +8519,7 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   let first=null;
   sourceIndices.forEach(index=>{
     const source=course.sessions[index];
-    const child=NM_EXAM.weeklyEnvelope(course,courseKey,weekKey,{...opts,compactHigh:false,legacySession:true,k:1,
+    const child=NM_EXAM.weeklyEnvelope(course,courseKey,weekKey,{...opts,compactHigh:false,legacySession:true,highConceptFirst:true,k:1,
       startSession:index+1,sessionIdx:index,seedScope:'h'+lesson.index+'k'+k+'s'+index});
     if(!child)return;
     if(!first)first=child;
@@ -9986,16 +10108,22 @@ ${round.html}
        같은 칸은 같은 문항이 나온다(이미 받은 학습지 링크와 PDF 가 달라지지 않게). */
     const R = session.test ? {school:testPool(course,session).map((d,i)=>({thread:d.t,level:d.lv,n:d.n,count:d.n,threadMix:[{t:d.t,lv:d.lv}],noTeach:true,seed:seedOf(seedWeek,i),topicName:lk('과정 점검 · ','Course check · ','课程检查 · ')+thName(d.t,d.lv)})),strategy:[],application:[],stretch:[]}
       : withAmount(amount, () => sessionRoleItems(course, session, (p, i) => seedOf(seedWeek + p, i)));
-    const items = R.school.slice();
     /* 마법 노트(2026-09-18, 원장 "교과 연산 사이에 매직 오브 넘버스 개념 넣었어?") — 그 세션의 마법 유닛
        (개념 익히기 단계·규칙·핵심 체크)을 교과 회차 다음, 창의 회차(Training Course) 앞에 한 장씩.
        전엔 드릴 스레드에 unit 이 걸린 회차(DV12→B-24 등)만 개념 카드에 실려 대부분의 세션에서
        마법 유닛이 종이에 나오지 않았다. */
-    (session.magic || []).forEach((uid, mi) => {
+    const makeNote=(uid,mi,sourceNo=sessionNo)=>{
       const u = (window.NM_UNITS || {})[uid];
       if(!u || !u.discover || !Array.isArray(u.discover.stages) || !u.discover.stages.length) return;
-      const note={ c0:session.c0, magicUnit:uid, thread:null, level:null, n:0, count:0,
-        topicName:(u.title && (u.title.ko || u.title)) || uid, seed:seedOf(seedWeek + 'mg', mi) };
+      const wk=opts.standard?'S'+sourceNo:seedWeek+(sourceNo===sessionNo?'':'s'+sourceNo);
+      return { c0:session.c0, magicUnit:uid, thread:null, level:null, n:0, count:0,
+        topicName:(u.title && (u.title.ko || u.title)) || uid, seed:seedOf(wk + 'mg', mi) };
+    };
+    const conceptFirst=opts.highConceptFirst&&!session.test&&SCHOOL_TIER_OF_COURSE[course.tier]==='high';
+    const items=conceptFirst?highSchoolItems(course,sessionNo,R.school,makeNote):R.school.slice();
+    if(!conceptFirst)(session.magic || []).forEach((uid, mi) => {
+      const note=makeNote(uid,mi);
+      if(!note)return;
       // Counting starts with the concrete example before the practice; source seeds stay unchanged.
       if(c==='C0')items.unshift(note);else items.push(note);
     });

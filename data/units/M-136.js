@@ -8,14 +8,14 @@ window.NM_UNITS['M-136'] = {
   id:'M-136', tier:'algebra', level:'60', order:136,
   generator:'md136_expGraph',
   title:{ ko:'지수함수의 그래프', en:'Graphs of Exponential Functions', zh:'指数函数的图像' },
-  subtitle:{ ko:'바닥에 닿을 듯 닿지 않는 곡선', en:'A curve that almost touches the floor', zh:'几乎贴地却永不相碰的曲线' },
+  subtitle:{ ko:'그래프의 평행이동과 점근선', en:'A curve that almost touches the floor', zh:'几乎贴地却永不相碰的曲线' },
   icon:'📈',
 
   practice:{
     generator:'md136_expGraph', level:'practice', count:6,
     params:{mode:'point'},
     intro:{
-      ko:'x 에 값을 넣어 지나는 점의 y좌표를 구합니다. aˣ⁻ᵖ 은 언제나 양수이므로 그래프는 직선 y=q 에 한없이 다가가기만 합니다.',
+      ko:'x 에 값을 넣어 지나는 점의 y좌표를 구합니다. 기본 그래프를 위아래로 옮기면 점근선도 같은 만큼 이동합니다.',
       en:'Substitute x to get the y-coordinate of a point. aˣ⁻ᵖ is always positive, so the graph only approaches the line y=q.',
       zh:'代入x求点的纵坐标。aˣ⁻ᵖ总是正数，所以图像只是无限接近直线y=q。'
     }
@@ -33,16 +33,16 @@ window.NM_UNITS['M-136'] = {
         graph:{kind:'exponential',a:2,p:1,q:3,k:1,xr:[-2,4],yr:[-1,11],pts:[[1,4],[2,5],[3,7]],asymptote:3},
         graphLabel:{ko:'y=2^(x−1)+3: 점 (1,4), (2,5), (3,7)과 점근선 y=3',en:'y=2^(x−1)+3: points (1,4), (2,5), (3,7); asymptote y=3',zh:'y=2^(x−1)+3：经过(1,4)、(2,5)、(3,7)，渐近线y=3'},
         head:{ko:'y=2^{x-1}+3:\\ (3,\\ 7),\\ y=3',en:'y=2^{x-1}+3:\\ (3,\\ 7),\\ y=3',zh:'y=2^{x-1}+3:\\ (3,\\ 7),\\ y=3'},
-        desc:{ko:'x=3 이면 y=2²+3=<b>7</b> 입니다. 2ˣ⁻¹>0 이므로 y>3 이고, 점근선은 <b>y=3</b> 입니다.',
+        desc:{ko:'x=3 이면 y=2²+3=<b>7</b> 입니다. 왼쪽으로 갈수록 2ˣ⁻¹이 0에 가까워져 점근선은 <b>y=3</b>입니다.',
               en:'At x=3, y=2²+3=<b>7</b>. Since 2ˣ⁻¹>0, y>3 and the asymptote is <b>y=3</b>.',
               zh:'x=3时y=2²+3=<b>7</b>。因为2ˣ⁻¹>0，y>3，渐近线是<b>y=3</b>。'},
         mathSteps:['2^{3-1}+3=7','2^{x-1}>0\\ \\Rightarrow\\ y>3'],
-        result:{ko:'점근선은 더한 수!',en:'The asymptote is the number added!',zh:'渐近线就是加上的数！'},
-        book:{ko:'밑과 관계없이 x=1 이면 2ˣ⁻¹=1 이므로, y=aˣ⁻¹+3 은 언제나 점 (1, 4) 를 지납니다.',
+        result:{ko:'점근선은 직선 y=3입니다.',en:'The horizontal asymptote shifts with the graph.',zh:'水平渐近线随图像一起平移。'},
+        book:{ko:'x=1이면 aˣ⁻¹=a⁰=1이므로 y=aˣ⁻¹+3의 그래프는 밑에 관계없이 점 (1, 4)를 지납니다.',
               en:'Whatever the base, at x=1 the power equals 1, so y=aˣ⁻¹+3 always passes through (1, 4).',
               zh:'无论底数是多少，x=1时幂等于1，所以y=aˣ⁻¹+3总经过点(1, 4)。'} },
 
-      { tag:{ko:'② 옮기고 뒤집기',en:'2) Moving and flipping',zh:'② 平移与翻转'},
+      { tag:{ko:'② 평행이동과 대칭이동',en:'2) Moving and flipping',zh:'② 平移与翻转'},
         head:{ko:'y=2^{x}\\ \\xrightarrow{(x,\\,y)\\to(x+1,\\,y-2)}\\ y=2^{x-1}-2',en:'y=2^{x}\\ \\xrightarrow{(x,\\,y)\\to(x+1,\\,y-2)}\\ y=2^{x-1}-2',zh:'y=2^{x}\\ \\xrightarrow{(x,\\,y)\\to(x+1,\\,y-2)}\\ y=2^{x-1}-2'},
         desc:{ko:'옮긴 점을 (X, Y) 라 하면 x=X−1, y=Y+2 이므로 Y+2=2^(X−1) 입니다. f(x)=2ˣ⁻¹−2 이고 f(4)=8−2=<b>6</b> 입니다.',
               en:'Call the new point (X, Y): x=X−1 and y=Y+2, so Y+2=2^(X−1). Thus f(x)=2ˣ⁻¹−2 and f(4)=8−2=<b>6</b>.',
@@ -104,7 +104,7 @@ window.NM_UNITS['M-136'] = {
 
   voice:{
     correct:[ {ko:'정답이야! ✨',en:'Correct!',zh:'答对了！'}, {ko:'곡선을 제대로 옮겼어! 📈',en:'You moved the curve perfectly!',zh:'曲线移得正好！'}, {ko:'대단해! 🌟',en:'Amazing!',zh:'太棒了！'} ],
-    wrong:[ {ko:'점근선은 더한 수를 봐!',en:'The asymptote is the number added!',zh:'渐近线看加上的数！'}, {ko:'밑을 같게 고쳐 봐!',en:'Rewrite with the same base!',zh:'化成相同的底数试试！'} ],
+    wrong:[ {ko:'x축을 위아래로 얼마나 옮겼는지 확인해 보세요.',en:'The horizontal asymptote shifts with the graph.',zh:'渐近线看加上的数！'}, {ko:'밑을 같게 고쳐 봐!',en:'Rewrite with the same base!',zh:'化成相同的底数试试！'} ],
     finish:{ ko:'완벽해! 곡선 조련사! 📈✨', en:'Perfect! Curve Tamer!', zh:'完美！曲线驯师！' }
   }
 };

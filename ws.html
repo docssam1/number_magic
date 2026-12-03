@@ -37,6 +37,7 @@
   .ws-bar #wsPrint,.ws-bar .ws-photo{background:#243184;border-color:#243184;color:#fff}
   .ws-bar.has-photo #wsPrint{background:#fff;border-color:#cfd6e6;color:#243184}
   .ws-bar button:disabled{opacity:.5}
+  .ws-bar select{width:84px;min-height:44px;border:1px solid #cfd6e6;border-radius:12px;padding:0 10px;color:#243184;background:white;font:600 15px Pretendard,sans-serif}
   .ws-err{margin:40px auto;max-width:520px;padding:20px;background:#fff;border-radius:12px;color:#7a2e2e;line-height:1.6}
   .ws-tools{min-height:44px;display:inline-flex;align-items:center;padding:8px;color:#6b7391;font-size:14px;font-weight:600;text-underline-offset:3px}
   @media screen{body.ws-tool-page{background:#f1ece1!important}body.ws-tool-page::before,body.ws-tool-page::after{display:none!important}}
@@ -154,7 +155,7 @@
 <script src="app/place-color.js"></script>
 <!-- 독셈 과정 빈칸·색 힌트 표(2026-09-26) — exam.js applyProcessBlank 보다 먼저 -->
 <script src="data/creative-process.js"></script>
-<script src="data/high-foundations.js?v=20261203-high-concepts"></script>
+<script src="data/high-foundations.js?v=20261203-high-order"></script>
 <script src="data/print-head.js?v=20261203-powers"></script>
 <script src="data/real-art.js?v=20261009-real4"></script>
 <script src="app/object-art.js?v=20261004-obj4"></script>
@@ -173,7 +174,7 @@
 <script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
 <script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-high-concepts"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261203-high-order"></script><script src="app/pen-sheet.js?v=20261122-ansbox"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -284,7 +285,7 @@
     (s.drills || []).concat(s.creative || []).forEach(function(d){ var th = d && NM_THREADS[d.t]; if(th && th.unit) unitIds[th.unit] = 1; });
   });});
   var loads = Object.keys(unitIds).filter(function(id){ return /^[A-Za-z0-9-]+$/.test(id) && !(window.NM_UNITS && NM_UNITS[id]); }).map(function(id){
-    return new Promise(function(res){ var sc = document.createElement('script'); sc.src = 'data/units/' + id + '.js?v=20261203-powers';
+    return new Promise(function(res){ var sc = document.createElement('script'); sc.src = 'data/units/' + id + '.js?v=' + (/^M-13[68]$/.test(id)?'20261203-high-order':'20261203-powers');
       sc.onload = sc.onerror = function(){ res(); }; document.head.appendChild(sc); });
   });
   Promise.all(loads).then(build);
@@ -341,8 +342,28 @@
    /* 사진 채점 시험판(2026-11-21, app/photo-grade.js): 주소에 marks=1 일 때만 받는다. 종이 귀퉁이 표시는 인쇄·PDF에도 찍혀야 하므로 준비 표시보다 먼저 단다 */
    var ready = function(){ window.NM_WS_READY = true;
     if(window.NM_PEN_SHEET && q.get('auto') !== '0') NM_PEN_SHEET.mount();
-    if(location.hash === '#nm-paper-tool'){
-      var tool = document.getElementById('nm-paper-tool');
+    var contents=document.getElementById('nm-study-contents');
+    if(contents){
+      // A native menu stays legible even when the A4 preview is scaled down.
+      var menu=document.createElement('select');
+      menu.setAttribute('aria-label','학습일 또는 단원으로 이동');
+      menu.add(new Option('목차',''));
+      menu.add(new Option('전체 목차',contents.id));
+      contents.querySelectorAll('.nm-high-days a,.nm-cvw-name a').forEach(function(a){
+        menu.add(new Option(a.innerText.replace(/\s+/g,' '),a.hash.slice(1)));
+      });
+      var concepts=document.createElement('optgroup');
+      concepts.label='개념 바로 보기';
+      document.querySelectorAll('.nm-high-foundation-page .nm-mzs-title').forEach(function(title){
+        var page=title.closest('.nm-high-foundation-page');
+        if(page.id)concepts.appendChild(new Option(title.innerText.trim()+' · '+page.id.split('-').pop()+'쪽',page.id));
+      });
+      if(concepts.children.length)menu.appendChild(concepts);
+      menu.onchange=function(){jumpToPage(menu.value);menu.selectedIndex=0;};
+      document.getElementById('wsTools').before(menu);
+    }
+    function jumpToPage(id){
+      var tool = document.getElementById(id);
       if(tool){
         // zoom으로 줄인 종이의 scroll-margin도 작아진다. 화면 메뉴 높이는 실제 px로 뺀다.
         var bar = document.getElementById('wsBar');
@@ -350,6 +371,7 @@
         window.scrollTo(0, window.scrollY + tool.getBoundingClientRect().top - offset);
       }
     }
+    if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
    if(q.get('marks') === '1'){
      var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261122-ansbox';

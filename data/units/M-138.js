@@ -15,7 +15,7 @@ window.NM_UNITS['M-138'] = {
     generator:'md138_logGraph', level:'practice', count:6,
     params:{mode:'point'},
     intro:{
-      ko:'진수가 밑의 거듭제곱이 되는 x 를 넣으면 로그의 값이 정수가 됩니다. 진수 x−p 가 0 보다 커야 하므로 점근선은 x=p 입니다.',
+      ko:'진수가 밑의 거듭제곱이 되는 x 를 넣으면 로그의 값이 정수가 됩니다. x축 방향으로 p만큼 평행이동하면 점근선도 x=0에서 x=p로 옮겨집니다.',
       en:'Substitute an x that makes the argument a power of the base, and the logarithm becomes an integer. The argument x−p must be positive, so the asymptote is x=p.',
       zh:'代入使真数成为底数的幂的x，对数值就是整数。真数x−p必须大于0，所以渐近线是x=p。'
     }
@@ -33,7 +33,7 @@ window.NM_UNITS['M-138'] = {
         graph:{kind:'logarithm',a:2,p:1,q:3,xr:[-1,7],yr:[-1,7],pts:[[2,3],[3,4],[5,5]],asymptote:1},
         graphLabel:{ko:'y=log₂(x−1)+3: 점 (2,3), (3,4), (5,5)와 점근선 x=1',en:'y=log₂(x−1)+3: points (2,3), (3,4), (5,5); asymptote x=1',zh:'y=log₂(x−1)+3：经过(2,3)、(3,4)、(5,5)，渐近线x=1'},
         head:{ko:'y=\\log_{2}(x-1)+3:\\ (5,\\ 5),\\ x=1',en:'y=\\log_{2}(x-1)+3:\\ (5,\\ 5),\\ x=1',zh:'y=\\log_{2}(x-1)+3:\\ (5,\\ 5),\\ x=1'},
-        desc:{ko:'x=5 이면 y=log₂4+3=<b>5</b> 입니다. 진수 x−1>0 에서 x>1 이므로 점근선은 <b>x=1</b> 입니다.',
+        desc:{ko:'x=5 이면 y=log₂4+3=<b>5</b> 입니다. 기본 그래프를 오른쪽으로 1만큼 옮기므로 점근선은 <b>x=1</b>입니다.',
               en:'At x=5, y=log₂4+3=<b>5</b>. The argument needs x−1>0, i.e. x>1, so the asymptote is <b>x=1</b>.',
               zh:'x=5时y=log₂4+3=<b>5</b>。真数x−1>0即x>1，所以渐近线是<b>x=1</b>。'},
         mathSteps:['\\log_{2}4+3=5','x-1>0\\ \\Rightarrow\\ x>1'],
