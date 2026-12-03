@@ -1923,6 +1923,7 @@ function screenTown(){
   const db=$('#townDex');if(db)db.onclick=()=>{S._dexFrom='town';S.view='symboldex';save();render();};
   const mz=$('#townMagazine');if(mz)mz.onclick=()=>{S._mzOpen=null;S.view='magazine';save();render();};
   const rp=$('#townReport');if(rp)rp.onclick=()=>{S.view='report';save();render();};
+  window.NM_TOWN_DECOR?.mount({scr,S,save,current:stateStorageCurrent});
   maybeShowR0Banner(scr);
   if(S.onboarded && !S.avatar){
     showAvatarMigrateModal();
@@ -7125,12 +7126,17 @@ function initTownWorld(scr){
       lines:[L({ko:'허허, 마을에 온 걸 환영하네',en:'Ho ho, welcome to the village',zh:'呵呵，欢迎来到村庄'}),L({ko:'정자에 앉아 숫자 이야기 들려줄까?',en:'Shall I tell you a number story at the gazebo?',zh:'在凉亭坐下，听我讲讲数字的故事？'}),L({ko:'천천히 해도 괜찮단다',en:'It is fine to take your time',zh:'慢慢来也没关系'}),L({ko:'항구에 가면 수학 이야기 퀴즈가 있단다',en:'There is a math-story quiz down at the harbor',zh:'去港口有数学故事问答哦'})]},
     {el:scr.querySelector('#nbDoc'),x:71,y:63,tx:71,ty:63,spd:0,still:true,
       lines:[L({ko:'안녕! 나는 독쌤이야 📚',en:'Hi! I am Doc-T 📚',zh:'你好！我是独先生 📚'}),L({ko:'오늘 배울 마법은 도서관에 있어',en:'Today\'s magic is in the library',zh:'今天要学的魔法在图书馆里'}),L({ko:'모르면 언제든 물어봐!',en:'Ask me anything, any time!',zh:'不懂随时问我！'})]},
-    {el:scr.querySelector('#nbPoco'),x:45,y:60,tx:45,ty:60,spd:.14,lines:[L({ko:'안녕! 난 3이야 ✨',en:'Hi! I am 3 ✨',zh:'你好！我是3 ✨'}),L({ko:'7이랑 만나면 10! 🔟',en:'With 7 we make 10! 🔟',zh:'和7在一起就是10！🔟'}),L({ko:'게임하러 가자!',en:'Let\'s go play!',zh:'去玩游戏吧！'})]},
-    {el:scr.querySelector('#nbMomo'),x:37,y:66,tx:37,ty:66,spd:.08,lines:[L({ko:'안녕! 난 8이야 💖',en:'Hi! I am 8 💖',zh:'你好！我是8 💖'}),L({ko:'2랑 만나면 10! 🔟',en:'With 2 we make 10! 🔟',zh:'和2在一起就是10！🔟'}),L({ko:'실수는 괜찮아!',en:'Mistakes are okay!',zh:'出错也没关系！'})]}
+    {el:scr.querySelector('#nbPoco'),x:56,y:60,tx:56,ty:60,spd:.14,lines:[L({ko:'안녕! 난 3이야 ✨',en:'Hi! I am 3 ✨',zh:'你好！我是3 ✨'}),L({ko:'7이랑 만나면 10! 🔟',en:'With 7 we make 10! 🔟',zh:'和7在一起就是10！🔟'}),L({ko:'게임하러 가자!',en:'Let\'s go play!',zh:'去玩游戏吧！'})]},
+    {el:scr.querySelector('#nbMomo'),x:38,y:80,tx:38,ty:80,spd:.08,lines:[L({ko:'안녕! 난 8이야 💖',en:'Hi! I am 8 💖',zh:'你好！我是8 💖'}),L({ko:'2랑 만나면 10! 🔟',en:'With 2 we make 10! 🔟',zh:'和2在一起就是10！🔟'}),L({ko:'실수는 괜찮아!',en:'Mistakes are okay!',zh:'出错也没关系！'})]}
   ];
   if(visit)[nbs[0],nbs[1]].forEach((n,i)=>Object.assign(n,{x:visit.party[i].x,y:visit.party[i].y,tx:visit.party[i].x,ty:visit.party[i].y}));
   nbs.forEach(n=>{n.el.style.left=n.x+'%';n.el.style.top=n.y+'%';});
-  function pick(n){const sp=[[38,58],[44,62],[36,66],[42,68],[48,57],[34,60]];const p=sp[Math.random()*sp.length|0];n.tx=p[0]+Math.random()*6;n.ty=p[1]+Math.random()*4;}
+  // Keep wandering friends off the arrival spot and away from the learner's dressed buddy.
+  function pick(n){
+    const spots=n.el.id==='nbMomo'?[[33,78],[37,81],[42,79]]:[[54,60],[58,58],[61,61]];
+    const p=spots[Math.random()*spots.length|0];
+    n.tx=p[0]+Math.random()*2;n.ty=p[1]+Math.random()*2;
+  }
   nbs.forEach(n=>{if(!n.player&&!n.buddy&&!n.still)pick(n);});
   let walkRAF;
   let muted=true;
@@ -8804,7 +8810,8 @@ function screenCloset(){
       avatars: S.avatarCollection || [avatarProfile()],
       ledger: S.coinLedger || [],
       onSave(newChar){
-        const before=S.character;S.character=newChar;
+        const before=S.character;
+        S.character=before?.townDecor?{...newChar,townDecor:before.townDecor}:newChar;
         if(!save()){S.character=before;return false;}
         const chip=$('#charChipBtn');if(chip)chip.innerHTML=charChipInner();
         return true;

@@ -17,12 +17,18 @@ const server=http.createServer((req,res)=>{const f=path.resolve(ROOT,'.'+decodeU
     const shot=async name=>{await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:path.join(OUT,width+'x'+height+'-'+lang+'-'+name+'.png')});};
     await p.goto(base+'/number_magic/index.html?enter=1');await p.locator('.nm-title3d [data-id="game"]:visible,#ttGame:visible').first().click({timeout:60000});await p.locator('#charChipBtn').click();await p.waitForSelector('#nmc-name');
     const original=await state();
-    assert.equal(await p.evaluate(()=>Object.values(NM_COSMETICS.groups).flat().length),51);
+    assert.equal(await p.evaluate(()=>Object.values(NM_COSMETICS.groups).flat().length),59);
     assert.equal(await p.evaluate(()=>Object.values(NM_COSMETICS.groups).flat().filter(x=>x.free||x.price<=0).length),0);
     assert.equal(await p.evaluate(()=>NM_CHARACTER_STATE.gifts.length),4);
     const collection=[];
-    for(const [type,count]of [['hat',18],['cape',15],['bg',18]]){
+    for(const [type,count]of [['hat',26],['cape',15],['bg',18]]){
       await tab(type).click();
+      if(type==='hat'){
+        const hats=p.locator('.nmc-item[data-owned=false]');
+        assert.equal(await hats.first().getAttribute('data-id'),'berry-beret','illustrated wearables lead available hats');
+        const thumbs=p.locator('#nmc-grid [data-nm-item-art] img');
+        assert.equal(await thumbs.count(),8);await thumbs.evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+      }
       assert.equal(await p.locator('.nmc-filters button').count(),4);
       assert.equal(await p.locator('#nmc-grid [data-nm-item-art]').count(),count,type+' distinct original item art');
       assert.equal(await p.locator('#nmc-grid [data-rarity=legendary]').count()>0,true,type+' legendary frame');
@@ -57,8 +63,8 @@ const server=http.createServer((req,res)=>{const f=path.resolve(ROOT,'.'+decodeU
     await act('points').click();const guide=await p.locator('.nmc-guide').innerText();assert(/20/.test(guide)&&/2/.test(guide));await shot('points');
     const final=await state();for(const key of ['name','progress','account'])assert.deepEqual(final[key],original[key],key+' preserved');assert.equal(final.character_unlocked.number_99,true,'old ownership preserved');assert.equal(final.coinLedger.length,3,'only explicit purchases create ledger debits');
     await p.locator('#backCloset').click();assert.equal(await p.locator('[data-nm-cosmetic="hat:explorer-brim"]').count()>0,true,'actual painted town keeps purchased hat');assert.equal(await p.locator('[data-nm-cosmetic="cape:atlas-scroll"]').count()>0,true,'actual painted town keeps purchased cape');await shot('town-equipped');
-    assert.deepEqual(errors,[]);report.push({width,height,lang,newArt:51,newFreeItems:0,giftBadges:badges,collection,purchases,remaining:final.coins,ownedReequipNoCharge:true,insufficientRejected:true,oldOwnershipPreserved:true,actualTownHatCape:true,metrics,externalWrites:0});console.log('COLLECTION_CASE_OK '+width+'x'+height+' '+lang);await ctx.close();
+    assert.deepEqual(errors,[]);report.push({width,height,lang,newArt:59,newFreeItems:0,giftBadges:badges,collection,purchases,remaining:final.coins,ownedReequipNoCharge:true,insufficientRejected:true,oldOwnershipPreserved:true,actualTownHatCape:true,metrics,externalWrites:0});console.log('COLLECTION_CASE_OK '+width+'x'+height+' '+lang);await ctx.close();
   }
-  fs.writeFileSync(path.join(OUT,'collection-browser.json'),JSON.stringify({ok:true,cases:report,externalWrites:0},null,2)+'\n');console.log('COLLECTION_BROWSER_OK cases='+report.length+' newItems=51 purchases=3 actualTownHatCape=true externalWrites=0');
+  fs.writeFileSync(path.join(OUT,'collection-browser.json'),JSON.stringify({ok:true,cases:report,externalWrites:0},null,2)+'\n');console.log('COLLECTION_BROWSER_OK cases='+report.length+' newItems=59 purchases=3 actualTownHatCape=true externalWrites=0');
   }finally{await b.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

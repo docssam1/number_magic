@@ -283,7 +283,54 @@ ${[0,1,2].map(i=>`<ellipse cx="${(cx+15-i*2).toFixed(1)}" cy="${(topY-1-i*4).toF
   }
 }
 
-/* New original cosmetics share the same layered-SVG anchors as the approved art.
+/* Forehead anchors for the illustrated hats, in the character's 120 × 150
+   frame. The PNGs differ in shape, padding and existing hat/bow. Reserve
+   enough room above each face for the complete illustration. */
+// digit: body height, forehead x/y, hat width, PNG aspect ratio.
+const HAT_POSES=[
+  [104,60,48,60,.797], [132,73,51,66,.685], [105,55,47,51,.438],
+  [117,59,50,64,.557], [105,63,48,55,.885], [105,59,48,56,.864],
+  [105,65,49,56,.760], [108,56,50,63,.735], [115,60,52,68,.582],
+  [126,56,44,66,.677], [122,78,58,54,.893]
+];
+const SYMBOL_HATS={plus:[55,49],equal:[61,55],minus:[55,81],times:[58,59],
+  divide:[64,46],sqrt:[83,49],pi:[60,60],sigma:[58,56],infinity:[74,54],percent:[78,64]};
+// Open bands curve down around the temples. Their lowest pixel is not
+// where the centre of the band touches the forehead.
+const HAT_SEAT={'berry-beret':5,'whale-cap':4,'bear-band':13,'bunny-band':8,'butterfly-tiara':7,'dragon-crown':6,'phoenix-crown':6};
+function hidePaintedHat(num){
+  if(num===1)return 'clip-path:polygon(0 26%,34% 26%,45% 32%,56% 25%,75% 27%,84% 35%,100% 36%,100% 100%,0 100%);';
+  if(num===9)return 'clip-path:polygon(0 16%,35% 16%,55% 19%,67% 24%,100% 25%,100% 100%,0 100%);';
+  return '';
+}
+function illustratedWearable(item,num,sym){
+  const pose=HAT_POSES[num]||HAT_POSES[3];
+  let bodyStyle='', pair=null, art='';
+  const paint=(x,y,w,h)=>{
+    const seat=(HAT_SEAT[item.id]||0)*w/60;
+    return `<image href="${item.art.src}" x="${x-w/2}" y="${y-h}" width="${w}" height="${h+seat}" preserveAspectRatio="xMidYMax meet"/>`;
+  };
+  if(sym){
+    const [x,y]=SYMBOL_HATS[sym]||[60,49];
+    art=paint(x,y,62,Math.min(y,52));
+  }else if(num>=11&&num<=99){
+    // Each of the two digits gets its own hat at its own height.
+    pair=[Math.floor(num/10),num%10].map((digit,i)=>{
+      const [h,x,y,w,ratio]=HAT_POSES[digit];
+      const scale=Math.min(.86,55/(h*ratio)),center=i?89:31;
+      const cx=center+(x-60)*scale, cy=145.5-(145.5-y)*scale;
+      art+=paint(cx,cy,Math.min(w*scale,2*Math.min(cx,120-cx)),y*scale);
+      return {digit,center,height:h*scale};
+    });
+  }else{
+    const [h,x,y,w]=pose;
+    bodyStyle=`height:${h/1.5}%;width:auto;max-width:98%;${hidePaintedHat(num)}`;
+    art=paint(x,y,w,Math.min(y,52));
+  }
+  return {bodyStyle,pair,art:`<g data-nm-cosmetic="hat:${item.id}">${art}</g>`};
+}
+
+/* The original cosmetics share the same layered-SVG anchors as the approved art.
    Geometry is drawn locally, never downloaded or copied from another game's assets. */
 function cosmeticSVG(type,id,uid){
   const C=window.NM_COSMETICS, it=C&&C.item(type,id); if(!it)return '';
@@ -395,6 +442,11 @@ function cosmeticSVG(type,id,uid){
 /* Isolated shop-card art for the extension catalog. Returning '' for a legacy ID
    lets callers retain the established full-character preview for approved items. */
 window.renderCosmeticItem=function(type,id,size){
+  const item=type==='hat'&&window.NM_COSMETICS&&window.NM_COSMETICS.item(type,id);
+  if(item&&item.art.src){
+    const w=Math.max(32,Math.min(240,Number(size)||90));
+    return `<span class="nm-cosmetic-art" data-nm-item-art="hat:${item.id}" style="display:inline-flex;width:${w}px;height:${Math.round(w*1.12)}px"><img src="${item.art.src}" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain"></span>`;
+  }
   const svg=cosmeticSVG(type,id,'item'+(++UID));if(!svg)return '';
   const view={hat:'20 0 80 48',cape:'10 35 100 112',bg:'0 0 120 150'}[type];
   if(!view)return '';
@@ -571,7 +623,9 @@ style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;po
 style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none">${cape}</svg>`
     : '';
 
-  const hat = hatSVG(hatId);
+  const hatItem=window.NM_COSMETICS&&window.NM_COSMETICS.item('hat',hatId);
+  const worn=hatItem&&hatItem.art.src&&illustratedWearable(hatItem,num,char.symbol);
+  const hat = worn ? worn.art : hatSVG(hatId);
   const hatSvg = hat
     ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet"
 style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none">${hat}</svg>`
@@ -583,6 +637,9 @@ style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;po
   let figure;
   if(symId){
     figure = symbolFigure(symId, fg, tint, shadow);
+  } else if(worn&&worn.pair){
+    figure=worn.pair.map(({digit,center,height})=>
+      `<img src="${digitImgSrc(digit)}" alt="${digit}" draggable="false" style="position:absolute;left:${center/1.2}%;bottom:3%;transform:translateX(-50%);width:auto;height:${height/1.5}%;${hidePaintedHat(digit)}object-fit:contain;filter:${tint} ${shadow}">`).join('');
   } else if(num >= 11 && num <= 99){
     const tens = Math.floor(num/10), ones = num%10;
     figure = `<span style="position:absolute;left:50%;bottom:3%;transform:translateX(-50%);
@@ -598,7 +655,7 @@ style="max-width:100%;max-height:100%;object-fit:contain;filter:${tint} ${shadow
       : '';
     figure = `<img src="${digitImgSrc(num, mood)}" alt="${num}" draggable="false"${moodAttrs}
 style="position:absolute;left:50%;bottom:3%;transform:translateX(-50%);
-max-width:76%;max-height:88%;object-fit:contain;filter:${tint} ${shadow}">`;
+max-width:76%;max-height:88%;${worn?worn.bodyStyle:''}object-fit:contain;filter:${tint} ${shadow}">`;
   }
 
   return `<span class="numi-fig" style="position:relative;display:inline-block;width:${size}px;height:${ph}px;vertical-align:middle">

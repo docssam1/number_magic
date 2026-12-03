@@ -1,0 +1,72 @@
+/* Village roof ornaments share map coordinates and never intercept a building. */
+.nmd-roof{position:absolute;transform:translate(-50%,-100%);aspect-ratio:1;object-fit:contain;
+  z-index:10;pointer-events:none;filter:drop-shadow(0 3px 3px #20233c65)}
+#townWorld:has([data-roof=advanced]) [data-spot=advanced] .nm-zlabel{top:106%}
+.nm-town-toolbox #townDecor{justify-content:center;background:#fff4d7;border-color:#c8a460;color:#583d21}
+.nmd-window{
+  --decor-ink:#253355;--decor-plum:#513c81;--decor-brass:#c9ac72;
+  width:min(900px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);
+  position:fixed;inset:0;margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--decor-brass);border-radius:18px;background:#fffcf4;color:var(--decor-ink);
+  box-shadow:0 16px 56px #1619355c;font:500 16px/1.35 Pretendard,system-ui,sans-serif;
+  word-break:keep-all;overflow-wrap:anywhere;text-align:left
+}
+.nmd-window::backdrop{background:#171b33a3}
+.nmd-window,.nmd-window *{box-sizing:border-box}
+.nmd-window :is(button,select){
+  min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;
+  font:inherit;color:inherit;border:1px solid #bcb2c6;border-radius:9px;background:white;cursor:pointer
+}
+.nmd-window :is(button,select):focus-visible{outline:3px solid #2963bb;outline-offset:2px}
+.nmd-head{position:sticky;top:0;z-index:12;display:flex;gap:10px;align-items:center;padding:5px 12px 5px 18px;background:var(--decor-ink);color:white}
+.nmd-head h2{margin:0;flex:1;font:750 1.2em/1.25 Pretendard,system-ui,sans-serif}
+.nmd-balance{color:#ffe5a7;font-weight:700;font-variant-numeric:tabular-nums}
+.nmd-head .nmd-close{font-size:24px;flex:none;width:44px;background:#344566;border:none}
+.nmd-head .nmd-close:focus-visible{outline-color:white}
+.nmd-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px;padding:20px}
+.nmd-studio,.nmd-gallery{min-width:0}
+.nmd-place{display:flex;align-items:center;gap:12px;font-weight:700}
+.nmd-place select{flex:1;padding:0 8px;font-size:16px}
+.nmd-scene{position:relative;isolation:isolate;aspect-ratio:246/150;overflow:hidden;border-radius:10px;margin:10px auto 0;width:100%;background:#a4d098}
+.nmd-base{position:absolute;max-width:none;height:auto}
+.nmd-caption,.nmd-status{margin:8px 0;text-align:center;font-weight:700}
+.nmd-status{font-size:.9em;color:var(--decor-plum)}
+.nmd-status:empty{display:none}
+.nmd-actions{display:flex;gap:7px}
+.nmd-actions .nmd-apply{flex:1;padding:7px 10px;border-color:var(--decor-plum);color:#fff;background:var(--decor-plum);font-weight:700}
+.nmd-actions .nmd-apply[data-action=remove],.nmd-actions .nmd-apply:disabled{background:#ede9f5;border-color:#bbb0d6;color:#483b65}
+.nmd-actions .nmd-apply:disabled{cursor:default}
+.nmd-cancel{padding:6px 12px}
+.nmd-hint{margin:0 0 10px;display:flex;align-items:center;min-height:44px;font-size:.95em}
+.nmd-swipe{display:none}
+.nmd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nmd-grid .nmd-card{
+  --tint:#dfe7ee;display:flex;align-items:center;flex-direction:column;gap:4px;
+  font-weight:700;font-size:.88em;border:1px solid #cabfbc;padding:8px 5px;
+  background:linear-gradient(155deg,var(--tint),#fff 73%);word-break:keep-all
+}
+.nmd-card[data-rarity=rare]{--tint:#cae8fa}
+.nmd-card[data-rarity=epic]{--tint:#dfcefa}
+.nmd-card[data-rarity=legendary]{--tint:#ffe1a0}
+.nmd-card img{width:min(100%,96px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 3px #2b233533)}
+.nmd-card small{margin-top:auto;color:#514564;font-size:.94em}
+.nmd-card[aria-pressed=true]{border-color:var(--decor-plum);box-shadow:inset 0 0 0 2px var(--decor-plum)}
+@media(max-width:640px){
+  .nmd-window{width:calc(100% - 12px);max-height:calc(100dvh - 12px);font-size:15px}
+  .nmd-body{display:block;padding:10px}
+  .nmd-head{padding-inline:12px 5px}
+  .nmd-hint{margin:8px 0 2px;min-height:0}
+  .nmd-scene{max-width:min(360px,37dvh)}
+  .nmd-grid{display:flex;gap:8px;overflow:auto;padding:6px;scroll-snap-type:x proximity}
+  .nmd-grid .nmd-card{flex:none;width:7em;scroll-snap-align:center}
+  .nmd-card img{width:68px}
+  .nmd-swipe{display:block;margin:0;text-align:center;font-size:.9em;color:#514564}
+}
+@media(min-width:641px) and (max-height:540px){
+  .nmd-body{gap:14px;padding:8px 12px}
+  .nmd-scene{max-width:min(300px,57dvh);margin-top:4px}
+  .nmd-caption,.nmd-status{margin:4px 0}
+  .nmd-grid{gap:5px}
+  .nmd-grid .nmd-card{font-size:13px;padding:4px}
+  .nmd-card img{width:min(100%,58px)}
+}

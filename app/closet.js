@@ -288,7 +288,8 @@ window.screenCloset = function(container, opts){
           const a = +e.amount, d = new Date(e.at);
           const split=String(e.label||'').indexOf('_'),type=String(e.label||'').slice(0,split),id=String(e.label||'').slice(split+1);
           const detail=e.reason==='purchase'&&split>0?info(type,id):null;
-          const label=detail?detail.name:e.label;
+          const decor=type==='decor'&&(av.decors||[]).find(d=>d.id===id);
+          const label=decor?T('건물 장식','Building decor','建筑装饰')+' · '+L(decor):detail?detail.name:e.label;
           const ds = isNaN(d.getTime()) ? '' : d.toLocaleDateString(lang==='zh'?'zh-CN':lang==='en'?'en-US':'ko-KR');
           return `<li><span class="nmc-l-r">${esc(reasonText(e.reason))}${label?` · ${esc(label)}`:''}</span>
             <span class="nmc-l-a ${a<0?'neg':'pos'}">${a<0?'−':'+'}${Math.abs(a)} ${T('코인','coins','金币')}</span>

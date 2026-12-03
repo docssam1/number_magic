@@ -62,7 +62,7 @@ function reward(s,n,reason,claimKey,now){
 }
 function catalog(type,av,humans){
   return type==='outfit'?humans&&humans.outfits:
-    av&&av[({number:'numbers',symbol:'symbols',color:'colors',cape:'capes',hat:'hats',bg:'bgs'})[type]];
+    av&&av[({number:'numbers',symbol:'symbols',color:'colors',cape:'capes',hat:'hats',bg:'bgs',decor:'decors'})[type]];
 }
 function purchase(s,type,id,av,humans){
   const items=catalog(type,av,humans)||[],item=items.find(x=>String(x.id)===String(id));
