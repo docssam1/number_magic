@@ -5125,6 +5125,12 @@ function fractionContainsBlank(tex){
   return false;
 }
 function texDisplay(tex, bigBox){
+  // 이미 기약분수이면 약분 단계가 없다. 예시의 중복 등호는 빼고 연습용 빈칸은 보존한다.
+  if(typeof tex==='string' && tex.includes('\\text{약분}')){
+    tex=tex.replace(/\\frac\{(\d+)\}\{(\d+)\}\s*=\s*(\\frac\{(?:\\color\{#d33\}\{(\d+)\}|\\square)\}\{\2\})\s*\\quad\s*\(\\text\{약분\}\)/g,
+      (all,n,d,rhs,filled)=>filled===n ? rhs+' \\quad (\\text{기약분수})'
+        : filled==null ? all.replace('약분','기약분수') : all);
+  }
   /* 표기 다듬기(2026-09-20) — `1x`·`+ 0x^2`·`x--59` 를 그리기 직전에 정리한다.
      생성기 191개를 따로 고치는 대신 여기 한 곳에서(engine/tex-tidy.js 주석 참조). */
   const tidy = (window.NM_TEX && window.NM_TEX.tidy) ? window.NM_TEX.tidy(tex) : tex;
