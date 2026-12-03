@@ -274,10 +274,11 @@ p.lead{font-size:17px;color:var(--sub);max-width:56ch;margin:0}
 }
 @media(max-width:480px){.hero-brand{top:62px;font-size:12px}.hero-brand img{width:24px;height:30px}}
 </style>
+<link rel="stylesheet" href="promo/sample-shelf.css?v=20261203">
 </head>
 <body>
 
-<a class="skipbtn" href="access.html" data-i18n="skipBtn">넘어가기 →</a>
+<a class="skipbtn" href="access.html" data-i18n="skipBtn">체험 · 로그인 →</a>
 <div class="langsw"><button class="langbtn" data-lang="ko">한</button><button class="langbtn" data-lang="en">EN</button><button class="langbtn" data-lang="zh">中</button></div>
 
 <!-- ============ 1막 — 하늘색 히어로 (판면 밖, 전체화면) ============ -->
@@ -294,13 +295,16 @@ p.lead{font-size:17px;color:var(--sub);max-width:56ch;margin:0}
 
   <div class="inner">
     <h1 data-i18n="heroH1"><span class="w">수는,</span> <span class="w">펼치면</span> <span class="w accent">쉬워진다</span></h1>
-    <p class="tag" data-i18n="heroTag">Numbers of Magic — 창의적으로 수를 펼치다</p>
+    <p class="tag" data-i18n="heroTag">7을 2와 5로 가르면 8에 2를 더해 먼저 10을 만들 수 있어요.</p>
+    <a href="#workbooks" class="sample-jump" data-i18n="sampleJump">학습지 미리 보기 ↓</a>
   </div>
   <div class="scroll" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 </div>
 
 <!-- ============ 2막 전환 — 새벽 그라데이션 띠 ============ -->
-<div class="dawn" aria-hidden="true"></div>
+<section id="workbooks" aria-labelledby="sample-title"></section>
+<script src="promo/sample-shelf.js?v=20261203"></script>
+
 
 <div class="page-frame">
 
@@ -355,7 +359,7 @@ p.lead{font-size:17px;color:var(--sub);max-width:56ch;margin:0}
       <div class="folio"><span class="folio-num">02</span><span class="folio-label" data-i18n="ldKicker">The Ladder · 이어지는 사다리</span></div>
       <div class="intro-grid">
         <h2 data-i18n="ldH2">덧셈에서 <span class="accent">미적분Ⅰ</span>까지</h2>
-        <p class="lead" data-i18n="ldLead">초급의 "수를 나누어 더하기"가 훗날 분배법칙 <span data-tex="(a+b+c)d = ad+bd+cd"></span> 그 자체입니다. 오늘의 작은 원리가 사다리를 타고 올라가 결국 <b>미적분Ⅰ</b>의 언어가 됩니다.</p>
+        <p class="lead" data-i18n="ldLead">47을 40과 7로 나누어 생각해 보세요. 47에 6을 곱하려면 40과 7에 각각 6을 곱한 뒤 두 결과를 더해도 됩니다. 이것이 <b>분배법칙</b>입니다.</p>
       </div>
 
       <div class="ladder">
@@ -449,7 +453,7 @@ p.lead{font-size:17px;color:var(--sub);max-width:56ch;margin:0}
       <div class="cta-body reveal">
         <h2 data-i18n="ctaH2">수의 <span class="accent">마법</span>을 시작해볼까요?</h2>
         <p data-i18n="ctaP">만 5세부터 시작합니다. 아이가 수와 친구가 되는 첫걸음입니다.</p>
-        <a class="gold-btn" href="access.html" data-i18n="ctaBtn">마법의 마을로 들어가기 →</a>
+        <a class="gold-btn" href="access.html" data-i18n="ctaBtn">체험 · 로그인 →</a>
       </div>
     </div>
   </section>
@@ -466,9 +470,9 @@ p.lead{font-size:17px;color:var(--sub);max-width:56ch;margin:0}
 <script>
 /* ---------- i18n (ko/en/zh, nm_state_v1의 lang과 공유) ---------- */
 const ABOUT_TR={
-  ko:{ langName:'한국어',
+  ko:{ sampleJump:'학습지 미리 보기 ↓', langName:'한국어',
     heroH1:'<span class="w">수는,</span> <span class="w">펼치면</span> <span class="w accent">쉬워진다</span>',
-    heroTag:'Numbers of Magic — 창의적으로 수를 펼치다',
+    heroTag:'7을 2와 5로 가르면 8에 2를 더해 먼저 10을 만들 수 있어요.',
     pKicker:'For Parents · 무엇이 다른가',
     ch1Thesis:'수는, <span class="accent">마법</span>입니다.',
     pH2:'답을 <span class="accent">빨리</span> 구하는<br>계산 학습이 아닙니다',
@@ -482,7 +486,7 @@ const ABOUT_TR={
     phKicker:'Philosophy · 핵심 철학', phH2:'수학은 <span class="accent">언어</span>입니다',
     phLead:'단어와 문법(공식)을 외우기만 해서는 언어를 자유자재로 구사할 수 없습니다. 숫자라는 언어도 마찬가지예요. 수를 <b>내 마음대로 활용</b>할 수 있어야 진짜 수학입니다. 그래서 우리는 <b>한 문제를 여러 방법으로</b> 풀어봅니다 — 답은 하나지만 길은 여러 개.',
     ldKicker:"The Roadmap · 열 단계", ldH2:"덧셈에서 <span class=\"accent\">미적분Ⅰ</span>까지",
-    ldLead:"유아의 \"수를 나누어 모으기\"가 훗날 분배법칙 <span data-tex=\"(a+b+c)d = ad+bd+cd\"></span> 그 자체입니다. 오늘의 작은 원리가 열 단계를 타고 올라가 결국 <b>미적분Ⅰ</b>의 언어가 됩니다.",
+    ldLead:"47을 40과 7로 나누어 생각해 보세요. 47에 6을 곱하려면 40과 7에 각각 6을 곱한 뒤 두 결과를 더해도 됩니다. 이것이 <b>분배법칙</b>입니다.",
     stage1Title:"수의 나라", stage1Band:"유아 5~7세 · 수와 친해지기",
     stage2Title:"계산의 새싹", stage2Band:"6~7세 · 초등 1학년 · 보수로 10 만들기",
     stage3Title:"계산의 도약", stage3Band:"초1 말 ~ 초2 · 분배법칙을 수로 먼저",
@@ -509,12 +513,12 @@ const ABOUT_TR={
     ctaKicker:'Welcome · 입장',
     ctaH2:'수의 <span class="accent">마법</span>을 시작해볼까요?',
     ctaP:'만 5세부터 시작합니다. 아이가 수와 친구가 되는 첫걸음입니다.',
-    ctaBtn:'마법의 마을로 들어가기 →',
-    skipBtn:'넘어가기 →',
+    ctaBtn:'체험 · 로그인 →',
+    skipBtn:'체험 · 로그인 →',
     footText:'GFIELD · Numbers of Magic' },
-  en:{ langName:'English',
+  en:{ sampleJump:'Browse sample books ↓', langName:'English',
     heroH1:'<span class="w">Numbers,</span> <span class="w">unfolded,</span> <span class="w accent">grow easy.</span>',
-    heroTag:'Numbers of Magic — Creatively unfolding numbers',
+    heroTag:'Split 7 into 2 and 5. Add 2 to 8 to make 10 first.',
     pKicker:"For Parents · What's Different",
     ch1Thesis:'Numbers <span class="accent">are magic</span>.',
     pH2:'Not <span class="accent">Fast</span>-Answer<br>Calculation Drills',
@@ -528,7 +532,7 @@ const ABOUT_TR={
     phKicker:'Philosophy · Core Idea', phH2:'Math Is a <span class="accent">Language</span>',
     phLead:"Memorizing words and grammar (formulas) alone won't make you fluent in a language — and it's the same for the language of numbers. Real math means being able to <b>use numbers on your own terms</b>. That's why we <b>solve one problem many ways</b> — one answer, many paths.",
     ldKicker:"The Roadmap · Ten Stages", ldH2:"From Addition<br>to <span class=\"accent\">Calculus I</span>",
-    ldLead:"The early trick of splitting a number to gather it is, later on, literally the distributive law <span data-tex=\"(a+b+c)d = ad+bd+cd\"></span> itself. Climb the ten stages far enough and today's small idea becomes the language of <b>Calculus I</b>.",
+    ldLead:"To multiply 47 by 6, split 47 into 40 and 7. Multiply each part by 6 and add the results. This is the <b>distributive law</b>.",
     stage1Title:"Number Land", stage1Band:"Ages 5–7 · befriending numbers",
     stage2Title:"Sprout", stage2Band:"Ages 6–7 · Grade 1 · making ten with complements",
     stage3Title:"Leap", stage3Band:"End of Grade 1 – Grade 2 · the distributive law in numbers first",
@@ -555,12 +559,12 @@ const ABOUT_TR={
     ctaKicker:'Welcome · Step Inside',
     ctaH2:'Ready to Start the <span class="accent">Magic</span>?',
     ctaP:"Starting from age 5 — your child's first step toward becoming friends with numbers.",
-    ctaBtn:'Enter the Magic Town →',
-    skipBtn:'Skip →',
+    ctaBtn:'Try it or sign in →',
+    skipBtn:'Try / Sign in →',
     footText:'GFIELD · Numbers of Magic' },
-  zh:{ langName:'中文',
+  zh:{ sampleJump:'预览学习单 ↓', langName:'中文',
     heroH1:'<span class="w">数字，</span><span class="w">展开后</span><span class="w accent">就变简单</span>',
-    heroTag:'Numbers of Magic — 创造性地展开数字',
+    heroTag:'把7分成2和5，先用8加2凑成10。',
     pKicker:'致家长 · 有何不同',
     ch1Thesis:'数字，就是<span class="accent">魔法</span>。',
     pH2:'不是追求<span class="accent">速度</span>的<br>计算训练',
@@ -574,7 +578,7 @@ const ABOUT_TR={
     phKicker:'理念 · 核心哲学', phH2:'数学是一门<span class="accent">语言</span>',
     phLead:'只靠背单词和语法(公式)无法真正掌握一门语言，数字这门语言也是一样。能够<b>随心所欲地运用数字</b>，才是真正的数学。所以我们会<b>用多种方法解同一道题</b>——答案只有一个，路径却有很多条。',
     ldKicker:"路线图 · 十个阶段", ldH2:"从加法<br>通向<span class=\"accent\">微积分I</span>",
-    ldLead:"幼儿时期\"把数拆开再合起来\"的技巧，日后就是分配律 <span data-tex=\"(a+b+c)d = ad+bd+cd\"></span> 本身。沿着十个阶段往上走，今天的小小原理终将成为<b>微积分I</b>的语言。",
+    ldLead:"计算47乘6时，先把47分成40和7。把两部分分别乘6，再把结果相加。这就是<b>分配律</b>。",
     stage1Title:"数字之国", stage1Band:"幼儿5~7岁 · 与数亲近",
     stage2Title:"计算的新芽", stage2Band:"6~7岁 · 小学一年级 · 用补数凑十",
     stage3Title:"计算的跃进", stage3Band:"小一末~二年级 · 分配律先用数学会",
@@ -601,11 +605,12 @@ const ABOUT_TR={
     ctaKicker:'欢迎 · 进入',
     ctaH2:'准备好开始数字<span class="accent">魔法</span>了吗？',
     ctaP:'从满5岁开始。这是孩子与数字成为朋友的第一步。',
-    ctaBtn:'进入魔法小镇 →',
-    skipBtn:'跳过 →',
+    ctaBtn:'体验 · 登录 →',
+    skipBtn:'体验 · 登录 →',
     footText:'GFIELD · Numbers of Magic' }
 };
 function aboutLang(){
+  const q=new URLSearchParams(location.search).get('lang');if(['ko','en','zh'].includes(q))return q;
   try{const r=JSON.parse(localStorage.getItem('nm_state_v1'));if(r&&r.lang)return r.lang;}catch(e){}
   return 'ko';
 }
@@ -625,6 +630,7 @@ function applyAboutLang(lang){
   document.querySelectorAll('.langbtn').forEach(b=>{
     b.classList.toggle('active',b.dataset.lang===lang);
   });
+  if(window.renderSampleShelf)renderSampleShelf(lang);
   renderMathIn(document);
   /* 히어로 어절 리빌 재트리거 — 언어를 바꿔도 같은 연출이 다시 보이도록 */
   const hero=document.getElementById('hero');

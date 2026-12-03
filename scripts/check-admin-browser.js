@@ -156,6 +156,16 @@ async function noOverflow(page, label) {
     ok((await page.locator('#unlinked-list li').count()) === 2, 'unlinked records section lists records');
 
     console.log('search');
+    if (process.env.NM_ADMIN_SHOT) await page.screenshot({path:process.env.NM_ADMIN_SHOT});
+    ok(await page.locator('.member[open],.student').count() === 0, 'roster starts compact, editors load on request');
+    const requests = mock.calls.length;
+    await page.fill('#roster-find','테스트');
+    ok(await page.locator('.member:visible').count() === 1, 'partial student search');
+    await page.selectOption('#roster-filter','unassigned');
+    ok(await page.locator('.member:visible').count() === 0, 'task filter intersects partial search');
+    await page.click('#roster-reset');
+    ok(mock.calls.length === requests, 'local filtering makes no network requests');
+    await page.click('#exact-search summary');
     await page.fill('#search-email', 'parent-b@example.test'); await page.click('#search-form button[type=submit]');
     await page.waitForFunction(() => document.querySelectorAll('.member').length === 1);
     ok(true, 'exact email search filters list');
@@ -171,6 +181,10 @@ async function noOverflow(page, label) {
     const ct = await page.textContent('#grant-confirm-text');
     ok(ct.includes('6개월') && ct.includes('new-person@example.test'), 'confirmation shows term and email');
     ok(mock.grants.length === 0, 'no grant call before confirm');
+    await page.fill('#grant-email','other@example.test');
+    ok(await page.locator('#grant-confirm').isHidden(), 'changing account cancels pending approval');
+    await page.fill('#grant-email','new-person@example.test');
+    await page.click('#grant-form button[type=submit]');
     await page.click('#grant-do');
     await page.waitForFunction(() => document.querySelectorAll('.member').length === 3);
     ok(mock.grants.length === 1 && mock.grants[0].plan === 'six_month', 'six_month grant sent');
@@ -184,6 +198,7 @@ async function noOverflow(page, label) {
     ok(/이용 중 · 이용 가능/.test(await page.locator('.member', { hasText: 'parent-b@example.test' }).locator('.badge').textContent()), 'paid status shown as in use');
 
     console.log('revoke');
+    await page.locator('.member-head').first().click();
     await page.locator('.member').first().getByRole('button', { name: '이용 해지' }).click();
     ok(await page.isVisible('#revoke-dialog') && mock.revokes.length === 0, 'revoke confirmation before call');
     await page.click('#revoke-do');
@@ -207,6 +222,7 @@ async function noOverflow(page, label) {
     ok(/한 명/.test(await page.textContent('#sec-students')), 'one-student-per-email note shown');
 
     console.log('learning settings + roadmap');
+    await page.locator('.member-head').first().click();
     const stu = page.locator('.student').first();
     ok((await stu.locator('.learn-summary').textContent()).includes('저장 전 예시'), 'unsaved defaults are not presented as a saved plan');
     const courseSel = stu.locator('select[id$="-course"]');
@@ -224,6 +240,7 @@ async function noOverflow(page, label) {
     await stu.locator('input[type=date]').fill(startDate);
     ok(/주 2회/.test(await stu.locator('.learn-summary').textContent()), 'summary shows weekly count');
     ok(await stu.locator('.roadmap tbody tr').count() === 12, 'monthly roadmap rows visible (real NM_LEARNING_PLAN)');
+    await stu.locator('.plan-details summary').click();
     const first = await stu.locator('.roadmap tbody tr').first().textContent();
     ok(/\d{4}-\d{2}/.test(first) && /초\d/.test(first) && first.includes(target + ' · '), 'roadmap row has month + grade + real course label');
     ok(/\d+–\d+회차/.test(first), 'roadmap row has real session range');
@@ -242,14 +259,21 @@ async function noOverflow(page, label) {
     console.log('sms');
     ok(!(await stu.locator('.learn-summary').textContent()).includes('저장 전 예시'), 'saved settings replace the unsaved example label');
     mock.previewError = 'settings_required';
-    await stu.getByRole('button', { name: '학습지 문자 전송' }).click();
+    await stu.getByRole('button', { name: '학습지 문자 미리보기' }).click();
     await page.waitForFunction(() => /학습 설정 저장/.test(document.querySelector('.sms > .status').textContent));
     const missingSettings = await stu.locator('.sms > .status').textContent();
     ok(!missingSettings.includes('충돌') && mock.sends.length === 0, 'missing settings gives the saving step and sends nothing');
     mock.previewError = null;
-    await stu.getByRole('button', { name: '학습지 문자 전송' }).click();
+    await stu.getByRole('button', { name: '학습지 문자 미리보기' }).click();
     await page.waitForSelector('.sms-box:not([hidden])');
     ok(mock.previews === 2 && mock.sends.length === 0, 'preview made after settings recovery, zero sends before confirm');
+    await stu.locator('select[id$="-speed"]').selectOption('0.85');
+    ok(await stu.locator('.sms-box').isHidden(), 'changing plan invalidates preview');
+    await stu.getByRole('button',{name:'학습지 문자 미리보기'}).click();
+    ok(mock.previews === 2, 'unsaved changes block previews of stale plan');
+    await stu.locator('select[id$="-speed"]').selectOption('1.25');
+    await stu.getByRole('button',{name:'학습지 문자 미리보기'}).click();
+    await page.waitForSelector('.sms-box:not([hidden])');
     const boxText = await stu.locator('.sms-box').textContent();
     ok(boxText.includes('010-****-1234') && !/010-\d{4}-\d{4}/.test(boxText), 'recipient is masked');
     ok(boxText.includes('LMS'), 'LMS label shown');
@@ -264,6 +288,11 @@ async function noOverflow(page, label) {
 
     console.log('layout');
     await noOverflow(page, 'desktop 1280');
+    for (const width of [820, 320]) {
+      await page.setViewportSize({width,height:740});
+      await noOverflow(page, 'width '+width);
+      ok(await stu.locator('.roadmap').evaluate(e => e.scrollWidth <= e.clientWidth), 'monthly plan readable without sideways scrolling '+width);
+    }
     await page.setViewportSize({ width: 390, height: 844 });
     await noOverflow(page, 'mobile 390');
     const small = await page.evaluate(() => [...document.querySelectorAll('.nm-admin .btn, .nm-admin select, .nm-admin input[type=text],.nm-admin input[type=email]')]

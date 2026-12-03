@@ -64,6 +64,7 @@ world.startPlacement();assert.equal(world.S._diag.selection.goalTarget,'fields-s
 // in already-learned material, and skips remain separate from wrong answers.
 let capture;
 world.NM_PLACEMENT_UI={version:ui.version,initial:ui.initial,render:c=>{capture=c;}};
+world.studyHub="town";world.navigationLabel=view=>view;
 world.townCleanup=null;world.mgTimer=null;world.clearInterval=()=>{};world.$=()=>({});world.renderMath=()=>{};
 vm.runInContext(entry,context,{filename:'screenPlacement-entry'});
 let resultContracts=0;

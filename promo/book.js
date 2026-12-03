@@ -19,22 +19,22 @@ const modes={
  high:{title:'잘게 나눌수록, 넓이가 보입니다.',meaning:'눈으로 본 변화를 수와 식으로 다룹니다.'}
 };
 const samples={
- preschool:{pages:6,topic:'가르기와 모으기',headline:'손으로 나눈 수를,<br>내 힘으로 풀어요.',copy:'나누고 모으던 경험을 그림과 수로 옮깁니다. 짧은 이야기를 읽고 분류하는 문제까지 이어집니다.',source:'과정 0 · 6회차 발췌',word:4,caption:'가르기 · 연산 연습 · 분류하고 세기'},
- elementary:{pages:8,topic:'곱하여 10 · 나눗셈 문장제',headline:'계산한 답을 넘어,<br>이야기 속 관계까지.',copy:'곱하여 10의 원리를 익히고, 같은 회차의 나눗셈에서는 읽고 식을 세우는 문장형 문제 24문항을 연습합니다.',source:'과정 8 · 1회차 발췌',word:3,caption:'1–3쪽 곱하여 10 · 4–8쪽 나눗셈 문장형 연습'},
- middle:{pages:6,topic:'비례와 반비례',headline:'외운 공식이 아니라,<br>이해한 관계로.',copy:'두 수의 관계를 식과 그래프로 연결합니다. 개념을 확인한 뒤 직접 계산하고 그래프를 읽어 식으로 나타냅니다.',source:'과정 31 · 5회차 발췌',word:null,caption:'비례 개념 · 반비례 그래프 · 연산 연습'},
- high:{pages:6,topic:'미분과 적분',headline:'눈으로 본 변화를,<br>수학의 언어로.',copy:'접선의 기울기와 곡선 아래 넓이. 움직이는 모형에서 발견한 개념을 식으로 다루며 연습합니다.',source:'과정 43 · 4회차 발췌',word:null,caption:'미분·접선 · 실전 연습 · 적분'}
+ preschool:{course:0,lesson:9,pages:6,topic:'모으기와 가르기',headline:'다섯을 두 손에<br>어떻게 나눌까요?',copy:'나눈 수를 그림으로 나타내고, 이야기를 읽으며 수가 어떻게 바뀌는지 살펴봅니다.',word:4,caption:'가르기 · 그림으로 나타내기 · 이야기 셈'},
+ elementary:{course:9,lesson:1,pages:8,topic:'나눗셈 문장제',headline:'몇 개씩 나눌까요?<br>몇 묶음이 될까요?',copy:'쿠키 12개를 3명이 똑같이 나누는 경우와 3개씩 묶는 경우를 비교합니다.',word:3,caption:'나눗셈의 뜻 · 예제 · 문장제'},
+ middle:{course:31,lesson:4,pages:6,topic:'정비례와 반비례',headline:'한 수가 두 배가 되면<br>다른 수는요?',copy:'두 양이 함께 변하는 관계를 식으로 나타내고, 그래프 위의 점을 읽어 봅니다.',word:null,caption:'정비례와 반비례 · 그래프 읽기'},
+ high:{course:73,lesson:2,pages:6,topic:'정적분과 넓이',headline:'곡선과 가로축 사이의<br>넓이를 구해 보세요.',copy:'교점으로 적분 구간을 정하고, 함수값의 부호를 확인해 넓이를 구합니다.',word:null,caption:'교점 · 정적분 · 넓이'}
 };
 const sampleTranslations={
  en:{
- preschool:{topic:'Sharing and combining',headline:'Numbers you shared.<br>Problems you can solve.',copy:'Move from hands-on sharing to pictures and numbers, then read short stories to sort and count.',source:'Course 0 · Session 6 extract',caption:'Sharing · number practice · sorting and counting'},
- elementary:{topic:'Multiply to 10 · division word problems',headline:'Beyond the answer.<br>Find the relationships.',copy:'Explore multiplying to ten. In the same session, practise 24 division word problems by reading and forming equations.',source:'Course 8 · Session 1 extract',caption:'Pages 1–3: multiply to 10 · 4–8: division word problems'},
- middle:{topic:'Direct and inverse proportion',headline:'Not just a formula.<br>A relationship you understand.',copy:'Connect two numbers with equations and graphs. Check the concept, calculate, then read a graph and express its relationship.',source:'Course 31 · Session 5 extract',caption:'Proportion · inverse-proportion graphs · practice'},
- high:{topic:'Differentiation and integration',headline:'See the change.<br>Express it mathematically.',copy:'The slope of a tangent and the area under a curve. Practise expressing discoveries from moving models as equations.',source:'Course 43 · Session 4 extract',caption:'Derivatives and tangents · practice · integrals'}},
+ preschool:{topic:'Combining and splitting',headline:'How can you split five?',copy:'Draw two groups and read stories about how quantities change.',caption:'Splitting · pictures · stories'},
+ elementary:{topic:'Division word problems',headline:'How many in each?<br>How many groups?',copy:'Share 12 cookies among three people, then group them in threes.',caption:'Division · examples · word problems'},
+ middle:{topic:'Direct and inverse proportion',headline:'What if one value doubles?',copy:'Express the relationship as an equation and read the points on its graph.',caption:'Proportion · reading graphs'},
+ high:{topic:'Definite integrals and area',headline:'Find the area between<br>a curve and the x-axis.',copy:'Find the intersections and check the sign of the function before integrating.',caption:'Intersections · integrals · area'}},
  zh:{
- preschool:{topic:'分一分，合一合',headline:'动手分过的数字，<br>自己也能解答。',copy:'把动手分合的经验转化为图画和数字，再通过简短故事练习分类与计数。',source:'课程0 · 第6次课节选',caption:'分与合 · 运算练习 · 分类与计数'},
- elementary:{topic:'乘积为10 · 除法应用题',headline:'不只算出答案，<br>还要读懂数量关系。',copy:'理解乘积为10的原理。同一次课的除法部分，通过阅读和列式练习24道文字题。',source:'课程8 · 第1次课节选',caption:'第1–3页：乘积为10 · 第4–8页：除法文字题'},
- middle:{topic:'正比例与反比例',headline:'不只记住公式，<br>更要理解关系。',copy:'用式子与图像连接两个数的关系。确认概念后，亲自计算、读图并列式。',source:'课程31 · 第5次课节选',caption:'比例概念 · 反比例图像 · 运算练习'},
- high:{topic:'微分与积分',headline:'把看到的变化，<br>化为数学语言。',copy:'切线的斜率与曲线下的面积。用式子表达动态模型中发现的概念，并加以练习。',source:'课程43 · 第4次课节选',caption:'导数与切线 · 综合练习 · 积分'}}
+ preschool:{topic:'分与合',headline:'把五分成两组，<br>可以怎样分？',copy:'画出两组，再读故事，看看数量怎样变化。',caption:'分与合 · 画图 · 故事题'},
+ elementary:{topic:'除法应用题',headline:'每份有几个？<br>可以分几份？',copy:'把12块饼干平均分给3个人，再试试每3块分成一组。',caption:'除法的意义 · 例题 · 应用题'},
+ middle:{topic:'正比例与反比例',headline:'一个量变为两倍，<br>另一个量怎么变？',copy:'用式子表示两个量的关系，再读出图像上点的坐标。',caption:'正比例与反比例 · 读图'},
+ high:{topic:'定积分与面积',headline:'求曲线与横轴<br>围成的面积。',copy:'先找交点，判断函数值的正负，再用定积分求面积。',caption:'交点 · 定积分 · 面积'}}
 };
 function currentSample(){return Object.assign({},samples[sample],sampleTranslations[I?.getLanguage()]?.[sample]||{});}
 function labText(){
@@ -192,10 +192,16 @@ window.addEventListener('message',e=>{
  if(e.data.type==='nm-promo-ready')frameActive(view==='village');
  if(e.data.type==='nm-promo-route'&&['labs','worksheet','roadmap'].includes(e.data.view))go(e.data.view);
 });
-function samplePath(i){return '../assets/promo/samples-v4/'+sample+'/page-'+(i+1)+'.webp';}
+function samplePath(i){return 'lessons-20261203/'+sample+'/page-'+(i+1)+'.webp';}
 function renderSample(){
  const s=currentSample();$$('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===sample)));
- $('#sampleTopic').textContent=s.topic;$('#sampleHeadline').innerHTML=s.headline;$('#sampleCopy').textContent=s.copy;$('#sampleSource').textContent=s.source+tr(' · 실제 학습지',' · real worksheet',' · 真实学习单');
+ $('#sampleTopic').textContent=s.topic;$('#sampleHeadline').innerHTML=s.headline;$('#sampleCopy').textContent=s.copy;const source=$('#sampleSource'), latest=document.createElement('a');
+ const {course,lesson}=s;
+ source.textContent=tr('실제 학습지 · 과정 '+course+' · '+lesson+'회차 ','Course '+course+' · Lesson '+lesson+' ','课程'+course+' · 第'+lesson+'课 ');
+ latest.href='../ws.html?c=C'+course+'&r='+lesson+'&auto=0&l='+(I?I.getLanguage():'ko');
+ latest.textContent=tr('한 권 보기 →','Full lesson →','查看全课 →');
+ latest.style.cssText='color:#16417c;text-decoration:underline;font-weight:700;font-size:13px;display:inline-block;line-height:24px';
+ source.append(latest);
  $('#sampleCover').src=samplePath(0);$('#sampleCover').alt=s.topic+tr(' 실제 학습지',' — original Korean worksheet',' — 韩语原版学习单');
  $('#wordPreview').hidden=s.word===null;$('#sampleEditorial').hidden=sampleOpen;$('#sampleReader').hidden=!sampleOpen;$('#sampleCaption').textContent=s.caption;
  renderSheets();

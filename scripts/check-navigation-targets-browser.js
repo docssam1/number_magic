@@ -39,6 +39,24 @@ const labelPatterns={courseroad:/연산|course roadmap|运算路线/i,roadmap:/�
      assert.equal(await p.locator('.nm-levels').evaluate(e=>e.scrollWidth<=e.clientWidth),true,'ADVANCE catalog fits a phone');
      await p.screenshot({path:path.join(OUT,'390-ko-advance.png')});
     }
+    for(const [id,exit] of [['ttSheet','backExam'],['ttStory','roadBack'],['ttHist','hqBack'],['ttMz','mzBack'],['ttDiag','pdBack'],['ttRoad','crBack']]){
+      await p.evaluate(()=>{__NAV.reset();__NAV.view('title');});
+      await p.locator('#'+id).evaluate(el=>el.click());
+      if(id==='ttRoad'){
+        await p.locator('#crViewMap').click();
+        await p.locator('#crMonths').click();
+        assert(await p.locator('#nmPersonalPlan').evaluate(e=>e.open&&!e.closest('[hidden]')));
+        const month=p.locator('[data-plan-course]').first();
+        const course=await month.getAttribute('data-plan-course');
+        await month.click();
+        assert.equal(await p.evaluate(()=>document.activeElement.dataset.c),course);
+        await p.locator('#crMonths').click();
+        assert(await month.evaluate(e=>document.activeElement===e));
+        assert(await p.locator('.nm-cr-view-switch').evaluate(e=>[...e.children].every(b=>b.scrollWidth<=b.clientWidth+1)));
+        await p.screenshot({path:path.join(OUT,width+'-'+lang+'-plan.png')});
+      }
+      await back(p,'#'+exit,'desk-'+id,'title',width,lang);
+    }
     const upper=await p.evaluate(()=>__NAV.catalog().filter(t=>!['numberland','beginner','intermediate','advanced'].includes(t.id)));
     for(const tier of upper){
      await p.evaluate(id=>{__NAV.reset();__NAV.catalogTier(id);},tier.id);

@@ -26,7 +26,13 @@
 - `lab-spread.css`: 중등·고등 독립 양면 구성과 휴대폰 단면 전환. 두 교구의 수·조각 설정은 서로 독립이다.
 - `i18n.js/css`: 한국어·영어·중국어 광고 UI. 표지·탐색·체험·학습지 안내·실제 과정표·마을을 연결한다. `?lang=` → 광고 언어 저장값 `nmLang` → 한국어 순으로 선택하며 학생 진도 `nm_state_v1`에는 접근하지 않는다.
 - `village.html/js/css`: 실제 `app/town3d`와 캐릭터를 재사용하는 읽기 전용 마을. 메인 앱·구형 2D 메뉴는 불러오지 않는다.
-- `../assets/promo/samples-v4/manifest.json`: 실제 과정/회차/원래 쪽 번호/생성 코드 SHA와 발췌 근거.
+- 2026-12-03부터 `lessons-20261203`의 한국어 공통판 화면을 발췌한다. `ws.html?c=C번호&r=회차&auto=0&l=ko`, 글씨 기본, 이름 미입력, 본문 `.nm-w2-page`의 0부터 센 인덱스는 다음과 같다.
+  - preschool 과정 0, 9회 [0,1,5,14,24,25]
+  - elementary 과정 9, 1회 [22,23,24,3,4,13,14,30]
+  - middle 과정 31, 4회 [9,10,30,31,25,26]
+  - high 과정 73, 2회 핵심 [6,7,8,9,10,11]
+- 발췌는 개념부터 읽도록 일부 쪽을 재배열했다. ‘한 권 보기’는 선택한 언어로 원래 순서의 실제 회차를 연다. 이전판은 `../assets/promo/samples-v4/`에 그대로 보존한다.
+- 소개·광고 책장 표지 `course-*.webp`는 같은 날 C0·4·29·60 첫 회차의 실제 한국어 표지를 캡처했다.
 - Three.js는 기존 `../../world-explorer/vendor/`를 사용한다. 로컬 서버도 저장소 루트에서 제공해야 한다.
 - iframe 통신은 같은 origin 및 실제 frame source를 모두 확인한다. `nm-promo-active`, `nm-promo-ready`, `nm-promo-route` 계약을 사용한다.
 

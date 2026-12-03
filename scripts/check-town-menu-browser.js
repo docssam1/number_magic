@@ -42,7 +42,24 @@ const server=http.createServer((req,res)=>{
   const player=()=>page.locator('#nbNumi').evaluate(e=>[e.style.left,e.style.top]);
   const observers=()=>page.evaluate(()=>__menuObservers.filter(o=>[...o.targets].some(e=>e.matches('.nm-town-toolbox>summary'))).length);
   try{
-   await page.goto(base+'/number_magic/index.html?enter=1');await enter();await open();await page.evaluate(()=>document.fonts.ready);
+   await page.goto(base+'/number_magic/index.html?enter=1');await enter();
+   const menu=page.locator('.nm-town-toolbox');
+   if(width<1000)assert.equal(await menu.getAttribute('open'),null,'preserve map space on phones');
+   if(await menu.getAttribute('open')===null)await menu.locator(':scope > summary').click();
+   assert.equal(await page.locator('.nm-town-more').getAttribute('open'),null);
+   for(const id of ['townCourseRoad','roadEnter','gradeEnter','townMe'])assert(await page.locator('#'+id).isVisible(),'top-level route '+id);
+   assert.equal(await page.locator('[data-place]:visible').count(),6,'no extra submenu to reach cropped buildings');
+   assert.equal(await page.locator('[data-place][data-topic]').count(),4);
+   assert(await page.locator('[data-place][data-topic]').evaluateAll(es=>es.every(e=>{
+    const spot=document.querySelector('[data-spot="'+e.dataset.place+'"]');
+    return e.dataset.topic && spot.querySelector('small').textContent===e.dataset.topic &&
+     e.getAttribute('aria-label').includes(e.dataset.topic);
+   })),'accessible building choices match the topics on the map');
+   if(textScale===1&&lang==='ko'){
+     await page.evaluate(()=>document.fonts.ready);
+     await page.screenshot({path:path.join(out,`${width}-${height}-places.png`)});
+   }
+   await open();await page.evaluate(()=>document.fonts.ready);
    const before=await state();
    if(textScale===2)await page.evaluate(()=>{const es=[...document.querySelectorAll('body *')].filter(e=>e instanceof HTMLElement),sizes=es.map(e=>parseFloat(getComputedStyle(e).fontSize));es.forEach((e,i)=>e.style.fontSize=sizes[i]*2+'px');});
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));

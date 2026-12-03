@@ -1296,6 +1296,8 @@ function startAmbience(){
 
 /* ---------- 최상단 렌더 ---------- */
 let townCleanup=null;
+// Remember only the last hub shown in this tab. Never write navigation history to a learner profile.
+let studyHub='town';
 /* 지도에서 학습·도감을 다녀와도 같은 장소로 돌아온다. 학생 진도와는 별개인
    이번 방문의 시점만 기억하며, localStorage·클라우드 저장에는 넣지 않는다. */
 let townVisitSnapshot=S.townVisitSnapshot||null;
@@ -1382,6 +1384,7 @@ function render(){
     screenWelcome();
     return;
   }
+  if(S.view==='title'||S.view==='town')studyHub=S.view;
   const attended=checkAttendance();if(attended!=null)pendingAttendanceDay=attended;
   if(S.view==='title'){
     app.innerHTML='<div id="screen"></div>';
@@ -1779,13 +1782,19 @@ function computeContentBBox(W,H,pad){
 function screenTown(){
   if(townCleanup){townCleanup();townCleanup=null;}
   const scr=$('#screen');
+  const topics={
+    numberland:L({ko:'수 세기',en:'Counting',zh:'数数'}),
+    beginner:L({ko:'덧셈·뺄셈',en:'Add & subtract',zh:'加减法'}),
+    intermediate:L({ko:'창의수연 중급',en:'Patterns',zh:'拆分与规律'}),
+    advanced:L({ko:'경시 문제',en:'Contest math',zh:'竞赛题'})
+  };
   let zones='';
   TOWN_SPOTS.forEach(sp=>{
     const tier=tierById(sp.tier);
     const open=TOWN_ALWAYS_OPEN.indexOf(sp.tier)>=0?true:tierOpen(tier);
     zones+=`<button class="nm-zone ${open?'':'locked'}" style="${sp.pos}" data-spot="${sp.tier}" aria-label="${esc(townDestinationLabel(sp.tier))} · ${esc(S.lang==='ko'?'들어가기':S.lang==='en'?'Enter':'进入')}">
       ${open?'<div class="nm-halo"></div>':`<div class="nm-lockico">${sp.lockIcon||'🔒'}</div>`}
-      <span class="nm-zlabel">${esc(townDestinationLabel(sp.tier))}${tier?`<small>${esc(L(tier.subtitle).split(' · ')[0])}</small>`:''}</span>
+      <span class="nm-zlabel">${esc(townDestinationLabel(sp.tier))}${topics[sp.tier]?`<small>${esc(topics[sp.tier])}</small>`:''}</span>
     </button>`;
   });
   let gates='';
@@ -1795,7 +1804,7 @@ function screenTown(){
   scr.classList.add('nm-town','nm-town-illustrated');
   scr.dataset.characterMode='2d';
   scr.innerHTML=`
-    <div id="townVp" class="is-illustrated" tabindex="0" aria-label="${S.lang==='ko'?'마을 지도':S.lang==='en'?'Village map':'村庄地图'}">
+    <div id="townVp" class="is-illustrated" tabindex="0" aria-describedby="townHint" aria-label="${S.lang==='ko'?'마을 지도':S.lang==='en'?'Village map':'村庄地图'}">
       <div id="townWorld">
         <div class="ncloud a"><span class="puff" style="width:64px;height:64px;left:0;top:-8px"></span><span class="puff" style="width:48px;height:48px;left:44px;top:0"></span><span class="puff" style="width:40px;height:40px;left:78px;top:6px"></span><span class="num">7</span></div>
         <div class="ncloud b"><span class="puff" style="width:70px;height:70px;left:0;top:-10px"></span><span class="puff" style="width:50px;height:50px;left:50px;top:2px"></span><span class="num">10</span></div>
@@ -1827,18 +1836,18 @@ function screenTown(){
       </div>
     </div>
     <div class="nm-town-hud brand"><span>${t('mapTitle')}</span><button type="button" class="nm-back" id="townLeave">← ${S.lang==='ko'?'마을 나가기':S.lang==='en'?'Leave village':'离开村庄'}</button></div>
-    <p class="nm-town-walk-hint">${S.lang==='ko'?'지도의 빈 곳을 누르면 걸어요.':S.lang==='en'?'Tap an empty spot to walk.':'点地图空白处即可行走。'}</p>
+    <p class="nm-town-walk-hint" id="townHint">${L({ko:'길을 누르면 걸어요. 표지판을 누르면 들어가요.',en:'Tap the path to walk or a sign to enter.',zh:'点小路行走，点路牌进入。'})}</p>
     <div class="nm-road-banner" id="roadBanner">
       <button class="nm-road-banner-btn" id="roadEnter">
-        🗺️ ${S.lang==='ko'?'학습 여행':S.lang==='en'?'Learning Journey':'学习之旅'}
-        <span class="nm-road-next">${roadmapNextLabel()}</span>
+        ${S.lang==='ko'?'스토리 모드':S.lang==='en'?'Story mode':'故事模式'}
+        <span class="nm-road-next">${esc(roadmapNextLabel().replace(/^이어서: /,'다음 이야기 · '))}</span>
       </button>
-      <button class="nm-road-banner-btn" id="gradeEnter" style="margin-top:6px;background:#e8f0f8;color:#2a4a7a;font-size:13px;padding:7px 16px">
-        🏫 ${S.lang==='ko'?'학년별 교실':S.lang==='en'?'Grade Rooms':'按年级'}
+      <button class="nm-road-banner-btn" id="gradeEnter">
+        ${S.lang==='ko'?'학년별 교실':S.lang==='en'?'Grade Rooms':'按年级'}
       </button>
     </div>
     <div class="nm-town-hud info">
-      <a class="nm-philobtn" href="about.html">✦ ${S.lang==='ko'?'철학':S.lang==='en'?'Philosophy':'理念'}</a>
+      <a class="nm-philobtn" href="about.html">${L({ko:'수의 마법 소개',en:'About Numbers of Magic',zh:'关于数字魔法'})}</a>
       <button class="nm-iconbtn nm-roadbtn" id="townCourseRoad" title="${S.lang==='ko'?'연산 로드맵':S.lang==='en'?'Course Road':'运算路线图'}">🛤️</button>
       <button class="nm-iconbtn nm-dexbtn" id="townDex" title="${S.lang==='ko'?'기호 도감':S.lang==='en'?'Symbol Dex':'符号图鉴'}">📖</button>
       <button class="nm-iconbtn nm-mzbtn" id="townMagazine" title="${S.lang==='ko'?'매거진':S.lang==='en'?'Magazine':'杂志'}">📰</button>
@@ -1863,19 +1872,37 @@ function screenTown(){
   toolbox.innerHTML=`<summary>${S.lang==='ko'?'마을 메뉴':S.lang==='en'?'Village menu':'村庄菜单'} ☰</summary><div class="nm-town-tool-list"></div>`;
   const panel=toolbox.querySelector('div'), more=document.createElement('details');
   more.className='nm-town-more';
-  more.innerHTML=`<summary>${S.lang==='ko'?'더 보기':S.lang==='en'?'More':'更多'}</summary><div class="nm-town-extra-list"></div>`;
+  more.innerHTML=`<summary>${L({ko:'도감·매거진 등',en:'Books & more',zh:'图鉴、杂志等'})}</summary><div class="nm-town-extra-list"></div>`;
   const list=more.querySelector('div');
   const places=document.createElement('nav');places.className='nm-town-place-list';places.setAttribute('aria-label',S.lang==='ko'?'지도 속 장소':S.lang==='en'?'Map locations':'地图地点');
-  [...TOWN_SPOTS].sort((a,b)=>(tierById(a.tier)?.order??99)-(tierById(b.tier)?.order??99)).forEach(sp=>{const b=document.createElement('button');b.type='button';b.className='nm-iconbtn';b.dataset.place=sp.tier;b.textContent=townDestinationLabel(sp.tier);b.onclick=()=>enterTownDestination(sp.tier);places.appendChild(b);});list.appendChild(places);
+  [...TOWN_SPOTS].sort((a,b)=>(tierById(a.tier)?.order??99)-(tierById(b.tier)?.order??99)).forEach(sp=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='nm-iconbtn';b.dataset.place=sp.tier;
+    b.textContent=townDestinationLabel(sp.tier);
+    if(topics[sp.tier]){
+      b.dataset.topic=topics[sp.tier];
+      b.setAttribute('aria-label',b.textContent+' · '+topics[sp.tier]);
+      scr.querySelector('[data-spot="'+sp.tier+'"]').setAttribute('aria-description',topics[sp.tier]);
+    }
+    b.onclick=()=>enterTownDestination(sp.tier);
+    places.appendChild(b);
+  });
+  const courseRoad=scr.querySelector('#townCourseRoad'),about=scr.querySelector('.nm-philobtn');
+  courseRoad.textContent=courseRoad.title;
+  panel.append(courseRoad,scr.querySelector('#roadBanner'),places,more);
+  about.remove();
   while(tools.firstChild)list.appendChild(tools.firstChild);
-  panel.appendChild(scr.querySelector('#roadBanner'));panel.appendChild(more);tools.appendChild(toolbox);
-  toolbox.open=matchMedia('(min-width:760px), (min-width:600px) and (max-height:500px)').matches;
-  ['townCourseRoad','townDex','townMagazine','townMail','townReport'].forEach(id=>{const button=scr.querySelector('#'+id);const label=document.createElement('span');label.textContent=button.title;button.appendChild(label);});
+  tools.appendChild(toolbox);
+  toolbox.open=matchMedia('(min-width:1000px) and (min-height:600px)').matches;
+  ['townDex','townMagazine','townMail','townReport'].forEach(id=>{const button=scr.querySelector('#'+id);const label=document.createElement('span');label.textContent=button.title;button.appendChild(label);});
   TOWN_GATES.forEach(g=>{const button=document.createElement('button');button.type='button';button.className='nm-iconbtn';button.dataset.townGate=g.id;button.textContent=g.icon+' '+L(g.name);button.onclick=()=>showGateLinksModal(g);list.appendChild(button);});
-  list.appendChild(scr.querySelector('.nm-town-hud.ctrls'));
+  panel.appendChild(scr.querySelector('.nm-town-hud.ctrls'));
+  list.appendChild(about);
+  scr.querySelector('#townMe').setAttribute('aria-label',scr.querySelector('#townMe').title);
   {const c=document.createElement('a');c.className='nm-iconbtn nm-town-credits';c.href='assets/town3d/credits.html';c.target='_blank';c.rel='noopener';c.textContent=S.lang==='ko'?'지도 그림 출처':S.lang==='en'?'Map art credits':'地图素材来源';list.appendChild(c);}
   toolbox.addEventListener('keydown',e=>{if(e.key==='Escape'){toolbox.open=false;toolbox.querySelector('summary').focus();}});
   toolbox.addEventListener('focusout',e=>{if(e.relatedTarget&&!toolbox.contains(e.relatedTarget))toolbox.open=false;});
+  scr.querySelector('#townVp').addEventListener('pointerdown',()=>{toolbox.open=false;scr.querySelector('#townHint').hidden=true;});
   $('#townLeave').onclick=()=>{S.view='title';S.unitReturn=null;S._fromRoadmap=false;S._fromCourseRoad=false;save();render();};
   const cleanupWorld=initTownWorld(scr),menuSummary=toolbox.querySelector('summary');
   const fitMenu=()=>{
@@ -1999,7 +2026,7 @@ function screenRoadmap(){
   const storyCur=roadStoryCurrentStage(road,nextId);
   let html=`<div class="nm-road-wrap nm-storyroad">
     <div class="nm-road-header">
-      <button class="nm-back" id="roadBack">← ${navigationLabel('town')}</button>
+      <button class="nm-back" id="roadBack">← ${navigationLabel(studyHub)}</button>
       <div class="nm-unit-title"><span class="nm-road-title-ic" aria-hidden="true">🗺️</span> ${L(road.title)}</div>
       <div class="nm-road-sub">${L(road.subtitle)}</div>
       <p class="nm-road-sub">${S.lang==='ko'?'이야기별로 둘러보는 지도예요. 순서대로 공부할 때는 과정 길을 따라가요.':S.lang==='en'?'Browse stories by theme here. Follow the course road to study in order.':'这里按主题浏览故事。按顺序学习请走课程道路。'}</p>
@@ -2139,7 +2166,7 @@ function screenRoadmap(){
     if(selected)selected.focus({preventScroll:true});
   }
 
-  $('#roadBack').onclick=()=>{S.view='town';save();render();};
+  $('#roadBack').onclick=()=>{S.view=studyHub;save();render();};
 
   scr.querySelectorAll('.nm-road-stone[data-uid]').forEach(el=>{
     el.onclick=()=>{
@@ -4367,7 +4394,15 @@ function renderPersonalPlan(){
     },onContinue:()=>{if(guidance.phase==='end')openCourseSheet('C'+({1:32,2:35,3:38}[guidance.grade]));},
     onApply:()=>openMiddleExtensionSheet(guidance)});
   }
-  box.innerHTML=`<summary>${lk('나의 월별 로드맵 · 12개월','My monthly roadmap · 12 months','我的月度路线图 · 12个月')}</summary><div class="nm-personal-plan-body"><p>${p?lk('학원에서 정한 개인별 시작점과 속도를 적용했어요.','Your academy’s individual starting point and pace are applied.','已应用学院设置的个人起点和速度。'):lk('현재 선택한 시작점과 속도로 예상했어요.','Estimated from your selected starting point and pace.','根据所选起点和速度估算。')} ${lk('실제 학습에 따라 달라질 수 있어요. 학년은 매년 3월에 바뀌어요.','Actual progress may vary. Grades change each March.','实际进度可能不同，年级每年3月变更。')}</p><p>${lk('시작','Start','开始')}: ${esc(settings.startDate)} · ${settings.speed}${lk('배 속도','× pace','倍速度')} · ${lk('주','Per week','每周')} ${settings.cadence==='w2'?2:1}${lk('회',' sessions','次')}</p><div class="nm-personal-plan-grid" role="list">${result.rows.map(row=>`<article role="listitem"><h4>${esc(row.month)} <small>${esc(row.schoolLabel)}</small></h4>${row.courseLabels.length?row.courseLabels.map((label,i)=>`<p><b>${esc(label)}</b><span>${esc(row.sessionLabels[i])}</span></p>`).join(''):`<p>${lk('예상 과정 없음','No course projected','暂无预计课程')}</p>`}</article>`).join('')}</div>${+settings.courseKey.slice(1)<29?`<aside><h4>${esc(reference.title)}</h4><p>${esc(reference.advice)}</p><p>${esc(reference.reference)}</p>${reference.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')}</aside>`:""}</div>`;
+  const hasGrade=NM_LEARNING_PLAN.academicGrade(settings.entryYear,now)!=null;
+  const monthCourse=(row,i,label)=>{
+    const key=row.courseKeys[i],sessions=esc(row.sessionLabels[i]);
+    if(!/^C[0-9]+$/.test(key)||!NM_COURSES[key])return `<p><b>${esc(label)}</b><span>${sessions}</span></p>`;
+    const name=lk('과정 ','Course ','课程 ')+key.slice(1)+' · '+L(NM_COURSES[key].title);
+    return `<button type="button" data-plan-course="${key}" title="${lk('과정 목록에서 보기','Show on course road','在课程道路中查看')}"><b>${esc(name)}</b><span>${sessions}</span></button>`;
+  };
+  $('#crMonths').hidden=false;
+  box.innerHTML=`<summary>${lk('나의 월별 로드맵 · 12개월','My monthly roadmap · 12 months','我的月度路线图 · 12个月')}</summary><div class="nm-personal-plan-body"><p>${p?lk('학원에서 정한 개인별 시작점과 속도를 적용했어요.','Your academy’s individual starting point and pace are applied.','已应用学院设置的个人起点和速度。'):lk('현재 선택한 시작점과 속도로 예상했어요.','Estimated from your selected starting point and pace.','根据所选起点和速度估算。')} ${!hasGrade?lk('진단에서 나이나 학년을 선택하면 달마다 학년이 표시돼요.','Select age or grade in the level check to see grades by month.','在测评时选择年龄或年级，即可查看每月的年级。'):lk('실제 학습에 따라 달라질 수 있어요. 학년은 매년 3월에 바뀌어요.','Actual progress may vary. Grades change each March.','实际进度可能不同，年级每年3月变更。')}</p><p>${lk('시작','Start','开始')}: ${esc(settings.startDate)} · ${settings.speed}${lk('배 속도','× pace','倍速度')} · ${lk('주','Per week','每周')} ${settings.cadence==='w2'?2:1}${lk('회',' sessions','次')}</p><div class="nm-personal-plan-grid" role="list">${result.rows.map(row=>`<article role="listitem"><h4>${esc(row.month)}${row.month===today.slice(0,7)?` <em>${lk('이번 달','This month','本月')}</em>`:''} ${hasGrade?`<small>${esc(row.schoolLabel)}</small>`:''}</h4>${row.courseLabels.length?row.courseLabels.map((label,i)=>monthCourse(row,i,label)).join(''):`<p>${lk('예상 과정 없음','No course projected','暂无预计课程')}</p>`}</article>`).join('')}</div>${+settings.courseKey.slice(1)<29?`<aside><h4>${esc(reference.title)}</h4><p>${esc(reference.advice)}</p><p>${esc(reference.reference)}</p>${reference.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')}</aside>`:""}</div>`;
 }
 function screenCourseRoad(){
   highWeeklySchedule(currentCourseKey());
@@ -4378,10 +4413,10 @@ function screenCourseRoad(){
   const lk=(k,e,z)=>ko?k:en?e:z;
 
   if(!window.NM_COURSES||!window.NM_THREADS){
-    scr.innerHTML=`<div class="nm-unit-bar"><button class="nm-back" id="crBack">← ${navigationLabel('town')}</button>
+    scr.innerHTML=`<div class="nm-unit-bar"><button class="nm-back" id="crBack">← ${navigationLabel(studyHub)}</button>
       <div class="nm-unit-title">🛤️ ${lk('연산 로드맵','Course Road','运算路线图')}</div></div>
       <div class="nm-step-body"><div class="nm-card">${lk('과정 자료를 아직 불러오지 못했어요.','Course data is not ready yet.','课程数据还没准备好。')}</div></div>`;
-    $('#crBack').onclick=()=>{S.view='town';save();render();};
+    $('#crBack').onclick=()=>{S.view=studyHub;save();render();};
     return;
   }
 
@@ -4451,7 +4486,7 @@ function screenCourseRoad(){
   scr.innerHTML=`<div class="nm-cr-wrap nm-cr-desk">
     <div class="nm-cr-header">
       <div class="nm-cr-titlerow">
-        <button class="nm-back" id="crBack">← ${fromAssessment?lk('진단 결과로','Back to assessment result','返回测评结果'):navigationLabel('town')}</button>
+        <button class="nm-back" id="crBack">← ${fromAssessment?lk('진단 결과로','Back to assessment result','返回测评结果'):navigationLabel(studyHub)}</button>
         <div class="nm-cr-title"><span class="nm-cr-title-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5c0-4.6 9.5-3.2 9.5-7.6 0-3.6-6.2-3.2-6.2-6.6" stroke-dasharray="2.4 2.2"/><circle cx="5.5" cy="20" r="1.4" fill="currentColor" stroke="none"/><path d="M15.6 3.2v8M15.6 3.6h4.6l-1.5 2 1.5 2h-4.6"/></svg></span><span class="nm-cr-title-t">${lk('연산 로드맵','Course Road','运算路线图')}</span></div>
         <button class="nm-cr-diagbtn" id="crDiag">${crIc('compass')}<span>${lk('진단하기','Level Check','水平测评')}</span></button>
         <button class="nm-cr-pickbtn" id="crPick">${crIc('target')}<span>${lk('진도·속도 조절','Progress & pace','进度与速度')}</span></button>
@@ -4461,7 +4496,8 @@ function screenCourseRoad(){
       <div class="nm-cr-view-switch" role="group" aria-label="${lk('로드맵 보기 방식','Roadmap view','路线图视图')}">
         <button id="crViewRoad" type="button" aria-pressed="${roadView==='road'}">${crIc('steps')}${lk('길 로드맵','Course road','课程道路')}</button>
         <button id="crViewMap" type="button" aria-pressed="${roadView==='map'}" ${mapGroups.length?'':'disabled'}>${crIc('compass')}${lk('그림 지도','Illustrated map','图画地图')}</button>
-        <button class="nm-cr-locate" id="crCurrent" type="button" title="${lk('내 과정으로 이동','Go to my course','前往我的课程')}" aria-label="${lk('내 과정으로 이동','Go to my course','前往我的课程')}">${crIc('target')}</button>
+        <button id="crMonths" type="button" aria-controls="nmPersonalPlan" hidden>${crIc('clock')}${lk('월별 계획','Monthly plan','月度计划')}</button>
+        <button class="nm-cr-locate" id="crCurrent" type="button" title="${lk('내 과정으로 이동','Go to my course','前往我的课程')}" aria-label="${lk('내 과정으로 이동','Go to my course','前往我的课程')}">${crIc('pin')}${lk('내 과정','My course','我的课程')}</button>
       </div>
       <div class="nm-cr-hero" id="crHero"></div>
       <section class="nm-vmap" id="crVisual" aria-labelledby="crVisualTitle" hidden>
@@ -4516,7 +4552,7 @@ function screenCourseRoad(){
       <div id="crList"></div>
     </div>
   </div>`;
-  $('#crBack').onclick=()=>{S._roadFocus=null;S.view=fromAssessment?'placement':'town';roadAssessmentReturn=null;save();render();};
+  $('#crBack').onclick=()=>{S._roadFocus=null;S.view=fromAssessment?'placement':studyHub;roadAssessmentReturn=null;save();render();};
   $('#crDiag').onclick=()=>startPlacement();
   $('#crPick').onclick=()=>openLearningPlanSheet();
   $('#crWho').onclick=()=>openStudentSwitch();
@@ -4605,6 +4641,26 @@ function screenCourseRoad(){
   }
   $('#crViewRoad').onclick=()=>setRoadView('road',true);
   $('#crViewMap').onclick=()=>setRoadView('map',true);
+  let monthReturn=null;
+  $('#crMonths').onclick=()=>{
+    const plan=$('#nmPersonalPlan');
+    if(!plan)return;
+    if(roadView==='map')setRoadView('road',true);
+    plan.open=true;
+    const target=monthReturn?.isConnected?monthReturn:plan.querySelector('summary');
+    monthReturn=null;
+    const bar=body.querySelector('.nm-cr-view-switch');
+    const month=target.closest('article');
+    const fits=month&&target.getBoundingClientRect().bottom-month.getBoundingClientRect().top<body.clientHeight-bar.offsetHeight-28;
+    body.scrollTop+=(fits?month:target).getBoundingClientRect().top-body.getBoundingClientRect().top-bar.offsetHeight-20;
+    target.focus({preventScroll:true});
+  };
+  body.addEventListener('click',e=>{
+    const link=e.target.closest('[data-plan-course]');
+    if(!link)return;
+    const node=listEl.querySelector(`.nm-cr-node[data-c="${link.dataset.planCourse}"]`);
+    if(node){monthReturn=link;roadFlashRow(node,body);}
+  });
   $('#crCurrent').onclick=()=>{
     setRoadView('road',true);
     const node=listEl.querySelector(`.nm-cr-node[data-c="${curKey}"]`);
@@ -4617,7 +4673,7 @@ function screenCourseRoad(){
       centerMapStop();
       const guide=mapGroups.find(g=>g.key===selectedMapGroup).guide;
       $('#crMapLive').textContent=`${L(guide.name)}: ${L(guide.say)}`;
-      body.scrollTo({top:body.scrollTop+mapDetailEl.getBoundingClientRect().top-body.getBoundingClientRect().top-56,behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      body.scrollTo({top:body.scrollTop+mapDetailEl.getBoundingClientRect().top-body.getBoundingClientRect().top-body.querySelector('.nm-cr-view-switch').offsetHeight-16,behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
       if(ev.detail===0)mapDetailEl.focus({preventScroll:true});
     };
   });
@@ -5448,7 +5504,7 @@ function screenPlacement(){
   if(townCleanup){townCleanup();townCleanup=null;}
   clearInterval(mgTimer);mgTimer=null;
   const scr=$('#screen'), ui=window.NM_PLACEMENT_UI;
-  const close=()=>{S.view='town';save();render();};
+  const close=()=>{S.view=studyHub;save();render();};
   if(!ui){
     scr.innerHTML='<div class="nm-step-body"><p role="alert">'+esc(L({ko:'진단 자료를 불러오지 못했습니다. 새로고침 후 다시 시작해 주세요.',en:'Assessment data could not be loaded. Please reload.',zh:'未能加载测评资料，请刷新。'}))+'</p><button class="nm-btn" id="pdLoadBack">'+t('back')+'</button></div>';
     $('#pdLoadBack').onclick=close;return;
@@ -5456,7 +5512,7 @@ function screenPlacement(){
   // A saved adaptive run cannot be interpreted as a fixed 6/10/4 plan.
   if(!S._diag||S._diag.version!==ui.version){S._diag=ui.initial();save();}
   if(S._diag.phase==='setup')assessmentChooseMethod=false;
-  ui.render({root:scr,state:S._diag,lang:S.lang,currentCadence:S.roadCadence,save,renderMath,close,character:S.character,
+  ui.render({root:scr,state:S._diag,lang:S.lang,currentCadence:S.roadCadence,save,renderMath,close,backLabel:navigationLabel(studyHub),character:S.character,
     chooseMethod:assessmentChooseMethod,checkHistory:()=>S.achievementChecks||[],
     speedHistory:()=>S.speedChecks||[],onSpeed:rec=>{S.speedChecks=(S.speedChecks||[]).concat(rec).slice(-12);save();}, /* 1분 계산 속도 기록(2026-11-18) — 진단을 새로 해도 남는다 */
     onAttemptStart:()=>{assessmentChooseMethod=false;},
@@ -6086,17 +6142,17 @@ function screenTitle(){
           <button class="nm-title-blk nm-gloss" id="ttGame">
             <span class="nm-title-blk-ico">🎮</span>
             <b>${lk('게임 모드','Game Mode','游戏模式')}</b>
-            <small>${lk('수를 체험해요','Experience numbers','体验数字')}</small>
+            <small>${lk('마을에서 놀아요','Play in the village','去村庄玩')}</small>
           </button>
           <button class="nm-title-blk nm-gloss" id="ttSheet">
             <span class="nm-title-blk-ico">📄</span>
             <b>${lk('학습지 모드','Worksheet Mode','学习单模式')}</b>
-            <small>${lk('종이로 공부해요','Study on paper','用纸来学习')}</small>
+            <small>${lk('골라서 인쇄해요','Choose and print','选择并打印')}</small>
           </button>
           <button class="nm-title-blk nm-gloss" id="ttRoad">
             <span class="nm-title-blk-ico">🛤️</span>
             <b>${lk('연산 로드맵','Course Road','运算路线图')}</b>
-            <small>${lk('순서대로 공부해요','Study in order','按顺序学习')}</small>
+            <small>${lk('월별 계획을 봐요','See monthly plan','查看月度计划')}</small>
           </button>
         </div>
         <div class="nm-title-sub-row">
@@ -6178,7 +6234,10 @@ function mountTitle3DInto(scr, summary, badge){
   chips.push({action:'attendance',icon:'📅',text:{ko:`출석 ${S.attend?.days||0}일`,en:`Stamps · ${S.attend?.days||0} days`,zh:`出勤 ${S.attend?.days||0}天`}});
   if(badge)chips.push({icon:'🏅',text:badge.label,gold:true});
   import('./title3d/title3d.js?v=20261024-cardbook1').then(m=>{
-    const choices=m.DEFAULT_CHOICES.map(c=>c.id==='continue'&&summary?Object.assign({},c,{sub:summary}):c);
+    const choices=m.DEFAULT_CHOICES.map(c=>{
+      const sub=card.querySelector('#'+BTN[c.id]+' small')?.textContent;
+      return sub?{...c,sub}:c;
+    });
     return m.mountTitle3D(box,{
       lang:S.lang, choices,
       onPick:id=>{const b=document.getElementById(BTN[id]);if(b)b.click();},
@@ -6990,16 +7049,34 @@ function initTownWorld(scr){
       cam.scale=Math.max(minS,Math.min(maxS,minS*visit.zoom));
       cam.x=vp.clientWidth/2-visit.center.x*cam.scale;cam.y=vp.clientHeight/2-visit.center.y*cam.scale;
       setFollow(visit.follow);bound();apply();
-    }else center();
+    }else{
+      center();
+      // Tall phones can crop the avatar and its companion at the left edge.
+      if(playerWorld().x*cam.scale+cam.x<84)focusPlayer(true);
+    }
     cameraReady=true;
   });
-  function onResize(){fit();if(follow)focusPlayer(true);else{bound();apply();}}
+  let previousSize=[vp.clientWidth,vp.clientHeight];
+  function onResize(){
+    const x=(previousSize[0]/2-cam.x)/cam.scale,y=(previousSize[1]/2-cam.y)/cam.scale,zoom=cam.scale/minS;
+    previousSize=[vp.clientWidth,vp.clientHeight];
+    fit();cam.scale=Math.max(minS,Math.min(maxS,minS*zoom));
+    cam.x=vp.clientWidth/2-x*cam.scale;cam.y=vp.clientHeight/2-y*cam.scale;
+    bound();if(follow)focusPlayer(true);else apply();
+  }
   addEventListener('resize',onResize);
+
+  // Avoid fragments of names along a cropped edge. The building remains
+  // clickable, and keyboard focus pans the sign into view.
+  const signs=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const e of entries)e.target.classList.toggle('is-cropped',e.intersectionRatio<.99);
+  },{root:vp,threshold:.99}):null;
+  world.querySelectorAll('.nm-zlabel,.nb-name').forEach(label=>signs?.observe(label));
 
   /* 건물 클릭 */
   scr.querySelectorAll('.nm-zone').forEach(z=>{
     z.addEventListener('click',e=>{
-      if(moved)return;e.stopPropagation();
+      if(e.detail&&(moved||pinched))return;e.stopPropagation();
       enterTownDestination(z.dataset.spot);
     });
   });
@@ -7046,7 +7123,7 @@ function initTownWorld(scr){
       lines:[L({ko:'오늘은 어떤 마법을 배울까?',en:'What magic shall we learn today?',zh:'今天学什么魔法呢？'}),L({ko:'내가 옆에서 도와줄게!',en:'I will help you right here!',zh:'我在旁边帮你！'})]},
     {el:scr.querySelector('#nbElder'),x:31,y:52,tx:31,ty:52,spd:0,still:true,
       lines:[L({ko:'허허, 마을에 온 걸 환영하네',en:'Ho ho, welcome to the village',zh:'呵呵，欢迎来到村庄'}),L({ko:'정자에 앉아 숫자 이야기 들려줄까?',en:'Shall I tell you a number story at the gazebo?',zh:'在凉亭坐下，听我讲讲数字的故事？'}),L({ko:'천천히 해도 괜찮단다',en:'It is fine to take your time',zh:'慢慢来也没关系'}),L({ko:'항구에 가면 수학 이야기 퀴즈가 있단다',en:'There is a math-story quiz down at the harbor',zh:'去港口有数学故事问答哦'})]},
-    {el:scr.querySelector('#nbDoc'),x:47,y:60,tx:47,ty:60,spd:0,still:true,
+    {el:scr.querySelector('#nbDoc'),x:71,y:63,tx:71,ty:63,spd:0,still:true,
       lines:[L({ko:'안녕! 나는 독쌤이야 📚',en:'Hi! I am Doc-T 📚',zh:'你好！我是独先生 📚'}),L({ko:'오늘 배울 마법은 도서관에 있어',en:'Today\'s magic is in the library',zh:'今天要学的魔法在图书馆里'}),L({ko:'모르면 언제든 물어봐!',en:'Ask me anything, any time!',zh:'不懂随时问我！'})]},
     {el:scr.querySelector('#nbPoco'),x:45,y:60,tx:45,ty:60,spd:.14,lines:[L({ko:'안녕! 난 3이야 ✨',en:'Hi! I am 3 ✨',zh:'你好！我是3 ✨'}),L({ko:'7이랑 만나면 10! 🔟',en:'With 7 we make 10! 🔟',zh:'和7在一起就是10！🔟'}),L({ko:'게임하러 가자!',en:'Let\'s go play!',zh:'去玩游戏吧！'})]},
     {el:scr.querySelector('#nbMomo'),x:37,y:66,tx:37,ty:66,spd:.08,lines:[L({ko:'안녕! 난 8이야 💖',en:'Hi! I am 8 💖',zh:'你好！我是8 💖'}),L({ko:'2랑 만나면 10! 🔟',en:'With 2 we make 10! 🔟',zh:'和2在一起就是10！🔟'}),L({ko:'실수는 괜찮아!',en:'Mistakes are okay!',zh:'出错也没关系！'})]}
@@ -7156,6 +7233,7 @@ function initTownWorld(scr){
   };
 
   return function cleanup(){
+    signs?.disconnect();
     liveGone=true;if(liveCtl){liveCtl.dispose();liveCtl=null;}
     if(cameraReady&&vp.clientWidth&&vp.clientHeight)illustratedTownVisits.set(visitOwner,{
       zoom:cam.scale/minS,center:{x:(vp.clientWidth/2-cam.x)/cam.scale,y:(vp.clientHeight/2-cam.y)/cam.scale},
@@ -7914,7 +7992,7 @@ function screenMagazine(){
   const open=S._mzOpen ? list.find(a=>a.id===S._mzOpen) : null;
   const M=window.NM_MAGAZINE||{};
   const head=(title,backId)=>`<div class="nm-gc-header">
-      <button class="nm-back" id="${backId}">← ${navigationLabel('town')}</button>
+      <button class="nm-back" id="${backId}">← ${navigationLabel(studyHub)}</button>
       <div class="nm-gc-title">📰 ${esc(title)}</div>
     </div>`;
 
@@ -7936,7 +8014,7 @@ function screenMagazine(){
         <div class="nm-mzl-grid">${cards}</div>
       </div>
     </div>`;
-    $('#mzBack').onclick=()=>{S.view='town';save();render();};
+    $('#mzBack').onclick=()=>{S.view=studyHub;save();render();};
     scr.querySelectorAll('[data-mz]').forEach(b=>{
       b.onclick=()=>{S._mzOpen=b.getAttribute('data-mz');render();};
     });
@@ -7972,7 +8050,7 @@ function screenMagazine(){
       </article>
     </div>
   </div>`;
-  $('#mzBack').onclick=()=>{S._mzOpen=null;S.view='town';save();render();};
+  $('#mzBack').onclick=()=>{S._mzOpen=null;S.view=studyHub;save();render();};
   $('#mzList').onclick=()=>{S._mzOpen=null;render();};
   const nx=$('#mzNext');
   if(nx)nx.onclick=()=>{S._mzOpen=next.id;scr.scrollTop=0;window.scrollTo(0,0);render();};
@@ -8117,20 +8195,20 @@ function screenHistQuiz(){
   const uid=S.histQuiz.queue[0];
   if(!uid){
     scr.innerHTML=`<div class="nm-unit-bar">
-        <button class="nm-back" id="hqBack">← ${navigationLabel('town')}</button>
+        <button class="nm-back" id="hqBack">← ${navigationLabel(studyHub)}</button>
         <div class="nm-unit-title">${titleHtml}</div>
       </div>
       <div class="nm-step-body nm-hq-wrap"><div class="nm-card center">
         <div class="nm-card-h">${lk('아직 준비된 이야기가 없어요','No stories are ready yet','还没有准备好的故事')}</div>
       </div></div>`;
-    $('#hqBack').onclick=()=>{S.view='town';save();render();};
+    $('#hqBack').onclick=()=>{S.view=studyHub;save();render();};
     return;
   }
   if(!hqPuzzle||hqPuzzle.uid!==uid)hqPuzzle=histQuizNewPuzzle(uid);
   const comic=NM_COMICS[uid];
   const success=hqPuzzle.checked==='ok';
   scr.innerHTML=`<div class="nm-unit-bar">
-      <button class="nm-back" id="hqBack">← ${navigationLabel('town')}</button>
+      <button class="nm-back" id="hqBack">← ${navigationLabel(studyHub)}</button>
       <div class="nm-unit-title">${titleHtml}</div>
     </div>
     <div class="nm-step-body nm-hq-wrap">
@@ -8139,7 +8217,7 @@ function screenHistQuiz(){
         ${success?hqSuccessBodyHtml(comic):hqPuzzleBodyHtml(uid,comic)}
       </div>
     </div>`;
-  $('#hqBack').onclick=()=>{S.view='town';save();render();};
+  $('#hqBack').onclick=()=>{S.view=studyHub;save();render();};
   if(success)bindHistQuizSuccess(scr,uid);
   else bindHistQuizPuzzle(scr,uid,comic);
 }
@@ -9205,7 +9283,7 @@ function screenExam(){
   if(!accountActive()){
     const ko=S.lang==='ko', en=S.lang==='en';
     scr.innerHTML=`<div class="nm-unit-bar">
-      <button class="nm-back" id="backExam">← ${navigationLabel('town')}</button>
+      <button class="nm-back" id="backExam">← ${navigationLabel(studyHub)}</button>
       <div class="nm-unit-title">📝 ${ko?'학습지 & 시험':en?'Worksheet & Exam':'学习单 & 考试'}</div>
     </div>
     <div class="nm-step-body nm-wsh-wrap">
@@ -9215,21 +9293,21 @@ function screenExam(){
         <button class="nm-btn full" id="examGate">${ko?'가입·이용 상태 보기':en?'View registration and membership':'查看注册及使用状态'}</button>
       </div>
     </div>`;
-    $('#backExam').onclick=()=>{S.view='town';save();render();};
+    $('#backExam').onclick=()=>{S.view=studyHub;save();render();};
     $('#examGate').onclick=showGateModal;
     return;
   }
   if(!window.NM_EXAM||!window.examScreen){
-    scr.innerHTML=`<div class="nm-unit-bar"><button class="nm-back" id="backExam">← ${navigationLabel('town')}</button></div>
+    scr.innerHTML=`<div class="nm-unit-bar"><button class="nm-back" id="backExam">← ${navigationLabel(studyHub)}</button></div>
       <p style="padding:40px;text-align:center">시험 화면을 불러오지 못했어요. 새로고침해 주세요.</p>`;
-    $('#backExam').onclick=()=>{S.view='town';save();render();};
+    $('#backExam').onclick=()=>{S.view=studyHub;save();render();};
     return;
   }
   scr.innerHTML=`<div class="nm-unit-bar">
-    <button class="nm-back" id="backExam">← ${navigationLabel('town')}</button>
+    <button class="nm-back" id="backExam">← ${navigationLabel(studyHub)}</button>
     <div class="nm-unit-title">📝 ${S.lang==='ko'?'학습지 & 시험':S.lang==='en'?'Worksheet & Exam':'学习单 & 考试'}</div>
   </div><div id="nm-exam-cnt" class="nm-step-body"></div>`;
-  $('#backExam').onclick=()=>{S.view='town';save();render();};
+  $('#backExam').onclick=()=>{S.view=studyHub;save();render();};
   window.examScreen(document.getElementById('nm-exam-cnt'), {
     currentCourse: currentCourseKey(), tiers: ROAD_TIERS,
     /* 주차 라벨용 — 연산 로드맵 화면(courseroad)과 같은 설정을 공유한다 */

@@ -33,7 +33,7 @@ const entries={
  labLevels:['체험 단계','Lab level','实验阶段'], sheetLevels:['학습지 단계','Worksheet level','学习单阶段'],
  preschool:['유아','Early years','幼儿'], elementary:['초등','Primary','小学'], middle:['중등','Middle','初中'], high:['고등','High','高中'],
  village:['마을 소개','Explore the village','探索村庄'],
- villageFrame:['숫자 친구와 함께 둘러보는 실제 수의 마법 3D 마을','Explore the real 3D village with number friends','和数字朋友一起探索真实3D村庄'],
+ villageFrame:['숫자 친구와 함께 둘러보는 수의 마법 3D 체험 마을','Explore the 3D village tour with number friends','和数字朋友一起探索3D体验村庄'],
  sheetLead:['발견한 원리를, 내 것으로.','Make each discovery your own.','把发现的原理变成自己的本领。'],
  sheetTitle:['읽고, 생각하고, 직접 풉니다.','Read. Think. Solve.','读一读，想一想，动手解题。'],
  concept:['개념 이해','Understand','理解概念'], practice:['연산 연습','Practise','运算练习'], extend:['생각의 확장','Think further','拓展思考'],

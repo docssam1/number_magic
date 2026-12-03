@@ -14,7 +14,7 @@
   var STATUS_LABEL = { active: '이용 중', paid: '이용 중', trial: '체험 중', expired: '만료', revoked: '해지', none: '미승인' };
 
   var state = { token: null, members: [], unlinked: [], query: '', pendingGrant: null, pendingLink: null, pendingRevoke: null };
-  var uid = 0;
+  var uid = 0, listRequest = 0;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, props, kids) {
@@ -87,6 +87,12 @@
   function logoutLocal(msg) {
     var tok = state.token;
     dropToken();
+    ++listRequest;
+    state.query = '';
+    $('exact-search').open = false;
+    ['grant-form','link-form','search-form'].forEach(function (id) { $(id).reset(); });
+    ['grant-confirm-text','link-confirm-text','revoke-text','link-profile','global-status','link-status','list-status','roster-count'].forEach(function (id) { clear($(id)); });
+    $('roster-find').value = $('roster-filter').value = '';
     state.members = []; state.unlinked = [];
     clear($('members')); clear($('unlinked-list')); clear($('summary'));
     $('login-code').value = ''; $('login-username').value = '';
@@ -127,34 +133,37 @@
 
   /* ---------- list / search / summary ---------- */
   function loadList(query) {
-    state.query = query || '';
+    var request = ++listRequest;
     say($('list-status'), '불러오는 중입니다…');
-    var p = state.query ? { query: state.query } : {};
+    var p = query ? { query: query } : {};
     return authed('admin_list', p).then(function (r) {
-      if (!state.token) return;
+      if (!state.token || request !== listRequest) return;
       var d = r.data;
       if (!r.ok || !d || !Array.isArray(d.members)) { say($('list-status'), errText(r, '목록을 불러오지 못했습니다.'), 'err'); return; }
+      if (state.query !== query) $('roster-find').value = $('roster-filter').value = '';
+      state.query = query || '';
+      hideLink();
       state.members = d.members;
       state.unlinked = Array.isArray(d.unlinkedProfiles) ? d.unlinkedProfiles : [];
       renderSummary(); renderMembers(); renderUnlinked();
-      say($('list-status'), state.members.length ? '' : (state.query ? '일치하는 회원이 없습니다. 위의 이용 승인에서 새로 등록할 수 있습니다.' : '등록된 회원이 없습니다.'));
+      say($('list-status'), state.members.length ? '' : (state.query ? '일치하는 회원이 없습니다. 아래 이용 승인에서 새로 등록할 수 있습니다.' : '등록된 회원이 없습니다.'));
     });
   }
   $('search-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var q = $('search-email').value.trim();
     if (q && !isEmail(q)) { say($('list-status'), '이메일 형식을 확인하세요.', 'err'); return; }
-    if (q) $('grant-email').value = q;
+    hideGrant(); $('grant-email').value = q;
     loadList(q);
   });
-  $('search-reset').addEventListener('click', function () { $('search-email').value = ''; loadList(''); });
+  $('search-reset').addEventListener('click', function () { $('roster-find').value = $('roster-filter').value = $('search-email').value = ''; loadList(''); });
 
   function statusKey(m) { return STATUS_LABEL[m.status] ? m.status : 'none'; }
   function renderSummary() {
     var s = $('summary'); clear(s);
     var total = state.members.length, use = 0, trial = 0, off = 0;
     state.members.forEach(function (m) { if (m.canUse) use++; else off++; if (m.status === 'trial') trial++; });
-    [['전체 회원', total], ['이용 가능', use], ['체험 중', trial], ['이용 불가', off], ['연결 안 된 기록', state.unlinked.length]].forEach(function (x) {
+    [[state.query ? '일치한 회원' : '불러온 회원', total], ['이용 가능', use], ['체험 중', trial], ['이용 불가', off], ['연결 안 된 기록', state.unlinked.length]].forEach(function (x) {
       s.appendChild(el('div', null, [el('dt', { text: x[0] }), el('dd', { text: String(x[1]) })]));
     });
   }
@@ -163,12 +172,53 @@
   function renderMembers() {
     var box = $('members'); clear(box);
     state.members.forEach(function (m) { box.appendChild(memberCard(m)); });
+    filterRoster();
   }
+  function filterRoster() {
+    var key = $('roster-find').value.trim().toLowerCase(), filter = $('roster-filter').value;
+    var cards = $('members').children, count = 0;
+    state.members.forEach(function (m,i) {
+      var ps = m.profiles || [];
+      var hit = str(m.email).toLowerCase().includes(key) || ps.some(function (p) { return str(p.name).toLowerCase().includes(key); });
+      var left = Date.parse(m.status === 'trial' ? m.trialEndsAt : m.endsAt) - Date.now();
+      var task = !filter ||
+        (filter === 'trial' && m.status === 'trial') ||
+        (filter === 'off' && !m.canUse) ||
+        (filter === 'expiring' && m.canUse && left >= 0 && left <= 30 * 86400000) ||
+        (filter === 'unassigned' && !ps.length) ||
+        (filter === 'settings' && ps.some(function (p) { return !p.settings; })) ||
+        (filter === 'sms' && ps.some(function (p) { return !p.phoneMasked || !p.hasConsent; }));
+      cards[i].hidden = !(hit && task);
+      if (!cards[i].hidden) count++;
+    });
+    $('roster-count').textContent = (state.query ? state.query + ' 조회 결과 · ' : '') +
+      (count ? '회원 ' + state.members.length + '명 중 ' + count + '명' : state.members.length ? '조건에 맞는 회원이 없습니다. 조건을 지워 다시 찾아보세요.' : '');
+  }
+  $('roster-find').addEventListener('input', filterRoster);
+  $('roster-filter').addEventListener('change', filterRoster);
+  $('roster-reset').addEventListener('click', function () {
+    $('roster-find').value = $('roster-filter').value = '';
+    if (state.query) { $('search-email').value = ''; loadList(''); }
+    else filterRoster();
+  });
   function memberCard(m) {
     var k = statusKey(m);
     var badge = el('span', { class: 'badge ' + (m.canUse ? (k === 'trial' ? 'trial' : 'on') : 'off'), text: STATUS_LABEL[k] + (m.canUse ? ' · 이용 가능' : ' · 이용 불가') });
-    var card = el('article', { class: 'member' }, [
-      el('div', { class: 'member-head' }, [el('strong', { text: str(m.email) || '(이메일 없음)' }), badge])
+    var profiles = Array.isArray(m.profiles) ? m.profiles : [];
+    var names = profiles.map(function(p){ return p.name; }).join(', ');
+    var start = el('span', { class: 'member-start' });
+    function updateStart() {
+      var s = profiles.length === 1 && profiles[0].settings;
+      start.textContent = s ? '시작 ' + courseName(s.courseKey) + ' ' + s.sessionIndex + '회차' :
+        profiles.length > 1 ? '학생별 계획 확인' : profiles.length ? '학습 계획 미설정' : '';
+    }
+    updateStart();
+    var end = day(k === 'trial' ? m.trialEndsAt : m.endsAt);
+    var card = el('details', { class: 'member' }, [
+      el('summary', { class: 'member-head' }, [
+        el('span', null, [el('strong', { text: names || '학생 미연결' }), el('small', { text: str(m.email) || '(이메일 없음)' })]),
+        start, el('span', null, [badge, m.canUse && end !== '-' ? el('small', { text: end + ' 종료' }) : null])
+      ])
     ]);
     var meta = el('div', { class: 'meta' }, [
       el('span', { text: '승인 기간: ' + (PLAN_LABEL[m.plan] || '없음') }),
@@ -178,20 +228,26 @@
     ]);
     var acts = el('div', { class: 'member-actions' }, [
       el('button', { class: 'btn secondary', type: 'button', text: '승인·연장', on: { click: function () {
-        $('grant-email').value = str(m.email); $('grant-email').scrollIntoView({ block: 'center' }); $('grant-email').focus();
+        hideGrant(); $('grant-email').value = str(m.email); $('grant-email').scrollIntoView({ block: 'center' }); $('grant-email').focus();
       } } }),
       el('button', { class: 'btn danger', type: 'button', text: '이용 해지', on: { click: function () { openRevoke(m); } } })
     ]);
     var body = el('div', { class: 'member-body' }, [meta, acts]);
-    var profiles = Array.isArray(m.profiles) ? m.profiles : [];
     if (!profiles.length) body.appendChild(el('p', { class: 'muted', text: '연결된 학생이 없습니다.' }));
-    profiles.forEach(function (p) { body.appendChild(studentBlock(m, p)); });
+    function expand() {
+      if (!card.open) return;
+      card.removeEventListener('toggle', expand);
+      profiles.forEach(function (p) { body.appendChild(studentBlock(m, p, updateStart)); });
+    }
+    card.addEventListener('toggle', expand);
+    if (state.query) card.open = true;
     card.appendChild(body);
     return card;
   }
 
   /* ---------- grant ---------- */
   function hideGrant() { state.pendingGrant = null; $('grant-confirm').hidden = true; }
+  $('grant-form').addEventListener('input', hideGrant);
   $('grant-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var email = $('grant-email').value.trim();
@@ -202,8 +258,8 @@
     var known = state.members.filter(function (m) { return str(m.email).toLowerCase() === email.toLowerCase(); })[0];
     var names = known && Array.isArray(known.profiles) ? known.profiles.map(function (p) { return p.name; }).filter(Boolean) : [];
     state.pendingGrant = { email: email, plan: plan };
-    $('grant-confirm-text').textContent = '이메일 ' + email + (names.length ? ' · 학생 ' + names.join(', ') : ' · 연결된 학생 없음') +
-      ' 에 ' + PLAN_LABEL[plan] + ' 이용을 승인합니다. 자동 결제는 없습니다.';
+    $('grant-confirm-text').textContent = email + (names.length ? ' (' + names.join(', ') + ')' : '') +
+      ' 계정에 ' + PLAN_LABEL[plan] + ' 이용을 승인합니다. 자동 결제는 없습니다.';
     $('grant-confirm').hidden = false; $('grant-do').disabled = false; $('grant-do').focus();
   });
   $('grant-cancel').addEventListener('click', hideGrant);
@@ -223,10 +279,10 @@
   /* ---------- revoke ---------- */
   function openRevoke(m) {
     state.pendingRevoke = m;
-    $('revoke-text').textContent = str(m.email) + ' 의 이용 승인을 해지합니다. 학생 기록은 삭제되지 않고 보존됩니다.';
-    $('revoke-dialog').hidden = false; $('revoke-do').disabled = false; $('revoke-cancel').focus();
+    $('revoke-text').textContent = str(m.email) + ' 계정의 이용 승인을 해지합니다. 학생 기록은 유지됩니다.';
+    $('admin-view').inert = true; $('revoke-dialog').hidden = false; $('revoke-do').disabled = false; $('revoke-cancel').focus();
   }
-  function closeRevoke() { state.pendingRevoke = null; $('revoke-dialog').hidden = true; }
+  function closeRevoke() { $('admin-view').inert = false; state.pendingRevoke = null; $('revoke-dialog').hidden = true; }
   $('revoke-cancel').addEventListener('click', closeRevoke);
   $('revoke-dialog').addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRevoke(); });
   $('revoke-do').addEventListener('click', function () {
@@ -251,6 +307,7 @@
       ul.appendChild(el('li', { text: n }));
     });
   }
+  $('link-form').addEventListener('input', hideLink);
   $('link-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = $('link-profile').value, email = $('link-email').value.trim();
@@ -258,7 +315,7 @@
     if (!isEmail(email)) { say($('link-status'), '확인된 이메일을 올바르게 입력하세요.', 'err'); return; }
     say($('link-status'), '');
     state.pendingLink = { name: name, email: email };
-    $('link-confirm-text').textContent = '학생 ' + name + ' 을(를) 이메일 ' + email + ' 에 연결합니다. 이메일 한 개에는 학생 한 명만 연결할 수 있으며, 기존 기록은 지워지지 않습니다.';
+    $('link-confirm-text').textContent = name + ' 학생의 기록을 ' + email + ' 계정에 연결합니다. 이메일 한 개에는 학생 한 명만 연결할 수 있으며, 기존 기록은 지워지지 않습니다.';
     $('link-confirm').hidden = false; $('link-do').disabled = false; $('link-do').focus();
   });
   $('link-cancel').addEventListener('click', hideLink);
@@ -307,7 +364,7 @@
     return { wrap: el('div', { class: 'field' }, [el('label', { for: id, text: label }), s]), input: s };
   }
 
-  function studentBlock(m, p) {
+  function studentBlock(m, p, updateStart) {
     var n = ++uid, pid = 'st' + n;
     var st = (p && p.settings && typeof p.settings === 'object') ? p.settings : {};
     var keys = courseKeys();
@@ -354,9 +411,14 @@
         startDate: date.value
       };
     };
+    var baseline = JSON.stringify(current());
+    var sms = smsBlock(p, function () { return !p.settings || baseline !== JSON.stringify(current()) || saveBtn.disabled; });
     var refresh = function () {
       var s = current();
-      summary.textContent = (p.settings ? '' : '저장 전 예시 · ') + '시작: ' + courseName(s.courseKey) + ' ' + s.sessionIndex + '회차 · 속도 ' + s.speed + '배 · 학습량 ' + s.amount + '배 · 주 ' + (s.cadence === 'w2' ? 2 : 1) + '회';
+      var dirty = baseline !== JSON.stringify(s);
+      sms.invalidate();
+      say(saveStatus, dirty ? '변경 사항을 저장한 뒤 문자를 미리 보세요.' : '');
+      summary.textContent = (!p.settings ? '저장 전 예시 · ' : dirty ? '저장 전 변경 · ' : '저장된 계획 · ') + '시작 ' + courseName(s.courseKey) + ' ' + s.sessionIndex + '회차 · 속도 ' + s.speed + '배 · 학습량 ' + s.amount + '배 · 주 ' + (s.cadence === 'w2' ? 2 : 1) + '회';
       renderRoadmap(road, advice, s);
     };
     course.input.addEventListener('change', function () { fillSessions(1); refresh(); });
@@ -368,19 +430,20 @@
       var s = current();
       if (!s.courseKey || !/^\d{4}-\d{2}-\d{2}$/.test(s.startDate)) { say(saveStatus, '시작 과정과 시작일을 확인하세요.', 'err'); return; }
       if (s.sessionIndex < 1 || s.sessionIndex > sessionCount(s.courseKey)) { say(saveStatus, '시작 회차를 확인하세요.', 'err'); return; }
-      saveBtn.disabled = true; say(saveStatus, '저장하는 중입니다…');
+      sms.invalidate(); saveBtn.disabled = true; say(saveStatus, '저장하는 중입니다…');
       authed('admin_set_learning', Object.assign({ profileName: p.name }, s)).then(function (r) {
         saveBtn.disabled = false;
         if (!state.token) return;
-        if (r.ok && r.data && r.data.settings) { p.settings = r.data.settings; refresh(); say(saveStatus, '저장되었습니다. 완료한 학습 기록은 그대로 유지됩니다.', 'ok'); }
+        if (r.ok && r.data && r.data.settings) { p.settings = r.data.settings; baseline = JSON.stringify(s); updateStart(); refresh(); if (baseline === JSON.stringify(current())) say(saveStatus, '저장되었습니다. 완료한 학습 기록은 그대로 유지됩니다.', 'ok'); }
         else say(saveStatus, errText(r, '저장하지 못했습니다.'), 'err');
       });
     });
     block.appendChild(el('div', { class: 'member-actions' }, [saveBtn]));
     block.appendChild(saveStatus);
-    block.appendChild(road);
-    block.appendChild(advice);
-    block.appendChild(smsBlock(p));
+    block.appendChild(el('details', { class: 'plan-details' }, [
+      el('summary', { text: '월별 학습 계획 보기' }), road, advice
+    ]));
+    block.appendChild(sms.node);
     refresh();
     return block;
   }
@@ -416,22 +479,31 @@
   }
 
   /* ---------- SMS: preview, then explicit send ---------- */
-  function smsBlock(p) {
+  function smsBlock(p, needsSave) {
     var id = 'sms' + (++uid);
     var kSel = mkSelect(id + '-k', '학습지 선택', [['1', '이번 주 1회차'], ['2', '이번 주 2회차']], '1');
-    var btn = el('button', { class: 'btn primary', type: 'button', text: '학습지 문자 전송' });
+    var btn = el('button', { class: 'btn primary', type: 'button', text: '학습지 문자 미리보기' });
     var status = el('p', { class: 'status', role: 'status', 'aria-live': 'polite' });
     var box = el('div', { class: 'sms-box', hidden: '' });
     var wrap = el('div', { class: 'sms' }, [el('div', { class: 'row' }, [kSel.wrap, btn]), status, box]);
-    var busy = false;
+    var busy = false, version = 0, sending = false;
+    function invalidate() {
+      version++;
+      if (sending) return;
+      clear(box); box.hidden = true; say(status, '');
+    }
+    kSel.input.addEventListener('change', invalidate);
 
     btn.addEventListener('click', function () {
-      if (busy) return; busy = true; btn.disabled = true;
+      if (busy || sending) return;
+      if (needsSave()) { say(status, '먼저 학습 설정 저장을 눌러주세요.', 'err'); return; }
+      var request = version;
+      busy = true; btn.disabled = true;
       clear(box); box.hidden = true; say(status, '미리보기를 만드는 중입니다. 아직 문자는 전송되지 않았습니다.');
       authed('admin_preview_worksheet', { profileName: p.name, k: parseInt(kSel.input.value, 10) === 2 ? 2 : 1 }).then(function (r) {
         busy = false; btn.disabled = false;
         var d = r.data;
-        if (!state.token) return;
+        if (!state.token || request !== version) return;
         if (!(r.ok && d && typeof d.previewId === 'string' && typeof d.message === 'string')) { say(status, errText(r, '미리보기를 만들지 못했습니다.'), 'err'); return; }
         say(status, '아래 내용을 확인하세요. 전송 버튼을 누르기 전에는 문자가 발송되지 않습니다.');
         showPreview(d);
@@ -447,7 +519,7 @@
       box.appendChild(el('p', null, ['링크: ', href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', text: href }) : el('span', { text: '확인 필요' })]));
       var send = el('button', { class: 'btn primary', type: 'button', text: '이 내용으로 전송' });
       var res = el('p', { class: 'status', role: 'status', 'aria-live': 'polite' });
-      var sending = false, done = false;
+      var done = false;
       send.addEventListener('click', function () {
         if (sending || done) return; sending = true; send.disabled = true; btn.disabled = true;
         say(res, '전송 요청 중입니다…');
@@ -465,7 +537,7 @@
       });
       box.appendChild(send); box.appendChild(res);
     }
-    return wrap;
+    return { node: wrap, invalidate: invalidate };
   }
 
   /* ---------- init ---------- */
