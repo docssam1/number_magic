@@ -1213,6 +1213,33 @@
     border:1px solid #d4dfdb; background:#fbfcfa; max-width:100%; break-inside:avoid; }
   .nm-mn-graph .nm-gp { width:65mm !important; max-width:100%; height:auto; }
   .nm-mn-graph figcaption { font-size:calc(11.5px * var(--ws-fs, 1)); line-height:1.4; color:#245b60; text-align:center; }
+  .nm-high-foundation { font-size:calc(16px * var(--ws-fs,1)); line-height:1.65; color:#26362e; min-width:0; }
+  .nm-hf-intro:has(.nm-hf-graph) { display:grid; grid-template-columns:minmax(0,1fr) 45mm; gap:5mm; align-items:center; }
+  .nm-high-foundation h3 { margin:0 0 .5em; font:700 1.12em/1.4 Pretendard,sans-serif; color:#2f6b4a; }
+  .nm-high-foundation p { margin:.4em 0 .85em; overflow-wrap:anywhere; }
+  .nm-hf-principle { border-left:2px solid #a88b50; padding-left:12px; }
+  .nm-hf-example { margin-top:1em; border-top:1px solid #d9cfbd; padding-top:1em; }
+  .nm-hf-question,.nm-hf-math { display:flex; flex-wrap:wrap; gap:.3em .4em; align-items:center; }
+  .nm-hf-question { font-size:1.12em; margin:.6em 0; overflow-wrap:anywhere; }
+  .nm-hf-question > span,.nm-hf-math > span { min-width:0; max-width:100%; }
+  .nm-hf-steps { list-style:none; padding:0; margin:.6em 0; counter-reset:hfs; }
+  .nm-hf-steps li { counter-increment:hfs; display:grid; grid-template-columns:24px minmax(0,1fr); gap:8px; padding:.65em 0; border-bottom:1px solid #e4dfd4; break-inside:avoid; }
+  .nm-hf-steps li:before { content:counter(hfs); font:600 14px/1.8 Pretendard,sans-serif; color:#7c6947; }
+  .nm-hf-steps p { margin:.35em 0 0; }
+  .nm-hf-math { font-size:1.1em; min-width:0; overflow-wrap:anywhere; }
+  .nm-hf-caution { margin-top:1em; padding:.65em 0; border-bottom:1px solid #cbbd9f; }
+  .nm-hf-caution b { color:#7d4d2c; }
+  .nm-hf-graph { margin:.6em auto; text-align:center; }
+  .nm-hf-graph .nm-gp { height:52mm; width:auto!important; max-width:100%; }
+  .nm-hf-graph figcaption { font-size:.88em; color:#526356; margin-top:5px; }
+  .nm-high-foundation-page > .nm-high-foundation { flex:0 0 auto; }
+  @media screen {
+    .nm-unit-view .nm-high-foundation { font-size:clamp(18px,1.2vw + 14px,22px); margin:24px 0; padding:20px 0; border-block:1px solid #d9cfbd; }
+    .nm-unit-view .nm-hf-steps li { grid-template-columns:28px minmax(0,1fr); }
+    .nm-unit-view .nm-hf-steps li:before { font-size:18px; }
+    .nm-unit-view .nm-hf-graph .nm-gp { height:260px; }
+    @media(max-width:700px){.nm-unit-view .nm-hf-intro:has(.nm-hf-graph){display:block}}
+  }
   .nm-gp .nm-gp-asymptote { stroke:#b4512e; stroke-width:.65; stroke-dasharray:4 3; }
   .nm-mn-board { flex:0 0 auto; margin-bottom:7px; }
   .nm-mn-kicker { font-size:calc(10px * var(--ws-fs, 1)); color:#245b60; font-weight:800; letter-spacing:1px; margin-bottom:3px; }
@@ -6690,6 +6717,27 @@ function renderMagicNotePage(item, opts){
   const oldYoung = W2_YOUNG; W2_YOUNG = !!item.writeBig;
   try{ return renderMagicNotePageBody(item, opts); } finally { W2_YOUNG = oldYoung; }
 }
+function highFoundationQuestionHtml(tex){
+  return String(tex||'').split(/(\\text\{[^{}]*\})/g).map((s,i)=>{
+    if(i%2)return `<span>${esc(s.slice(6,-1))}</span>`;
+    const math=s.replace(/^(?:\s|\\[ ,;:!]|\\q?quad\b)+|(?:\s|\\[ ,;:!]|\\q?quad\b)+$/g,'');
+    return math?`<span>${texChainHtml(math.replace(/\\frac\b/g,'\\dfrac').replace(/\\lim\b/g,'\\displaystyle\\lim'))}</span>`:'';
+  }).join('');
+}
+function highFoundationHtml(id,part){
+  const lesson=examLang()==='ko'&&window.NM_HIGH_FOUNDATIONS?.get(id);
+  if(!lesson)return '';
+  const intro=part!=='example',example=part!=='intro';
+  return `<section class="nm-high-foundation" data-high-foundation="${esc(id)}">
+    ${intro?`<div class="nm-hf-intro"><div><h3>먼저 알아둘 뜻</h3><p>${noteTextHtml(lesson.meaning)}</p>
+      <div class="nm-hf-principle"><h3>이렇게 푸는 까닭</h3><p>${noteTextHtml(lesson.why)}</p></div></div>
+      ${lesson.graph?`<figure class="nm-hf-graph">${graphSvg(lesson.graph)}<figcaption>${noteTextHtml(lesson.graphLabel||'')}</figcaption></figure>`:''}</div>`:''}
+    ${example?`<div class="nm-hf-example"><h3>예제 · 한 줄씩 이해하기</h3>
+      <div class="nm-hf-question">${highFoundationQuestionHtml(lesson.question)}</div>
+      <ol class="nm-hf-steps">${lesson.steps.map(s=>`<li><div><div class="nm-hf-math">${highFoundationQuestionHtml(s.tex)}</div><p>${noteTextHtml(s.note)}</p></div></li>`).join('')}</ol>
+      <aside class="nm-hf-caution"><b>헷갈리지 않기</b><p>${noteTextHtml(lesson.caution)}</p></aside></div>`:''}
+  </section>`;
+}
 function renderMagicNotePageBody(item, opts){
   const u = (window.NM_UNITS || {})[item.magicUnit];
   if(!u || !u.discover) return null;
@@ -6824,9 +6872,15 @@ function renderMagicNotePageBody(item, opts){
     groups=['l','xl'].includes(getFontSize())?[[0],[1],[2]]:[[0],[1,2]];
     groups.tail=groups.length-1;
   }
-  const html = groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${d.printLayout==='illustrated'?' nm-illustrated-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
+  const foundation=examLang()==='ko'&&window.NM_HIGH_FOUNDATIONS?.get(item.magicUnit);
+  const foundationParts=foundation?((getFontSize()==='xl'||foundation.graph&&getFontSize()==='l')?['intro','example']:['all']):[];
+  const totalNotePages=foundationParts.length+groups.length;
+  const foundationHtml=foundationParts.map((part,i)=>`<div class="nm-w2-page nm-w2-page-magic nm-high-foundation-page">${wm}
+    ${w2HeadHtml(headItem,code,(i+1)+'/'+totalNotePages,null,{roundNo:opts.roundNo,name:opts.name,first:i===0})}
+    ${i===0?boardHtml:''}${highFoundationHtml(item.magicUnit,part)}${foot}</div>`).join('');
+  const html = foundationHtml+groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${d.printLayout==='illustrated'?' nm-illustrated-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
   ${wm}
-  ${w2HeadHtml(headItem, code, (pi + 1) + '/' + groups.length, null, {roundNo: opts.roundNo, name: opts.name, first: pi === 0})}
+  ${w2HeadHtml(headItem, code, (foundationParts.length+pi+1) + '/' + totalNotePages, null, {roundNo: opts.roundNo, name: opts.name, first: pi === 0&&foundationParts.length===0})}
   ${pi === 0 ? boardHtml : ''}
   ${d.printLayout==='illustrated'?`<div class="nm-note-route" aria-label="${esc(lk('공부 순서','Learning sequence','学习顺序'))}"><span${pi===0?' class="is-current"':''}>1 ${esc(lk('개념 이해','Understand','理解概念'))}</span><i>→</i><span${pi>0?' class="is-current"':''}>2 ${esc(lk('예시로 확인','See the example','看例子'))}</span><i>→</i><span${(pi===groups.tail||inlineChecks&&g.some(i=>d.checkAfterStage.includes(i)))?' class="is-current"':''}>3 ${esc(lk('직접 확인','Try it','自己试一试'))}</span></div>`:''}
   ${g.length ? `<div class="nm-mn-stages"${g[0] ? ` style="counter-reset:mzc ${g[0]}"` : ''}>${g.map(i => stageParts[i]).join('')}</div>` : ''}
@@ -10021,6 +10075,10 @@ ${round.html}
 
   // The lesson and printed note use identical mathematical models and prose tokens.
   noteProseHtml(raw){ return noteTextHtml(raw); },
+  highFoundationHtml(id,lang){
+    const prior=paperToolPreviewLang;paperToolPreviewLang=normLang(lang||document.documentElement.lang);
+    try{return highFoundationHtml(id,'all');}finally{paperToolPreviewLang=prior;}
+  },
   noteModelHtml(model,lang){
     const prior=paperToolPreviewLang;paperToolPreviewLang=normLang(lang||document.documentElement.lang);
     try{return noteModelFigure(model);}finally{paperToolPreviewLang=prior;}

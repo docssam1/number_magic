@@ -7284,11 +7284,11 @@ function enterUnit(uid){
   S.view='unit';S.unit=uid;S.sub={};
   const u=UNITS[uid];
   const introSeen=!!(S.progress[uid]&&S.progress[uid].introSeen);
-  S.step=(u.introVideo&&!introSeen)?'intro':(u.ranges?'range':'practice');
+  S.step=(u.introVideo&&!introSeen)?'intro':(u.ranges?'range':firstLearningStep(u));
   if(window.preloadNumiMoodImgs)window.preloadNumiMoodImgs(S.character);
   save();render();
 }
-function pickRange(rk){S.range=rk;S.step='practice';S.sub={};save();render();}
+function pickRange(rk){S.range=rk;S.step=firstLearningStep(UNITS[S.unit]);S.sub={};save();render();}
 function exitUnit(){
   const target=unitReturnTarget(),back=target.view;
   restoreRoadVisit=back==='roadmap';
@@ -7305,14 +7305,19 @@ function exitUnit(){
 function finishUnitIntro(u){
   S.progress[S.unit]=S.progress[S.unit]||{steps:{}};
   S.progress[S.unit].introSeen=true;
-  S.step=u.ranges?'range':'practice';
+  S.step=u.ranges?'range':firstLearningStep(u);
   save();screenUnit();
 }
 
 /* 수의 나라(tier:'basic') 유아 유닛은 경량 플로우 — check(서술형)·arena(타이머) 생략 */
 const BASIC_FLOW_KEYS=['practice','discover','lab','stamp'];
+function isHighLearningUnit(u){return !!u&&(/^high/.test(u.tier||'')||['algebra','calculus1'].includes(u.tier));}
+function firstLearningStep(u){return isHighLearningUnit(u)?'discover':'practice';}
+function afterPracticeKey(u){return isHighLearningUnit(u)?'check':'discover';}
+function afterDiscoverKey(u){return isHighLearningUnit(u)?'practice':u.tier==='basic'?'lab':'check';}
 function unitFlowOf(u){
   if(u&&u.tier==='basic')return CUR.unitFlow.filter(f=>BASIC_FLOW_KEYS.includes(f.key));
+  if(isHighLearningUnit(u))return ['discover','practice','check','lab','arena','stamp'].map(k=>CUR.unitFlow.find(f=>f.key===k)).filter(Boolean).map(f=>f.key==='discover'?{...f,ko:'개념 익히기',en:'Learn the Concept',zh:'概念学习'}:f);
   return CUR.unitFlow;
 }
 function afterLabKey(u){return (u&&u.tier==='basic')?'stamp':'arena';}
@@ -7384,7 +7389,7 @@ function stepPractice(body,u){
         <button class="nm-btn ghost" id="skipNo">${t('skipNo')}</button>
         <button class="nm-btn" id="skipYes">${t('skipYes')}</button>
       </div></div>`;
-    $('#skipYes').onclick=()=>{markStepDone(S.unit,'practice');S.sub={};gotoStep('discover');};
+    $('#skipYes').onclick=()=>{markStepDone(S.unit,'practice');S.sub={};gotoStep(afterPracticeKey(u));};
     $('#skipNo').onclick=()=>{S.sub={skipAsked:true};runPractice(body,u);};
     return;
   }
@@ -7473,7 +7478,7 @@ function runPracticeWidget(body,u,cur,first,need){
       if(NM_WIDGETS._isYoungBand&&NM_WIDGETS._isYoungBand())NM_WIDGETS._correctTone();
       toast(t('correct'),true);numiHappy();
       S.sub.pIdx++;S.sub.cur=null;
-      if(S.sub.pIdx>=need){markStepDone(S.unit,'practice');lessonLater(()=>gotoStep('discover'),700);return;}
+      if(S.sub.pIdx>=need){markStepDone(S.unit,'practice');lessonLater(()=>gotoStep(afterPracticeKey(u)),700);return;}
       S.sub.cur=genProblem(cfg,'practice');save();
       lessonLater(()=>runPractice(body,u),650);
     }else{
@@ -7491,7 +7496,7 @@ function handlePractice(val,body,u){
       if(multiEquals(cur.answer)){
         toast(t('correct'),true);numiHappy();
         S.sub.pIdx++;S.sub.mvals=null;S.sub.cur=null;
-        if(S.sub.pIdx>=need){markStepDone(S.unit,'practice');lessonLater(()=>gotoStep('discover'),700);return;}
+        if(S.sub.pIdx>=need){markStepDone(S.unit,'practice');lessonLater(()=>gotoStep(afterPracticeKey(u)),700);return;}
         S.sub.cur=genProblem(u.practice,'practice');save();
         lessonLater(()=>runPractice(body,u),650);
       }else{toast(t('tryAgain'),false);multiClear(cur.answer);const sc=$('#pscreen');sc.innerHTML=multiScreenHtml();bindMultiBoxes(sc);updateLiveFill('.nm-lab-expr',S.sub.mvals);}
@@ -7501,7 +7506,7 @@ function handlePractice(val,body,u){
     if(matchesLearningAnswer(inp,cur.answer,cur)){
       toast(t('correct'),true);numiHappy();
       S.sub.pIdx++;S.sub.inp='';S.sub.cur=null;
-      if(S.sub.pIdx>=need){markStepDone(S.unit,'practice');lessonLater(()=>gotoStep('discover'),700);return;}
+      if(S.sub.pIdx>=need){markStepDone(S.unit,'practice');lessonLater(()=>gotoStep(afterPracticeKey(u)),700);return;}
       S.sub.cur=genProblem(u.practice,'practice');save();
       lessonLater(()=>runPractice(body,u),650);
     }else{toast(t('tryAgain'),false);S.sub.inp='';$('#pscreen').textContent=$('.nm-split-equation')?'□':' ';updateLiveFill('.nm-lab-expr','');}
@@ -7662,11 +7667,12 @@ function stepDiscover(body,u){
     </div>`:'';
   body.innerHTML=`<div class="nm-card${kid&&!living?' kid-note':''}${mzStory?' nm-mzu-card':''}${living?' nm-live-card':''}">
     ${kid&&!living?`<div class="nm-kid-hero">${u.icon?iconArt(u.icon):'📓'}</div>`:''}
-    ${living?`<div id="livingLesson"></div>${kid&&comic?histHtml:''}${!kid&&!strategy&&st&&st.history?`<details class="nm-live-history"><summary>${S.lang==='ko'?(kid?'수 이야기 더 보기':'이 교구의 수학 이야기'):S.lang==='en'?'The story behind the pieces':'教具里的数学故事'}</summary><p>${unitNoteText(st.history)}</p></details>`:''}`:mzStory||`<div class="nm-card-h">📓 ${L(d.title)}</div>${storyHtml}`}${videoBtnHtml}<div id="cstages"></div>
+    ${living?`<div id="livingLesson"></div>${kid&&comic?histHtml:''}${!kid&&!strategy&&st&&st.history?`<details class="nm-live-history"><summary>${S.lang==='ko'?(kid?'수 이야기 더 보기':'이 교구의 수학 이야기'):S.lang==='en'?'The story behind the pieces':'教具里的数学故事'}</summary><p>${unitNoteText(st.history)}</p></details>`:''}`:mzStory||`<div class="nm-card-h">📓 ${L(d.title)}</div>${storyHtml}`}${videoBtnHtml}${isHighLearningUnit(u)&&window.NM_EXAM?.highFoundationHtml?NM_EXAM.highFoundationHtml(u.id,S.lang):''}<div id="cstages"></div>
     ${!strategy?`<div class="nm-rule"><b>${t('ruleLabel')}</b><p>${unitNoteText(d.rule)}</p></div>`:''}
     ${labBtnHtml}<button class="nm-btn full" id="toCheck">${t('next')}</button></div>`;
   /* 3D 대표 그림을 직접 띄워 움직인다(app/hero3d/live.js, 원장 "동작도 하는거야?" → "1"). 3D 라이브러리는 이 단계에서만
      불러온다(약 2MB — 첫 화면에 싣지 않는다). 못 띄우면 정지 그림이 그대로 남는다. */
+  if(isHighLearningUnit(u))body.querySelector('#toCheck').textContent=L({ko:'기본 문제 풀기',en:'Try the basic problems',zh:'做基础练习'});
   const mnvBtn=body.querySelector('#mnvOpen');
   if(mnvBtn)mnvBtn.onclick=()=>{stopVoice();NM_MAGIC_NOTE_PLAYER.open(u.id,{lang:S.lang,onTry:()=>{const n=$('#toCheck');if(n&&!n.disabled)n.click();}});};
   const heroFig=body.querySelector('.nm-mzu-hero');
@@ -7709,7 +7715,7 @@ function stepDiscover(body,u){
     if(s.book){const bk=document.createElement('div');bk.className='nm-cbook';bk.innerHTML=prose(s.book);wrap.appendChild(bk);}
     mountConceptScene(wrap,u,d.stages.indexOf(s));
   });
-  $('#toCheck').onclick=()=>{if($('#toCheck').disabled)return;markStepDone(S.unit,'discover');gotoStep(u.tier==='basic'?'lab':'check');};
+  $('#toCheck').onclick=()=>{if($('#toCheck').disabled)return;markStepDone(S.unit,'discover');if(isHighLearningUnit(u))S.sub={};gotoStep(afterDiscoverKey(u));};
 }
 
 /* 개념 애니메이션 붙이기 (개념애니-설계.md 2단계) — mathSteps 아래에 "움직이는 예"를 얹는다.
