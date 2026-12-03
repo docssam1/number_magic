@@ -4,9 +4,9 @@
 
    ws.html 위 막대의 「펜으로 풀기」를 누르면 학습지 쪽마다 투명한 종이를 얹는다.
      · 펜(애플 펜슬·S펜)이나 손가락으로 쓴다. 펜을 한 번이라도 쓰면 그다음부터 손가락·손바닥은 글씨로 안 친다
-       (손바닥이 닿아 생기는 낙서를 막는다). 두 손가락은 언제나 화면 넘기기.
+       (손바닥이 닿아 생기는 낙서를 막는다). 두 손가락으로 종이를 확대·축소하거나 옮긴다.
      · 쓴 것은 이 기기에 학습지마다 저장된다(localStorage). 아무 데도 보내지 않는다.
-   「채점하기」:
+   「필기 채점」:
      · 정답이 정수인 문항(exam.js penAnswerSpec → 칸의 data-pen-ans)은 답 칸(네모)에 쓴 글씨를 읽는다
        (app/pen-digits.js). 네모가 없으면 그 문항 칸의 맨 아랫줄 글씨(세로셈의 답 줄, 「답:」 줄)를 읽는다.
      · 맞으면 빨간 ○, 다르면 ✕와 함께 「○○로 읽었어요 · 고치기」 — 잘못 읽었으면 아이가 눌러 고친다.
@@ -33,7 +33,7 @@ const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
 const savedParams = new URLSearchParams(qs);
-['auto', 'l', 'boxes'].forEach(key => savedParams.delete(key));
+['auto', 'l', 'boxes', 'mode', 'pg', 'ck'].forEach(key => savedParams.delete(key));
 const oldKey = 'nm_pen_v1:' + savedParams.toString();
 const newKey = 'nm_pen_v2:' + savedParams.toString();
 const originalData = load(oldKey);
@@ -51,7 +51,15 @@ const INK = '#1b2340', RED = '#d93025';
 let on = false, tool = 'pen', penSeen = false, pages = [], data = load(), undo = [], results = {};
 function load(key = KEY){ try{ const v = JSON.parse(localStorage.getItem(key) || 'null'); if(v && v.pages) return { pages: v.pages, fix: v.fix || {}, self: v.self || {} }; }catch(e){} return { pages: {}, fix: {}, self: {} }; }
 let saveT = 0;
-function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){ note(t('이 기기에 저장 공간이 모자라 펜 글씨를 저장하지 못했어요.', 'Not enough storage to keep the pen writing.', '存储空间不足，无法保存笔迹。')); } }, 300); }
+function flush(){
+  if(!saveT) return;
+  if(active?.removed){ save(); return; }
+  clearTimeout(saveT); saveT = 0;
+  try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){ note(t('이 기기에 저장 공간이 모자라 펜 글씨를 저장하지 못했어요.', 'Not enough storage to keep the pen writing.', '存储空间不足，无法保存笔迹。')); }
+}
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+addEventListener('pagehide', () => { cancelPointers(); flush(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ cancelPointers(); flush(); } });
 
 /* ---------- 화면 틀 ---------- */
 function css(){
@@ -71,9 +79,19 @@ function css(){
   .nm-pen-chip.self[data-mark=o]{border:2px solid ${RED};color:${RED}}
   .nm-pen-chip.self[data-mark=x]{border:2px solid ${RED};color:${RED};background:#fff1f0}
   .nm-pen-bar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100vw - 20px);padding:8px;border-radius:18px;background:#fff;border:1px solid #e0e9f8;box-shadow:0 8px 28px rgba(20,27,93,.22);font-family:Pretendard,system-ui,sans-serif}
-  .nm-pen-bar button{min-height:44px;min-width:44px;padding:6px 12px;border:1px solid #e0e9f8;border-radius:12px;background:#f2f6fd;color:#1b2340;font:800 15px/1 inherit;cursor:pointer}
+  .nm-pen-bar[hidden]{display:none}
+  .nm-pen-tools,.nm-pen-zoom{display:flex;align-items:center;justify-content:center;gap:3px}
+  .nm-pen-bar button{min-height:44px;min-width:44px;padding:6px 12px;border:1px solid #e0e9f8;border-radius:12px;background:#f2f6fd;color:#1b2340;font:700 15px/1 Pretendard,system-ui,sans-serif;cursor:pointer}
   .nm-pen-bar button[aria-pressed=true]{background:#243184;border-color:#243184;color:#fff}
-  .nm-pen-bar .nm-pen-grade{background:#243184;color:#fff;border-color:#243184}
+  .nm-pen-bar .nm-pen-grade{background:#edf8f3;color:#135b45;border-color:#89c2ad}
+  .nm-pen-bar [data-pen=fit]{min-width:57px;font-variant-numeric:tabular-nums}
+  .nm-pen-bar [data-pen=minus],.nm-pen-bar [data-pen=plus]{font-size:20px}
+  .nm-pen-bar button:disabled{opacity:.45;cursor:default}
+  @media (max-width:720px){
+    .nm-pen-bar{bottom:max(4px,env(safe-area-inset-bottom));gap:4px;padding:5px}
+    .nm-pen-bar button{font-size:14px;padding-inline:5px}
+    .nm-pen-bar .nm-pen-tools{flex-wrap:wrap;max-width:100%}
+  }
   .nm-pen-bar button:focus-visible,.nm-pen-chip:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
   .nm-pen-sum{position:fixed;top:64px;left:0;right:0;margin:0 auto;width:max-content;z-index:31;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid #e0e9f8;box-shadow:0 8px 28px rgba(20,27,93,.2);color:#1b2340;font:700 15px/1.5 Pretendard,system-ui,sans-serif;text-align:center;max-width:calc(100vw - 24px)}
   .nm-pen-sum b{color:#243184}
@@ -85,7 +103,12 @@ function css(){
   .nm-pen-pad button{flex:1;min-height:46px;border-radius:12px;border:1px solid #e0e9f8;background:#f2f6fd;font:800 16px inherit;color:#1b2340}
   .nm-pen-pad button[type=submit]{background:#243184;color:#fff;border-color:#243184}
   body.nm-pen-on .ws-bar{z-index:32}
-  body.nm-pen-on{padding-bottom:96px}
+  @media screen{
+    html.nm-pen-view{overflow-x:clip}
+    body.nm-pen-on{overflow-x:clip;overflow-anchor:none;padding-bottom:calc(var(--pen-extra,0px) + 160px)}
+    body.nm-pen-on>.nm-print-sheet{touch-action:none;transform-origin:center top;transform:translateX(var(--pen-shift,0%)) scale(var(--pen-scale,1))}
+    body.nm-pen-on[data-pen-tool=move] .nm-pen-layer{cursor:grab}
+  }
   @media print{.nm-pen-layer,.nm-pen-marks,.nm-pen-bar,.nm-pen-sum,.nm-pen-pad{display:none!important}}`;
   document.head.appendChild(st);
 }
@@ -104,13 +127,25 @@ function setupPage(el, idx){
   el.appendChild(layer); el.appendChild(marks);
   const pg = { el, idx, layer, cv, marks, ctx: cv.getContext('2d'), k: 1 };
   if(!data.pages[idx]) data.pages[idx] = [];
-  bindPointers(pg);
+  cv.width = cv.height = 1;
   return pg;
 }
+// Do not allocate a zoomed retina canvas for every A4 page. Mobile browsers
+// may discard the tab on long worksheets. Only visible ink needs a bitmap.
+function syncCanvas(pg){
+  if(active?.pg === pg) return;
+  const r = pg.el.getBoundingClientRect();
+  if(on && r.bottom >= -150 && r.top <= document.documentElement.clientHeight + 150 && data.pages[pg.idx].length){
+    sizeCanvas(pg);
+  }else if(pg.cv.width > 1){
+    pg.cv.width = pg.cv.height = 1;
+  }
+}
 function sizeCanvas(pg){
-  const r = pg.el.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = pg.el.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1, 1600 / r.width);
   const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-  if(pg.cv.width !== w || pg.cv.height !== h){ pg.cv.width = w; pg.cv.height = h; }
+  if(pg.cv.width === w && pg.cv.height === h) return;
+  pg.cv.width = w; pg.cv.height = h;
   pg.k = w / (pg.el.offsetWidth || 1);
   redraw(pg);
 }
@@ -122,59 +157,140 @@ function strokePath(ctx, s){
   ctx.stroke();
 }
 function redraw(pg){
+  if(pg.cv.width === 1) return;
   const c = pg.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, pg.cv.width, pg.cv.height);
   c.setTransform(pg.k, 0, 0, pg.k, 0, 0); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 2.2;
   data.pages[pg.idx].forEach(s => strokePath(c, s));
 }
 
+/* ---------- 확대·이동 ---------- */
+// --ws-zoom fits the paper to the viewport. Magnify the rendered sheet without
+// reflowing the problems. The answer boxes and ink share this exact transform.
+let sheet, scale = 1, resizeT, resumeView;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function focusPoint(){
+  const header = document.getElementById('wsBar');
+  return [document.documentElement.clientWidth / 2,
+    ((header?.getBoundingClientRect().bottom || 0) + (bar?.getBoundingClientRect().top || innerHeight)) / 2];
+}
+function anchorAt([x, y]){
+  const r = sheet.getBoundingClientRect();
+  return [(x - r.left) / r.width, (y - r.top) / r.height];
+}
+function navigate(value, point = focusPoint(), anchor = anchorAt(point)){
+  const r = sheet.getBoundingClientRect(), viewport = document.documentElement.clientWidth;
+  const next = clamp(value, 1, 4), w = r.width / scale, h = r.height / scale;
+  const limit = Math.max(0, (w * next - viewport) / 2);
+  const dx = clamp(point[0] - viewport / 2 - (anchor[0] - .5) * w * next, -limit, limit);
+  const top = scrollY + r.top + anchor[1] * h * next - point[1];
+  sheet.style.setProperty('--pen-shift', (100 * dx / w) + '%');
+  sheet.style.setProperty('--pen-scale', next);
+  document.body.style.setProperty('--pen-extra', (h * (next - 1)) + 'px');
+  window.scrollTo(0, top);
+  if(scale !== next){
+    scale = next;
+    bar.querySelector('[data-pen=fit]').textContent = Math.round(100 * next) + '%';
+    bar.querySelector('[data-pen=minus]').disabled = next <= 1;
+    bar.querySelector('[data-pen=plus]').disabled = next >= 4;
+    refreshSoon();
+  }
+}
+function refreshSoon(){
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => { if(on) pages.forEach(syncCanvas); }, 120);
+}
+
 /* ---------- 펜·손가락 ---------- */
-let pan = null;
-function bindPointers(pg){
-  const touches = new Map(); let cur = null, curId = null, lastPen = 0;
-  const L = pg.layer;
-  L.addEventListener('pointerdown', e => {
-    if(!on) return;
-    if(e.pointerType === 'pen'){ penSeen = true; lastPen = Date.now(); if(pan){ pan = null; } }
-    if(e.pointerType === 'touch'){
+// One gesture for the entire worksheet, even with fingers on adjacent pages.
+const touches = new Map();
+let active = null, gesture = null, lastPen = 0;
+function contact(){
+  const [a, b = a] = touches.values();
+  return { point: [(a[0]+b[0])/2,(a[1]+b[1])/2], span: Math.hypot(a[0]-b[0],a[1]-b[1]) };
+}
+function beginGesture(){
+  const { point, span } = contact();
+  gesture = { anchor: anchorAt(point), scale, span };
+}
+function cancelInk(){
+  if(!active) return;
+  const { pg, removed } = active;
+  if(removed) removed.reverse().forEach(r => data.pages[pg.idx].splice(r.i, 0, r.s));
+  active = null; redraw(pg);
+}
+function cancelPointers(){
+  cancelInk(); gesture = null; touches.clear();
+}
+function bindPointers(){
+  const byLayer = new Map(pages.map(pg => [pg.layer, pg]));
+  sheet.addEventListener('pointerdown', e => {
+    if(!on || e.button > 0) return;
+    const pg = byLayer.get(e.target.closest('.nm-pen-layer'));
+    const pen = e.pointerType === 'pen', touch = e.pointerType === 'touch';
+    if(pen){ penSeen = true; lastPen = Date.now(); cancelPointers(); }
+    if(touch){
+      if(active?.pen || e.width > 55 || e.height > 55) return;
       touches.set(e.pointerId, [e.clientX, e.clientY]);
-      if(touches.size >= 2){ if(cur && cur.touch){ cur = null; curId = null; redraw(pg); } pan = { pts: new Map(touches) }; return; }
-      if(penSeen){ if(Date.now() - lastPen > 600) pan = { pts: new Map(touches) }; return; }   // 펜을 쓰는 아이: 손가락 한 개는 넘기기
+      if(touches.size >= 2){
+        cancelInk(); beginGesture(); return;
+      }
+      if(penSeen || !pg){
+        if(Date.now() - lastPen > 350) beginGesture();
+        return;
+      }
     }
-    if(e.button > 0) return;
-    e.preventDefault(); try{ L.setPointerCapture(e.pointerId); }catch(err){}
-    if(tool === 'erase'){ curId = e.pointerId; cur = { erase: true, removed: [] }; eraseAt(pg, toUnits(pg, e), cur); return; }
-    curId = e.pointerId; cur = { p: [toUnits(pg, e)], touch: e.pointerType === 'touch' };
-    const c = pg.ctx; c.setTransform(pg.k, 0, 0, pg.k, 0, 0); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 2.2;
+    if(!pg || active || gesture) return;
+    e.preventDefault(); try{ pg.layer.setPointerCapture(e.pointerId); }catch(err){}
+    if(tool === 'move'){
+      touches.set(e.pointerId, [e.clientX, e.clientY]); beginGesture(); return;
+    }
+    sizeCanvas(pg);
+    active = { pg, pen, id:e.pointerId, p:[toUnits(pg, e)] };
+    if(tool === 'erase'){ active.removed = []; eraseAt(pg, active.p[0], active); }
+    else strokePath(pg.ctx, active);
   }, { passive: false });
-  L.addEventListener('pointermove', e => {
+  sheet.addEventListener('pointermove', e => {
     if(!on) return;
-    if(e.pointerType === 'touch' && touches.has(e.pointerId)){
-      const prev = touches.get(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]);
-      if(pan){ const n = Math.max(1, touches.size); window.scrollBy(-(e.clientX - prev[0]) / n, -(e.clientY - prev[1]) / n); return; }
+    if(touches.has(e.pointerId)){
+      touches.set(e.pointerId, [e.clientX, e.clientY]);
+      if(gesture){
+        const { point, span } = contact();
+        navigate(gesture.scale * (gesture.span ? span / gesture.span : 1), point, gesture.anchor);
+        return;
+      }
     }
-    if(e.pointerId !== curId || !cur) return;
+    if(e.pointerId !== active?.id) return;
     e.preventDefault();
-    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    if(cur.erase){ evs.forEach(ev => eraseAt(pg, toUnits(pg, ev), cur)); return; }
-    const c = pg.ctx;
-    evs.forEach(ev => {
-      const q = toUnits(pg, ev), last = cur.p[cur.p.length - 1];
+    const pg = active.pg, c = pg.ctx;
+    const evs = e.getCoalescedEvents?.();
+    (evs?.length ? evs : [e]).forEach(ev => {
+      const q = toUnits(pg, ev);
+      if(active.removed){ eraseAt(pg, q, active); return; }
+      const last = active.p[active.p.length - 1];
       if(Math.abs(q[0] - last[0]) + Math.abs(q[1] - last[1]) < 0.6) return;
-      c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(q[0], q[1]); c.stroke(); cur.p.push(q);
+      c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(q[0], q[1]); c.stroke(); active.p.push(q);
     });
   }, { passive: false });
   const end = e => {
-    if(e.pointerType === 'touch'){ touches.delete(e.pointerId); if(!touches.size) pan = null; }
-    if(e.pointerId !== curId || !cur) return;
-    const done = cur; cur = null; curId = null;
-    if(done.erase){ if(done.removed.length){ undo.push({ type: 'erase', page: pg.idx, items: done.removed }); save(); staleAround(pg, done.removed.map(r => r.s)); } return; }
-    if(e.type === 'pointercancel'){ redraw(pg); return; }
-    data.pages[pg.idx].push({ p: done.p }); undo.push({ type: 'add', page: pg.idx }); save();
-    staleAround(pg, [{ p: done.p }]);
+    if(touches.delete(e.pointerId) && gesture){
+      gesture = null;
+      if(touches.size) beginGesture();
+    }
+    if(e.pointerId !== active?.id) return;
+    if(active.pen) lastPen = Date.now();
+    if(e.type !== 'pointerup'){ cancelInk(); return; }
+    const { pg, removed, p } = active; active = null;
+    if(removed){
+      if(removed.length){ undo.push({ type: 'erase', page: pg.idx, items: removed }); staleAround(pg, removed.map(r => r.s)); save(); }
+    }else{
+      data.pages[pg.idx].push({ p }); undo.push({ type: 'add', page: pg.idx });
+      staleAround(pg, [{ p }]); save();
+    }
   };
-  L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
-  // iPad 사파리: 펜슬로 끌면 화면이 같이 움직이는 것을 막는다
-  L.addEventListener('touchstart', e => { if(on && [...e.touches].some(x => x.touchType === 'stylus')) e.preventDefault(); }, { passive: false });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name => sheet.addEventListener(name, end));
+  addEventListener('blur', cancelPointers);
+  // iPad 사파리: 펜슬로 끌면 화면이 같이 움직이는 것을 막는다.
+  sheet.addEventListener('touchstart', e => { if(on && [...e.touches].some(x => x.touchType === 'stylus')) e.preventDefault(); }, { passive: false });
 }
 function eraseAt(pg, q, cur){
   const list = data.pages[pg.idx], R = 9;
@@ -191,7 +307,7 @@ function doUndo(){
   if(a.type === 'add') staleAround(pg, [list.pop()]);
   else if(a.type === 'erase') a.items.slice().reverse().forEach(r => list.splice(r.i, 0, r.s));
   else if(a.type === 'clear') data.pages[a.page] = a.items;
-  redraw(pg); save();
+  syncCanvas(pg); redraw(pg); save();
 }
 
 /* ---------- 채점 ---------- */
@@ -309,7 +425,7 @@ function summary(o, x, ask, blank, self){
   placeSum(el); clearTimeout(summary.t); el.hidden = false; summary.t = setTimeout(() => { el.hidden = true; }, 6000);
 }
 function placeSum(el){ const b = document.getElementById('wsBar'); el.style.top = ((b ? b.getBoundingClientRect().bottom : 0) + 8) + 'px'; }
-/* 채점한 뒤에 그 문항에 더 쓰거나 지우면 그 문항의 채점 표시를 걷는다(다시 「채점하기」) */
+/* 채점한 뒤에 그 문항에 더 쓰거나 지우면 그 문항의 채점 표시를 걷는다(다시 「필기 채점」) */
 function staleAround(pg, strokes){
   if(!Object.keys(results).length) return;
   items(pg).forEach((el, i) => {
@@ -325,35 +441,78 @@ function note(msg){ const el = document.getElementById('nmPenSum') || document.b
 function currentPage(){ let best = pages[0], bd = Infinity; const mid = innerHeight / 2; pages.forEach(pg => { const r = pg.el.getBoundingClientRect(); const d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid)); if(d < bd){ bd = d; best = pg; } }); return best; }
 function buildBar(){
   bar = document.createElement('div'); bar.className = 'nm-pen-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', t('펜 도구', 'Pen tools', '笔工具'));
-  const B = (id, label, title) => `<button type="button" data-pen="${id}" title="${title || label}">${label}</button>`;
-  bar.innerHTML = B('pen', t('펜', 'Pen', '笔')) + B('erase', t('지우개', 'Eraser', '橡皮')) + B('undo', t('되돌리기', 'Undo', '撤销'))
-    + B('clear', t('이 쪽 지우기', 'Clear page', '清空本页')) + `<button type="button" class="nm-pen-grade" data-pen="grade">${t('채점하기', 'Grade', '评分')}</button>` + B('off', t('펜 끄기', 'Pen off', '关闭笔'));
+  const B = (id, label, title) => `<button type="button" data-pen="${id}" aria-label="${title || label}" title="${title || label}">${label}</button>`;
+  bar.innerHTML = '<span class="nm-pen-tools">' + B('pen', t('펜', 'Pen', '笔')) + B('erase', t('지우개', 'Erase', '橡皮'))
+    + B('move', t('이동','Move','移动'), t('종이 이동','Move paper','移动纸张'))
+    + B('undo', '↶', t('되돌리기', 'Undo', '撤销'))
+    + B('clear', t('쪽 지우기', 'Clear', '清空本页'), t('이 쪽 지우기','Clear this page','清空本页')) + '</span>'
+    + '<span class="nm-pen-zoom">' + B('minus', '−', t('축소','Zoom out','缩小'))
+    + B('fit', '100%', t('화면에 맞추기','Fit to screen','适应屏幕'))
+    + B('plus', '+', t('확대','Zoom in','放大')) + '</span>'
+    + `<button type="button" class="nm-pen-grade" data-pen="grade">${t('필기 채점', 'Grade ink', '笔迹评分')}</button>`;
+  bar.querySelector('[data-pen=minus]').disabled = true;
   bar.onclick = e => {
     const b = e.target.closest('[data-pen]'); if(!b) return;
     const a = b.dataset.pen;
-    if(a === 'pen' || a === 'erase'){ tool = a; paintTools(); }
+    if(active || gesture) return;
+    if(a === 'pen' || a === 'erase' || a === 'move'){ tool = a; paintTools(); }
+    else if(a === 'minus' || a === 'plus' || a === 'fit') navigate(a === 'fit' ? 1 : scale + (a === 'minus' ? -.25 : .25));
     else if(a === 'undo') doUndo();
     else if(a === 'clear'){ const pg = currentPage(); if(!pg || !data.pages[pg.idx].length) return; if(!confirm(t('이 쪽에 쓴 것을 모두 지울까요?', 'Clear everything written on this page?', '要清空本页的笔迹吗？'))) return; undo.push({ type: 'clear', page: pg.idx, items: data.pages[pg.idx] }); data.pages[pg.idx] = []; redraw(pg); pg.marks.innerHTML = ''; Object.keys(results).filter(k => k.startsWith(pg.idx + ':')).forEach(k => delete results[k]); save(); }
     else if(a === 'grade'){ b.disabled = true; loadDigits().then(grade, () => note(t('채점 도구를 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', 'Could not load the grader. Check the connection and try again.', '无法加载评分工具，请检查网络后重试。'))).finally(() => { b.disabled = false; }); }
-    else if(a === 'off') setOn(false);
   };
   document.body.appendChild(bar); paintTools();
 }
-function paintTools(){ if(bar) bar.querySelectorAll('[data-pen=pen],[data-pen=erase]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pen === tool))); }
+function paintTools(){ document.body.dataset.penTool = tool; if(bar) bar.querySelectorAll('[data-pen=pen],[data-pen=erase],[data-pen=move]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pen === tool))); }
 function setOn(v){
-  on = !!v; document.body.classList.toggle('nm-pen-on', on);
-  const btn = document.getElementById('wsPen'); if(btn){ btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? t('펜 끄기', 'Pen off', '关闭笔') : t('펜으로 풀기', 'Solve with pen', '用笔作答'); }
-  if(on && !pages.length){
-    css();
-    pages = [...document.querySelectorAll('body>.nm-print-sheet .nm-w2-page')].map(setupPage);
-    pages.forEach(sizeCanvas);
-    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => pages.forEach(sizeCanvas), 150); });
+  if(on === !!v) return;
+  if(!v){
+    cancelPointers(); flush();
+    if(scale !== 1){
+      resumeView = { scale, anchor: anchorAt(focusPoint()) };
+      navigate(1);
+    }
   }
-  pages.forEach(pg => { pg.layer.style.display = on ? '' : 'none'; pg.marks.style.display = on ? '' : 'none'; });
-  if(on && !bar) buildBar();
+  on = !!v; document.body.classList.toggle('nm-pen-on', on);
+  document.documentElement.classList.toggle('nm-pen-view', on);
+  const btn = document.getElementById('wsPen');
+  if(btn) btn.setAttribute('aria-pressed', String(on));
+  if(on && !sheet){
+    css();
+    sheet = document.querySelector('body>.nm-print-sheet');
+    pages = [...sheet.querySelectorAll('.nm-w2-page')].map(setupPage);
+    bindPointers(); buildBar();
+    if(window.IntersectionObserver){
+      const lookup = new Map(pages.map(pg => [pg.el, pg]));
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => syncCanvas(lookup.get(entry.target)));
+      }, { rootMargin: '150px' });
+      pages.forEach(pg => observer.observe(pg.el));
+    }else addEventListener('scroll', refreshSoon);
+    // Capture the paper position before fitWidth updates --ws-zoom.
+    let anchor;
+    addEventListener('resize', () => { if(on) anchor = anchorAt(focusPoint()); }, true);
+    addEventListener('resize', () => {
+      if(on){ navigate(scale, focusPoint(), anchor); refreshSoon(); }
+    });
+  }
+  pages.forEach(pg => {
+    pg.layer.style.display = pg.marks.style.display = on ? '' : 'none';
+    syncCanvas(pg);
+  });
   if(on) loadDigits().catch(() => {});
   if(bar) bar.hidden = !on;
   if(!on){ const s = document.getElementById('nmPenSum'); if(s) s.hidden = true; }
+  window.dispatchEvent(new Event('nm-pen-change'));
+  if(resumeView){
+    if(!on) resumeView.scroll = scrollY;
+    else{
+      // A cancelled print/photo dialog should leave the pen at the same
+      // answer. If the reader has moved elsewhere, keep the new page.
+      if(Math.abs(scrollY - resumeView.scroll) < 80) navigate(resumeView.scale, focusPoint(), resumeView.anchor);
+      resumeView = null;
+    }
+  }
 }
 /* ws.html 이 학습지를 다 그린 뒤 부른다 */
 function mount(){
@@ -362,10 +521,10 @@ function mount(){
   const host = document.getElementById('wsBar'); if(!host) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'wsPen'; b.className = 'ws-pen'; b.setAttribute('aria-pressed', 'false');
   b.textContent = t('펜으로 풀기', 'Solve with pen', '用笔作答');
-  b.onclick = () => setOn(!on);
-  const print = document.getElementById('wsPrint'); host.insertBefore(b, print || null);
+  b.onclick = () => { if(!active && !touches.size) setOn(!on); };
+  const print = document.getElementById('wsPrint'); if(print) print.before(b); else host.appendChild(b);
   // 이 학습지에 펜 글씨가 남아 있으면 바로 펜 화면으로
-  if(Object.values(data.pages).some(l => l && l.length)) setOn(true);
+  if(qs.get('mode') === 'pen' || (!qs.has('mode') && qs.get('auto') !== '0' && Object.values(data.pages).some(l => l && l.length))) setOn(true);
 }
-window.NM_PEN_SHEET = { mount, grade, setOn, _state: () => ({ data, results, penSeen }) };
+window.NM_PEN_SHEET = { mount, grade, setOn, isOn: () => on, _state: () => ({ data, results, penSeen }) };
 })();

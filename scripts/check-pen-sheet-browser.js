@@ -65,6 +65,7 @@ function digitsCheck(){
       await p.evaluate(() => localStorage.clear()); await p.click('#wsPen'); await p.waitForSelector('.nm-pen-layer');
       const idx = (await autoIdx()).slice(0, lim); assert.ok(idx.length >= lim, c + ' readable items');
       for(const i of idx) await answer(i);
+      if(c === 'C16') await p.click('[data-pen=plus]');  // Grade the same ink under enlargement.
       await grade(); const R = await results();
       const keys = await Promise.all(idx.map(keyOf)), got = keys.map(k => R[k]);
       assert.deepEqual(got, keys.map(() => 'o'), c + ' written answers graded right ' + JSON.stringify(got));
@@ -160,6 +161,70 @@ function digitsCheck(){
       JSON.stringify({pages:{4:[{p:[[250,175],[270,190]],w:2}]}})));
     assert.deepEqual(await guideWidths(''),originalWidths, 'saved pen stays aligned with the original sheet');
     report.answerWidths = {checked:true, originalInk:true};
+    // 11 A real Chromium touch sequence on a narrow HiDPI viewport. Pinch
+    // near an answer, keep its ink and position, write again, rotate, reset.
+    const mobile = await browser.newContext({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:2 });
+    await mobile.route('**/*', r => r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort());
+    const m = await mobile.newPage();
+    m.on('pageerror', e => errors.push(e.message));
+    await m.goto(c5 + '&mode=pen&pg=4');
+    await m.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn());
+    const target = '.nm-w2-guide-item .fbox';
+    await m.locator(target).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    const state = () => m.evaluate(target => {
+      const b = document.querySelector(target).getBoundingClientRect();
+      const canvases = [...document.querySelectorAll('.nm-pen-layer canvas')];
+      return { pen:NM_PEN_SHEET.isOn(), mode:document.body.dataset.wsMode,
+        count: Object.values(NM_PEN_SHEET._state().data.pages).flat().length,
+        x:b.left + b.width/2, y:b.top + b.height/2, width:b.width,
+        ratio:document.querySelector('[data-pen=fit]').textContent,
+        painted:canvases.filter(c => c.width > 1).length,
+        maxWidth:Math.max(...canvases.map(c => c.width)) };
+    },target);
+    const dev = await mobile.newCDPSession(m);
+    const touch = (type, pts) => dev.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],i) => ({x,y,id:i+1}))});
+    await m.evaluate(() => scrollTo(0,0));
+    await touch('touchStart',[[155,400]]); await touch('touchMove',[[155,250]]); await touch('touchEnd',[]);
+    assert.ok(await m.evaluate(() => scrollY > 100), 'dragging the cover scrolls the worksheet');
+    await m.locator(target).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    const first = await state(), {x,y} = first;
+    await touch('touchStart',[[x,y-5]]); await touch('touchMove',[[x,y+5]]); await touch('touchEnd',[]);
+    assert.equal((await state()).count,1);
+    // The first contact on an eraser is provisional. A pinch must undo it.
+    await m.click('[data-pen=erase]');
+    await touch('touchStart',[[x,y],[x+50,y]]);
+    await touch('touchMove',[[x,y],[x+100,y]]);
+    await touch('touchEnd',[]);
+    await m.waitForTimeout(180);
+    const zoomed = await state();
+    assert.ok(zoomed.pen && zoomed.mode === 'pen' && zoomed.count === 1);
+    assert.ok(Math.abs(zoomed.width / first.width - 2) < .04, JSON.stringify(zoomed));
+    assert.ok(Math.abs(zoomed.x - x) < 2 && Math.abs(zoomed.y - y) < 2, JSON.stringify({first,zoomed}));
+    await m.click('[data-pen=pen]');
+    await touch('touchStart',[[x+6,y-8]]); await touch('touchMove',[[x+6,y+8]]); await touch('touchEnd',[]);
+    await m.click('[data-pen=plus]');
+    const plus = await state();
+    assert.ok(plus.pen && plus.count === 2 && plus.width > zoomed.width);
+    await m.click('#wsPhoto');
+    assert.ok(!await m.locator('.nm-pen-bar').isVisible());
+    await m.evaluate(() => NM_PHOTO_GRADE.close());
+    const resumed = await state();
+    assert.equal(resumed.ratio,plus.ratio);
+    assert.ok(resumed.pen && Math.abs(resumed.y - plus.y) < 2);
+    await m.setViewportSize({width:844,height:390});
+    await m.waitForTimeout(220);
+    const rotated = await state();
+    assert.equal(rotated.ratio,plus.ratio);
+    assert.ok(rotated.pen && rotated.count === 2 && rotated.maxWidth <= 1600 && rotated.painted <= 2, JSON.stringify(rotated));
+    await m.click('[data-pen=fit]');
+    assert.equal((await state()).ratio,'100%');
+    await m.click('#wsPen');
+    assert.ok(!await m.locator('.nm-pen-bar').isVisible(), 'mode switch hides pen tools');
+    await m.goto(c5);
+    await m.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn());
+    assert.equal((await state()).count,2, 'mode and pg do not create duplicate ink records');
+    await mobile.close();
+    report.pinch = { from:first.ratio, to:zoomed.ratio, rotate:rotated.ratio, retained:rotated.count };
     assert.deepEqual(errors, [], 'page errors'); assert.deepEqual(external, [], 'no external requests');
     await ctx.close();
     console.log('PEN_SHEET_BROWSER_OK', JSON.stringify(report));

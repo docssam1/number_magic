@@ -2,7 +2,7 @@
 // 인쇄한 학습지 사진 채점 시험판 검사(2026-11-21, app/photo-grade.js). 로컬 서버만 쓴다(외부 요청 없음).
 // 사진은 브라우저가 직접 만든다: 학습지 쪽에 숫자 획을 얹고, 종이를 기울여(원근) 회색 바닥 위에 놓고 화면을 찍는다.
 // 화면 사진: NM_PHOTO_ARTIFACTS=<절대 경로>
-//  1 marks=1 이 없으면 귀퉁이 표시·단추·스크립트가 없다 / 있으면 쪽마다 표시 넷(왼쪽 위만 큼)과 「사진으로 채점」
+//  1 모든 정수 채점 쪽에 표시 넷(왼쪽 위만 큼)과 익명 사진 QR. 일반 읽기에서는 숨긴다.
 //  2 휴대폰 화면(줄여 보기)에서 잰 자리 좌표 = 넓은 화면에서 잰 좌표
 //  3 정답을 써서 기울여 찍은 사진 → 모두 ○ (C16 네모 칸 · C4 세로셈)
 //  0 위 막대에 이모지·주차 열쇠·과정 번호가 없다 · 맞은 답 동그라미 수 = 점수(쪽 위 「12/12」) · 틀림을 누르면 빗금
@@ -21,6 +21,8 @@ const P = { 0: [[[50,5],[20,25],[12,70],[22,120],[50,135],[78,118],[88,70],[78,2
 /* 쪽에 답을 써 넣고(획), 기울여 찍는다. answers: 문항마다 써 넣을 글자(없으면 정답, null 이면 비움). 돌려주는 값: PNG */
 async function shoot(p, pageIdx, opt){
   await p.evaluate(({ pageIdx, P, write, tilt, hide }) => {
+    document.body.dataset.beforeShoot = document.body.dataset.wsMode;
+    document.body.dataset.wsMode = 'print';
     const G = window.NM_PHOTO_GRADE, pg = G._pages().find(x => x.idx === pageIdx), el = pg.el, r0 = el.getBoundingClientRect();
     const g = G._geometry(pg);
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'tst-ink'); svg.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;overflow:visible;pointer-events:none';
@@ -45,7 +47,7 @@ async function shoot(p, pageIdx, opt){
     el.querySelector('.nm-ph-marks').style.visibility = 'hidden';
   }, { pageIdx, P, write: opt.write || null, tilt: opt.tilt || 'rotateX(7deg) rotateY(-5deg) rotateZ(2deg)', hide: opt.hide || '' });
   const png = await p.screenshot({ type: 'png' });
-  await p.evaluate(pageIdx => { const pg = window.NM_PHOTO_GRADE._pages().find(x => x.idx === pageIdx), el = pg.el; el.setAttribute('style', el.dataset.tstStyle); el.querySelector('.tst-ink').remove(); document.getElementById('tstBack').remove(); el.querySelector('.nm-ph-marks').style.visibility = ''; el.querySelectorAll('[data-tst-hide]').forEach(m => { m.style.visibility = ''; delete m.dataset.tstHide; }); }, pageIdx);
+  await p.evaluate(pageIdx => { document.body.dataset.wsMode=document.body.dataset.beforeShoot; const pg = window.NM_PHOTO_GRADE._pages().find(x => x.idx === pageIdx), el = pg.el; el.setAttribute('style', el.dataset.tstStyle); el.querySelector('.tst-ink').remove(); document.getElementById('tstBack').remove(); el.querySelector('.nm-ph-marks').style.visibility = ''; el.querySelectorAll('[data-tst-hide]').forEach(m => { m.style.visibility = ''; delete m.dataset.tstHide; }); }, pageIdx);
   return png;
 }
 /* 사진(PNG) → 채점. turn: 90 이면 사진을 옆으로 눕혀서 넣는다 */
@@ -73,11 +75,23 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     p.on('pageerror', e => errors.push(e.message));
     const open = async (page, q) => { await page.goto(base + '?' + q); await page.waitForFunction(() => window.NM_WS_READY, null, { timeout: 60000 }); };
 
-    // 1 시험판 스위치
-    await open(p, 'w=2026-W39&c=C16&n=check&k=1&cad=w2');
-    assert.equal(await p.locator('.nm-ph-mark').count(), 0, 'no marks without marks=1');
-    assert.equal(await p.locator('#wsPhoto').count(), 0, 'no button without marks=1');
-    assert.equal(await p.evaluate(() => !!window.NM_PHOTO_GRADE), false, 'script not loaded without marks=1');
+    // 1 No private data in print; the printed page opens directly in the photo picker.
+    await open(p, 'w=2026-W39&c=C16&n=check&token=secret&k=1&cad=w2');
+    assert.equal(await p.locator('.nm-ph-mark').first().isVisible(), false, 'no marks while reading');
+    assert.equal(await p.locator('.nm-ph-qr').first().isVisible(), false, 'no QR while reading');
+    assert.equal(await p.locator('#wsPhoto').count(), 1);
+    const u = new URL(await p.locator('.nm-ph-qr').last().getAttribute('href'));
+    assert.ok(!u.searchParams.has('n') && !u.searchParams.has('token'));
+    assert.equal(u.searchParams.get('mode'),'photo');
+    assert.equal(u.searchParams.get('cad'),'w2');
+    await open(p, u.searchParams.toString());
+    assert.ok((await p.locator('.nm-ph-row[aria-current=page]').innerText()).startsWith(u.searchParams.get('pg')+'쪽'));
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('.nm-ph-panel').isVisible(),false);
+    u.searchParams.set('ck','invalid');
+    await open(p, u.searchParams.toString());
+    assert.ok((await p.locator('.nm-ph-say').innerText()).includes('정답지'));
+    assert.equal(await p.locator('[data-shoot]').count(),0,'changed sheets are not graded');
     await open(p, 'w=2026-W39&c=C16&n=check&k=1&cad=w2&marks=1');
     assert.equal(await p.locator('#wsPhoto').count(), 1, 'photo button');
     // 위 막대: 과정 이름만. 이모지·주차 열쇠·과정 번호·영문 상표가 보이지 않는다
@@ -150,11 +164,28 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     // 6 인쇄 · PDF 생성용
     await p.emulateMedia({ media: 'print' });
     assert.ok(await p.locator('.nm-ph-mark').first().isVisible(), 'marks print');
+    assert.ok(await p.locator('.nm-ph-qr > svg').first().isVisible(), 'QR prints');
+    assert.equal(await p.locator('.nm-ph-qr').count(), await p.locator('.nm-ph-mark.tl').count());
+    assert.equal(await p.locator('.nm-cutout-back .nm-ph-qr,.nm-print-answer-key .nm-ph-qr').count(),0);
     assert.equal(await p.locator('.nm-ph-ring').first().isVisible(), false, 'grading marks do not print');
     assert.equal(await p.locator('#wsPhoto').isVisible(), false, 'button does not print');
     await p.emulateMedia({ media: 'screen' });
     await open(p, 'w=2026-W39&c=C16&n=check&k=1&cad=w2&marks=1&auto=0');
     assert.ok(await p.locator('.nm-ph-mark').count() >= 16, 'marks in the PDF build'); assert.equal(await p.locator('#wsPhoto').count(), 0, 'no button in the PDF build');
+    // 7 Core/full must not switch when a high-school QR is opened. Printed
+    // circled answer labels ① ② in a multi-part question are not handwritten answers.
+    await open(p, 'w=2026-W49&c=C60&r=1');
+    const coreLink = new URL(await p.locator('.nm-ph-qr').first().getAttribute('href'));
+    assert.equal(coreLink.searchParams.get('view'),'core');
+    const high = await p.evaluate(() => {
+      const pg = NM_PHOTO_GRADE._pages().find(p => p.geom.items.some(it => it.zones.some(z => z.numbered)));
+      return {idx:pg.idx,n:pg.its.length};
+    });
+    png = await shoot(p, high.idx, {write:Array(high.n).fill(null)});
+    r = await grade(p, high.idx, png);
+    assert.ok(!r.error && gradable(r).every(i => i.state === 'blank'), 'empty numbered boxes are blank');
+    await open(p, coreLink.searchParams.toString());
+    assert.ok(await p.locator('.nm-ph-row[aria-current=page]').isVisible());
     assert.deepEqual(errors, [], 'no page errors');
     console.log('check-photo-grade-browser OK', JSON.stringify(report));
   } finally { await browser.close(); server.close(); }

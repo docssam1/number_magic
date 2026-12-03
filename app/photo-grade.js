@@ -2,7 +2,7 @@
    Numbers of Magic — 인쇄한 학습지 사진으로 채점 · 시험판 (app/photo-grade.js, 2026-11-21)
    ------------------------------------------------------------
    원장 「사진 채점 효율성 확인 → 휴대폰 안에서 읽기」.
-   · 아직 시험판이다: ws.html 주소에 marks=1 이 있을 때만 붙는다(문자가 보내는 링크에는 없다).
+   · ws.html의 정수 답칸이 있는 쪽에 인쇄용 사진 채점 QR을 넣는다. 종이의 회차·분량·쪽을 다시 연다.
    · 사진은 이 기기 밖으로 나가지 않는다. 서버·API 를 부르지 않는다(운영 비용 0).
    · 흐름: 종이 네 귀퉁이의 검은 네모(왼쪽 위만 크다 = 방향 표시) 찾기 → 종이를 반듯하게 펴기
            → 답 쓰는 자리(네모 칸·세로셈 답 줄·「답:」 줄)에서 인쇄된 선을 빼고 글씨만 남기기
@@ -18,7 +18,7 @@ const PEN_V = '20261116-pen1';
 const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
-const KEY = (() => { const p = new URLSearchParams(location.search); ['auto', 'l', 'marks', 'debug', 'boxes'].forEach(k => p.delete(k)); return (window.NM_ORIGINAL_ANSWER_BOXES ? 'nm_photo_v1:' : 'nm_photo_v2:') + p.toString(); })();
+const KEY = (() => { const p = new URLSearchParams(location.search); ['auto', 'l', 'marks', 'debug', 'boxes', 'pg', 'ck', 'mode'].forEach(k => p.delete(k)); return (window.NM_ORIGINAL_ANSWER_BOXES ? 'nm_photo_v1:' : 'nm_photo_v2:') + p.toString(); })();
 const WC = 1400;            // 편 종이에서 좌·우 귀퉁이 표시 사이의 폭(px)
 const PAD = 24;             // 표시 바깥 여유
 const OK_CONF = 0.7;         // 이 확신 아래면 정답과 같게 읽혀도 「확인」으로
@@ -209,6 +209,10 @@ function readZone(img, W, H, zone, type, neg){
   // 자리와 절반 가까이 겹치는 것만(옆에 인쇄된 「0.」·「=」·윗줄 숫자는 자리 밖이라 빠진다. 칸을 조금 넘친 글씨는 남는다)
   comps = comps.filter(c => { const ix = Math.min(c.x1, zx + zone.w) - Math.max(c.x0, zx), iy = Math.min(c.y1, zy + zone.h) - Math.max(c.y0, zy);
     return ix > 0 && iy > 0 && ix * iy >= 0.4 * (c.x1 - c.x0) * (c.y1 - c.y0); });
+  // Small printed ① ② sit inside the left edge of KaTeX .nm-wb boxes.
+  // Exclude detached pieces there, not handwriting that crosses the label.
+  if(zone.numbered) comps = comps.filter(c => !(c.x1 < zx + 0.36*zone.h
+    && c.y1 < zy + 0.6*zone.h && c.y1-c.y0 < 0.32*zone.h));
   if(!comps.length) return { blank: true };
   comps.sort((a, b) => a.x0 - b.x0);
   const groups = [];
@@ -265,7 +269,7 @@ function analyze(photo, geom, digits){
     const zones = it.a.length === it.zones.length ? it.zones : it.zones.slice(0, 1);
     const reads = [], boxes = []; let conf = 1, blanks = 0;
     for(const z of zones){
-      const zz = { x: PAD + z.x * WC, y: PAD + z.y * WC, w: z.w * WC, h: z.h * WC };
+      const zz = { numbered:z.numbered, x: PAD + z.x * WC, y: PAD + z.y * WC, w: z.w * WC, h: z.h * WC };
       const r = readZone(img, W, H, zz, it.type, it.a.some(v => v < 0));
       if(r.blank){ blanks++; reads.push(''); continue; }
       const ds = r.imgs.map(im => digits.classify(im));
@@ -299,6 +303,25 @@ function css(){
   .nm-ph-mark{position:absolute;width:0;height:0;border:${MARK / 2}px solid #000;z-index:3;pointer-events:none}
   .nm-ph-mark.big{border-width:${MARK_BIG / 2}px}
   .nm-ph-mark.tl{left:0;top:0}.nm-ph-mark.tr{right:0;top:0}.nm-ph-mark.br{right:0;bottom:0}.nm-ph-mark.bl{left:0;bottom:0}
+  .nm-ph-qr{position:absolute;right:18px;top:0;width:21.5mm;height:21.5mm;z-index:2;color:#20343b;text-decoration:none}
+  .nm-ph-qr>svg.nm-qr-svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+  .nm-ph-qr span{position:absolute;right:100%;bottom:5px;white-space:nowrap;font:700 12px/1.3 Pretendard,sans-serif;text-align:center}
+  @media screen{
+    body:not([data-ws-mode=print]) .nm-ph-qr{display:none}
+    body:not([data-ws-mode=print]):not(.nm-ph-legacy) .nm-ph-mark{visibility:hidden}
+    body[data-ws-mode=print] .nm-ph-print .nm-w2-head-run{padding-inline:27px 104px}
+    body[data-ws-mode=print] .nm-ph-print .nm-w2-head-row{padding-right:144px}
+    body[data-ws-mode=print] .nm-ph-print .nm-w2-head-mid{min-height:var(--ph-title-h,0px);justify-content:center}
+    body[data-ws-mode=print] .nm-ph-print .nm-w2-head-mid b{zoom:var(--ph-title-zoom,1)}
+    body[data-ws-mode=print] .nm-ph-print .nm-w2-foot{padding-inline:18px}
+  }
+  @media print{
+    html:not(.ws-nup2) .nm-ph-print .nm-w2-head-run{padding-inline:27px 104px}
+    html:not(.ws-nup2) .nm-ph-print .nm-w2-head-row{padding-right:144px}
+    html:not(.ws-nup2) .nm-ph-print .nm-w2-head-mid{min-height:var(--ph-title-h,0px);justify-content:center}
+    html:not(.ws-nup2) .nm-ph-print .nm-w2-head-mid b{zoom:var(--ph-title-zoom,1)}
+    html:not(.ws-nup2) .nm-ph-print .nm-w2-foot{padding-inline:18px}
+  }
   .nm-ph-marks{position:absolute;inset:0;z-index:4;pointer-events:none;font-family:Pretendard,system-ui,sans-serif}
   .nm-ph-ink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
   .nm-ph-ink path{fill:none;stroke:${RED};stroke-linecap:round;stroke-linejoin:round}
@@ -329,6 +352,7 @@ function css(){
   .nm-ph-day{margin:20px 0 2px;font-size:13px;font-weight:700;color:${SUB}}
   .nm-ph-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid ${LINE}}
   .nm-ph-day + .nm-ph-row{border-top:0}
+  .nm-ph-row[aria-current=page]{border:2px solid ${NAVY};border-radius:12px;padding:10px 12px;background:#f4f6fb}
   .nm-ph-row .grow{flex:1;min-width:0}
   .nm-ph-row b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .nm-ph-row small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:${SUB}}
@@ -351,7 +375,75 @@ function css(){
   document.head.appendChild(st);
 }
 /* 쪽마다 귀퉁이 표시를 단다(화면·인쇄 모두). 채점할 문항이 있는 쪽만 목록에 올린다. */
-function setupPages(){
+/* Build a fresh public URL. Never forward location.search, the student name, a login
+   link or the original personal plan. Only this assignment's lesson references travel. */
+function printLink(opts){
+  const u = new URL('https://lete-on.gfieldacademy.net/number_magic/ws.html'), q = u.searchParams;
+  const course = (opts.lessons ? opts.lessons[0].courseKey : qs.get('c') || '').trim();
+  if(!/^C[0-9]{1,2}$/.test(course) || NM_DELIVERY_PLAN.weekMonday(opts.week) === null) return null;
+  q.set('c',course); q.set('w',opts.week);
+  if(opts.plan){
+    if(!opts.lessons || opts.lessons.length > 20) return null;
+    const refs = opts.lessons.map(r => r.kind === 'middle-extension' ? 'E'+r.grade+'.'+r.extensionIndex
+      : r.courseKey.slice(1)+'.'+r.lessonIndex);
+    if(!refs.every(s => /^(E[123]|[0-9]{1,2})[.][0-9]{1,3}$/.test(s))) return null;
+    q.set('refs',refs.join('-'));
+    if(opts.plan.cadence === 'w2') q.set('cad','w2');
+    if(qs.get('dv') === NM_DELIVERY_PLAN.LEGACY_VERSION || (qs.has('refs') && qs.get('legacy') === '1')) q.set('legacy','1');
+  } else {
+    if(qs.has('r') && qs.get('hp') !== '1'){
+      if(!/^\d{1,3}$/.test(qs.get('r'))) return null;
+      q.set('r',qs.get('r'));
+    } else {
+      if(qs.has('s')){
+        if(!/^\d{1,3}$/.test(qs.get('s'))) return null;
+        q.set('s',qs.get('s'));
+      }
+      if(qs.get('p') === '1') q.set('p','1');
+      if(parseInt(qs.get('k'),10) >= 2) q.set('k','2');
+      if(qs.get('cad') === 'w2') q.set('cad','w2');
+      if(qs.get('hp') === '1'){
+        q.set('hp','1');
+        // Old high-school schedules use the Monday of the start week only.
+        if(qs.get('hs')){
+          const d = new Date(qs.get('hs')+'T00:00:00Z');
+          if(!/^20\d\d-\d\d-\d\d$/.test(qs.get('hs')) || !Number.isFinite(+d)) return null;
+          d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+          q.set('hs',d.toISOString().slice(0,10));
+        }
+        if(qs.get('hv') && /^(0|1)([.]\d{1,2})?$/.test(qs.get('hv'))) q.set('hv',qs.get('hv'));
+      }
+    }
+    if(NM_DELIVERY_PLAN.managedVersion(course,qs.get('highPlanVersion'))) q.set('highPlanVersion',qs.get('highPlanVersion'));
+  }
+  if(opts.core) q.set('view','core');
+  else if(qs.get('view') === 'full') q.set('view','full');
+  if(lang !== 'ko') q.set('l',lang);
+  const sheet = document.querySelector('body>.nm-print-sheet');
+  q.set('amt',NM_EXAM.getAmount());
+  q.set('fs',(/nm-print-fs-(s|m|l|xl)\b/.exec(sheet.className) || [,'m'])[1]);
+  q.set('solve',sheet.classList.contains('nm-print-solve') ? '1' : '0');
+  q.set('boxes',window.NM_ORIGINAL_ANSWER_BOXES ? 'original' : 'wide');
+  q.set('mode','photo'); q.set('marks','1');
+  return u;
+}
+function checksum(pg){
+  const code = pg.el.querySelector('.nm-w2-foot-code');
+  const s = JSON.stringify([code && code.textContent, pg.geom.items.map(item => [item.type,item.a,item.zones.length])]);
+  let h = 2166136261;
+  for(let i=0; i<s.length; i++) h = Math.imul(h ^ s.charCodeAt(i),16777619);
+  return (h >>> 0).toString(36);
+}
+function addPrintLink(pg,u){
+  const head = pg.el.querySelector('.nm-w2-head');
+  if(!u || !head) return;
+  u.searchParams.set('pg',pg.no); u.searchParams.set('ck',checksum(pg));
+  const a = document.createElement('a'); a.className='nm-ph-qr'; a.href=u.href;
+  a.setAttribute('aria-label',pg.pageName+' '+t('사진 채점','Grade from a photo','拍照评分'));
+  a.innerHTML=NM_EXAM.qrSvg(u.href)+'<span>'+t('사진<br>채점','Photo<br>grade','拍照<br>评分')+'</span>';
+  head.appendChild(a);
+}
+function setupPages(opts){
   css();
   pages = [];
   document.querySelectorAll('body>.nm-print-sheet .nm-w2-page').forEach((el, idx) => {
@@ -363,16 +455,43 @@ function setupPages(){
     const head = el.querySelector('.nm-w2-head'), T = e => e ? (e.innerText || '').replace(/\s+/g, ' ').trim() : '';
     const day = T(head && head.querySelector('.nm-w2-study-day')), title = T(head && head.querySelector('.nm-w2-head-mid')).replace(/^\d+일차(–\d+일차)?\s*/, ''), no = T(el.querySelector('.nm-w2-foot .nm-w2-pg')).replace(/\s*\/.*$/, '');
     const pageName = no ? t(no + '쪽', 'Page ' + no, '第' + no + '页') : String(pages.length + 1);
-    pages.push({ el, idx, its, marks, day, title, pageName, label: (day ? day + ' ' : '') + pageName, result: null, geom: null });
+    pages.push({ el, idx, no:parseInt(no,10)||idx+1, its, marks, day, title, pageName, label: (day ? day + ' ' : '') + pageName, result: null, geom: null });
   });
   measure();
+  if(qs.get('marks') === '1') document.body.classList.add('nm-ph-legacy');
+  const url = pages.length ? printLink(opts) : null;
+  pages = pages.filter(pg => {
+    if(!pg.geom.items.some(it => it.a && it.a.length && (it.a.length === 1 || it.a.length === it.zones.length))){
+      pg.el.querySelectorAll('.nm-ph-mark,.nm-ph-marks').forEach(m => m.remove());
+      return false;
+    }
+    if(pg.titleZoom){
+      pg.el.style.setProperty('--ph-title-zoom',pg.titleZoom);
+      pg.el.style.setProperty('--ph-title-h',pg.titleHeight+'px');
+    }
+    pg.el.classList.add('nm-ph-print');
+    addPrintLink(pg,url);
+    return true;
+  });
 }
 /* 자리 좌표는 인쇄와 같은 배치에서 잰다: 휴대폰은 종이를 화면 폭에 맞춰 줄여(zoom) 보여 주는데, 그 상태에서는
    글줄 높이가 조금씩 달라져 아래쪽 자리가 1mm 넘게 어긋난다. 잠깐 원래 크기(zoom 1, 쪽 경계선 없음)로 돌려 재고 되돌린다. */
 function measure(){
   const root = document.documentElement, prev = root.style.getPropertyValue('--ws-zoom');
   document.body.classList.add('nm-ph-measure'); root.style.setProperty('--ws-zoom', '1');
-  pages.forEach(pg => { pg.geom = geometry(pg); });
+  // Reserve QR space without shifting any answer coordinates. Only long
+  // headings need smaller print; pen/read mode keeps its original type.
+  pages.forEach(pg => {
+    pg.geom = geometry(pg);
+    const b = pg.el.querySelector('.nm-w2-head-mid b');
+    if(!b || !b.clientWidth) return;
+    const range = document.createRange(); range.selectNodeContents(b);
+    const need = range.getBoundingClientRect().width, room = b.clientWidth - 148;
+    if(need > room && room > 0){
+      pg.titleHeight = b.parentElement.getBoundingClientRect().height;
+      pg.titleZoom = Math.max(.6,room/need);
+    }
+  });
   document.body.classList.remove('nm-ph-measure');
   if(prev) root.style.setProperty('--ws-zoom', prev); else root.style.removeProperty('--ws-zoom');
 }
@@ -385,7 +504,7 @@ function geometry(pg){
     let spec = null; try{ spec = JSON.parse(e.getAttribute('data-pen-ans')); }catch(err){}
     const fb = [...e.querySelectorAll('.fbox,.nm-w2-abox-big')], ln = e.querySelector('.nm-print-word-blank,.nm-print-solve-ans'), bt = e.querySelector('.nm-print-vp-bot');
     let type = '', zones = [];
-    if(fb.length){ type = 'fbox'; zones = fb.map(R); }
+    if(fb.length){ type = 'fbox'; zones = fb.map(box => box.closest('.nm-wb') ? {...R(box),numbered:true} : R(box)); }
     else if(ln){ const bl2 = ln.querySelectorAll('.nm-w2-blank,.nm-print-solve-line'); type = 'line'; const z = R(bl2.length ? bl2[bl2.length - 1] : ln);   // 「식:」 칸이 아니라 마지막 「답:」 빈칸
       if(z.h < 0.02){ z.y = z.y + z.h - 0.04; z.h = 0.04; } zones = [z]; }
     else if(bt){ type = 'bottom'; zones = [R(bt)]; }
@@ -501,20 +620,28 @@ function summary(pg){
   return t(`${c.total}문제 중 ${c.ok}문제 맞음`, `${c.ok} of ${c.total} correct`, `${c.total}题中答对${c.ok}题`) + (d ? ' · ' + d : '');
 }
 const HOW_SVG = `<svg width="52" height="66" viewBox="0 0 52 66" aria-hidden="true"><rect x="7" y="6" width="38" height="54" rx="1.5" fill="#fff" stroke="${INK}" stroke-width="1.5"/><rect x="7" y="6" width="9" height="9" fill="${INK}"/><rect x="39" y="6" width="6" height="6" fill="${INK}"/><rect x="39" y="54" width="6" height="6" fill="${INK}"/><rect x="7" y="54" width="6" height="6" fill="${INK}"/><path d="M1 12V3a2 2 0 0 1 2-2h9M40 1h9a2 2 0 0 1 2 2v9M51 54v9a2 2 0 0 1-2 2h-9M12 65H3a2 2 0 0 1-2-2v-9" fill="none" stroke="${NAVY}" stroke-width="2" stroke-linecap="round"/></svg>`;
+let selected = null, staleLink = false;
 function renderPanel(msg){
+  if(staleLink) msg = t('학습지가 바뀌어 이 종이와 답이 다를 수 있어요. 종이에 함께 인쇄한 정답지로 확인해 주세요.', 'This worksheet has changed. Please use the answer key printed with it.', '学习单已更新。请对照当时打印的答案。');
+
   if(!panel) return;
   const sheet = panel.querySelector('.nm-ph-sheet'); let day = null;
-  const rows = pages.map((pg, i) => {
+  const order = selected ? [selected, ...pages.filter(p => p !== selected)] : pages;
+  const rows = staleLink ? '' : order.map(pg => {
+    const i = pages.indexOf(pg);
     const head = pg.day && pg.day !== day ? `<div class="nm-ph-day">${pg.day}</div>` : ''; day = pg.day || day;
     const done = !!saved.pages[pg.idx], c = done ? tally(pg) : null, d = done ? detail(pg) : '';
     const right = busy === pg ? `<button type="button" class="nm-ph-btn" disabled>${t('읽는 중', 'Reading', '读取中')}</button>`
       : done ? `<span class="pts" aria-label="${summary(pg)}">${c.ok}/${c.total}</span><button type="button" class="nm-ph-btn quiet" data-go="${i}">${t('보기', 'View', '查看')}</button>`
       : `<button type="button" class="nm-ph-btn" data-shoot="${i}">${t('찍기', 'Take photo', '拍照')}</button>`;
-    return `${head}<div class="nm-ph-row"><div class="grow"><b>${pg.pageName} ${pg.title}</b><small>${done ? (d || t('모두 맞았어요', 'All correct', '全部正确')) : t('아직 안 찍었어요', 'Not photographed yet', '尚未拍摄')}${done ? ` <button type="button" class="nm-ph-text" data-shoot="${i}" style="padding:0 0 0 8px;font-size:13px">${t('다시 찍기', 'Retake', '重拍')}</button>` : ''}</small></div>${right}</div>`;
+    return `${head}<div class="nm-ph-row"${pg === selected ? ' aria-current="page"' : ''}><div class="grow"><b>${pg.pageName} ${pg.title}</b><small>${done ? (d || t('모두 맞았어요', 'All correct', '全部正确')) : t('아직 안 찍었어요', 'Not photographed yet', '尚未拍摄')}${done ? ` <button type="button" class="nm-ph-text" data-shoot="${i}" style="padding:0 0 0 8px;font-size:13px">${t('다시 찍기', 'Retake', '重拍')}</button>` : ''}</small></div>${right}</div>`;
   }).join('');
   const alternate = new URL(location.href);
   const original = window.NM_ORIGINAL_ANSWER_BOXES;
   alternate.searchParams.delete('auto');
+  alternate.searchParams.delete('pg');
+  alternate.searchParams.delete('ck');
+  alternate.searchParams.set('mode','photo');
   alternate.searchParams.set('boxes', original ? 'wide' : 'original');
   const layoutLink = document.createElement('a');
   layoutLink.className = 'nm-ph-text';
@@ -523,11 +650,12 @@ function renderPanel(msg){
     ? t('새 답칸 양식 열기', 'Open the wider answer boxes', '打开加宽的答题框')
     : t('이전 양식으로 찍기', 'Grade a sheet printed with the old layout', '批改旧版打印练习');
   sheet.innerHTML = `<div class="nm-ph-top"><h3>${t('사진으로 채점', 'Grade from a photo', '拍照评分')}</h3><button type="button" class="nm-ph-text" data-close="1">${t('닫기', 'Close', '关闭')}</button></div>
-    <div class="nm-ph-how">${HOW_SVG}<p>${t('푼 쪽을 한 장씩 찍어 주세요. 네 귀퉁이의 검은 네모가 모두 보여야 해요.', 'Photograph one solved page at a time. All four black corner squares must be in view.', '请一页一页地拍。纸张四角的黑色方块都要拍进去。')}<small>${t('사진은 이 휴대폰에만 있고 어디로도 보내지 않아요.', 'Photos stay on this phone and are never sent anywhere.', '照片只保存在本机，不会发送到任何地方。')}</small></p></div>
+    <div class="nm-ph-how">${HOW_SVG}<p>${t('푼 쪽을 한 장씩 찍어 주세요. 네 귀퉁이의 검은 네모가 모두 보여야 해요.', 'Photograph one solved page at a time. All four black corner squares must be in view.', '请一页一页地拍。纸张四角的黑色方块都要拍进去。')}<small>${t('숫자로 쓴 답을 읽어요. 분수나 그림은 정답지와 비교하세요. 사진은 이 기기 밖으로 보내지 않아요.', 'We read whole numbers. Compare fractions and drawings with the answer key. Photos stay on this device.', '可读取整数。分数和图画请对照答案。照片不传出本机。')}</small></p></div>
     ${msg ? `<p class="nm-ph-say" role="alert">${msg}</p>` : ''}
     ${rows}
     <div class="nm-ph-foot"><button type="button" class="nm-ph-text" data-copy="1">${t('결과 복사', 'Copy results', '复制结果')}</button></div>`;
-  sheet.querySelector('.nm-ph-foot').prepend(layoutLink);
+  if(staleLink) sheet.querySelector('.nm-ph-foot').remove();
+  else sheet.querySelector('.nm-ph-foot').prepend(layoutLink);
   if(qs.get('debug') === '1'){ const last = pages.filter(p => p.result).pop(); if(last){ const cv = cropCanvas(last.result, { x: 0, y: 0, w: last.result.W, h: last.result.H }); cv.className = 'nm-ph-debug'; sheet.appendChild(cv); } }
 }
 /* 아래 줄: 방금 본 쪽의 결과 + 다음에 할 일 하나 */
@@ -547,37 +675,60 @@ function ensureInput(){
   input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.setAttribute('capture', 'environment'); input.hidden = true; input.id = 'nmPhotoInput'; document.body.appendChild(input);
   input.onchange = async () => {
     const f = input.files && input.files[0], pg = target; if(!f || !pg) return;
-    busy = pg; openPanel(); renderPanel();
+    busy = pg; openPanel(pg.no);
     let res; try{ res = await gradePhoto(pg, f); }catch(e){ res = { error: e && e.message === 'image' ? 'image' : 'load' }; }
     busy = null;
+    if(panel.hidden) return;
     if(res.error){ renderPanel(ERR[res.error]()); return; }
     panel.hidden = true; goTo(pg);
     showDock(pg, res.quality.low ? t('사진이 흐리거나 멀어요. 잘못 읽은 것이 많으면 더 가까이, 밝은 곳에서 다시 찍어 주세요.', 'The photo looks blurry or far away. If many answers were misread, retake closer in better light.', '照片较模糊或距离较远。如误读较多，请在明亮处靠近重拍。') : '');
   };
 }
-function shoot(pg){ ensureInput(); target = pg; input.value = ''; input.click(); }
+function shoot(pg){ if(busy || staleLink)return; ensureInput(); target = pg; input.value = ''; input.click(); }
 /* 그 쪽으로 간다 — 붙어 있는 위 막대에 쪽 머리(점수)가 가리지 않게 막대 높이만큼 비켜서 */
 function goTo(pg){ const bar = document.getElementById('wsBar'), off = (bar ? bar.getBoundingClientRect().height : 0) + 8; window.scrollTo(0, window.scrollY + pg.el.getBoundingClientRect().top - off); }
-function openPanel(){
+function closePanel(){
+  if(!panel || panel.hidden) return;
+  panel.hidden = true;
+  window.dispatchEvent(new Event('nm-photo-close'));
+  document.getElementById('wsPhoto')?.focus({preventScroll:true});
+}
+function openPanel(no){
+  selected = pages.find(p => p.no === Number(no)) || null;
+  const original = pages.find(p => p.no === Number(qs.get('pg')));
+  staleLink = qs.has('ck') && (!original || checksum(original) !== qs.get('ck'));
   ensureInput();
   if(!panel){
     panel = document.createElement('div'); panel.className = 'nm-ph-panel'; panel.innerHTML = '<div class="nm-ph-sheet" role="dialog" aria-modal="true"></div>';
     panel.onclick = e => {
-      if(e.target === panel){ panel.hidden = true; return; }
+      if(e.target === panel){ closePanel(); return; }
       const b = e.target.closest('button'); if(!b) return;
-      if(b.dataset.close){ panel.hidden = true; }
+      if(b.dataset.close){ closePanel(); }
       else if(b.dataset.shoot != null){ shoot(pages[+b.dataset.shoot]); }
       else if(b.dataset.go != null){ const pg = pages[+b.dataset.go]; panel.hidden = true; paint(pg, pg.result); goTo(pg); showDock(pg); }
-      else if(b.dataset.copy){ const txt = JSON.stringify({ sheet: KEY, pages: pages.map(pg => ({ label: pg.label, saved: saved.pages[pg.idx] || null, answers: pg.geom.items.map(i => i.a) })) }); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = t('복사했어요', 'Copied', '已复制'); }, () => { prompt(t('아래 글을 복사해 주세요', 'Copy the text below', '请复制以下文字'), txt); }); }
+      else if(b.dataset.copy){ const txt = JSON.stringify({ sheet: qs.get('c'), pages: pages.map(pg => ({ label: pg.label, saved: saved.pages[pg.idx] || null, answers: pg.geom.items.map(i => i.a) })) }); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = t('복사했어요', 'Copied', '已复制'); }, () => { prompt(t('아래 글을 복사해 주세요', 'Copy the text below', '请复制以下文字'), txt); }); }
     };
+    panel.querySelector('[role=dialog]').setAttribute('aria-label',t('사진으로 채점', 'Grade from a photo', '拍照评分'));
+    panel.addEventListener('keydown', e => {
+      if(e.key === 'Escape') { e.preventDefault(); closePanel(); }
+      if(e.key !== 'Tab')return;
+      const controls = [...panel.querySelectorAll('a,button:not([disabled])')];
+      const first = controls[0], last = controls[controls.length-1];
+      if(e.shiftKey && e.target === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && e.target === last){ e.preventDefault(); first.focus(); }
+    });
     document.body.appendChild(panel);
   }
   panel.hidden = false; renderPanel();
+  panel.querySelector('.nm-ph-sheet').scrollTop=0;
+  const active = panel.querySelector('[aria-current=page] button:not([disabled])');
+  (active || panel.querySelector('[data-close]')).focus({preventScroll:true});
+  if(active)active.scrollIntoView({block:'nearest'});
 }
-/* ws.html 이 학습지를 다 그린 뒤 부른다(주소에 marks=1 일 때). auto=0(PDF 생성)이면 표시만 달고 단추는 안 만든다. */
+/* ws.html 이 학습지를 다 그린 뒤 부른다. PDF 생성이면 표시만 달고 단추는 안 만든다. */
 function mount(opts){
   if(document.querySelector('.nm-ph-mark')) return;
-  setupPages();
+  setupPages(opts || {});
   if(!pages.length || (opts && opts.marksOnly)) return;
   const host = document.getElementById('wsBar'); if(!host) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'wsPhoto'; b.className = 'ws-photo'; b.textContent = t('사진으로 채점', 'Grade from photo', '拍照评分');
@@ -587,5 +738,5 @@ function mount(opts){
   pages.forEach(pg => paint(pg, null));
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => pages.forEach(pg => paint(pg, pg.result)), 150); });
 }
-window.NM_PHOTO_GRADE = { mount, analyze, findMarks, homography, normalize, toGray, readZone, _pages: () => pages, _geometry: geometry, _grade: gradePhoto, _saved: () => saved };
+window.NM_PHOTO_GRADE = { mount, open:openPanel, close:closePanel, analyze, findMarks, homography, normalize, toGray, readZone, _pages: () => pages, _geometry: geometry, _grade: gradePhoto, _saved: () => saved };
 })();

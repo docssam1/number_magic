@@ -1,3 +1,9 @@
+**2026-12-04 주간 학습지 펜 풀이·사진 채점·인쇄**
+
+Mac Codex, frontend-design. 링크 학습지에서 두 손가락 또는 ±로 100~400% 확대, 배율을 눌러 화면 맞춤. 화면에 보이는 필기만 비트맵으로 유지. 펜·사진·인쇄 화면은 동시에 켜지지 않는다. 공통 열람 중 펜 사용 시 자동 회차 넘김 중단. 한 장에 한 쪽씩 인쇄하면 정수 채점 쪽에 사진 채점 QR과 기준점 네 개가 나온다. QR에는 이름·개인 발송 토큰·개인 계획 원본을 싣지 않는다. 편집기에서 별도로 만든 시험지와 두 쪽 모아찍기는 제외. 정답이 달라진 QR로는 채점하지 않는다.
+
+로컬 검사 check-sheet-modes-browser, check-pen-sheet-browser, check-photo-grade-browser, check-print-image-readiness, check-personal-delivery-browser, check-program-safety-browser, check-worksheet-series 통과. 브라우저 모의 터치·회전·저장, 9판 인쇄 PDF의 QR 91개 판독 및 대표 9쪽 재진입 확인. C60 빈칸의 번호와 큰 글씨의 긴 제목 보완. 실제 태블릿 펜·종이·휴대폰 카메라는 미검사.
+
 **2026-12-04 손으로 쓰는 답칸 너비**
 
 Mac Codex / GPT-6.2 Sol, frontend-design. 과정 5 5회차의 최종 답칸·따라 풀기 중간칸과 공통 학습지 수식 답칸을 쓰는 값 길이에 따라 표시했다. 같은 글씨 크기에서 예시 화면 한 자리 46px, 세 자리 68px, 네 자리 80px. 화살표는 이어지는 식과 함께 줄을 바꾼다. 수식·정답·채점 대상 유지. 필기가 저장된 학습지는 이전 좌표 배치를 연다. 새 배치를 강제로 열려면 boxes=wide, 이전 인쇄물은 사진 채점 창의 이전 양식 링크 또는 boxes=original을 사용한다.

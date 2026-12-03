@@ -35,7 +35,6 @@
   .ws-bar button{min-height:44px;padding:0 16px;border:1px solid #cfd6e6;border-radius:12px;background:#fff;color:#243184;font:700 15px/1 inherit;cursor:pointer}
   .ws-bar button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
   .ws-bar #wsPrint,.ws-bar .ws-photo{background:#243184;border-color:#243184;color:#fff}
-  .ws-bar.has-photo #wsPrint{background:#fff;border-color:#cfd6e6;color:#243184}
   .ws-bar button:disabled{opacity:.5}
   .ws-bar select{width:84px;min-height:44px;border:1px solid #cfd6e6;border-radius:12px;padding:0 10px;color:#243184;background:white;font:600 15px Pretendard,sans-serif}
   .ws-editions{display:flex;gap:4px;align-items:center}
@@ -49,6 +48,27 @@
   .ws-tool-embed>.nm-print-sheet{margin-top:0}
   /* 태블릿 펜으로 풀기(2026-11-16, app/pen-sheet.js) — 인쇄 단추 앞. 켜져 있으면 채운다 */
   .ws-bar .ws-pen[aria-pressed=true]{background:#141b5d;border-color:#141b5d;color:#fff}
+  /* One toolbar, three exclusive modes. Keep all three reachable on a phone. */
+  .ws-bar .ws-modes{display:flex;align-items:stretch;padding:3px;gap:3px;background:#edf0f8;border-radius:14px;max-width:100%}
+  #wsBar .ws-modes button{flex:1 1 auto;min-width:0;border:0;background:transparent;color:#24346b;
+    font:700 15px/1.15 Pretendard,system-ui,sans-serif;padding:0 14px;border-radius:11px;word-break:keep-all}
+  #wsBar .ws-modes button[aria-pressed=true]{background:#243184;color:white;box-shadow:0 2px 6px #18246930}
+  @media screen{
+    body:not([data-ws-mode=photo]) :is(.nm-ph-marks,.nm-ph-dock){display:none!important}
+    body[data-ws-mode=pen] :is(.nm-ph-qr,.nm-ph-mark){visibility:hidden!important}
+    body:is([data-ws-mode=pen],[data-ws-mode=photo]) .ws-editions{display:none}
+  }
+  @media(max-width:720px){
+    .ws-bar{padding:4px 8px;gap:2px 6px}
+    .ws-bar .ws-head{flex:1 1 100px}
+    .ws-bar b{font-size:15px}
+    .ws-bar .ws-sub{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ws-bar select{width:64px;padding:0 4px;font-size:13px}
+    .ws-bar .ws-tools{font-size:13px;padding:4px}
+    .ws-bar .ws-modes{flex:1 0 100%;box-sizing:border-box}
+    #wsBar .ws-modes button{font-size:14px;padding:0 3px}
+  }
+  @media print{html.ws-nup2 :is(.nm-ph-qr,.nm-ph-mark){display:none!important}}
   /* 화면에서도 학습지를 그대로 보여 준다(2026-09-07, 원장 "먼저 html이 나오고 저장 또는 인쇄가
      되어야 하는데 인쇄 페이지가 먼저 뜨고 html은 스크롤이 안 돼"). 예전엔 인쇄 대화상자가 뜬 뒤
      A4 폭(210mm=794px) 시트가 폰 화면(390px) 밖으로 넘쳐 내용을 확인할 수 없었다.
@@ -181,7 +201,7 @@
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
 <script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
 <script src="data/middle-examples-b.js?v=20261203-selfstudy"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-answer-width"></script><script src="app/pen-sheet.js?v=20261204-answer-width"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-sheet-modes"></script><script src="app/pen-sheet.js?v=20261204-sheet-modes"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -214,7 +234,7 @@
      먼저 학습지를 화면으로 읽고, 인쇄·저장은 버튼으로 고른다. auto=1 을 붙이면 예전처럼 자동으로 뜬다. */
   var auto = q.get('auto') === '1';
   window.NM_PRINT_NAME = name;
-  if(!auto) window.NM_NO_AUTOPRINT = true;
+  window.NM_NO_AUTOPRINT = !auto || !q.has('tool'); // Print linked worksheets only after registration marks are ready.
 
   var sub = document.getElementById('wsSub');
   sub.textContent = text('불러오는 중…','Loading…','正在加载…');
@@ -234,7 +254,6 @@
     if(q.get('marks') === '1'){ NM_PRINT_NUP.disable(); return; }
     if(q.get('nup') === '1' || q.get('nup') === '2') NM_PRINT_NUP.set(+q.get('nup'));
   }
-  function printNow(){ if(window.NM_PRINT_NUP) NM_PRINT_NUP.ask(); else window.print(); }
   // Optional standalone paper-tool view; same renderer, no learner state or cloud API.
   if(q.has('tool')){
     document.body.classList.add('ws-tool-page');
@@ -251,6 +270,10 @@
     Promise.resolve(window.NM_LAST_PRINT_READY).then(function(){window.NM_WS_READY=true;});
     return;
   }
+  printBtn.disabled=true;
+  // A scanned sheet must use its printed settings, never change the reader's preferences.
+  if(/^(s|m|l|xl)$/.test(q.get('fs')))window.NM_WS_FONT=q.get('fs');
+  if(/^[01]$/.test(q.get('solve')))window.NM_WS_SOLVE=q.get('solve')==='1';
   var course = window.NM_COURSES && NM_COURSES[c];
   if(!c || !course) return fail(text('학습지 주소가 올바르지 않아요.','The worksheet address is invalid.','学习单地址无效。'));
   var k = Math.max(1, Math.min(2, parseInt(q.get('k') || '1', 10) || 1));
@@ -269,6 +292,28 @@
       return fail(text('이 주에 배정된 학습지가 없어요. 시작일과 학습 속도를 확인해 주세요.','No worksheet is scheduled for this week. Check the start date and pace.','本周未安排学习单，请确认开始日期和学习速度。'));
     window.NM_WS_DELIVERY_PLAN=personalPlan;
     window.NM_WS_AMOUNT=String(personalPlan.amount);
+  }
+  // Anonymous weekly assignment on a printed QR. Only the selected lessons,
+  // never the family's plan, student, token, or future schedule.
+  if(q.has('refs')){
+    var bad=text('사진 채점 주소를 확인해 주세요.','Check the photo grading link.','请检查拍照评分链接。');
+    var refs=q.get('refs').split('-');
+    if(hasPersonal||q.has('hp')||q.has('r')||q.has('highPlanVersion')||refs.length>20||
+       ![0.7,0.85,1,1.25,1.5].includes(Number(q.get('amt'))))return fail(bad);
+    window.NM_COURSES=NM_DELIVERY_PLAN.resolveCourses(NM_COURSES,
+      q.get('legacy')==='1'?NM_DELIVERY_PLAN.LEGACY_VERSION:NM_DELIVERY_PLAN.VERSION);
+    course=NM_COURSES[c];
+    var lessons=refs.map(function(id){
+      var m=/^(E[123]|[0-9]{1,2})\.([0-9]{1,3})$/.exec(id);
+      if(!m)return null;
+      var i=Number(m[2]);
+      if(m[1][0]==='E')return NM_MIDDLE_EXTENSION.reference(Number(m[1][1]),i);
+      var key='C'+m[1], co=NM_COURSES[key];
+      return co && (co.studyPlan?.lessons || co.sessions)[i] ? {courseKey:key,lessonIndex:i} : null;
+    });
+    if(!course||lessons.some(function(x){return !x;}))return fail(bad);
+    personalPlan={amount:Number(q.get('amt')),cadence:cad};
+    personalAt={weekLessons:lessons};
   }
   if(!hasPersonal && q.has('highPlanVersion')){
     var managed=NM_DELIVERY_PLAN.managedVersion(c,q.get('highPlanVersion'));
@@ -314,8 +359,8 @@
     : NM_EXAM.weeklyEnvelope(course, c, w, { k: k, name: name, cad: cad, standard: true, sessionIdx: isNaN(sParam) ? null : sParam - 1, startSession:q.get('p')==='1'?sParam:null, compactHigh:q.get('p')!=='1'||q.get('hp')==='1', highStartDate:q.get('hp')==='1'?q.get('hs'):null, highSpeed:Number(q.get('hv')||1), legacySession:q.get('p')==='1'&&q.get('hp')!=='1' });
   if(!wk) return fail(q.get('hs') ? text('이 주에 배정된 학습지가 없어요. 시작일과 학습 속도를 확인해 주세요.','No worksheet is scheduled for this week. Check the start date and pace.','本周未安排学习单，请确认开始日期和学习速度。') : text('이 과정에는 아직 학습지가 없어요.','No worksheet is available for this course yet.','本课程暂时没有学习单。'));
   // Keep explicitly assigned amounts and old numbered delivery links on their original set.
-  var hasEdition = round && wk.cover.compactHigh && !wk.cover.compactMiddle && !q.has('amt');
-  var core = hasEdition && q.get('view') !== 'full' && q.get('marks') !== '1';
+  var hasEdition = round && wk.cover.compactHigh && !wk.cover.compactMiddle && (!q.has('amt') || q.get('view') === 'core');
+  var core = hasEdition && q.get('view') !== 'full' && (q.get('marks') !== '1' || q.get('view') === 'core');
   if(core)wk=NM_EXAM.coreHighWorksheet(wk);
   var items = wk.items, wsId = wk.wsId, cover = wk.cover, units = wk.units, title = wk.title;
   if(round && cover){
@@ -343,7 +388,7 @@
     [['core',text('핵심 학습','Core practice','核心练习')],['full',text('전체 연습','Full practice','完整练习')]].forEach(function(entry){
       var link=document.createElement('a'),url=new URL(location.href);
       url.searchParams.set('view',entry[0]);
-      url.searchParams.set('auto','0');
+      url.searchParams.delete('auto');
       url.hash='';
       link.href=url.href;
       link.textContent=entry[1];
@@ -355,7 +400,75 @@
   /* renderPrintMulti 는 시트를 body 직속으로 붙인다. 인쇄 CSS가 body>*:not(.nm-print-sheet)를 숨기므로
      다른 요소 안으로 옮기면 인쇄(PDF)가 백지가 된다 — 그대로 둔다(2026-09-05 확인). */
   setupNup();
-  document.getElementById('wsPrint').onclick = printNow;
+  function setupModes(interactive){
+    var pen=document.getElementById('wsPen'), photo=document.getElementById('wsPhoto');
+    var body=document.body, group=document.createElement('div');
+    group.className='ws-modes'; group.setAttribute('role','group');
+    group.setAttribute('aria-label',text('학습지 모드','Worksheet mode','学习单模式'));
+    if(interactive){
+      printBtn.before(group);
+      [pen,photo,printBtn].forEach(function(b){if(b)group.appendChild(b);});
+    }
+    if(pen)pen.title=text('두 손가락으로 확대하거나 이동해요. 배율을 누르면 화면에 맞아요.',
+      'Pinch to zoom or pan. Tap the percentage to fit the page.', '双指缩放或移动。轻触百分比可适应屏幕。');
+    if(interactive && !photo && window.NM_PHOTO_GRADE && !NM_PHOTO_GRADE._pages().length){
+      var help=document.createElement('button');
+      help.type='button';
+      help.textContent=text('정답지 보기','Answer key','查看答案');
+      var key=document.querySelector('.nm-print-answer-key');
+      if(key){
+        help.onclick=function(){
+          select('read');
+          window.scrollTo(0,window.scrollY + key.getBoundingClientRect().top - document.getElementById('wsBar').offsetHeight - 8);
+        };
+        printBtn.before(help);
+      }
+      if(q.get('mode')==='photo')sub.textContent=text('사진으로 채점할 수 있는 문제가 없어요. 종이 정답지를 확인해 주세요.',
+        'No photo grading on this sheet. Use the printed key.', '本学习单不支持拍照评分。请对照打印的答案。');
+    }
+    function select(mode){
+      body.dataset.wsMode=mode;
+      if(pen && NM_PEN_SHEET.isOn()!==(mode==='pen'))NM_PEN_SHEET.setOn(mode==='pen');
+      if(photo)photo.setAttribute('aria-pressed',String(mode==='photo'));
+      printBtn.setAttribute('aria-pressed',String(mode==='print'));
+    }
+    window.addEventListener('nm-pen-change',function(){
+      if(!pen)return;
+      if(NM_PEN_SHEET.isOn())select('pen');
+      else if(body.dataset.wsMode==='pen')select('read');
+    });
+    var returnMode='read';
+    function openPhoto(pg){
+      returnMode=body.dataset.wsMode;
+      select('photo');
+      NM_PHOTO_GRADE.open(pg);
+    }
+    if(photo){
+      photo.setAttribute('aria-haspopup','dialog');
+      photo.onclick=function(){openPhoto();};
+      window.addEventListener('nm-photo-close',function(){
+        if(body.dataset.wsMode==='photo')select(returnMode);
+      });
+    }
+    printBtn.onclick=function(){
+      var prev=body.dataset.wsMode;
+      select('print');
+      if(!window.NM_PRINT_NUP){window.print();return;}
+      NM_PRINT_NUP.ask({onCancel:function(){select(prev);}});
+      var options=document.querySelector('.nm-nup-opts');
+      if(options && document.querySelector('.nm-ph-qr')){
+        var tip=document.createElement('p');
+        tip.textContent=text('사진 채점은 한 장에 한 쪽씩 인쇄하세요. 두 쪽씩 인쇄하면 채점 QR이 빠져요.',
+          'Print one page per sheet for photo grading. Two-page prints omit the grading QR code.',
+          '拍照评分请每张打印一页。每张两页时不印评分二维码。');
+        options.before(tip);
+      }
+    };
+    var initial=q.get('mode');
+    select(initial==='print'?'print':pen && (initial==='pen'||NM_PEN_SHEET.isOn())?'pen':
+      photo && q.get('marks')==='1'?'photo':'read');
+    if(initial==='photo' && photo)openPhoto(Number(q.get('pg'))||undefined);
+  }
   /* A4 폭을 화면 폭에 맞춘다(여백 16px). 넓은 화면에서는 1(원본 크기). */
   function fitWidth(){
     var sheetPx = 794; // 210mm @96dpi
@@ -368,9 +481,14 @@
   var fontsReady = window.NM_LAST_PRINT_READY || ((document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve());
   var timeout = new Promise(function(r){ setTimeout(r, 8000); });
   Promise.race([fontsReady, timeout]).then(function(){ setTimeout(function(){
-   /* 사진 채점 시험판(2026-11-21, app/photo-grade.js): 주소에 marks=1 일 때만 받는다. 종이 귀퉁이 표시는 인쇄·PDF에도 찍혀야 하므로 준비 표시보다 먼저 단다 */
-   var ready = function(){ window.NM_WS_READY = true;
-    if(window.NM_PEN_SHEET && q.get('auto') !== '0') NM_PEN_SHEET.mount();
+   // auto=0 is also used by managed SMS links. Keep these interactive.
+   var interactive=q.get('auto')!=='0'||q.has('mode')||q.get('p')==='1'||hasPersonal;
+   var ready = function(){
+    printBtn.disabled=false;
+    if(window.NM_PEN_SHEET && interactive) NM_PEN_SHEET.mount();
+    setupModes(interactive);
+    window.NM_WS_READY = true;
+    if(auto)Promise.resolve(fontsReady).then(function(){setTimeout(function(){window.print();},50);});
     var contents=document.getElementById('nm-study-contents');
     if(contents){
       // A native menu stays legible even when the A4 preview is scaled down.
@@ -402,11 +520,18 @@
     }
     if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
-   if(q.get('marks') === '1'){
-     var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261204-answer-width';
-     ph.onload = function(){ try{ NM_PHOTO_GRADE.mount({ marksOnly: q.get('auto') === '0' }); }catch(e){} ready(); };
-     ph.onerror = ready; document.head.appendChild(ph);
-   } else ready();
+   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261204-sheet-modes';
+   function photoUnavailable(){
+     sub.textContent=text('사진 채점을 불러오지 못했어요. 새로고침해 주세요.','Photo grading unavailable. Reload to try again.','拍照评分加载失败。请刷新。');
+     ready();
+   }
+   ph.onload = function(){
+     try{ NM_PHOTO_GRADE.mount({ marksOnly:!interactive, week:w, core:!!core,
+       plan:personalPlan, lessons:wk.planned ? wk.lessons : null }); }
+     catch(e){ console.error(e); photoUnavailable(); return; }
+     ready();
+   };
+   ph.onerror=photoUnavailable; document.head.appendChild(ph);
   }, 300); });
   }
 })();

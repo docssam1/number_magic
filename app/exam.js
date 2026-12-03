@@ -2730,6 +2730,7 @@ const FONT_SIZES = [
   {k:'xl', label:{ko:'아주 크게',en:'X-Large',zh:'特大'}}
 ];
 function getFontSize(){
+  if(window.NM_WS_FONT) return window.NM_WS_FONT;
   try{ const v = localStorage.getItem(FONT_SIZE_KEY); return FONT_SIZES.some(x=>x.k===v) ? v : 'm'; }
   catch(e){ return 'm'; }
 }
@@ -2746,7 +2747,7 @@ function withPacingPrint(active, render){
   pacingPrintActive=!!active||before;
   try{return render();}finally{pacingPrintActive=before;}
 }
-function getSolveMode(){ if(pacingPrintActive||compactHighPrintActive) return false; try{ return localStorage.getItem(SOLVE_MODE_KEY) === '1'; }catch(e){ return false; } }
+function getSolveMode(){ if(pacingPrintActive||compactHighPrintActive) return false; if(typeof window.NM_WS_SOLVE==='boolean') return window.NM_WS_SOLVE; try{ return localStorage.getItem(SOLVE_MODE_KEY) === '1'; }catch(e){ return false; } }
 function setSolveMode(v){ try{ localStorage.setItem(SOLVE_MODE_KEY, v?'1':'0'); }catch(e){} }
 /* ③ 학습량 배수(2026-09-25, 원장 "고정하고 속도 양 조절하기 기능 추가하자 기본값을 두고 1.5배까지").
    기본 1배 = courses.js planCounts 가 정한 문항 수 그대로. 0.7~1.5배는 **교과 칸의 그 주 드릴**만 늘리거나 줄인다
