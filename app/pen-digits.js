@@ -66,18 +66,18 @@ function dense(inp, w, b, O, relu){
   }
   return out;
 }
-/* 28×28(값 0~1, 글씨=1) → 10개 점수 */
+/* 28×28(값 0~1, 글씨=1) → 숫자와 기호 점수 */
 function logits(img){
   const w = weights();
   let x = conv(img, 1, 28, 28, w['c1.weight'], w['c1.bias'], 8, 5); x = pool(x, 8, 28, 28);
   x = conv(x, 8, 14, 14, w['c2.weight'], w['c2.bias'], 16, 5); x = pool(x, 16, 14, 14);
   x = dense(x, w['f1.weight'], w['f1.bias'], 64, true);
-  return dense(x, w['f2.weight'], w['f2.bias'], 10, false);
+  return dense(x, w['f2.weight'], w['f2.bias'], w['f2.bias'].length, false);
 }
 function classify(img){
   const z = logits(img), m = Math.max.apply(null, z), e = Array.from(z, v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0);
   const probs = e.map(v => v / s); let d = 0; probs.forEach((p, i) => { if(p > probs[d]) d = i; });
-  return { digit: d, p: probs[d], probs };
+  return { digit: d === 10 ? '×' : d, p: probs[d], probs };
 }
 
 /* ---------- 획 → 28×28 그림 ---------- */
@@ -269,6 +269,7 @@ function loopOrThree(st, whole){
   }
   if(gap>.17*h || i===path.length)return whole;
   const ask={...whole,p:Math.min(whole.p,.55)};
+  if(whole.digit===9)return gap>.08*h ? ask : whole;
   if(gap>.08*h || end[1]<y0+.80*h || end[0]>right-.25*w)return ask;
   // A true 3 indents at its waist. Keep that part of the original shape.
   for(;i<path.length && path[i][1]<y0+.8*h;i++){
@@ -282,7 +283,7 @@ function readDigit(g){
   const img=rasterize(g.items.map(i=>i.s));
   if(!img)return {digit:0,p:0};
   const whole=classify(img);
-  if(g.items.length===1 && whole.digit===3)return loopOrThree(g.items[0],whole);
+  if(g.items.length===1 && (whole.digit===3 || whole.digit===9))return loopOrThree(g.items[0],whole);
   // A crossed 7 can resemble a 2 with a raised baseline. Require a
   // separate mid-height bar extending on both sides of the descending leg.
   if(g.items.length===2 && [2,3,7].includes(whole.digit)){

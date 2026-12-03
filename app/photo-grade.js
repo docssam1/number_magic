@@ -14,7 +14,7 @@
    ============================================================ */
 (function(){
 'use strict';
-const PEN_V = '20261204-handwriting';
+const PEN_V = '20261204-handwriting-variants';
 const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;

@@ -49,4 +49,12 @@ for(const size of [.35,1])for(const rev of [true,false]){
 const openLoop=[[32,8],...nine.slice(1)];
 assert(D.readNumber([openLoop]).conf<.6,'a nearly closed loop needs review');
 n++;
+for(const paths of [
+  [[[4,3],[24,12],[39,49]],[[42,2],[27,18],[6,49]]],
+  [[[2,8],[8,18],[19,25],[22,28],[13,42],[5,47]],[[46,7],[29,22],[26,28],[35,43],[47,48]]],
+  [[[4,17],[29,36]],[[28,17],[4,36]]],
+]){
+  assert.equal(D.classify(D.rasterize(paths)).digit,'×','classify crossed or curved arms without a digit');
+  n++;
+}
 console.log('handwritten digit groups',n,'passed');

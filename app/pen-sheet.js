@@ -17,7 +17,7 @@
 (function(){
 'use strict';
 /* 숫자 읽기(모델 73KB)는 처음 「펜으로 풀기」를 누를 때만 받는다 — 보거나 인쇄만 하는 사람은 안 받는다 */
-const PEN_V = '20261204-handwriting';
+const PEN_V = '20261204-handwriting-variants';
 let D = window.NM_PEN_DIGITS || null, dReady = null;
 function loadDigits(){
   if(D) return Promise.resolve(D);
@@ -446,6 +446,7 @@ function readItem(pg, el, spec){
   if(groups.some(g => containsX(g.map(pts)))) return { symbol:true, at };
   const reads = groups.map(g => D.readNumber(g.map(pts)));
   if(reads.some(r => !r)) return { blank: true };
+  if(reads.some(r => r.text.includes('×'))) return { symbol:true, at };
   return { reads, at, text: reads.map(r => r.text).join(', '), conf: Math.min.apply(null, reads.map(r => r.conf)) };
 }
 function judge(spec, values){ return values.length === spec.a.length && values.every((v, i) => v === spec.a[i]); }

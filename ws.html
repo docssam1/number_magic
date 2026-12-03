@@ -201,7 +201,7 @@
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
 <script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
 <script src="data/middle-examples-b.js?v=20261203-selfstudy"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-sheet-modes"></script><script src="app/pen-sheet.js?v=20261204-handwriting"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-sheet-modes"></script><script src="app/pen-sheet.js?v=20261204-handwriting-variants"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -520,7 +520,7 @@
     }
     if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
-   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261204-handwriting';
+   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261204-handwriting-variants';
    function photoUnavailable(){
      sub.textContent=text('사진 채점을 불러오지 못했어요. 새로고침해 주세요.','Photo grading unavailable. Reload to try again.','拍照评分加载失败。请刷新。');
      ready();
