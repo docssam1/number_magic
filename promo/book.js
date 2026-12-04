@@ -11,7 +11,7 @@ let view='cover',turning=false,hero=null,lab=null,highLab=null,level='middle',sa
 let tourTimer=0,exampleTimer=0,tourStep=0;
 let pace=2;
 const teaser=$('#teaserVideo'),film=$('#introVideo'),frame=$('#villageFrame');
-const cuts={full:['showreel-full.mp4','poster-full.jpg'],short:['showreel-60s.mp4','poster-60s.jpg']};
+const cuts={full:['showreel-full.mp4','poster-full.jpg'],short:['showreel-60s.mp4','poster-60s.jpg'],worksheet:['worksheet-modes-20261205.mp4','worksheet-modes-20261205.jpg']};
 const modes={
  preschool:{title:'두 친구에게 똑같이 나누어 주세요.',meaning:'옮기며 관계를 찾고, 조건에 맞게 해결해요.'},
  elementary:{title:'곱해서 10이 되는 짝을 찾아요.',meaning:'같은 수를 묶어 보는 힘, 곱셈.'},
@@ -53,14 +53,31 @@ function play(v){const p=v.play();if(p)p.catch(()=>syncMedia());}
 /* 휴대폰(폭 900px 이하)이나 데이터 절약 모드면 같은 영상의 720p 가벼운 판을 쓴다(2026-11-16, 원장 「광고에 소개 부분 로딩」).
    원본(1080p)은 그대로 두고 PC 에서 쓴다 — 가벼운 판은 원본을 줄인 사본이다(파일 이름 끝 -720). */
 function lightMedia(){try{const c=navigator.connection;return matchMedia('(max-width:900px)').matches||!!(c&&(c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||'')));}catch(e){return false;}}
-function mediaSource(v,name,poster){if(lightMedia())name=name.replace(/\.mp4$/,'-720.mp4');const src='../assets/promo/video/'+name;if(v.getAttribute('src')!==src){v.src=src;if(poster)v.poster='../assets/promo/video/'+poster;v.load();}}
+function mediaSource(v,name,poster){if(lightMedia() && name.startsWith('showreel-'))name=name.replace(/\.mp4$/,'-720.mp4');const src='../assets/promo/video/'+name;if(v.getAttribute('src')!==src){v.src=src;if(poster)v.poster='../assets/promo/video/'+poster;v.load();}}
 function syncMedia(){
  $('#teaserPlay').textContent=teaser.paused?'▶':'Ⅱ';$('#teaserPlay').setAttribute('aria-label',teaser.paused?tr('미리보기 재생','Play preview','播放预览'):tr('미리보기 일시정지','Pause preview','暂停预览'));
  $('#teaserSound').textContent=teaser.muted?'×♪':'♪';$('#teaserSound').setAttribute('aria-label',teaser.muted?tr('배경음 켜기','Unmute preview','开启预览声音'):tr('배경음 끄기','Mute preview','关闭预览声音'));
  $('#cinemaPlay').hidden=!film.paused||film.ended;$('#cinemaPlay').setAttribute('aria-label',tr('소개 영상 재생','Play the film','播放介绍视频'));$('#playToggle').textContent=film.paused?'▶':'Ⅱ';$('#playToggle').setAttribute('aria-label',film.paused?tr('재생','Play','播放'):tr('일시정지','Pause','暂停'));
  $('#muteToggle').textContent=film.muted?'×♪':'♪';$('#muteToggle').setAttribute('aria-label',film.muted?tr('소리 켜기','Unmute','开启声音'):tr('음소거','Mute','静音'));
 }
-function setCut(key,autoplay){if(!cuts[key])return;activeCut=key;const c=cuts[key];mediaSource(film,c[0],c[1]);$$('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cut===key)));$('#videoFinish').hidden=true;if(autoplay)play(film);}
+function updateWorksheetCaptions(){
+ film.querySelectorAll('track[data-worksheet]').forEach(track=>track.remove());
+ if(activeCut!=='worksheet')return;
+ const lang=I?.getLanguage()||'ko';
+ const track=document.createElement('track');
+ track.dataset.worksheet='1';track.kind=lang==='ko'?'captions':'subtitles';track.srclang=lang;
+ track.label={ko:'한국어',en:'English',zh:'中文'}[lang];
+ track.src='../assets/promo/video/worksheet-modes-20261205-'+lang+'.vtt';
+ track.default=lang!=='ko';film.append(track);
+}
+function setCut(key,autoplay){
+ if(!cuts[key])return;
+ activeCut=key;const [file,poster]=cuts[key];mediaSource(film,file,poster);
+ updateWorksheetCaptions();
+ $$('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cut===key)));
+ $('#videoFinish').hidden=true;
+ if(autoplay)play(film);
+}
 function frameActive(active){if(frame.getAttribute('src')){frame.contentWindow.postMessage({type:'nm-promo-language',lang:I?.getLanguage()||'ko'},location.origin);frame.contentWindow.postMessage({type:'nm-promo-active',active},location.origin);}}
 function prepare(next,autoplay){
  if(window.NMCoverMath)window.NMCoverMath.setActive(next==='cover');
@@ -254,7 +271,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='PageUp'){e.preventDefault();previous();}
 });
 document.addEventListener('visibilitychange',()=>{if(hero)hero.setActive(!document.hidden&&view==='menu');syncLabs();frameActive(!document.hidden&&view==='village');if(document.hidden){teaser.pause();film.pause();stopTour();clearInterval(exampleTimer);}else if(view==='roadmap')renderRoadmap();});
-window.addEventListener('nm-promo-languagechange',()=>{labText();syncMedia();renderSample();if(view==='roadmap')renderRoadmap();tourLabel();frameActive(!document.hidden&&view==='village');});
+window.addEventListener('nm-promo-languagechange',()=>{labText();syncMedia();updateWorksheetCaptions();renderSample();if(view==='roadmap')renderRoadmap();tourLabel();frameActive(!document.hidden&&view==='village');});
 changeLevel('middle');labText();renderSample();
 const initial=hashView();go(initial,{historyMode:'replace',animate:false,focus:false});
 window.NMPromoBook={getState:()=>({view,level,sample,sheetIndex,sampleOpen,turning}),go,experience:()=>({hero,lab,highLab})};
