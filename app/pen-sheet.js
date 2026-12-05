@@ -35,11 +35,21 @@ const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
 const savedParams = new URLSearchParams(qs);
 ['auto', 'l', 'boxes', 'mode', 'pg', 'ck'].forEach(key => savedParams.delete(key));
 window.NM_PRIME_WORKSHEET?.storageParams(qs, savedParams);
+window.NM_MIDDLE_PAPER?.storageParams(qs, savedParams);
 const oldKey = 'nm_pen_v1:' + savedParams.toString();
 const newKey = 'nm_pen_v2:' + savedParams.toString();
 const originalData = load(oldKey);
-const hasOriginalInk = Object.values(originalData.pages).some(strokes => strokes && strokes.length)
-  || Object.keys(originalData.fix).length > 0 || Object.keys(originalData.self).length > 0;
+function hasMarks(data){
+  return Object.values(data.pages).some(strokes => strokes && strokes.length) ||
+    Object.keys(data.fix).length > 0 || Object.keys(data.self).length > 0;
+}
+const hasOriginalInk = hasMarks(originalData);
+function hasLegacyInk(){
+  if(!window.NM_MIDDLE_PAPER?.use(qs))return false;
+  const legacy = new URLSearchParams(savedParams);
+  legacy.delete('layout');
+  return ['nm_pen_v1:','nm_pen_v2:'].some(prefix => hasMarks(load(prefix + legacy.toString())));
+}
 // Coordinates of earlier strokes belong to the sheet on which they were written.
 window.NM_ORIGINAL_ANSWER_BOXES = qs.get('boxes') === 'original'
   || (!qs.has('boxes') && qs.get('auto') !== '0' && hasOriginalInk && !hasSavedLayout(newKey));
@@ -422,7 +432,8 @@ function readItem(pg, el, spec){
   const box = rectUnits(pg, el), mine = data.pages[pg.idx].filter(s => centerIn(s, box, 2));
   if(!mine.length) return { blank: true };
   const pts = s => s.p;
-  const boxes = [...el.querySelectorAll('.fbox,.nm-w2-abox-big')].map(b => grow(rectUnits(pg, b), 0.45));
+  const boxes = (window.NM_MIDDLE_PAPER?.answerBoxes(el) || [...el.querySelectorAll('.fbox,.nm-w2-abox-big')])
+    .map(b => grow(rectUnits(pg, b), 0.45));
   let groups = null;
   if(boxes.length){
     const by = boxes.map(() => []);
@@ -432,7 +443,13 @@ function readItem(pg, el, spec){
   }
   if(!groups){
     const line = el.querySelector('.nm-print-word-blank, .nm-print-solve-ans');
-    if(line){ const r = grow(rectUnits(pg, line), 0.35), g = mine.filter(s => overlapRatio(s, r) > 0.25); if(g.length) groups = [g]; }
+    if(line){
+      const answerLines = el.closest('.nm-middle-paper') && line.querySelectorAll('.nm-w2-blank,.nm-print-solve-line');
+      const answer = answerLines?.length ? answerLines[answerLines.length - 1] : line;
+      const r = grow(rectUnits(pg, answer), 0.35), g = mine.filter(s => overlapRatio(s, r) > 0.25);
+      if(g.length) groups = [g];
+      else if(answer !== line) return {blank:true};
+    }
   }
   if(!groups){
     const row = verticalAnswer(pg, el);
@@ -638,5 +655,5 @@ function mount(){
   // 이 학습지에 펜 글씨가 남아 있으면 바로 펜 화면으로
   if(qs.get('mode') === 'pen' || (!qs.has('mode') && qs.get('auto') !== '0' && Object.values(data.pages).some(l => l && l.length))) setOn(true);
 }
-window.NM_PEN_SHEET = { mount, grade, setOn, isOn: () => on, _state: () => ({ data, results, penSeen }) };
+window.NM_PEN_SHEET = { mount, grade, setOn, hasLegacyInk, isOn: () => on, _state: () => ({ data, results, penSeen }) };
 })();

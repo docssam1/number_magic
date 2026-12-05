@@ -234,6 +234,27 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     assert.equal(await p.locator('.pf-page').count(),4,'common worksheet gallery');
     await open(p,'w=2026-W49&c=C29&r=1&marks=1&ck=old');
     assert.equal(await p.locator('.pf-page').count(),0,'old print QR stays on the original worksheet');
+    // Middle-school fraction answers follow ①/② rather than KaTeX DOM order.
+    await open(p,'w=2026-W49&c=C32&r=2&auto=0');
+    assert.equal(await p.locator('.nm-middle-final-badge').innerText(),'파이널 체크');
+    const fractionPage = await p.evaluate(() => NM_PHOTO_GRADE._pages()
+      .find(pg => pg.el.dataset.wsTopic === 'MD9' && pg.geom.items.some(it => it.a?.length === 2)).idx);
+    r = await grade(p,fractionPage,await shoot(p,fractionPage,{margin:220}));
+    assert.ok(!r.error && gradable(r).length > 0);
+    const fractions = gradable(r);
+    assert.ok(fractions.every(it => it.read?.join(',') === it.a.join(',')),
+      'both fraction parts read in printed order: '+JSON.stringify(fractions));
+    const accepted = fractions.filter(it => it.state === 'ok').length;
+    assert.ok(accepted >= Math.ceil(fractions.length*.75),'low-confidence reads may require confirmation');
+    report.middleFraction = {read:fractions.length,automatic:accepted};
+    const middleLink = new URL(await p.locator('body>.nm-print-sheet .nm-w2-page').nth(fractionPage)
+      .locator('.nm-ph-qr').getAttribute('href'));
+    assert.equal(middleLink.searchParams.get('layout'),'middle-1');
+    await open(p,middleLink.searchParams.toString());
+    assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),
+      new RegExp('^' + middleLink.searchParams.get('pg') + '쪽'));
+    await open(p,'w=2026-W49&c=C32&r=2&marks=1&ck=old');
+    assert.equal(await p.locator('.nm-middle-paper').count(),0);
     assert.deepEqual(errors, [], 'no page errors');
     console.log('check-photo-grade-browser OK', JSON.stringify(report));
   } finally { await browser.close(); server.close(); }

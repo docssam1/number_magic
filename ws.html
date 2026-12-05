@@ -203,7 +203,9 @@
 <script src="data/middle-examples-b.js?v=20261203-selfstudy"></script>
 <link rel="stylesheet" href="app/prime-worksheet.css?v=20261206-prime">
 <script src="app/prime-worksheet.js?v=20261206-prime"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-sheet-modes"></script><script src="app/pen-sheet.js?v=20261206-prime"></script>
+<link rel="stylesheet" href="app/middle-paper.css?v=20261206-middle">
+<script src="app/middle-paper.js?v=20261206-middle"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261206-middle"></script><script src="app/pen-sheet.js?v=20261206-middle"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -362,6 +364,8 @@
   if(!wk) return fail(q.get('hs') ? text('이 주에 배정된 학습지가 없어요. 시작일과 학습 속도를 확인해 주세요.','No worksheet is scheduled for this week. Check the start date and pace.','本周未安排学习单，请确认开始日期和学习速度。') : text('이 과정에는 아직 학습지가 없어요.','No worksheet is available for this course yet.','本课程暂时没有学习单。'));
   var prime = window.NM_PRIME_WORKSHEET?.use(q);
   var primeEdition = window.NM_PRIME_WORKSHEET?.available(q);
+  var middlePaper = window.NM_MIDDLE_PAPER?.use(q) &&
+    (wk.cover.compactMiddle || (!wk.planned && /^middle[123]$/.test(course.tier)));
   // Keep explicitly assigned amounts and old numbered delivery links on their original set.
   var hasEdition = round && wk.cover.compactHigh && !wk.cover.compactMiddle && (!q.has('amt') || q.get('view') === 'core');
   var core = hasEdition && q.get('view') !== 'full' && (q.get('marks') !== '1' || q.get('view') === 'core');
@@ -393,7 +397,7 @@
       document.getElementById('wsTitle').textContent = '소인수분해';
       sub.textContent = '중1 · 1회차';
     }else{
-      NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions });
+      NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions, middlePaper:middlePaper });
     }
   }catch(e){ return fail(text('학습지를 만드는 중 문제가 생겼어요: ','Could not create the worksheet: ','生成学习单时出现问题：') + (e && e.message || e)); }
   if((hasEdition || primeEdition) && q.get('marks') !== '1'){
@@ -501,11 +505,22 @@
   var timeout = new Promise(function(r){ setTimeout(r, 8000); });
   Promise.race([fontsReady, timeout]).then(function(){ setTimeout(function(){
    // auto=0 is also used by managed SMS links. Keep these interactive.
-   var interactive=prime||q.get('auto')!=='0'||q.has('mode')||q.get('p')==='1'||hasPersonal;
+   var interactive=prime||middlePaper||q.get('auto')!=='0'||q.has('mode')||q.get('p')==='1'||hasPersonal;
    var ready = function(){
     printBtn.disabled=false;
     if(window.NM_PEN_SHEET && interactive) NM_PEN_SHEET.mount();
     setupModes(interactive);
+    if(middlePaper && window.NM_PEN_SHEET?.hasLegacyInk()){
+      var older = new URL(location.href);
+      older.searchParams.set('layout','legacy');
+      ['auto','mode','pg','ck','marks','boxes'].forEach(function(key){older.searchParams.delete(key);});
+      older.hash = '';
+      var legacyLink = document.createElement('a');
+      legacyLink.className = 'ws-tools';
+      legacyLink.href = older.href;
+      legacyLink.textContent = text('이전 필기 보기','View previous handwriting','查看以前的手写记录');
+      document.getElementById('wsBar').appendChild(legacyLink);
+    }
     window.NM_WS_READY = true;
     if(auto)Promise.resolve(fontsReady).then(function(){setTimeout(function(){window.print();},50);});
     var contents=document.getElementById('nm-study-contents');
@@ -515,6 +530,8 @@
       menu.setAttribute('aria-label','학습일 또는 단원으로 이동');
       menu.add(new Option('목차',''));
       menu.add(new Option('전체 목차',contents.id));
+      var finalCheck = document.querySelector('.nm-middle-final[id]');
+      if(finalCheck)menu.add(new Option(text('파이널 체크','Final Check','最终检查'),finalCheck.id));
       contents.querySelectorAll('.nm-high-days a,.nm-cvw-name a').forEach(function(a){
         menu.add(new Option(a.innerText.replace(/\s+/g,' '),a.hash.slice(1)));
       });
@@ -539,13 +556,13 @@
     }
     if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
-   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261206-prime';
+   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261206-middle';
    function photoUnavailable(){
      sub.textContent=text('사진 채점을 불러오지 못했어요. 새로고침해 주세요.','Photo grading unavailable. Reload to try again.','拍照评分加载失败。请刷新。');
      ready();
    }
    ph.onload = function(){
-     try{ NM_PHOTO_GRADE.mount({ marksOnly:!interactive, week:w, core:!!core, prime:prime,
+     try{ NM_PHOTO_GRADE.mount({ marksOnly:!interactive, week:w, core:!!core, prime:prime, middlePaper:middlePaper,
        plan:personalPlan, lessons:wk.planned ? wk.lessons : null }); }
      catch(e){ console.error(e); photoUnavailable(); return; }
      ready();

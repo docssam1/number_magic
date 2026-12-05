@@ -22,6 +22,7 @@ const KEY = (() => {
   const p = new URLSearchParams(qs);
   ['auto', 'l', 'marks', 'debug', 'boxes', 'pg', 'ck', 'mode'].forEach(k => p.delete(k));
   window.NM_PRIME_WORKSHEET?.storageParams(qs, p);
+  window.NM_MIDDLE_PAPER?.storageParams(qs, p);
   return (window.NM_ORIGINAL_ANSWER_BOXES ? 'nm_photo_v1:' : 'nm_photo_v2:') + p.toString();
 })();
 const WC = 1400;            // 편 종이에서 좌·우 귀퉁이 표시 사이의 폭(px)
@@ -498,6 +499,7 @@ function printLink(opts){
     }
     if(NM_DELIVERY_PLAN.managedVersion(course,qs.get('highPlanVersion'))) q.set('highPlanVersion',qs.get('highPlanVersion'));
   }
+  if(opts.middlePaper) q.set('layout',NM_MIDDLE_PAPER.VERSION);
   if(opts.prime) q.set('view','prime');
   else if(opts.core) q.set('view','core');
   else if(qs.get('view') === 'full') q.set('view','full');
@@ -585,7 +587,7 @@ function geometry(pg){
   const R = e => { const r = e.getBoundingClientRect(); return { x: (r.left - tl[0]) / unit, y: (r.top - tl[1]) / unit, w: r.width / unit, h: r.height / unit }; };
   const items = pg.its.map(e => {
     let spec = null; try{ spec = JSON.parse(e.getAttribute('data-pen-ans')); }catch(err){}
-    const fb = [...e.querySelectorAll('.fbox,.nm-w2-abox-big')], ln = e.querySelector('.nm-print-word-blank,.nm-print-solve-ans'), bt = [...e.querySelectorAll('.nm-print-vp-bot')].pop();
+    const fb = window.NM_MIDDLE_PAPER?.answerBoxes(e) || [...e.querySelectorAll('.fbox,.nm-w2-abox-big')], ln = e.querySelector('.nm-print-word-blank,.nm-print-solve-ans'), bt = [...e.querySelectorAll('.nm-print-vp-bot')].pop();
     let type = '', zones = [];
     if(fb.length){ type = 'fbox'; zones = fb.map(box => box.closest('.nm-wb') ? {...R(box),numbered:true} : R(box)); }
     else if(ln){ const bl2 = ln.querySelectorAll('.nm-w2-blank,.nm-print-solve-line'); type = 'line'; const z = R(bl2.length ? bl2[bl2.length - 1] : ln);   // 「식:」 칸이 아니라 마지막 「답:」 빈칸
@@ -732,8 +734,15 @@ function renderPanel(msg){
   layoutLink.textContent = original
     ? t('새 답칸 양식 열기', 'Open the wider answer boxes', '打开加宽的答题框')
     : t('이전 양식으로 찍기', 'Grade a sheet printed with the old layout', '批改旧版打印练习');
+  const help = document.querySelector('.nm-middle-paper')
+    ? t('정수 답칸과 분자·분모가 나뉜 답칸을 읽어요. 그래프와 서술형 풀이는 정답지에서 확인하세요. 사진은 이 기기에만 있어요.',
+      'We read integers and fractions with separate boxes for the numerator and denominator. Check graphs and written work with the answer key. Photos stay on this device.',
+      '可读取整数，以及有独立分子和分母答题框的分数。请对照答案检查图表和书写过程。照片仅保存在本机。')
+    : t('숫자로 쓴 답을 읽어요. 분수나 그림은 정답지와 비교하세요. 사진은 이 기기 밖으로 보내지 않아요.',
+      'We read whole numbers. Compare fractions and drawings with the answer key. Photos stay on this device.',
+      '可读取整数。分数和图画请对照答案。照片不传出本机。');
   sheet.innerHTML = `<div class="nm-ph-top"><h3>${t('사진으로 채점', 'Grade from a photo', '拍照评分')}</h3><button type="button" class="nm-ph-text" data-close="1">${t('닫기', 'Close', '关闭')}</button></div>
-    <div class="nm-ph-how">${HOW_SVG}<p>${t('푼 쪽을 한 장씩 찍어 주세요. 네 귀퉁이의 검은 네모가 모두 보여야 해요.', 'Photograph one solved page at a time. All four black corner squares must be in view.', '请一页一页地拍。纸张四角的黑色方块都要拍进去。')}<small>${t('숫자로 쓴 답을 읽어요. 분수나 그림은 정답지와 비교하세요. 사진은 이 기기 밖으로 보내지 않아요.', 'We read whole numbers. Compare fractions and drawings with the answer key. Photos stay on this device.', '可读取整数。分数和图画请对照答案。照片不传出本机。')}</small></p></div>
+    <div class="nm-ph-how">${HOW_SVG}<p>${t('푼 쪽을 한 장씩 찍어 주세요. 네 귀퉁이의 검은 네모가 모두 보여야 해요.', 'Photograph one solved page at a time. All four black corner squares must be in view.', '请一页一页地拍。纸张四角的黑色方块都要拍进去。')}<small>${help}</small></p></div>
     ${msg ? `<p class="nm-ph-say" role="alert">${msg}</p>` : ''}
     ${rows}
     <div class="nm-ph-foot"><button type="button" class="nm-ph-text" data-copy="1">${t('결과 복사', 'Copy results', '复制结果')}</button></div>`;

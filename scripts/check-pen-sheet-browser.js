@@ -358,6 +358,40 @@ function digitsCheck(){
     await p.keyboard.press('Escape');
     assert.equal(await p.evaluate(() => NM_PEN_SHEET.isOn()),true);
     report.prime = {finalCheck:true, zoom:true, restorePen:true};
+    await p.goto(base + '?w=2026-W49&c=C32&r=2&mode=pen');
+    await p.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn() && window.NM_PEN_DIGITS);
+    const fraction = await p.evaluate(() => {
+      const items = [...document.querySelectorAll('.nm-w2-page .nm-w2-item[data-pen-ans]')];
+      return items.findIndex(el => el.closest('[data-ws-topic="MD9"]') && JSON.parse(el.dataset.penAns).a?.length === 2);
+    });
+    const fractionItem = p.locator('.nm-w2-page .nm-w2-item[data-pen-ans]').nth(fraction);
+    await fractionItem.scrollIntoViewIfNeeded();
+    const fractionBoxes = await fractionItem.evaluate(el => NM_MIDDLE_PAPER.answerBoxes(el).map(e => {
+      const r = e.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};
+    }));
+    assert.ok(fractionBoxes[0].y < fractionBoxes[1].y,'first answer box is the numerator');
+    const fractionValues = JSON.parse(await fractionItem.getAttribute('data-pen-ans')).a;
+    for(const [i,value] of fractionValues.entries()){
+      const box = fractionBoxes[i], h = Math.min(box.h*.65,box.w / (.85*String(value).length));
+      await write(value,box.x+3,box.y+(box.h-h)/2,h);
+    }
+    await p.click('[data-pen=plus]');
+    await grade();
+    assert.equal((await results())[await keyOf(fraction)],'o');
+    report.middleFraction = true;
+    const oldParams = 'w=2026-W49&c=C30&r=2';
+    await p.evaluate(query => localStorage.setItem('nm_pen_v2:'+query,JSON.stringify({
+      pages:{3:[{p:[[20,20],[24,25]],pen:true}]},fix:{},self:{}
+    })),oldParams);
+    await p.goto(base + '?' + oldParams);
+    await p.waitForFunction(() => window.NM_WS_READY === true);
+    assert.ok(await p.getByRole('link',{name:'이전 필기 보기'}).isVisible());
+    assert.equal(await p.evaluate(() => Object.keys(NM_PEN_SHEET._state().data.pages).length),0);
+    await p.getByRole('link',{name:'이전 필기 보기'}).click();
+    await p.waitForFunction(() => window.NM_WS_READY === true && window.NM_PEN_SHEET.isOn());
+    assert.equal(await p.locator('.nm-middle-paper').count(),0);
+    assert.equal(await p.evaluate(() => NM_PEN_SHEET._state().data.pages[3].length),1);
+    report.middleLegacyInk = true;
     assert.deepEqual(errors, [], 'page errors'); assert.deepEqual(external, [], 'no external requests');
     await ctx.close();
     console.log('PEN_SHEET_BROWSER_OK', JSON.stringify(report));

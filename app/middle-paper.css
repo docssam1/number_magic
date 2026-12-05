@@ -1,0 +1,36 @@
+/* Screen, A4 and the photo coordinate pass use the same worksheet geometry. */
+.nm-print-sheet.nm-middle-paper {
+  --w2-accent:#164943;
+  --w2-strong:#164943;
+  --w2-soft:#eaf3ef;
+  --w2-gold:#bccdc6;
+  --middle-rule:#b7c7c2;
+}
+.nm-middle-paper .nm-w2-head-mid b {font-weight:700}
+.nm-middle-paper .nm-mid-concept:has(.nm-mid-worked) .nm-mid-rule {background:#eaf3ef}
+.nm-middle-paper .nm-mid-worked .nm-line-no {color:#164943;border-color:#a3bdb2}
+.nm-middle-paper .nm-mid-worked .nm-line-math {color:#164943}
+.nm-middle-paper .nm-mid-worked li:last-child .nm-line-math {background:#faebad}
+.nm-middle-paper .nm-middle-final .nm-w2-head {border-bottom-color:#799f8c}
+.nm-middle-paper .nm-middle-final-badge {
+  flex:none;padding:1mm 2.2mm;border-radius:1mm;color:#fff;background:#164943;
+  font:700 10pt/1.2 Pretendard,sans-serif;white-space:nowrap;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.nm-middle-paper :is(.nm-w2-grid-short,.nm-w2-grid-medium) .nm-w2-item[data-nm-work="short"] {
+  border-bottom:.22mm solid var(--middle-rule);
+}
+.nm-middle-paper .nm-w2-item.nm-print-item[data-nm-work="steps"],
+.nm-middle-paper .nm-w2-item.nm-print-item[data-nm-work="long"] {
+  justify-content:flex-start;padding:2mm 2.5mm;
+  border:.22mm solid var(--middle-rule);border-radius:1mm;
+}
+.nm-middle-paper :is(.nm-middle-working,.nm-w2-story-work[data-middle-lines]) {
+  display:flex;flex-direction:column;align-self:stretch;flex:1 0 auto;width:100%;margin:0;
+}
+.nm-middle-paper :is(.nm-middle-working,.nm-w2-story-work[data-middle-lines]) i {
+  display:block;flex:1 0 7mm;min-height:7mm;max-height:13mm;border-bottom:.22mm solid var(--middle-rule);
+}
+.nm-middle-paper .nm-middle-working {margin-top:2mm}
+.nm-middle-paper .nm-w2-story-work[data-middle-lines] > span {display:none}
+.nm-middle-paper .nm-w2-story-work[data-middle-lines="0"] {display:none}
