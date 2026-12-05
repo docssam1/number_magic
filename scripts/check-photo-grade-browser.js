@@ -255,6 +255,11 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
       new RegExp('^' + middleLink.searchParams.get('pg') + '쪽'));
     await open(p,'w=2026-W49&c=C32&r=2&marks=1&ck=old');
     assert.equal(await p.locator('.nm-middle-paper').count(),0);
+    await open(p,'w=2026-W49&c=C31&r=5&fs=xl');
+    const drawingPages = await p.locator('.nm-middle-paper .nm-draw-practice').evaluateAll(pages => pages.map(pg =>
+      [...pg.querySelectorAll('.nm-draw-item')].map(e => e.scrollHeight-e.clientHeight)));
+    assert.deepEqual(drawingPages.map(pg=>pg.length),[4,2],'large print keeps space for drawing');
+    assert.ok(drawingPages.flat().every(over=>over<=3),'the last grid line is visible');
     assert.deepEqual(errors, [], 'no page errors');
     console.log('check-photo-grade-browser OK', JSON.stringify(report));
   } finally { await browser.close(); server.close(); }

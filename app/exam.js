@@ -7483,10 +7483,11 @@ function renderDrawingRound(item, opts){
   if(showLesson){
     pages.push(`<div class="nm-w2-page nm-draw-teaching">${w2HeadHtml(headItem,code,lk('개념','Concept','概念'),null,opts)}<div class="nm-draw-lesson"><h3>${esc(lk('왜 이렇게 그릴까요?','Why do we draw it this way?','为什么这样画？'))}</h3><p>${esc(lesson.why)}</p><ol>${lesson.steps.map(s=>`<li>${escEmph(s)}</li>`).join('')}</ol><p><b>${esc(lk('기억할 팁','Tip','记住'))}</b> ${esc(lesson.tip)}</p><p><b>${esc(lk('주의','Watch out','注意'))}</b> ${esc(lesson.caution)}</p><div class="nm-draw-example"><b>${esc(lk('방법을 보는 예시','Worked example','示范例题'))}</b><div class="nm-w2-tex" data-tex="${esc(lesson.example.tex)}"></div>${drawingTableHtml(lesson.example,true)}${graphSvg(lesson.example.solutionGraph)}</div></div><div class="nm-w2-foot"><span>${esc(code)} · ${esc(lk('예시를 본 뒤 다음 장은 스스로 그립니다.','After the example, draw the next page on your own.','看完例题后，下一页自己画。'))}</span></div></div>`);
   }
-  for(let start=0;start<problems.length;start+=6){
-    pages.push(`<div class="nm-w2-page nm-draw-practice">${w2HeadHtml(headItem,code,`${start/6+1}/${Math.ceil(count/6)}`,null,opts)}<div class="nm-w2-instr">${esc(lk('y값을 표에 쓰고 점을 찍은 뒤 그래프를 그리세요. 모눈 한 칸은 1입니다.','Write the y-values in the table, plot the points, then draw the graph. One grid square is 1.','把y值填进表格，标出各点后画出图像。每一小格是1。'))}</div><div class="nm-draw-grid">${problems.slice(start,start+6).map((p,i)=>`<div class="nm-w2-item nm-draw-item"${opts.middlePaper ? ` data-pen-ans='{"self":1}' data-nm-work="diagram"` : ''}><div class="nm-draw-title"><b${opts.middlePaper ? ' class="nm-w2-num"' : ''}>${start+i+1}.</b> <span class="nm-w2-tex" data-tex="${esc(p.tex)}"></span></div>${drawingTableHtml(p,false)}${graphSvg(p.graph)}</div>`).join('')}</div><div class="nm-w2-foot"><span>${esc(code)} · ${esc(lk('직접 그리기 / 완성 그림과 비교','Draw it yourself / compare with the finished graph','动手画 / 与完成图对比'))}</span></div></div>`);
+  const perPage=opts.middlePaper && ['l','xl'].includes(getFontSize()) ? 4 : 6;
+  for(let start=0;start<problems.length;start+=perPage){
+    pages.push(`<div class="nm-w2-page nm-draw-practice"${perPage === 4 ? ' data-middle-graph-rows="2"' : ''}>${w2HeadHtml(headItem,code,`${start/perPage+1}/${Math.ceil(count/perPage)}`,null,opts)}<div class="nm-w2-instr">${esc(lk('y값을 표에 쓰고 점을 찍은 뒤 그래프를 그리세요. 모눈 한 칸은 1입니다.','Write the y-values in the table, plot the points, then draw the graph. One grid square is 1.','把y值填进表格，标出各点后画出图像。每一小格是1。'))}</div><div class="nm-draw-grid">${problems.slice(start,start+perPage).map((p,i)=>`<div class="nm-w2-item nm-draw-item"${opts.middlePaper ? ` data-pen-ans='{"self":1}' data-nm-work="diagram"` : ''}><div class="nm-draw-title"><b${opts.middlePaper ? ' class="nm-w2-num"' : ''}>${start+i+1}.</b> <span class="nm-w2-tex" data-tex="${esc(p.tex)}"></span></div>${drawingTableHtml(p,false)}${graphSvg(p.graph)}</div>`).join('')}</div><div class="nm-w2-foot"><span>${esc(code)} · ${esc(lk('직접 그리기 / 완성 그림과 비교','Draw it yourself / compare with the finished graph','动手画 / 与完成图对比'))}</span></div></div>`);
   }
-  return {html:pages.join(''),problems,code,thName:headItem.topicName,thread:item.thread,level:item.level,drawing:true,guidedProblems:[],pageSizes:[...(showLesson?[0]:[]),...Array.from({length:Math.ceil(count/6)},(_,i)=>Math.min(6,count-i*6))]};
+  return {html:pages.join(''),problems,code,thName:headItem.topicName,thread:item.thread,level:item.level,drawing:true,guidedProblems:[],pageSizes:[...(showLesson?[0]:[]),...Array.from({length:Math.ceil(count/perPage)},(_,i)=>Math.min(perPage,count-i*perPage))]};
 }
 /* Use the same SVG source as the questions: no platform-dependent numeral glyphs. */
 function ancientNumberIntroHtml(item,code,opts){
@@ -7643,7 +7644,8 @@ function renderRoundPagesBody(item, opts){
   if(writeRows && (item.thread === 'MD9' || layout.cols === 1) &&
        !['train','solve','visual','word'].includes(layout.type)){
     const large = ['l','xl'].includes(getFontSize());
-    const maxRows = item.thread === 'MD9' ? (large ? 3 : 4) : (large ? 4 : 5);
+    const tallArray = large && problems.some(p => String(p.tex || '').includes('\\begin{array}'));
+    const maxRows = tallArray ? 3 : item.thread === 'MD9' ? (large ? 3 : 4) : (large ? 4 : 5);
     layout.rows = Math.min(layout.rows,maxRows);
     layout.perPage = layout.rows * layout.cols;
     layout.firstRows = Math.min(layout.firstRows,layout.rows);
