@@ -27,7 +27,7 @@ P.K = [[[28,48],[28,8]],[[47,8],[73,8],[70,128]]];
 P.R = [[[6,11],[6,124]],[[35,11],[98,11],[58,128]]];
 /* 쪽에 답을 써 넣고(획), 기울여 찍는다. answers: 문항마다 써 넣을 글자(없으면 정답, null 이면 비움). 돌려주는 값: PNG */
 async function shoot(p, pageIdx, opt){
-  await p.evaluate(({ pageIdx, P, write, tilt, hide }) => {
+  await p.evaluate(({ pageIdx, P, write, tilt, hide, margin }) => {
     document.body.dataset.beforeShoot = document.body.dataset.wsMode;
     document.body.dataset.wsMode = 'print';
     const G = window.NM_PHOTO_GRADE, pg = G._pages().find(x => x.idx === pageIdx), el = pg.el, r0 = el.getBoundingClientRect();
@@ -49,10 +49,10 @@ async function shoot(p, pageIdx, opt){
     if(hide){ const m = el.querySelector('.nm-ph-mark.' + hide); m.dataset.tstHide = '1'; m.style.visibility = 'hidden'; }
     const back = document.createElement('div'); back.id = 'tstBack'; back.style.cssText = 'position:fixed;inset:0;z-index:9000;background:#8a8f96'; document.body.appendChild(back);
     el.dataset.tstStyle = el.getAttribute('style') || '';
-    const w = el.offsetWidth, h = el.offsetHeight, s = Math.min((innerWidth - 80) / w, (innerHeight - 80) / h);
+    const w = el.offsetWidth, h = el.offsetHeight, s = Math.min((innerWidth - margin) / w, (innerHeight - margin) / h);
     el.style.cssText += `;position:fixed!important;left:${(innerWidth - w) / 2}px;top:${(innerHeight - h) / 2}px;width:${w}px;height:${h}px;margin:0;z-index:9001;background:#fff;transform:perspective(2600px) ${tilt} scale(${s.toFixed(3)});border:0`;
     el.querySelector('.nm-ph-marks').style.visibility = 'hidden';
-  }, { pageIdx, P, write: opt.write || null, tilt: opt.tilt || 'rotateX(7deg) rotateY(-5deg) rotateZ(2deg)', hide: opt.hide || '' });
+  }, { pageIdx, P, write: opt.write || null, tilt: opt.tilt || 'rotateX(7deg) rotateY(-5deg) rotateZ(2deg)', hide: opt.hide || '', margin: opt.margin || 80 });
   const png = await p.screenshot({ type: 'png' });
   await p.evaluate(pageIdx => { document.body.dataset.wsMode=document.body.dataset.beforeShoot; const pg = window.NM_PHOTO_GRADE._pages().find(x => x.idx === pageIdx), el = pg.el; el.setAttribute('style', el.dataset.tstStyle); el.querySelector('.tst-ink').remove(); document.getElementById('tstBack').remove(); el.querySelector('.nm-ph-marks').style.visibility = ''; el.querySelectorAll('[data-tst-hide]').forEach(m => { m.style.visibility = ''; delete m.dataset.tstHide; }); }, pageIdx);
   return png;
@@ -211,6 +211,29 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     assert.ok(!r.error && gradable(r).every(i => i.state === 'blank'), 'empty numbered boxes are blank');
     await open(p, coreLink.searchParams.toString());
     assert.ok(await p.locator('.nm-ph-row[aria-current=page]').isVisible());
+    // C29: a separate base and exponent for each factor, and a three-digit product.
+    await open(p, 'w=2026-W49&c=C29&r=1&auto=0&n=검수');
+    assert.equal(await p.locator('.pf-page').count(),4);
+    assert.equal(await p.locator('.nm-print-answer-key .nm-ph-qr').count(),0);
+    const primeLink = new URL(await p.locator('.nm-ph-qr').last().getAttribute('href'));
+    assert.equal(primeLink.searchParams.get('view'),'prime');
+    assert.equal(primeLink.searchParams.get('pg'),'3');
+    assert.equal(primeLink.searchParams.has('n'),false);
+    report.prime = [];
+    for(const [i,n] of [[0,1],[1,14],[2,2]]){
+      const prime = await grade(p,i,await shoot(p,i,{margin:220}));
+      assert.ok(!prime.error,'prime photo page '+(i+1)+': '+prime.error);
+      assert.equal(gradable(prime).length,n);
+      assert.ok(gradable(prime).every(item => item.state === 'ok'),JSON.stringify(prime.items));
+      if(i === 2) assert.deepEqual(prime.items.slice(0,2).map(item => item.state),['self','self']);
+      report.prime.push(n);
+    }
+    await open(p,primeLink.searchParams.toString());
+    assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),/^3쪽/);
+    await open(p,'w=2026-W49&c=C29&p=1&hp=1&s=1&auto=0');
+    assert.equal(await p.locator('.pf-page').count(),4,'common worksheet gallery');
+    await open(p,'w=2026-W49&c=C29&r=1&marks=1&ck=old');
+    assert.equal(await p.locator('.pf-page').count(),0,'old print QR stays on the original worksheet');
     assert.deepEqual(errors, [], 'no page errors');
     console.log('check-photo-grade-browser OK', JSON.stringify(report));
   } finally { await browser.close(); server.close(); }

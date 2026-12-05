@@ -18,7 +18,12 @@ const PEN_V = '20261204-handwriting-variants';
 const qs = new URLSearchParams(location.search);
 const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
-const KEY = (() => { const p = new URLSearchParams(location.search); ['auto', 'l', 'marks', 'debug', 'boxes', 'pg', 'ck', 'mode'].forEach(k => p.delete(k)); return (window.NM_ORIGINAL_ANSWER_BOXES ? 'nm_photo_v1:' : 'nm_photo_v2:') + p.toString(); })();
+const KEY = (() => {
+  const p = new URLSearchParams(qs);
+  ['auto', 'l', 'marks', 'debug', 'boxes', 'pg', 'ck', 'mode'].forEach(k => p.delete(k));
+  window.NM_PRIME_WORKSHEET?.storageParams(qs, p);
+  return (window.NM_ORIGINAL_ANSWER_BOXES ? 'nm_photo_v1:' : 'nm_photo_v2:') + p.toString();
+})();
 const WC = 1400;            // 편 종이에서 좌·우 귀퉁이 표시 사이의 폭(px)
 const PAD = 24;             // 표시 바깥 여유
 const OK_CONF = 0.7;         // 이 확신 아래면 정답과 같게 읽혀도 「확인」으로
@@ -493,7 +498,8 @@ function printLink(opts){
     }
     if(NM_DELIVERY_PLAN.managedVersion(course,qs.get('highPlanVersion'))) q.set('highPlanVersion',qs.get('highPlanVersion'));
   }
-  if(opts.core) q.set('view','core');
+  if(opts.prime) q.set('view','prime');
+  else if(opts.core) q.set('view','core');
   else if(qs.get('view') === 'full') q.set('view','full');
   if(lang !== 'ko') q.set('l',lang);
   const sheet = document.querySelector('body>.nm-print-sheet');

@@ -34,6 +34,7 @@ const lang = ['en', 'zh'].includes(qs.get('l')) ? qs.get('l') : 'ko';
 const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
 const savedParams = new URLSearchParams(qs);
 ['auto', 'l', 'boxes', 'mode', 'pg', 'ck'].forEach(key => savedParams.delete(key));
+window.NM_PRIME_WORKSHEET?.storageParams(qs, savedParams);
 const oldKey = 'nm_pen_v1:' + savedParams.toString();
 const newKey = 'nm_pen_v2:' + savedParams.toString();
 const originalData = load(oldKey);

@@ -339,6 +339,25 @@ function digitsCheck(){
     await fix.fill(String(observed[0].spec.a[0])); await p.click('.nm-pen-pad button[type=submit]');
     assert.equal((await results())[symKey],'fixed-o');
     report.symbols = { review:crossCases.length, digits:[4,7,9], fixed:true };
+    await p.goto(base + '?w=2026-W49&c=C29&r=1&mode=pen');
+    await p.waitForFunction(() => window.NM_WS_READY && NM_PEN_SHEET.isOn() && window.NM_PEN_DIGITS);
+    const finalIndex = await p.evaluate(() => [...document.querySelectorAll('.nm-w2-item[data-pen-ans]')]
+      .findIndex(el => el.dataset.primeItem === '18'));
+    const final = await geo(finalIndex);
+    assert.equal(final.boxes.length,7);
+    for(const [i,value] of final.spec.a.entries()){
+      const b = final.boxes[i];
+      const h = Math.min(b.h*.7, b.w / (.85 * String(value).length));
+      await write(value,b.x + 3,b.y + (b.h - h)/2,h);
+    }
+    await p.click('[data-pen=plus]');
+    await grade();
+    assert.equal((await results())[await keyOf(finalIndex)],'o','prime final check under enlargement');
+    await p.click('#wsPhoto');
+    assert.equal(await p.evaluate(() => NM_PEN_SHEET.isOn()),false);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.evaluate(() => NM_PEN_SHEET.isOn()),true);
+    report.prime = {finalCheck:true, zoom:true, restorePen:true};
     assert.deepEqual(errors, [], 'page errors'); assert.deepEqual(external, [], 'no external requests');
     await ctx.close();
     console.log('PEN_SHEET_BROWSER_OK', JSON.stringify(report));

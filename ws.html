@@ -201,7 +201,9 @@
 <script src="app/c0-paper.js?v=20261128-pfbox"></script>
 <script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
 <script src="data/middle-examples-b.js?v=20261203-selfstudy"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-sheet-modes"></script><script src="app/pen-sheet.js?v=20261204-handwriting-variants"></script>
+<link rel="stylesheet" href="app/prime-worksheet.css?v=20261206-prime">
+<script src="app/prime-worksheet.js?v=20261206-prime"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261204-sheet-modes"></script><script src="app/pen-sheet.js?v=20261206-prime"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -358,6 +360,8 @@
         lesson: compact ? round - 1 : undefined, startSession: compact ? null : round, sessionIdx: compact ? course.studyPlan.lessons[round - 1].startSession - 1 : round - 1 })
     : NM_EXAM.weeklyEnvelope(course, c, w, { k: k, name: name, cad: cad, standard: true, sessionIdx: isNaN(sParam) ? null : sParam - 1, startSession:q.get('p')==='1'?sParam:null, compactHigh:q.get('p')!=='1'||q.get('hp')==='1', highStartDate:q.get('hp')==='1'?q.get('hs'):null, highSpeed:Number(q.get('hv')||1), legacySession:q.get('p')==='1'&&q.get('hp')!=='1' });
   if(!wk) return fail(q.get('hs') ? text('이 주에 배정된 학습지가 없어요. 시작일과 학습 속도를 확인해 주세요.','No worksheet is scheduled for this week. Check the start date and pace.','本周未安排学习单，请确认开始日期和学习速度。') : text('이 과정에는 아직 학습지가 없어요.','No worksheet is available for this course yet.','本课程暂时没有学习单。'));
+  var prime = window.NM_PRIME_WORKSHEET?.use(q);
+  var primeEdition = window.NM_PRIME_WORKSHEET?.available(q);
   // Keep explicitly assigned amounts and old numbered delivery links on their original set.
   var hasEdition = round && wk.cover.compactHigh && !wk.cover.compactMiddle && (!q.has('amt') || q.get('view') === 'core');
   var core = hasEdition && q.get('view') !== 'full' && (q.get('marks') !== '1' || q.get('view') === 'core');
@@ -379,20 +383,35 @@
   sub.textContent = [name && name !== 'check' ? name : '', round && !compact ? text(round + '회차', 'Round ' + round, '第' + round + '次') : ''].filter(Boolean).join(' ') || text('주간 학습지','Weekly worksheet','每周学习单');
 
   try{
-    NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions });
+    if(prime){
+      document.body.classList.add('ws-prime');
+      var paperSize = document.createElement('style');
+      paperSize.textContent = '@page{size:A4;margin:10mm}';
+      document.head.appendChild(paperSize);
+      NM_PRIME_WORKSHEET.render(name === 'check' ? '' : name);
+      document.title = '소인수분해 · 수의 마법';
+      document.getElementById('wsTitle').textContent = '소인수분해';
+      sub.textContent = '중1 · 1회차';
+    }else{
+      NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions });
+    }
   }catch(e){ return fail(text('학습지를 만드는 중 문제가 생겼어요: ','Could not create the worksheet: ','生成学习单时出现问题：') + (e && e.message || e)); }
-  if(hasEdition && q.get('marks') !== '1'){
+  if((hasEdition || primeEdition) && q.get('marks') !== '1'){
     var editions=document.createElement('nav');
     editions.className='ws-editions';
-    editions.setAttribute('aria-label',text('학습지 분량','Worksheet length','学习单题量'));
-    [['core',text('핵심 학습','Core practice','核心练习')],['full',text('전체 연습','Full practice','完整练习')]].forEach(function(entry){
+    editions.setAttribute('aria-label',text('학습지 종류','Worksheet edition','学习单版本'));
+    var active = prime ? 'prime' : core ? 'core' : 'full';
+    var editionsList = primeEdition ? [['prime','기본 학습지'],['full','전체 연습']]
+      : [['core',text('핵심 학습','Core practice','核心练习')],['full',text('전체 연습','Full practice','完整练习')]];
+    editionsList.forEach(function(entry){
       var link=document.createElement('a'),url=new URL(location.href);
       url.searchParams.set('view',entry[0]);
       url.searchParams.delete('auto');
+      url.searchParams.delete('mode');
       url.hash='';
       link.href=url.href;
       link.textContent=entry[1];
-      if((entry[0]==='core')===core)link.setAttribute('aria-current','page');
+      if(entry[0]===active)link.setAttribute('aria-current','page');
       editions.appendChild(link);
     });
     printBtn.after(editions);
@@ -482,7 +501,7 @@
   var timeout = new Promise(function(r){ setTimeout(r, 8000); });
   Promise.race([fontsReady, timeout]).then(function(){ setTimeout(function(){
    // auto=0 is also used by managed SMS links. Keep these interactive.
-   var interactive=q.get('auto')!=='0'||q.has('mode')||q.get('p')==='1'||hasPersonal;
+   var interactive=prime||q.get('auto')!=='0'||q.has('mode')||q.get('p')==='1'||hasPersonal;
    var ready = function(){
     printBtn.disabled=false;
     if(window.NM_PEN_SHEET && interactive) NM_PEN_SHEET.mount();
@@ -520,13 +539,13 @@
     }
     if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
-   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261204-handwriting-variants';
+   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261206-prime';
    function photoUnavailable(){
      sub.textContent=text('사진 채점을 불러오지 못했어요. 새로고침해 주세요.','Photo grading unavailable. Reload to try again.','拍照评分加载失败。请刷新。');
      ready();
    }
    ph.onload = function(){
-     try{ NM_PHOTO_GRADE.mount({ marksOnly:!interactive, week:w, core:!!core,
+     try{ NM_PHOTO_GRADE.mount({ marksOnly:!interactive, week:w, core:!!core, prime:prime,
        plan:personalPlan, lessons:wk.planned ? wk.lessons : null }); }
      catch(e){ console.error(e); photoUnavailable(); return; }
      ready();
