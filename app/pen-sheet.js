@@ -44,11 +44,17 @@ function hasMarks(data){
     Object.keys(data.fix).length > 0 || Object.keys(data.self).length > 0;
 }
 const hasOriginalInk = hasMarks(originalData);
-function hasLegacyInk(){
-  if(!window.NM_MIDDLE_PAPER?.use(qs))return false;
-  const legacy = new URLSearchParams(savedParams);
-  legacy.delete('layout');
-  return ['nm_pen_v1:','nm_pen_v2:'].some(prefix => hasMarks(load(prefix + legacy.toString())));
+function previousInkLayout(){
+  const paper = window.NM_MIDDLE_PAPER, current = paper?.edition(qs);
+  if(!current)return null;
+  const previous = new URLSearchParams(savedParams);
+  const hasInk = () => ['nm_pen_v1:','nm_pen_v2:'].some(prefix => hasMarks(load(prefix + previous.toString())));
+  if(current === paper.VERSION){
+    previous.set('layout',paper.PREVIOUS);
+    if(hasInk())return paper.PREVIOUS;
+  }
+  previous.delete('layout');
+  return hasInk() ? 'legacy' : null;
 }
 // Coordinates of earlier strokes belong to the sheet on which they were written.
 window.NM_ORIGINAL_ANSWER_BOXES = qs.get('boxes') === 'original'
@@ -655,5 +661,5 @@ function mount(){
   // 이 학습지에 펜 글씨가 남아 있으면 바로 펜 화면으로
   if(qs.get('mode') === 'pen' || (!qs.has('mode') && qs.get('auto') !== '0' && Object.values(data.pages).some(l => l && l.length))) setOn(true);
 }
-window.NM_PEN_SHEET = { mount, grade, setOn, hasLegacyInk, isOn: () => on, _state: () => ({ data, results, penSeen }) };
+window.NM_PEN_SHEET = { mount, grade, setOn, previousInkLayout, isOn: () => on, _state: () => ({ data, results, penSeen }) };
 })();

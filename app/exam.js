@@ -8222,6 +8222,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
   const sheet = document.createElement('div');
   sheet.className = 'nm-print-sheet nm-print-age-' + printAgeBand(items[0], allProblems) + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '') + (items.some(it => it && it.writeBig) ? ' nm-print-write-big' : '');
   if(opts.middlePaper)sheet.classList.add('nm-middle-paper');
+  if(opts.middlePaper && opts.middlePaper === window.NM_MIDDLE_PAPER?.VERSION)sheet.classList.add('nm-middle-type');
   sheet.setAttribute('aria-hidden', 'true');
   sheet.setAttribute('lang', examLang());
   /* 문장제 회차가 빠졌다는 사실은 운영자에게만(2026-09-07) — 표지에 적지 않는다.

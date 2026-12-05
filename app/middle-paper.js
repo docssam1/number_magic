@@ -1,20 +1,24 @@
 /* Presentation rules for the middle-school edition of linked worksheets. */
 (function(){
   'use strict';
-  const VERSION = 'middle-1';
+  const VERSION = 'middle-2';
+  const PREVIOUS = 'middle-1';
 
   function eligible(q){
     return /^C(?:29|3[0-7])$/.test(q.get('c')?.trim() || '') && !q.has('tool') &&
       !window.NM_PRIME_WORKSHEET?.use(q);
   }
-  function use(q){
-    return eligible(q) && q.get('boxes') !== 'original' &&
-      (q.get('layout') === VERSION || (!q.has('layout') && !q.has('ck') && q.get('marks') !== '1'));
+  function edition(q){
+    if(!eligible(q) || q.get('boxes') === 'original')return null;
+    const requested = q.get('layout');
+    if([VERSION,PREVIOUS].includes(requested))return requested;
+    return !requested && !q.has('ck') && q.get('marks') !== '1' ? VERSION : null;
   }
   function storageParams(q,saved){
     if(!eligible(q))return;
-    if(use(q))saved.set('layout',VERSION);
-    else if([VERSION,'legacy'].includes(q.get('layout')))saved.delete('layout');
+    const current = edition(q);
+    if(current)saved.set('layout',current);
+    else if([VERSION,PREVIOUS,'legacy'].includes(q.get('layout')))saved.delete('layout');
   }
 
   /* Both graders must follow the printed labels even when KaTeX emits a fraction
@@ -68,5 +72,5 @@
     });
   }
 
-  window.NM_MIDDLE_PAPER = {VERSION,use,storageParams,answerBoxes,work,markFinal,verifyAnswerAreas};
+  window.NM_MIDDLE_PAPER = {VERSION,PREVIOUS,edition,storageParams,answerBoxes,work,markFinal,verifyAnswerAreas};
 })();

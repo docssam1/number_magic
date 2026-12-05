@@ -392,6 +392,18 @@ function digitsCheck(){
     assert.equal(await p.locator('.nm-middle-paper').count(),0);
     assert.equal(await p.evaluate(() => NM_PEN_SHEET._state().data.pages[3].length),1);
     report.middleLegacyInk = true;
+    const firstEdition = 'w=2026-W49&c=C30&r=3';
+    await p.evaluate(query => localStorage.setItem('nm_pen_v2:'+query+'&layout=middle-1',JSON.stringify({
+      pages:{3:[{p:[[20,20],[24,25]],pen:true}]},fix:{},self:{}
+    })),firstEdition);
+    await p.goto(base + '?' + firstEdition);
+    await p.waitForFunction(() => window.NM_WS_READY === true);
+    assert.equal(new URL(await p.getByRole('link',{name:'이전 필기 보기'}).getAttribute('href')).searchParams.get('layout'),'middle-1');
+    await p.getByRole('link',{name:'이전 필기 보기'}).click();
+    await p.waitForFunction(() => window.NM_WS_READY === true && window.NM_PEN_SHEET.isOn());
+    assert.equal(await p.locator('.nm-middle-type').count(),0);
+    assert.equal(await p.evaluate(() => NM_PEN_SHEET._state().data.pages[3].length),1);
+
     assert.deepEqual(errors, [], 'page errors'); assert.deepEqual(external, [], 'no external requests');
     await ctx.close();
     console.log('PEN_SHEET_BROWSER_OK', JSON.stringify(report));

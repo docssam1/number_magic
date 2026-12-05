@@ -36,3 +36,22 @@
 .nm-middle-paper .nm-w2-story-work[data-middle-lines="0"] {display:none}
 
 .nm-middle-paper [data-middle-graph-rows="2"] .nm-draw-grid {grid-template-rows:repeat(2,minmax(0,1fr))}
+
+/* Strengthen the reading order while preserving the math font and the A4 grid. */
+.nm-middle-type.nm-series-sheet .nm-w2-item .nm-w2-num {
+  font-size:calc(12px * var(--ws-fs, 1));font-weight:650;line-height:1.15;
+  font-variant-numeric:tabular-nums;
+}
+.nm-middle-type .nm-w2-grid-short
+.nm-w2-item.nm-print-item[data-nm-work="short"]:has(> .nm-w2-numrow:first-child + .nm-tex-chain:last-child:not(.nm-tex-groups)):not(:has(.nm-w2-ramp-pill)) {
+  display:grid;
+  grid-template-columns:calc(29px * var(--ws-fs, 1)) minmax(0,1fr);
+  align-content:center;align-items:baseline;column-gap:2mm;
+}
+.nm-middle-type .nm-mid-worked .nm-line-no {font-family:'NM Series Sans',Pretendard,sans-serif}
+.nm-middle-type .nm-mid-worked .nm-line-math {text-align:left;padding-inline-start:1.4mm}
+.nm-middle-type .nm-w2-grid-word .nm-w2-story-work[data-middle-lines] {justify-content:flex-end}
+/* At the largest size, reserve the existing height for multistep math. */
+.nm-middle-type.nm-print-fs-xl .nm-w2-item:is([data-nm-work="steps"],:has(> .nm-tex-groups)) .nm-w2-num {
+  font-size:14px;line-height:1;
+}

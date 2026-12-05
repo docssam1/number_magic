@@ -249,12 +249,42 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     report.middleFraction = {read:fractions.length,automatic:accepted};
     const middleLink = new URL(await p.locator('body>.nm-print-sheet .nm-w2-page').nth(fractionPage)
       .locator('.nm-ph-qr').getAttribute('href'));
-    assert.equal(middleLink.searchParams.get('layout'),'middle-1');
+    assert.equal(middleLink.searchParams.get('layout'),'middle-2');
     await open(p,middleLink.searchParams.toString());
     assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),
       new RegExp('^' + middleLink.searchParams.get('pg') + '쪽'));
     await open(p,'w=2026-W49&c=C32&r=2&marks=1&ck=old');
     assert.equal(await p.locator('.nm-middle-paper').count(),0);
+    await open(p,'w=2026-W49&c=C32&r=2&layout=middle-1');
+    const previous = new URL(await p.locator('.nm-middle-paper .nm-ph-qr').first().getAttribute('href'));
+    assert.equal(previous.searchParams.get('layout'),'middle-1');
+    await open(p,previous.searchParams.toString());
+    assert.ok(await p.locator('.nm-ph-row[aria-current=page]').isVisible());
+    assert.equal(await p.locator('.nm-middle-type').count(),0,'old photo links preserve printed geometry');
+
+    await open(p,'w=2026-W49&c=C30&r=2');
+    assert.ok(await p.evaluate(() => {
+      const cells = [...document.querySelectorAll('.nm-middle-type .nm-w2-grid-short .nm-w2-item[data-nm-work="short"]')];
+      const item = cells.find(e => getComputedStyle(e).display === 'grid');
+      if(!item)return false;
+      const num = item.querySelector('.nm-w2-num');
+      const a = num.getBoundingClientRect(), b = item.querySelector('.nm-tex-chain').getBoundingClientRect();
+      return getComputedStyle(num).fontSize === '12px' && a.right < b.left && a.bottom > b.top && a.top < b.bottom;
+    }),'a short expression and its larger number share a line');
+    const shortPage = await p.evaluate(() => NM_PHOTO_GRADE._pages().find(pg =>
+      pg.el.querySelector('.nm-w2-grid-short') && pg.geom.items.filter(item => item.a).length >= 4).idx);
+    r = await grade(p,shortPage,await shoot(p,shortPage,{margin:220}));
+    assert.ok(!r.error && gradable(r).some(item => item.state === 'ok'),'inline boxes can still be photographed');
+
+    await open(p,'w=2026-W49&c=C31&r=3');
+    const workDrift = await p.evaluate(() => {
+      const lines = [...document.querySelectorAll('.nm-w2-grid-word .nm-w2-item:has(.nm-w2-story-work i)')];
+      const box = e => e.getBoundingClientRect();
+      const pairs = Object.values(Object.groupBy(lines,e => Math.round(box(e).top))).filter(row => row.length === 2);
+      const last = '.nm-w2-story-work i:last-child';
+      return pairs.length ? Math.max(...pairs.map(([a,b]) => Math.abs(box(a.querySelector(last)).bottom-box(b.querySelector(last)).bottom))) : Infinity;
+    });
+    assert.ok(workDrift < 1,'left and right working lines share their last baseline');
     await open(p,'w=2026-W49&c=C31&r=5&fs=xl');
     const drawingPages = await p.locator('.nm-middle-paper .nm-draw-practice').evaluateAll(pages => pages.map(pg =>
       [...pg.querySelectorAll('.nm-draw-item')].map(e => e.scrollHeight-e.clientHeight)));

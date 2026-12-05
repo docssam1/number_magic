@@ -499,7 +499,7 @@ function printLink(opts){
     }
     if(NM_DELIVERY_PLAN.managedVersion(course,qs.get('highPlanVersion'))) q.set('highPlanVersion',qs.get('highPlanVersion'));
   }
-  if(opts.middlePaper) q.set('layout',NM_MIDDLE_PAPER.VERSION);
+  if(opts.middlePaper) q.set('layout',opts.middlePaper);
   if(opts.prime) q.set('view','prime');
   else if(opts.core) q.set('view','core');
   else if(qs.get('view') === 'full') q.set('view','full');
