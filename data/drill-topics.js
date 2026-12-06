@@ -757,6 +757,7 @@ var CURATED_TOPICS = [
 /* 기존 문구/순서는 보존한다. 새 레벨은 threads.js에서 자동으로 가져오며,
    처음 등장한 스레드는 갈래를 명시해야 한다. */
 var ADDITIONAL_THREADS = {
+  creative:['EP1'],
   preschool:['NL17','NL18','NL19','NL20','NL21','NL22','NL27','NL28','NL29','NL30','NL31','NL32','NL33','NL34','NL35','NL36','NL47','NL48','NL49','NL50','NL51','NL52','NL53','NL54','NL55','NL56','NL57','NL58','NL59','NL60','NL61','NL62','NL63','NL64','NL65','NL66'],   /* G1 유아 새 스레드 */
   decimal:['DC6'],
   middle1:['MD68','MD69','MD70','MD73','MD82','MD84','MD89'],
@@ -778,6 +779,8 @@ function buildTopics(threads){
   var topics=CURATED_TOPICS.map(function(cat){
     return Object.assign({},cat,{subs:cat.subs.map(function(s){return Object.assign({},s);})});
   });
+  topics.push({id:'highStrategy',label:'고등 · 풀이 전략',en:'High · Solving Strategies',zh:'高中·解题策略',
+    icon:'✎',color:'#264d63',section:'school',subs:[]});
   var owners={};
   topics.forEach(function(cat){
     cat.subs.forEach(function(sub){
@@ -797,12 +800,13 @@ function buildTopics(threads){
   [['MS29','MS30','MS31'],['MS32','MS33','MS34'],['MS35','MS36','MS37']].forEach(function(ids, grade){
     ids.forEach(function(id){ if(threads[id])owners[id]='middle'+(grade+1); });
   });
+  if(threads.HP1)owners.HP1='highStrategy';
   Object.keys(threads).forEach(function(id){
     var th=threads[id],cat=topics.find(function(c){return c.id===owners[id];});
     if(!cat) throw new Error('drill-topics: choose a category for '+id);
     (th.levels||[]).forEach(function(lv){
       if(cat.subs.some(function(s){return s.thread===id && s.level===lv.id;})) return;
-      var sub=th.gen==='middleStrategy'
+      var sub=['middleStrategy','elementaryLessonStrategy','highLessonStrategy'].includes(th.gen)
         ? {thread:id,level:lv.id,label:lv.label.ko,desc:th.name.ko}
         : {thread:id,level:lv.id,label:th.name.ko,desc:lv.label.ko};
       var before=cat.subs.findIndex(function(s){return s.thread===id && s.level>lv.id;});

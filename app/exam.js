@@ -5215,7 +5215,9 @@ function sessionRoleItems(course, session, seed, legacyMiddleStrategy){
   const finish=R=>{if(session.c0)Object.values(R).flat().forEach(it=>{it.c0=session.c0;const copy=window.NM_C0?.copy(it.thread,it.level);if(copy){it.topicName=pickL(copy.title);it.levelOnly=true;it.levelTitle=copy.title;it.levelConcept=copy.concept;}});return R;};
   const at = (arr, d) => arr.indexOf(d) >= 0 ? arr.indexOf(d) : arr.findIndex(x => x.t === d.t && x.lv === d.lv);
   const drillItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n, count:d.count || undefined, seed:seed('', at(drills, d)),
-    topicName:tag ? tag + thNm(d.t,d.lv) : undefined });
+    topicName:d.highStrategy ? lk('풀이 전략 · ', 'Strategy · ', '解题策略 · ')+thNm(d.t,d.lv)
+      : tag ? tag + thNm(d.t,d.lv) : undefined,
+    ...(d.highStrategy ? {levelOnly:true} : {}) });
   const creItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n || 4, count:d.count || d.n || 4, creative:true,
     topicName:tag + thNm(d.t,d.lv), seed:seed('cr', Math.max(0, at(cre, d))) });
   if(!session.school){
@@ -6272,7 +6274,7 @@ function w2ConceptPanelHtml(threadId, level, extra){
     <img class="nm-w2-board-mascot" src="assets/characters/docssam.png" alt="">
     <div class="nm-w2-board-body">
       <div class="nm-mn-kicker"><span class="nm-mission">${examLang()==='ko'?'오늘 배울 내용':'Today’s Mission'}</span> · ${esc(nm)}</div>
-      ${sentence ? `<p class="nm-w2-concept-sentence">${escEmph(sentence)}</p>` : ''}
+      ${sentence ? `<p class="nm-w2-concept-sentence">${extra.strategyLabel?`<b>${esc(lk('풀이 전략','Strategy','解题策略'))}</b> `:''}${escEmph(sentence)}</p>` : ''}
       ${visual ? '' : stageLines}
     </div>
   </div>
@@ -7550,6 +7552,12 @@ function renderRoundPagesBody(item, opts){
   const layout = classifyRoundLayout(problems, item.thread, young, !!item.creative);
   // 약수·배수 문장제는 맥락 두 줄과 풀이칸이 필요하다. 첫 쪽의 예시·따라 풀기 아래에는 두 문항만 둔다.
   if(item.thread==='WP11')Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:2,pitch:62});
+  if(item.thread==='HP1' && !['solve','train','visual','word'].includes(layout.type)){
+    const wide=['l','xl'].includes(getFontSize()) && [48,70].includes(item.level);
+    const rows=[48,70].includes(item.level) ? 4 : 5;
+    const cols=wide ? 1 : 2;
+    Object.assign(layout,{type:'long',cols,rows,perPage:rows*cols,firstRows:1,pitch:rows===4?53:42});
+  }
   if(item.thread==='NS3'&&!item.c0)Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
   if(problems.some(p=>p.numline))Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:1,pitch:100});
   // Each path needs room for explicit endpoint words, arrows and a written total.
@@ -7713,7 +7721,7 @@ function renderRoundPagesBody(item, opts){
   const strategyHtml = !noTeach && !middleLesson && !(item.role==='strategy'&&item.levelOnly) && getSolveMode()
     ? w2StrategyBandHtml(item.thread, item.level) : '';
   const conceptHtml = (wordOnly || noTeach || item.skipConcept || ancientLesson) ? ''
-    : w2ConceptPanelHtml(item.thread, item.level, {c0:item.c0,rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle});
+    : w2ConceptPanelHtml(item.thread, item.level, {c0:item.c0,rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle,strategyLabel:item.strategyLabel});
   const exampleMeta={};
   const pictureWorked = pictureOnly && !opts.suppressPictureWorked && hasPaperPictureExample(item.thread);
   const exampleExclude=pictureWorked?new Set([...(opts.pictureTeachingKeys||[]),...exclude]):exclude;
@@ -8772,7 +8780,8 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   let first=null;
   sourceIndices.forEach(index=>{
     const source=course.sessions[index];
-    const child=NM_EXAM.weeklyEnvelope(course,courseKey,weekKey,{...opts,compactHigh:false,legacySession:true,highConceptFirst:true,k:1,
+    const child=NM_EXAM.weeklyEnvelope(course,courseKey,weekKey,{...opts,compactHigh:false,legacySession:true,highConceptFirst:true,
+      legacyOuterCurriculum:!!opts.legacyOuterCurriculum,k:1,
       startSession:index+1,sessionIdx:index,seedScope:'h'+lesson.index+'k'+k+'s'+index});
     if(!child)return;
     if(!first)first=child;
@@ -10345,6 +10354,8 @@ ${round.html}
   weeklyEnvelope(course, courseKey, weekKey, opts){
     opts = opts || {};
     if(!course || !course.sessions) return null;
+    const oldOuter = opts.legacyOuterCurriculum ?? !!opts.legacySession;
+    if(oldOuter && course.previousOuter)course={...course,sessions:course.previousOuter};
     if(opts.compactHigh && !opts.legacySession && highLessons(course))return opts.highStartDate
       ?scheduledHighEnvelope(course,courseKey,weekKey,opts):compactHighEnvelope(course,courseKey,weekKey,opts);
     const c = courseKey, w = weekKey;
@@ -10391,8 +10402,11 @@ ${round.html}
         topicName:(u.title && (u.title.ko || u.title)) || uid, seed:seedOf(wk + 'mg', mi) };
     };
     const conceptFirst=opts.highConceptFirst&&!session.test&&SCHOOL_TIER_OF_COURSE[course.tier]==='high';
+    if(!oldOuter && !session.test && SCHOOL_TIER_OF_COURSE[course.tier]==='high'){
+      R.school.forEach(it=>{if(!it.topicName)it.strategyLabel=true;});
+    }
     const items=conceptFirst?highSchoolItems(course,sessionNo,R.school,makeNote):R.school.slice();
-    if(!conceptFirst)(session.magic || []).forEach((uid, mi) => {
+    if(!conceptFirst)(session.worksheetNotes || session.magic || []).forEach((uid, mi) => {
       const note=makeNote(uid,mi);
       if(!note)return;
       // Counting starts with the concrete example before the practice; source seeds stay unchanged.
@@ -10619,7 +10633,7 @@ ${answerSectionsHtml}`;
       topicName: it.topicName, grade: it.grade, schoolTier:it.schoolTier,
       kind:it.kind,mode:it.mode,variant:it.variant,pacing:it.pacing,noTeach:it.noTeach,
       magicUnit:it.magicUnit,sourceSession:it.sourceSession,courseKey:it.courseKey,compactHigh:it.compactHigh,legacySession:it.legacySession,
-      compactHigh:it.compactHigh,skipConcept:it.skipConcept,levelOnly:it.levelOnly,levelConcept:it.levelConcept,levelTitle:it.levelTitle,
+      compactHigh:it.compactHigh,skipConcept:it.skipConcept,levelOnly:it.levelOnly,levelConcept:it.levelConcept,levelTitle:it.levelTitle,strategyLabel:it.strategyLabel,
       creative:it.creative,role:it.role,threadMix:it.threadMix,subLabel:it.subLabel,sessionLabel:it.sessionLabel,
       overrides: Object.assign({}, it.overrides || {}),
       guideSeed: it.guideSeed || null,

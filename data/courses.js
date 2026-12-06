@@ -774,6 +774,80 @@ function connectMiddleStrategies(courses, threads, parsePin){
     };
   });
 }
+/* Explicit source-session overrides audit C1–C28. Unlisted slots already use a
+   strategy from the day's operations. Stable source indices stay the same. */
+const ELEMENTARY_STRATEGY = {
+  1:{1:'EP1@1'}, 2:{4:'AD8@1',5:'EP1@2'}, 5:{5:'AD15@1'},
+  6:{2:'SB12@3',7:'SB14@3'}, 7:{3:'EP1@9'},
+  4:{1:'EP1@3',2:'EP1@4',3:'EP1@5',4:'EP1@6',5:'EP1@7',6:'EP1@8',7:'EP1@9',8:'EP1@10'},
+  8:{8:'ML1@4'}, 9:{1:'EP1@11',2:'EP1@12',3:'EP1@11',4:'EP1@13',5:'EP1@14'},
+  10:{2:'EP1@15',3:'EP1@13',4:'EP1@15',5:'EP1@13'},
+  11:{1:'EP1@15',2:'DV9@1',4:'EP1@15',5:'EP1@16',6:'ML18@1'},
+  13:{2:'SB14@3'},14:{1:'EP1@17'},15:{3:'EP1@16'},16:{4:'EP1@18'},
+  17:{1:'EP1@19',2:'EP1@20',3:'EP1@21',4:'EP1@21',5:'EP1@22',6:'EP1@22',7:'EP1@23',8:'EP1@24'},
+  18:{1:'EP1@25',2:'EP1@26',4:'EP1@27'},
+  19:{1:'EP1@28',2:'EP1@29',3:'EP1@30'},
+  20:{4:'DC4@1',6:'EP1@31'},21:{1:'CH7@1',3:'EP1@32',4:'CH7@1',5:'EP1@33'},
+  22:{1:'EP1@34'},23:{2:'EP1@35',5:'DC5@2'},
+  24:{1:'EP1@36',2:'EP1@37',3:'EP1@38',4:'EP1@39',5:'EP1@40',6:'EP1@41'},
+  25:{3:'EP1@42'},
+  27:{1:'EP1@22',2:'EP1@43',3:'EP1@44',4:'EP1@45',6:'CH5@1',7:'EP1@46',10:'CH5@3',11:'CH3@4'}
+};
+/* Keep the library's units available. Move or omit a note on the common
+   worksheet when it introduces an operation unrelated to the current lesson. */
+const ELEMENTARY_WORKSHEET_NOTES = {
+  2:{5:[]}, 4:{1:['B-01'],3:['B-05','B-06','B-02'],6:[]}, 5:{5:[]}, 6:{2:[],7:[]}, 7:{3:[]},
+  8:{4:['B-22','B-23','C-02'],8:[]}, 10:{3:[]}, 11:{1:[],5:[],6:['C-12']}, 13:{2:[]},
+  17:{4:[],6:[],8:[]}, 21:{5:[]}, 24:{3:[]}, 27:{1:[],2:[],3:['H-03','H-04'],4:['H-05','H-06']}
+};
+
+/* Review topics sometimes occupied an unmarked school slot. A distinctly
+   different skill in a later course gets an in-course practice task instead. */
+const HIGH_STRATEGY = {
+  40:'MD94',43:'MD100',45:'MD106',46:'MD109',48:'MD113',49:'MD30',
+  53:'MD88',58:'MD133',62:'MD54',65:'MD144',66:'MD145',70:'MD153',
+  71:['MD149','MD150'],72:'MD153'
+};
+
+function connectOuterStrategies(courses, threads){
+  if(!threads.EP1 || !threads.HP1)return;
+  Object.entries(ELEMENTARY_STRATEGY).forEach(([id, pins])=>{
+    const course = courses['C'+id];
+    const previous = course.sessions;
+    course.sessions = previous.map((ss, i)=>{
+      const pin = pins[i+1];
+      const notes = ELEMENTARY_WORKSHEET_NOTES[id]?.[i+1];
+      if(notes)ss={...ss,worksheetNotes:notes};
+      if(!pin)return ss;
+      const [t, lvText] = pin.split('@'), lv = Number(lvText);
+      const old = ss.strategy?.practice[0];
+      const known = threads[t]?.levels.some(level=>level.id===lv);
+      if(!old || !known || [...ss.school,...ss.application].some(d=>d.t===t&&d.lv===lv))
+        throw Error('Invalid primary strategy C'+id+' session '+(i+1)+' '+pin);
+      if(old.t===t && old.lv===lv)return ss;
+      const link = {...old,t,lv,...(t==='EP1'?{curriculumStrategy:true}:{})};
+      return {...ss,strategy:{...ss.strategy,practice:[link]},creative:ss.creative.map(d=>d===old?link:d)};
+    });
+    course.previousOuter = previous;
+  });
+  Object.entries(HIGH_STRATEGY).forEach(([id, foreign])=>{
+    const course = courses['C'+id], previous=course.sessions;
+    const level = Number(id), replaces = d => [].concat(foreign).includes(d.t);
+    if(!threads.HP1.levels.some(item=>item.id===level))throw Error('Missing high strategy C'+id);
+    const replace=d=>replaces(d)?{...d,t:'HP1',lv:level,highStrategy:true,review:false}:d;
+    let replaced=0;
+    course.sessions=previous.map(ss=>{
+      if(ss.test)return {...ss,pool:ss.pool.map(replace)};
+      if(!ss.school.some(replaces))return ss;
+      const replacements=new Map(ss.school.filter(replaces).map(d=>[d,replace(d)]));
+      replaced+=replacements.size;
+      return {...ss,school:ss.school.map(d=>replacements.get(d)||d),drills:ss.drills.map(d=>replacements.get(d)||d)};
+    });
+    if(!replaced)throw Error('Missing foreign practice for C'+id+' '+foreign);
+    course.previousOuter=previous;
+  });
+}
+
 /* 중등 적용 — 과정마다 교과 적용 문제(활용 스레드·자료·그래프 직접 그리기). 드릴에 이미 있는 활용
    스레드는 드릴 출신으로 쓰고, 여기 적힌 것은 드릴이 활용이 아닌 회차를 채운다. */
 const COURSE_APPLY = {
@@ -1524,6 +1598,7 @@ function buildCourses(NM_THREADS){
 
   fillDailyLessons(OUT);
   connectMiddleStrategies(OUT, NM_THREADS, parsePin);
+  connectOuterStrategies(OUT, NM_THREADS);
   return OUT;
 }
 

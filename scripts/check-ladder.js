@@ -58,7 +58,7 @@ for (const s of SPEC) {
 for (const [key, course] of Object.entries(global.window.NM_COURSES || {})) {
   const courseNo = Number(key.replace(/^C/, ''));
   for (const session of course.sessions || []) {
-    for (const item of [...session.application||[],...session.strategy?.practice||[]]) {
+    for (const item of [...session.school||[],...session.application||[],...session.strategy?.practice||[]]) {
       const t = item.t;
       if (TH[t] && firstCourse[t] === undefined) firstCourse[t] = courseNo;
     }

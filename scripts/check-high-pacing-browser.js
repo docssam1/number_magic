@@ -130,7 +130,8 @@ async function checkCalculusScheduled(page){
           const e=NM_EXAM.weeklyEnvelope(c,key,'2026-W43',{compactHigh:true,startSession:i});
           if(e.sourceSessions[0]!==i)throw Error(key+' partial start '+i);
           const old=NM_EXAM.weeklyEnvelope(c,key,'2026-W43',{startSession:i,legacySession:true,k:2});
-          if(JSON.stringify(old.session.drills)!==JSON.stringify(c.sessions[i-1].test?c.sessions[i-1].pool:c.sessions[i-1].drills))throw Error(key+' legacy '+i);
+          const source=(c.previousOuter||c.sessions)[i-1];
+          if(JSON.stringify(old.session.drills)!==JSON.stringify(source.test?source.pool:source.drills))throw Error(key+' legacy '+i);
         }
       }
       if(before!==JSON.stringify(Object.fromEntries(Object.entries(NM_COURSES).map(([k,c])=>[k,c.sessions]))))throw Error('sessions mutated');
@@ -138,17 +139,21 @@ async function checkCalculusScheduled(page){
     },tiers);
     assert.equal(selections,calculus?20:72);
     if(calculus)assert.equal(await page.evaluate(()=>Object.values(NM_COURSES).filter(c=>c.tier==='calculus1').reduce((n,c)=>n+c.sessions.filter(s=>s.test).length,0)),4,'all four calculus checks retained');
-    const legacySource=execFileSync('git',['show','HEAD:number_magic/app/exam.js'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024});
+    const legacySource=execFileSync('git',['show',(process.env.NM_LEGACY_HIGH_REF||'HEAD')+':number_magic/app/exam.js'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024});
     const legacyCases=await page.evaluate(({source,tiers})=>{
-      const current=window.NM_EXAM;let count=0;
+      const current=window.NM_EXAM, courses=window.NM_COURSES;
+      const previous=Object.fromEntries(Object.entries(courses).map(([key,c])=>[key,
+        c.previousOuter?{...c,sessions:c.previousOuter}:c]));
+      let count=0;
       try{
+        window.NM_COURSES=previous;
         (0,eval)(source);const old=window.NM_EXAM;
-        for(const [key,c]of Object.entries(NM_COURSES).filter(([,c])=>c.studyPlan&&tiers.includes(c.tier)))for(let i=1;i<=c.sessions.length;i++)for(const k of [1,2]){
-          const opts={startSession:i,k,cad:'w2',sessionIdx:i-1};
-          if(JSON.stringify(old.weeklyEnvelope(c,key,'2026-W43',opts))!==JSON.stringify(current.weeklyEnvelope(c,key,'2026-W43',{...opts,legacySession:true})))throw Error(key+' legacy output differs at '+i+' k'+k);
+        for(const [key,c]of Object.entries(previous).filter(([,c])=>c.studyPlan&&tiers.includes(c.tier)))for(let i=1;i<=c.sessions.length;i++)for(const k of [1,2]){
+          const opts={startSession:i,k,cad:'w2',sessionIdx:i-1,legacyOuterCurriculum:true};
+          if(JSON.stringify(old.weeklyEnvelope(c,key,'2026-W43',opts))!==JSON.stringify(current.weeklyEnvelope(courses[key],key,'2026-W43',{...opts,legacySession:true})))throw Error(key+' legacy output differs at '+i+' k'+k);
           count++;
         }
-      }finally{window.NM_EXAM=current;}
+      }finally{window.NM_EXAM=current;window.NM_COURSES=courses;}
       return count;
     },{source:legacySource,tiers});
     const targets=await page.evaluate(({all,tiers})=>all?Object.entries(NM_COURSES).filter(([,c])=>c.studyPlan&&tiers.includes(c.tier)).flatMap(([c,v])=>v.studyPlan.lessons.map(l=>({c,lesson:l.index,amount:1}))):[

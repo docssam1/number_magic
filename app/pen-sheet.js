@@ -45,11 +45,12 @@ function hasMarks(data){
 }
 const hasOriginalInk = hasMarks(originalData);
 function previousInkLayout(){
-  const paper = window.NM_MIDDLE_PAPER, current = paper?.edition(qs);
+  const paper = window.NM_MIDDLE_PAPER, outer = paper?.outerEdition(qs);
+  const current = outer || paper?.edition(qs);
   if(!current)return null;
   const previous = new URLSearchParams(savedParams);
   const hasInk = () => ['nm_pen_v1:','nm_pen_v2:'].some(prefix => hasMarks(load(prefix + previous.toString())));
-  const editions = [paper.VERSION,...paper.ARCHIVED];
+  const editions = outer ? [paper.OUTER_VERSION] : [paper.VERSION,...paper.ARCHIVED];
   for(const archived of editions.slice(editions.indexOf(current)+1)){
     previous.set('layout',archived);
     if(hasInk())return archived;
