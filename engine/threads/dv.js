@@ -1579,7 +1579,8 @@
       const cm = [l, l*2, l*3];
       return {
         prompt: { ko: `${a}${dvNumWa(a)} ${b}의 공배수를 작은 것부터 3개 쓰세요.`, en: `Write the first three common multiples of ${a} and ${b}.`, zh: `从小到大写出${a}和${b}的前三个公倍数。` },
-        tex: `${a},\\, ${b}\\text{의 공배수} = ${cm.map(function(){ return '\\square'; }).join(',\\,')}`,
+        /* 두 수는 문제에 이미 표시되어 있어 답 줄에서 반복하지 않는다. 세 칸이 한 줄에 안정적으로 놓이도록 짧게 쓴다. */
+        tex: `\\text{공배수} = ${cm.map(function(){ return '\\square'; }).join(',\\,')}`,
         answer: cm, answerType: 'number', widget: 'numpad',
         solution: [{ tex: `\\text{최소공배수} = ${l}` },
                    { tex: `\\text{공배수} = ${cm.map(function(){ return '\\square'; }).join(',\\,')}`, blank: cm }]

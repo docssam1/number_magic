@@ -86,6 +86,16 @@ function style(){
   .nm-print-c0 .nm-w2-item .nm-nl-tallyboard{min-height:28mm;min-width:58mm}
   .nm-print-c0 .nm-w2-item .nm-nl-g13-wbox{height:22mm}
   .nm-print-c0 .nm-c0-guardian{font-size:13px;line-height:1.5;color:#655c50;font-weight:500;margin:3mm 0 0}
+  /* C0 예시 쪽은 한 페이지에 예시 하나를 보여 준다. 큰 그림과 읽기 쉬운 풀이를 세로 공간에 넉넉히 배치한다. */
+  .nm-print-c0 .nm-paper-worked{padding:5mm 6mm;margin:4mm 0 6mm}
+  .nm-print-c0 .nm-paper-worked .nm-w2-ex-story{font-size:18px;line-height:1.65;margin:3mm 0}
+  .nm-print-c0 .nm-paper-worked .nm-pe-panels{gap:6mm;margin:5mm 0 7mm;align-items:stretch}
+  .nm-print-c0 .nm-paper-worked .nm-pe-panels>section{min-height:94mm;padding:4mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-evenly}
+  .nm-print-c0 .nm-paper-worked .nm-pe-panels h4{font-size:18px;margin-bottom:3mm}
+  .nm-print-c0 .nm-paper-worked .nm-pe-panels .nm-nl{font-size:30px}
+  .nm-print-c0 .nm-paper-worked .nm-pe-panels .nm-nl-stage{padding:4mm}
+  .nm-print-c0 .nm-paper-worked .nm-pe-panels svg{max-height:78mm}
+  .nm-print-c0 .nm-paper-worked .nm-w2-ex-line{font-size:20px;line-height:1.6;margin-top:4mm}
   .nm-print-c0 .nm-w2-instr,.nm-print-c0 .nm-nl-prompt,.nm-print-c0 .nm-nl-ask{font-family:'NM Series Sans',Pretendard,sans-serif}
   `;document.head.appendChild(el);
 }

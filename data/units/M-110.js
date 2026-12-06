@@ -42,7 +42,7 @@ window.NM_UNITS['M-110'] = {
 
       { tag:{ko:'② 곱의 법칙',en:'2) Multiplication rule',zh:'② 乘法原理'},
         head:{ko:'3\\times4=12',en:'3\\times4=12',zh:'3\\times4=12'},
-        desc:{ko:'A 에서 B 로 가는 길이 3가지, B 에서 C 로 가는 길이 4가지이면, 길마다 다음 길을 4가지씩 고를 수 있어 A→B→C 는 <b>12</b> 가지입니다.',
+        desc:{ko:'A에서 B로 가는 길이 3가지, B에서 C로 가는 길이 4가지이면, 길마다 다음 길을 4가지씩 고를 수 있어 A→B→C는 <b>12</b>가지입니다.',
               en:'With 3 roads A→B and 4 roads B→C, each first road can be followed by any of 4, so A→B→C has <b>12</b> ways.',
               zh:'A到B有3条路、B到C有4条路，每条路之后都能选4条，所以A→B→C有<b>12</b>种。'},
         mathSteps:['3\\times4=12'],

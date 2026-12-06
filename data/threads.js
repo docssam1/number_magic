@@ -4478,7 +4478,7 @@ MD126:{ name:{ko:'절대부등식',en:'Absolute Inequalities',zh:'绝对不等�
 
 MD127:{ name:{ko:'함수의 개수와 일대일대응',en:'Counting Functions & One-to-One Correspondences',zh:'函数的个数与一一对应'}, gen:'md127_funcCount', prereq:['MD73','MD111'],
   unit:'M-127',
-  concept:{ko:'X 의 원소마다 Y 의 원소를 하나씩 고르면 함수가 됩니다. n(X)=m, n(Y)=n 이면 X 에서 Y 로의 함수는 n×n×…×n=nᵐ 개입니다.',
+  concept:{ko:'X의 원소마다 Y의 원소를 하나씩 고르면 함수가 됩니다. n(X)=m, n(Y)=n이면 X에서 Y로의 함수는 n×n×…×n=nᵐ개입니다.',
     en:'Choosing one element of Y for each element of X gives a function. If n(X)=m and n(Y)=n, there are n×n×…×n=nᵐ functions from X to Y.',
     zh:'为X的每个元素各选一个Y的元素就得到一个函数。若n(X)=m、n(Y)=n，则从X到Y的函数有n×n×…×n=nᵐ个。'},
   widgets:['numpad'],
@@ -4488,7 +4488,7 @@ MD127:{ name:{ko:'함수의 개수와 일대일대응',en:'Counting Functions & 
              en:'A one-to-one function sends different elements to different values, so count n(n−1)(n−2)… (ₙPₘ). A one-to-one correspondence is a one-to-one function whose range is all of Y; with n(X)=n(Y)=n there are n! of them.',
              zh:'单射把不同元素对应到不同的值，所以按n(n−1)(n−2)…计数(ₙPₘ)。一一对应是值域为整个Y的单射，n(X)=n(Y)=n时共有n!个。'}},
           {id:3,label:{ko:'일대일대응이 되는 조건(실전)',en:'conditions for a one-to-one correspondence (main)',zh:'成为一一对应的条件(实战)'},params:{mode:'coef'},
-           concept:{ko:'X 에서 Y 로의 일차함수 f(x)=ax+b 가 일대일대응이려면 정의역 양 끝의 함숫값이 Y 의 양 끝이어야 합니다. a>0 이면 f(작은 끝)=Y 의 작은 끝, a<0 이면 f(작은 끝)=Y 의 큰 끝입니다.',
+           concept:{ko:'X에서 Y로의 일차함수 f(x)=ax+b가 일대일대응이려면 정의역 양 끝의 함숫값이 Y의 양 끝이어야 합니다. a>0이면 f(작은 끝)=Y의 작은 끝, a<0이면 f(작은 끝)=Y의 큰 끝입니다.',
              en:'For the linear f(x)=ax+b from X to Y to be a one-to-one correspondence, the values at the ends of X must be the ends of Y: if a>0, f(left end)=smallest of Y; if a<0, f(left end)=largest of Y.',
              zh:'从X到Y的一次函数f(x)=ax+b要成为一一对应，X两端的函数值必须是Y的两端：a>0时f(左端)=Y的最小值，a<0时f(左端)=Y的最大值。'}}] },
 
