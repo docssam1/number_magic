@@ -3891,4 +3891,4 @@ C45k2·C46k2·C49k1·C68k1의 칸 넘침, C60r1 최대 글씨의 개념 쪽 넘�
 
 - 실행 환경에 npm은 없었고 시스템 Chrome은 설치되어 있었다. npm 공식 레지스트리에서 `playwright@1.47.2`와 `playwright-core@1.47.2` tarball을 받아 각 패키지의 `dist.integrity`(SHA-512)를 확인한 뒤 `number_magic/node_modules`에 설치했다. 저장소 추적 의존성은 추가하지 않았고, 공용 Git exclude에 해당 로컬 설치 경로만 제외했다. 기존 Chrome을 Playwright로 headless 실행해 브라우저 버전 158.0.8127.108을 확인했다.
 - 최초 `check-weekly-sheets.js`는 148장 중 147장 통과, C17 k2의 DV20 L5(공배수) 생성 실패였다. 재실행에서도 재현했다. `problemKey`가 공배수 보기 텍스트만 보고 문제에 제시된 두 수를 빼먹어 모든 문항을 하나로 판단한 버그였다. `dv20-commonMul:min(a,b):max(a,b)` 고유 키를 넣고 다섯 진입 페이지의 캐시 버전을 갱신했다.
-- 전체 브라우저 검사를 재실행해 **148/148 통과**했다. 생성 실패, 페이지/문항 넘침, 수식 오류, 빈 쪽, 표지 일차 안내, 답안 칸 넘침 검사를 포함한다. 로컬 검사용 Playwright 패키지는 계속 이 외장 작업본에만 있다.
+- 전체 브라우저 검사를 재실행해 **148/148 통과**했다. 생성 실패, 페이지/문항 넘침, 수식 오류, 빈 쪽, 표지 일차 안내, 답안 칸 넘침 검사를 포함한다. 로컬 검사용 Playwright 패키지는 계속 이 외장 작업본에만 있다. 생성기 소스 변경에 맞춰 `supabase/functions/weekly-notify/delivery-runtime.mjs`도 재생성했고 현재성 검사를 통과했다.
