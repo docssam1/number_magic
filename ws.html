@@ -206,8 +206,8 @@
 <link rel="stylesheet" href="app/prime-worksheet.css?v=20261206-prime">
 <script src="app/prime-worksheet.js?v=20261206-prime"></script>
 <link rel="stylesheet" href="app/middle-paper.css?v=20261206-type">
-<script src="app/middle-paper.js?v=20261206-lesson-connection"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261206-lesson-connection"></script><script src="app/pen-sheet.js?v=20261206-lesson-connection"></script>
+<script src="app/middle-paper.js?v=20261206-lesson-connection2"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261206-lesson-connection2"></script><script src="app/pen-sheet.js?v=20261206-lesson-connection2"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -355,7 +355,7 @@
   /* 표준 학습지(2026-10-28, 원장 「같은 과정·같은 회차는 같은 시험지 — 몇월 몇주는 표지·문자에만」).
      문항은 과정 + 회차로만 정해진다(exam.js standard). r = 회차(1부터) — 중·고등 묶음 과정은 수업 번호,
      나머지는 세션 번호. 주차(w)는 표지의 날짜 글자에만 쓴다. */
-  var outerEdition = window.NM_MIDDLE_PAPER.outerEdition(q);
+  var outerEdition = window.NM_PEN_ARCHIVED_OUTER ? null : window.NM_MIDDLE_PAPER.outerEdition(q);
   var legacyOuterCurriculum = window.NM_MIDDLE_PAPER.outerEligible(q) && !outerEdition;
   if(legacyOuterCurriculum){
     window.NM_COURSES=Object.fromEntries(Object.entries(NM_COURSES).map(function([key,c]){
@@ -524,15 +524,16 @@
     if(window.NM_PEN_SHEET && interactive) NM_PEN_SHEET.mount();
     setupModes(interactive);
     var previousLayout = (middlePaper || outerEdition) && window.NM_PEN_SHEET?.previousInkLayout();
-    if(previousLayout){
+    if(previousLayout || window.NM_PEN_ARCHIVED_OUTER){
       var older = new URL(location.href);
-      older.searchParams.set('layout',previousLayout);
+      older.searchParams.set('layout',previousLayout || window.NM_MIDDLE_PAPER.OUTER_VERSION);
       ['auto','mode','pg','ck','marks','boxes'].forEach(function(key){older.searchParams.delete(key);});
       older.hash = '';
       var legacyLink = document.createElement('a');
       legacyLink.className = 'ws-tools';
       legacyLink.href = older.href;
-      legacyLink.textContent = text('이전 필기 보기','View previous handwriting','查看以前的手写记录');
+      legacyLink.textContent = previousLayout ? text('이전 필기 보기','View previous handwriting','查看以前的手写记录')
+        : text('새 학습지 보기','Open the new worksheet','打开新版学习单');
       document.getElementById('wsBar').appendChild(legacyLink);
     }
     window.NM_WS_READY = true;

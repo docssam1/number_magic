@@ -35,7 +35,17 @@ const t = (ko, en, zh) => lang === 'en' ? en : lang === 'zh' ? zh : ko;
 const savedParams = new URLSearchParams(qs);
 ['auto', 'l', 'boxes', 'mode', 'pg', 'ck'].forEach(key => savedParams.delete(key));
 window.NM_PRIME_WORKSHEET?.storageParams(qs, savedParams);
-window.NM_MIDDLE_PAPER?.storageParams(qs, savedParams);
+const editions = window.NM_MIDDLE_PAPER;
+editions?.storageParams(qs, savedParams);
+if(editions?.outerEdition(qs) && !qs.has('layout') && !qs.has('boxes') && qs.get('auto')!=='0' &&
+   qs.get('mode')!=='photo' && !hasSavedLayout('nm_pen_v2:'+savedParams.toString())){
+  const previous = new URLSearchParams(savedParams);
+  previous.delete('layout');
+  if(['nm_pen_v1:','nm_pen_v2:'].some(prefix=>hasMarks(load(prefix+previous.toString())))){
+    window.NM_PEN_ARCHIVED_OUTER = true;
+    savedParams.delete('layout');
+  }
+}
 const oldKey = 'nm_pen_v1:' + savedParams.toString();
 const newKey = 'nm_pen_v2:' + savedParams.toString();
 const originalData = load(oldKey);

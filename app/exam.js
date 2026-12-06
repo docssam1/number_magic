@@ -7549,10 +7549,12 @@ function renderRoundPagesBody(item, opts){
   const band = opts.band || printAgeBand(item, problems);
   const young = band === 'young';
   W2_YOUNG = !!item.writeBig;
-  const layout = classifyRoundLayout(problems, item.thread, young, !!item.creative);
+  // EP1 asks for a single value. Keep the worked method with the example,
+  // and render the learner's own box through the numeric grading path.
+  const layout = classifyRoundLayout(problems, item.thread, young, !!item.creative && item.thread!=='EP1');
   // 약수·배수 문장제는 맥락 두 줄과 풀이칸이 필요하다. 첫 쪽의 예시·따라 풀기 아래에는 두 문항만 둔다.
   if(item.thread==='WP11')Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:2,pitch:62});
-  if(item.thread==='HP1' && !['solve','train','visual','word'].includes(layout.type)){
+  if(['EP1','HP1'].includes(item.thread) && !['solve','train','visual','word'].includes(layout.type)){
     const wide=['l','xl'].includes(getFontSize()) && [48,70].includes(item.level);
     const rows=[48,70].includes(item.level) ? 4 : 5;
     const cols=wide ? 1 : 2;

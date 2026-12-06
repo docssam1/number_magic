@@ -30,7 +30,8 @@
   }
   function storageParams(q,saved){
     if(outerEligible(q)){
-      if(outerEdition(q))saved.set('layout',OUTER_VERSION);
+      if(window.NM_PEN_ARCHIVED_OUTER)saved.delete('layout');
+      else if(outerEdition(q))saved.set('layout',OUTER_VERSION);
       else if(q.get('layout')==='legacy')saved.delete('layout');
       return;
     }
