@@ -29,7 +29,7 @@ window.NM_UNITS['M-38'] = {
         en:'John Napier (1550-1617) created logarithms to take the drudgery out of multiplying and dividing. Nobody reaches for a log table today, but the idea itself spread into the natural and social sciences and keeps widening.',
         zh:'纳皮尔(1550-1617)创造对数，是为了免去乘除的繁琐。今天没人再查对数表了，但对数这个概念本身扩展到了自然科学与社会科学，至今仍在延伸。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 로그의 덧셈 = 진수의 곱셈',en:'1) Adding logs = multiplying arguments',zh:'① 对数相加=真数相乘'},
         head:{ko:'\\log_2 4 + \\log_2 8 = \\log_2 32',en:'\\log_2 4 + \\log_2 8 = \\log_2 32',zh:'\\log_2 4 + \\log_2 8 = \\log_2 32'},

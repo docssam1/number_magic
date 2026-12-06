@@ -21,7 +21,7 @@ window.NM_UNITS['M-32'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'두 점을 정확히 반씩 나누는 점(중점)은 이미 압니다. 그런데 절반이 아니라 "2:1"처럼 특정 비율로 나누는 점은 어떻게 찾을까요?',
         en:'You already know the point that splits two points exactly in half (the midpoint). But how do you find a point that divides them in a specific ratio, like 2:1, instead of half-and-half?',

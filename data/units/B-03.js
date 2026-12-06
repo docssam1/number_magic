@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-03'] = {
   id:'B-03', tier:'intermediate', level:'B', order:3,
   generator:'ml1_double',
-  title:{ ko:'네 배 마법 = 두 배 × 두 배', en:'Quadrupling = Double the Double', zh:'四倍魔法 = 翻倍再翻倍' },
+  title:{ ko:'4를 곱하는 곱셈', en:'Quadrupling = Double the Double', zh:'四倍魔法 = 翻倍再翻倍' },
   subtitle:{ ko:'×4는 ×2를 두 번 하면 돼요!', en:'×4 means doubling twice!', zh:'×4就是翻两次倍！' },
   icon:'⁴⃣',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['B-03'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① ×4 = ×2 × ×2', en:'1) ×4 = double twice', zh:'① ×4 = 翻倍两次'},
         head:{ko:'두 배를 두 번 하면 네 배!', en:'Double it, then double again — that\'s ×4!', zh:'翻一次倍，再翻一次，就是×4！'},

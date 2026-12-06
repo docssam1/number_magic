@@ -5,7 +5,7 @@ const {chromium}=require('./lib/playwright'),{serve}=require('./showreel/lib');
 const source=fs.readFileSync(path.join(__dirname,'../app/main.js'),'utf8');
 const helper=source.slice(source.indexOf('function numiDialogueHtml('),source.indexOf('function stepLabNumpad('));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ctx=vm.createContext({esc});vm.runInContext(helper,ctx);
+const ctx=vm.createContext({esc,window:{}});vm.runInContext(helper,ctx);
 const out=process.env.NM_DIALOGUE_ARTIFACTS;
 const short='누미와 함께 8+7을 10+5로 펼쳐 봐요!';
 const long='긴 설명은 읽기 편한 글씨로 남깁니다. '.repeat(8);

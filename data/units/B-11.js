@@ -29,7 +29,7 @@ window.NM_UNITS['B-11'] = {
         en:'Seven. That is three doublings, eight, minus one. Each extra disc doubles the count and takes one off: 4 discs need 15, 5 discs need 31. In the Tower of Hanoi legend the temple has 64 discs — one move per second would take about 600 billion years.',
         zh:'7次。也就是翻三次倍得到的8再减1。每多一个圆盘，次数就翻倍再减一：4个要15次，5个要31次。汉诺塔传说里寺庙有64个圆盘，就算每秒移一次，也要约6000亿年。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 8단 = 두 배 × 두 배 × 두 배', en:'1) 8 times = double × double × double', zh:'① 8的口诀 = 翻倍×翻倍×翻倍'},
         head:{ko:'두 배를 세 번 하면 8배!', en:'Double three times and you get 8 times!', zh:'翻三次倍就是8倍！'},

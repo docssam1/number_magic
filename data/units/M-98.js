@@ -22,7 +22,7 @@ window.NM_UNITS['M-98'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'지금까지는 방정식을 받아 근을 구했습니다. 이번에는 거꾸로 근 2와 3을 받아 방정식을 만듭니다. (x−2)(x−3)=0을 펼치면 x²−5x+6=0 — 5는 두 근의 합, 6은 두 근의 곱입니다.',
         en:'So far we took an equation and found its roots. Now go backwards: from the roots 2 and 3, build the equation. Expanding (x−2)(x−3)=0 gives x²−5x+6=0 — 5 is the sum of the roots and 6 is their product.',

@@ -22,7 +22,7 @@ window.NM_UNITS['C-28'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① ÷5 = ×2 ÷ 10',en:'1) ÷5 = ×2 ÷ 10',zh:'① ÷5 = ×2 ÷ 10'},
         head:{ko:'85÷5: 두 배 하고 10으로 나눠요 = 17!',en:'85÷5: double it, divide by 10 = 17!',zh:'85÷5：翻倍再除以10=17！'},

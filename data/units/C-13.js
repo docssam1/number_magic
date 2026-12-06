@@ -7,7 +7,7 @@ window.NM_UNITS['C-13'] = {
   id:'C-13', tier:'intermediate', level:'C', order:13,
   lineage:['nine-next-door'],
   generator:'ml_x11',
-  title:{ ko:'×11 마법', en:'The ×11 Magic', zh:'×11魔法' },
+  title:{ ko:'11을 곱하는 곱셈', en:'The ×11 Magic', zh:'×11魔法' },
   subtitle:{ ko:'27×11: 2와 7을 벌리고 그 사이에 2+7을 넣어요!', en:'27×11: spread 2 and 7 apart and put 2+7 in between!', zh:'27×11：把2和7分开，中间放2+7！' },
   icon:'1️⃣',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['C-13'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 사이에 넣기 마법',en:'1) The drop-in-the-middle trick',zh:'① 中间插入魔法'},
         head:{ko:'27×11 = 2 (2+7) 7 = 297',en:'27×11 = 2 (2+7) 7 = 297',zh:'27×11 = 2 (2+7) 7 = 297'},

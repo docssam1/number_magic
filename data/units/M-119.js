@@ -22,7 +22,7 @@ window.NM_UNITS['M-119'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'돌리던 줄에서 돌멩이를 놓으면 원을 벗어나 접선 방향으로 날아갑니다. 그 방향은 줄(반지름)과 수직입니다. 접선의 방정식은 모두 이 수직 관계에서 나옵니다.',
         en:'Let go of a stone whirled on a string and it flies off along the tangent, perpendicular to the string (the radius). Every tangent-line formula comes from this right angle.',

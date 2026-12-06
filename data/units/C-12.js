@@ -22,7 +22,7 @@ window.NM_UNITS['C-12'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① X자 긋기',en:'1) Drawing the X',zh:'① 画X'},
         head:{ko:'34×26: 위아래로 쓰고 X로 교차!',en:'34×26: stack them and cross with an X!',zh:'34×26：上下写好，画X交叉！'},

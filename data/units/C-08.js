@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-08'] = {
   id:'C-08', tier:'intermediate', level:'C', order:8,
   generator:'ml_overmul',
-  title:{ ko:'더 곱해주고 빼기', en:'Over-Multiply and Subtract', zh:'多乘再减法' },
+  title:{ ko:'분배법칙을 이용한 곱셈', en:'Over-Multiply and Subtract', zh:'多乘再减法' },
   subtitle:{ ko:'6×98 = 6×100 − 6×2: 반올림해서 곱하고 넘친 만큼 빼요', en:'6×98 = 6×100 − 6×2: round up, multiply, subtract the excess', zh:'6×98 = 6×100 − 6×2：先凑整相乘，再减多余的' },
   icon:'🎯',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['C-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 반올림 곱셈의 원리',en:'1) The round-up principle',zh:'① 凑整乘法原理'},
         head:{ko:'98은 100에서 2 모자라요',en:'98 is 2 short of 100',zh:'98比100少2'},

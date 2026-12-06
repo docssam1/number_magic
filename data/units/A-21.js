@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-21'] = {
   id:'A-21', tier:'beginner', level:'A', order:21,
   generator:'subSameSub',
-  title:{ ko:'같은 수 빼서 빼기', en:'Subtract Same from Both, Then Subtract', zh:'同减同减（向下凑整）' },
+  title:{ ko:'두 수에서 같은 수를 빼서 계산하기', en:'Subtract Same from Both, Then Subtract', zh:'同减同减（向下凑整）' },
   subtitle:{ ko:'두 수에서 같은 수를 빼서 빼지는 수를 □0으로 만들어요', en:'Subtract the same number from both so the minuend becomes a round ten', zh:'两数同减一个数，使被减数变成整十数' },
   icon:'➖',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-21'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 빼지는 수를 □0으로 낮춰요', en:'1) Round the minuend down to a multiple of 10', zh:'① 把被减数降到整十数' },
         head:{ ko:'두 수에서 같은 수를 빼도 차는 변하지 않아요', en:'Subtracting the same from both doesn\'t change the difference', zh:'两数同减一个数，差不变' },

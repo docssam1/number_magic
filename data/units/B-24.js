@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-24'] = {
   id:'B-24', tier:'intermediate', level:'B', order:24,
   generator:'dv13_group',
-  title:{ ko:'나눗셈의 세 얼굴', en:'The Three Faces of Division', zh:'除法的三副面孔' },
+  title:{ ko:'나눗셈의 뜻과 계산', en:'The Three Faces of Division', zh:'除法的三副面孔' },
   subtitle:{ ko:'똑같이 나누기 · 묶어 세기 · 같은 수 빼기 — 12÷3은 세 가지로 볼 수 있어요', en:'Sharing · grouping · repeated subtraction — 12÷3 can be seen three ways', zh:'平均分 · 分组数 · 连续减——12÷3有三种看法' },
   icon:'🍪',
 
@@ -27,7 +27,7 @@ window.NM_UNITS['B-24'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 똑같이 나누기',en:'1) Sharing equally',zh:'① 平均分'},
         head:{ko:'쿠키 12개를 3명이 똑같이 — 한 명에 몇 개?',en:'12 cookies for 3 friends — how many each?',zh:'12块饼干3个人平均分——每人几块？'},

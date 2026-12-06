@@ -21,7 +21,7 @@ window.NM_UNITS['M-60'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'롤러코스터가 산꼭대기에 도착하는 순간, 아주 잠깐 수평이 됩니다(기울기=0) — 그 직후엔 다시 내려가죠. 이 "잠깐 수평이 되는 지점"이 바로 극댓값입니다. 골짜기의 가장 낮은 지점도 마찬가지로 기울기가 0입니다(극솟값).',
         en:'When a roller coaster reaches the top of a hill, for just a moment it becomes level (slope=0) — right after, it goes back down. That "momentarily level spot" is exactly a local max. The bottom of a valley works the same way, with slope 0 too (a local min).',

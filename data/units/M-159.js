@@ -22,7 +22,7 @@ window.NM_UNITS['M-159'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'실을 여러 토막으로 잘라 재도 길이를 모두 더하면 처음 실의 길이와 같습니다. 정적분도 구간을 나누어 계산한 값을 더하면 한 번에 계산한 값과 같습니다.',
         en:'Cut a thread into pieces and measure them: the lengths add up to the whole thread. Likewise, definite integrals over the pieces of an interval add up to the integral over the whole.',

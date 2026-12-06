@@ -21,7 +21,7 @@ window.NM_UNITS['M-35'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'x²+y²-4x-6y+9=0 같은 식이 원이라는 건 어떻게 알까요? 중심과 반지름은 어디에 숨어 있을까요?',
         en:'How do you know an equation like x²+y²-4x-6y+9=0 is a circle? Where are the center and radius hiding?',

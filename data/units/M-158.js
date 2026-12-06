@@ -22,7 +22,7 @@ window.NM_UNITS['M-158'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'삼차방정식은 근의 공식을 쓰기 어렵지만, 근이 몇 개인지는 쉽게 알 수 있습니다. 그래프의 봉우리와 골짜기가 x축의 위에 있는지 아래에 있는지만 보면 됩니다.',
         en:'A cubic equation is hard to solve by formula, but how many roots it has is easy to tell: just see whether the peak and valley of the graph are above or below the x-axis.',

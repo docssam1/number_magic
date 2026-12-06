@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{
     NM_EXAM.renderPrintMulti(e.items,e.wsId,{mixed:20,compactHigh:true,cover:e.cover,units:e.units});await document.fonts.ready;
     const sheet=document.querySelector('.nm-print-sheet');
     const overflow=[...sheet.querySelectorAll('.nm-w2-page,.nm-w2-item,.nm-cvw,.nm-draw-grid,.nm-draw-key-item')].filter(el=>el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+3).map(el=>({cls:el.className,text:el.textContent.slice(0,110),w:el.clientWidth,sw:el.scrollWidth,h:el.clientHeight,sh:el.scrollHeight,code:el.closest('.nm-w2-page')?.querySelector('.nm-w2-head-code')?.textContent}));
-    const extraPanels=[...sheet.querySelectorAll('.nm-level-only-concept')];
+    const extraPanels=[...sheet.querySelectorAll('.nm-level-only-concept[data-level-only^="MD25@"]')];
     const extraBad=extraPanels.some(el=>/사차|quartic|四次|합의 세제곱|차의 세제곱/.test(el.textContent));
     const extraTitles=extraPanels.map(el=>el.querySelector('h3').textContent);
     const drawLeak=sheet.querySelectorAll('.nm-draw-practice .nm-gp-curve,.nm-draw-practice .nm-gp-pt').length;

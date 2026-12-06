@@ -89,7 +89,7 @@ if(process.argv.includes('--expect-regressions')){
 }
 assert.deepEqual(result.issues,[],'ordered prerequisites and required skill coverage');
 assert.equal(Object.keys(C).length,74);
-assert.equal(Object.values(C).reduce((n,c)=>n+c.sessions.length,0),551);
+assert.equal(Object.values(C).reduce((n,c)=>n+c.sessions.length,0),556);   // 2026-11-25 과정 29·30 중1-1 세분화 +5
 assert.equal(C.C0.sessions.length,19);
 assert(Object.values(C.C36.studyPlan.lessons).every(l=>!l.extraPractice),'regular middle-three course excludes high-school cube factoring');
 for(const [i,s] of C.C0.sessions.entries()){
@@ -106,7 +106,8 @@ for(const tier of ['highmath1','highmath2','algebra','calculus1'])assert.equal(
 for(const [id,n] of [['C71',24],['C72',56],['C73',40]]){
   const c=C[id];assert.equal(c.sessions.at(-1).pool.reduce((sum,d)=>sum+d.n,0),n,id+' assessment question total');
   for(const s of c.sessions.filter(s=>!s.test)){
-    assert(s.minutes>=20&&s.minutes<=35,id+' independent-work budget');
+    /* 하루 20문항(2026-11-25): 미적분 한 회차 = 한 묶음(5일) — 채우기 전 20~35분, 채운 뒤 하루 25분까지 */
+    assert(s.baseMinutes>=20&&s.baseMinutes<=35&&s.minutes/5<=25,id+' independent-work budget');
     for(const d of s.school)assert(d.count>=6&&d.count%6===0,id+' six-question skill blocks');
   }
 }
@@ -126,5 +127,5 @@ assert(audit(mutated).issues.some(x=>x==='C73 required pin absent: MD62@2'));
 const reversed=JSON.parse(JSON.stringify(C));
 reversed.C31.sessions[0].application=[{t:'MD70',lv:1}];
 assert(audit(reversed).issues.some(x=>x.includes('C31 s1 application MD70@1 before MD50@1')));
-console.log(JSON.stringify({status:'PASS',courses:74,sourceSessions:551,requiredPins:Object.values(required).reduce((n,a)=>n+a.length,0),mutationsRejected:2,
+console.log(JSON.stringify({status:'PASS',courses:74,sourceSessions:556,requiredPins:Object.values(required).reduce((n,a)=>n+a.length,0),mutationsRejected:2,
   plans:Object.fromEntries(['C29','C30','C31','C32','C35','C36','C37','C59','C71','C72','C73'].map(id=>[id,C[id].sessions.map((s,i)=>({session:i+1,school:(s.school||[]).map(key),application:(s.application||[]).map(key),assessment:(s.pool||[]).map(key),minutes:s.minutes}))]))},null,2));

@@ -7,7 +7,7 @@ window.NM_UNITS['M-09'] = {
   id:'M-09', tier:'middle1', level:'31', order:15,
   lineage:['nine-next-door'],
   generator:'md9_repeatToFrac',
-  title:{ ko:'순환소수를 분수로', en:'Repeating Decimal to Fraction', zh:'循环小数化分数' },
+  title:{ ko:'순환소수를 분수로 나타내기', en:'Repeating Decimal to Fraction', zh:'循环小数化分数' },
   subtitle:{ ko:'반복 전 자리가 있어도 걱정 마 — 이어붙이고 빼면 분수가 나옵니다', en:'Even with digits before the repeat, concatenate and subtract to get a fraction', zh:'就算前面有不循环的部分，连起来再相减就能得到分数' },
   icon:'🔁',
 
@@ -30,7 +30,7 @@ window.NM_UNITS['M-09'] = {
         en:'A fraction becomes a decimal that either stops or repeats — only those two. The converse holds too: any repeating decimal must come back to some fraction. A decimal that neither stops nor repeats can never return to a fraction, and those numbers are called irrational.',
         zh:'分数化成小数，只有终止和循环两种。反过来也成立：任何循环小数都一定能还原成某个分数。既不终止也不循环的小数无法还原成分数，这样的数叫无理数。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 이어붙이고 빼면 분자',en:'1) Concatenate and subtract for the numerator',zh:'① 连起来相减就是分子'},
         head:{ko:'0.4\\overline{6} = \\dfrac{42}{90} = \\dfrac{7}{15}',en:'0.4\\overline{6} = \\dfrac{42}{90} = \\dfrac{7}{15}',zh:'0.4\\overline{6} = \\dfrac{42}{90} = \\dfrac{7}{15}'},

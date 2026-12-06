@@ -7,7 +7,7 @@ window.NM_UNITS['H-04'] = {
   id:'H-04', tier:'advanced', level:'27', order:2,
   lineage:['nine-next-door'],
   generator:'adv_1001',
-  title:{ ko:'1001 자릿수 이동법칙', en:'The 1001 Repeat Rule', zh:'1001重复规律' },
+  title:{ ko:'1001을 곱하거나 1001로 나누기', en:'The 1001 Repeat Rule', zh:'1001重复规律' },
   subtitle:{ ko:'123×1001=123123! 1001은 사실 1000+1이에요.', en:'123×1001=123123! 1001 is secretly 1000+1.', zh:'123×1001=123123！1001其实是1000+1。' },
   icon:'🔁',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['H-04'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 숫자 마법 트릭',en:'1) A number magic trick',zh:'① 数字魔术'},
         head:{ko:'세 자리 수를 생각하고 ×7×11×13 해보세요',en:'Think of a 3-digit number, then ×7×11×13',zh:'想一个三位数，然后×7×11×13'},

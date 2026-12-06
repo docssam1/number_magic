@@ -22,7 +22,7 @@ window.NM_UNITS['M-102'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'세 근이 α, β, γ 이면 삼차식은 (x−α)(x−β)(x−γ) 로 쓸 수 있습니다. 이것을 펼쳐 계수와 비교하면, 근을 하나도 몰라도 근들의 합과 곱을 알 수 있습니다.',
         en:'If the roots are α, β, γ, the cubic can be written (x−α)(x−β)(x−γ). Expand it and compare coefficients: you learn the sum and product of the roots without knowing any of them.',

@@ -26,7 +26,7 @@ window.NM_UNITS['M-10'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2를 10번 곱한 수를 그냥 쓰면 1024입니다. 근데 2를 100번 곱하면? 그걸 매번 다 쓰긴 너무 귀찮습니다 — 더 짧게 쓸 방법 없을까요?',
         en:'Multiply 2 by itself 10 times and you get 1024. But what about 100 times? Writing that out every time is way too much work — is there a shorter way?',

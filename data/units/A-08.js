@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-08'] = {
   id:'A-08', tier:'beginner', level:'A', order:8,
   generator:'move10_2d',
-  title:{ ko:'수를 이사시켜요 2', en:'Move Digits (Two-Digit)', zh:'搬数字 2' },
+  title:{ ko:'수를 나누어 10을 만드는 덧셈의 활용', en:'Move Digits (Two-Digit)', zh:'搬数字 2' },
   subtitle:{ ko:'한 수에서 조금 빌려 다른 수를 딱 떨어지는 10으로 만들어요', en:'Borrow a little to round one number to the nearest ten', zh:'从一个数借一点，把另一个数凑成整十' },
   icon:'🚚',
 
@@ -26,7 +26,7 @@ window.NM_UNITS['A-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 딱 떨어지는 10이 편해요', en:'1) Multiples of 10 are easy to work with', zh:'① 整十数好算' },
         head:{ ko:'40, 50, 60처럼 딱 떨어지는 수가 더하기 쉬워요', en:'Round numbers like 40, 50, 60 are easier to add', zh:'像40、50、60这样的整十数更好算' },

@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-19'] = {
   id:'C-19', tier:'intermediate', level:'C', order:19,
   generator:'ml_div_simplify',
-  title:{ ko:'약분 나눗셈', en:'Simplify-First Division', zh:'约分除法' },
+  title:{ ko:'나누는 수와 나누어지는 수를 같은 수로 나누기', en:'Simplify-First Division', zh:'约分除法' },
   subtitle:{ ko:'84÷12: 양쪽을 같은 수로 줄이면 7÷1처럼 쉬워져요!', en:'84÷12: shrink both sides equally and it becomes as easy as 7÷1!', zh:'84÷12：两边同时缩小，就像7÷1一样简单！' },
   icon:'⚖️',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['C-19'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몫은 변하지 않아요',en:'1) The quotient never changes',zh:'① 商不会变'},
         head:{ko:'84÷12 = 42÷6 = 21÷3 = 7',en:'84÷12 = 42÷6 = 21÷3 = 7',zh:'84÷12 = 42÷6 = 21÷3 = 7'},

@@ -22,7 +22,7 @@ window.NM_UNITS['M-141'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'도로 잴 때 호의 길이는 2πr×(각/360°) 처럼 길었습니다. 라디안으로 재면 l=rθ, S=½r²θ 로 짧아집니다. 둘레가 정해진 부채꼴 가운데 가장 넓은 것도 찾아봅니다.',
         en:'In degrees, the arc length was a long formula, 2πr×(angle/360°). In radians it shortens to l=rθ and S=½r²θ. We will also find the widest sector with a fixed perimeter.',

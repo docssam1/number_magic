@@ -29,7 +29,7 @@ window.NM_UNITS['M-02'] = {
         en:'Around 628 CE, Indian mathematicians were already writing assets as + and debts as −, with rules for combining them. Negative numbers did not arrive late because they were hard — they arrived early, out of the very practical business of trade and interest.',
         zh:'大约公元628年，印度数学家已经把财产记作+、债务记作−，并整理出运算规则。负数出现得并不晚——它来自贸易和利息计算这种非常实际的需要。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 부호가 같으면 더하기',en:'1) Same sign — just add',zh:'① 同号就相加'},
         head:{ko:'(−4) + (−7) = −11',en:'(−4) + (−7) = −11',zh:'(−4) + (−7) = −11'},

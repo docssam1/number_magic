@@ -21,7 +21,7 @@ window.NM_UNITS['M-48'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'문자식 "3x+2"는 x가 어떤 수인지에 따라 값이 달라집니다. x=1이면 5, x=10이면 32입니다. 문자에 실제 수를 넣어서 값을 구하는 걸 "식의 값을 구한다"고 합니다.',
         en:'The expression "3x+2" changes value depending on what x is. If x=1, it\'s 5; if x=10, it\'s 32. Substituting an actual number for the letter to find the result is called "evaluating the expression".',

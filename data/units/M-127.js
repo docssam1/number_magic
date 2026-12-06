@@ -15,14 +15,14 @@ window.NM_UNITS['M-127'] = {
     generator:'md127_funcCount', level:'practice', count:6,
     params:{mode:'count'},
     intro:{
-      ko:'X 의 원소마다 Y 의 원소를 하나씩 고릅니다. 고르는 방법을 곱의 법칙으로 곱해 함수의 개수를 셉니다.',
+      ko:'X의 원소마다 Y의 원소를 하나씩 고릅니다. 고르는 방법을 곱의 법칙으로 곱해 함수의 개수를 셉니다.',
       en:'Choose one element of Y for each element of X, and multiply the numbers of choices (the multiplication rule) to count the functions.',
       zh:'为X的每个元素各选一个Y的元素，用乘法原理把选法相乘，数出函数的个数。'
     }
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'학생 3 명이 각자 좋아하는 과일을 사과·배 가운데 하나씩 적어 내는 방법은 몇 가지일까요? 학생마다 2 가지씩이니 2×2×2=8 가지입니다. 이것이 바로 함수의 개수입니다.',
         en:'In how many ways can 3 students each write down a favourite fruit, apple or pear? Each student has 2 choices, so 2×2×2=8 — exactly the number of functions.',
@@ -36,7 +36,7 @@ window.NM_UNITS['M-127'] = {
               zh:'X={1, 2, 3}、Y={a, b}时，1、2、3各从a、b中选一个，所以函数有<b>8</b>个。'},
         mathSteps:['2^{3}=8'],
         result:{ko:'원소마다 고르고 곱하기!',en:'Choose for each, then multiply!',zh:'逐个选，再相乘！'},
-        book:{ko:'n(X)=m, n(Y)=n 이면 함수의 개수는 nᵐ 입니다. 지수는 X 의 원소의 개수입니다.',
+        book:{ko:'n(X)=m, n(Y)=n이면 함수의 개수는 nᵐ개입니다. 지수는 X의 원소의 개수입니다.',
               en:'If n(X)=m and n(Y)=n there are nᵐ functions; the exponent is the size of X.',
               zh:'n(X)=m、n(Y)=n时函数有nᵐ个，指数是X的元素个数。'} },
 
@@ -74,7 +74,7 @@ window.NM_UNITS['M-127'] = {
       { tex:{ko:'X=\\{1,2,3\\},\\ Y=\\{a,b,c\\}\\ \\Rightarrow\\ 3!=\\square',en:'X=\\{1,2,3\\},\\ Y=\\{a,b,c\\}\\ \\Rightarrow\\ 3!=\\square',zh:'X=\\{1,2,3\\},\\ Y=\\{a,b,c\\}\\ \\Rightarrow\\ 3!=\\square'}, answer:6,
         hint:{ ko:'일대일대응의 개수 3×2×1', en:'One-to-one correspondences: 3×2×1', zh:'一一对应的个数3×2×1' } }
     ],
-    open:{ ko:'n(X)=3, n(Y)=2 일 때 X 에서 Y 로의 일대일함수가 하나도 없는 까닭을 설명해 봅니다.',
+    open:{ ko:'n(X)=3, n(Y)=2일 때 X에서 Y로의 일대일함수가 하나도 없는 까닭을 설명해 봅니다.',
       en:'Explain why there is no one-to-one function from X to Y when n(X)=3 and n(Y)=2.',
       zh:'说说n(X)=3、n(Y)=2时为什么不存在从X到Y的单射。' },
     openHint:{ ko:'서로 다른 원소 3 개에 서로 다른 값 3 개가 필요한데 Y 에는 2 개뿐이므로 두 원소는 같은 값을 가질 수밖에 없습니다.',

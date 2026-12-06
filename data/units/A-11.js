@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-11'] = {
   id:'A-11', tier:'beginner', level:'A', order:11,
   generator:'restSubtract',
-  title:{ ko:'쉬었다 빼기', en:'Rest, Then Subtract', zh:'歇一下再减' },
+  title:{ ko:'뺄 수를 나누어 차례로 빼기', en:'Rest, Then Subtract', zh:'歇一下再减' },
   subtitle:{ ko:'몇 십까지 먼저 빼고, 잠깐 쉬었다 나머지를 빼요', en:'Subtract to a ten first, then rest and subtract the rest', zh:'先减到整十，歇一下再减剩下的' },
   icon:'🛌',
 
@@ -26,7 +26,7 @@ window.NM_UNITS['A-11'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 몇 십까지만 먼저 빼요', en:'1) Subtract just enough to reach a ten', zh:'① 先减到整十' },
         head:{ ko:'한 번에 다 빼지 않고, 나눠서 빼요', en:'Don\'t subtract it all at once — split it up', zh:'不要一次减完，分开来减' },

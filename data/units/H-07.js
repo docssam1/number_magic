@@ -7,7 +7,7 @@ window.NM_UNITS['H-07'] = {
   id:'H-07', tier:'advanced', level:'28', order:1,
   lineage:['place-magic'],
   generator:'adv_nearSquare',
-  title:{ ko:'50·100·1000 근처 수의 제곱', en:'Squares Near 50, 100 & 1000', zh:'接近50·100·1000的平方' },
+  title:{ ko:'기준이 되는 수를 이용한 제곱', en:'Squares Near 50, 100 & 1000', zh:'接近50·100·1000的平方' },
   subtitle:{ ko:'104² = 앞자리(104+4)와 뒷자리(4²)를 이어붙여요!', en:'104² = attach the front (104+4) and back (4²)!', zh:'104² = 把前面(104+4)和后面(4²)拼起来！' },
   icon:'🪞',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['H-07'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 100 근처: 앞자리+뒷자리',en:'1) Near 100: front + back',zh:'① 接近100：前面+后面'},
         head:{ko:'104² = 108 | 16 = 10816',en:'104² = 108 | 16 = 10816',zh:'104² = 108 | 16 = 10816'},

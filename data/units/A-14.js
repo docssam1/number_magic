@@ -26,7 +26,7 @@ window.NM_UNITS['A-14'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 100을 하나 앞으로 옮겨요', en:'1) Move one hundred to the front', zh:'① 挪一个百到前面' },
         head:{ ko:'세 자리 수를 100과 나머지로 나눠요', en:'Split the 3-digit number into 100 and the rest', zh:'把三位数分成100和其余部分' },

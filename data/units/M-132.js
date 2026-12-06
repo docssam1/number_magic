@@ -22,7 +22,7 @@ window.NM_UNITS['M-132'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'√(−4) 는 실수가 아닙니다. 그래서 문자가 들어간 근호는 "근호 안이 0 이상" 이라는 조건을 달고 다닙니다. 그리고 분모의 근호는 켤레를 곱해 없애면 계산이 훨씬 쉬워집니다.',
         en:'√(−4) is not a real number, so a radical with a letter always carries the condition "radicand at least 0". And a radical in a denominator is much easier to handle once the conjugate removes it.',

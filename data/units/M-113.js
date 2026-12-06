@@ -22,7 +22,7 @@ window.NM_UNITS['M-113'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'대표 두 명을 뽑을 때 "A, B" 와 "B, A" 는 같은 뽑기입니다. 순열로 센 뒤, 같은 묶음이 몇 번씩 겹쳐 세어졌는지로 나누면 조합이 됩니다.',
         en:'When picking two representatives, "A, B" and "B, A" are the same choice. Count as permutations, then divide by how many times each group was counted.',

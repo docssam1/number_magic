@@ -26,7 +26,7 @@ window.NM_UNITS['N-13'] = {
         en:'Not knowing is itself a clue. If the two in front were both blue, the back one would instantly know they were red. Saying nothing rules that out — and the middle one can then reason from the front. Even a non-answer carries information.',
         zh:'说不知道本身就是线索。如果前面两人都是蓝色，最后面的人立刻就知道自己是红色。他说不知道，就排除了这种情况，中间的人便能据此推理。没说出的答案也是信息。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 십자 퍼즐의 비밀!',en:'1) The secret of the cross puzzle!',zh:'① 十字谜题的秘密！'},
         head:{ko:'위+아래는 왼쪽+오른쪽과 같아요',en:'Top+bottom equals left+right',zh:'上+下等于左+右'},

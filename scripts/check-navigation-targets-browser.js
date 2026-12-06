@@ -32,12 +32,31 @@ const labelPatterns={courseroad:/연산|course roadmap|运算路线/i,roadmap:/�
      await p.evaluate(()=>{__NAV.reset();__NAV.course();});await p.locator('#charChipBtn').click();await p.locator('#backCloset').click();await p.evaluate(()=>__NAV.tier());await back(p,'#backMap','course-closet-tier','tier',width,lang);
      await p.evaluate(()=>{__NAV.reset();__NAV.continued();});await back(p,'#backMap','desk-continue-unit','title',width,lang);
      await p.evaluate(()=>{__NAV.reset();__NAV.catalogTier('intermediate');});
-     assert.deepEqual(await p.locator('.nm-level-group-title').allTextContents(),['창의수연 중급 전략','구구 기초 · 필요할 때 복습']);
+     assert.doesNotMatch(await p.locator('#screen').textContent(),/창의\s*수연/);
+     assert.deepEqual(await p.locator('.nm-level-group-title').allTextContents(),['독셈','구구 기초 · 필요할 때 복습']);
      assert.equal(await p.locator('.nm-level.open .nm-unit[data-unit]').first().getAttribute('data-unit'),'C-01','ADVANCE starts with creative strategy');
      assert.equal(await p.locator('.nm-level-group-title').last().evaluate(e=>e.nextElementSibling?.querySelector('.nm-unit')?.getAttribute('data-unit')),'B-01','times tables remain optional review');
      assert.equal(await p.locator('.nm-tier-progress-n').innerText(),'0/35','optional times tables do not inflate creative progress');
      assert.equal(await p.locator('.nm-levels').evaluate(e=>e.scrollWidth<=e.clientWidth),true,'ADVANCE catalog fits a phone');
      await p.screenshot({path:path.join(OUT,'390-ko-advance.png')});
+    }
+    for(const [id,exit] of [['ttSheet','backExam'],['ttStory','roadBack'],['ttHist','hqBack'],['ttMz','mzBack'],['ttDiag','pdBack'],['ttRoad','crBack']]){
+      await p.evaluate(()=>{__NAV.reset();__NAV.view('title');});
+      await p.locator('#'+id).evaluate(el=>el.click());
+      if(id==='ttRoad'){
+        await p.locator('#crViewMap').click();
+        await p.locator('#crMonths').click();
+        assert(await p.locator('#nmPersonalPlan').evaluate(e=>e.open&&!e.closest('[hidden]')));
+        const month=p.locator('[data-plan-course]').first();
+        const course=await month.getAttribute('data-plan-course');
+        await month.click();
+        assert.equal(await p.evaluate(()=>document.activeElement.dataset.c),course);
+        await p.locator('#crMonths').click();
+        assert(await month.evaluate(e=>document.activeElement===e));
+        assert(await p.locator('.nm-cr-view-switch').evaluate(e=>[...e.children].every(b=>b.scrollWidth<=b.clientWidth+1)));
+        await p.screenshot({path:path.join(OUT,width+'-'+lang+'-plan.png')});
+      }
+      await back(p,'#'+exit,'desk-'+id,'title',width,lang);
     }
     const upper=await p.evaluate(()=>__NAV.catalog().filter(t=>!['numberland','beginner','intermediate','advanced'].includes(t.id)));
     for(const tier of upper){

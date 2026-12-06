@@ -24,7 +24,7 @@ window.NM_UNITS['M-65'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'도로의 "경사 8%" 표지판은 100m를 가는 동안 8m 올라간다는 뜻입니다. 8÷100 = 0.08 — 이게 바로 그 도로의 기울기입니다. 정비례(y=ax)에서 배운 a가 원점을 떠나 어디서든 출발할 수 있게 된 게 일차함수 y=ax+b입니다.',
         en:'A road sign reading "8% grade" means you climb 8 m over every 100 m you travel. 8 divided by 100 is 0.08, and that is the road’s slope. A linear function y=ax+b is just the a you met in direct proportion, now free to start from anywhere instead of the origin.',

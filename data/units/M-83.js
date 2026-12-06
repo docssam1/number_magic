@@ -24,7 +24,7 @@ window.NM_UNITS['M-83'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'x+x=2x라는 걸 압니다. 그럼 √2+√2는 얼마일까요? √2를 하나의 문자처럼 생각하면 답이 보입니다.',
         en:'You know x+x=2x. So what is √2+√2? Think of √2 as if it were a single letter, and the answer appears.',

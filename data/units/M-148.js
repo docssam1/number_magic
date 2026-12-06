@@ -22,7 +22,7 @@ window.NM_UNITS['M-148'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'복리로 맡긴 돈은 해마다 (1+r) 배가 됩니다. 매년 같은 돈을 넣으면 먼저 넣은 돈일수록 더 여러 번 불어나서, 모인 금액은 등비수열을 이룹니다. 등비수열의 합 공식이 곧 저축 계산기입니다.',
         en:'Money left at compound interest is multiplied by (1+r) each year. Saving the same amount every year, the earlier deposits grow more times, so the amounts form a geometric sequence. The geometric-series formula is a savings calculator.',

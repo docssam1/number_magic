@@ -22,7 +22,7 @@ window.NM_UNITS['M-137'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=2ˣ 은 오르막만 있는 길입니다. 그래서 가장 높은 곳과 가장 낮은 곳은 길의 양 끝에 있습니다. 그런데 4ˣ 과 2ˣ 이 섞이면 길에 골짜기가 생깁니다.',
         en:'y=2ˣ is a road that only goes uphill, so its highest and lowest points are at the two ends. But when 4ˣ and 2ˣ are mixed, a valley appears.',

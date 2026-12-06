@@ -597,7 +597,7 @@
         : style === 'plain'
           ? T3('화살표 위의 수만큼 더하거나 빼서 빈 원을 채워요', 'Add or subtract the number on each arrow to fill the blank circles', '按箭头上的数加或减，填空圆')
           : T3(`화살표 규칙대로 빈 원을 채워요. 실선은 ${a} 큰 수, 점선은 ${b} 작은 수`,
-            `Follow the arrow rule to fill the blank circles. Solid = ${a} more, dashed = ${b} less`,
+            `Fill the blank circles. Solid arrow: ${a} more. Dashed arrow: ${b} less.`,
             `按箭头规则填空圆。实线是多${a}，虚线是少${b}`);
       return {
         prompt, answer, answerType: 'number', widget: 'arrowChain',
@@ -666,8 +666,8 @@
       const example = pick(rng, pairs);
       const fr = pick(rng, FRUITS);
       if (!prompt) prompt = T3(`${josa(fr[1], '을', '를')} ${whole}개 두 접시에 나눠 담는 방법을 모두 찾아요. 순서가 달라도 같은 방법이에요.`,
-        `Find every way to share ${whole} ${fr[2]} between two plates. The same two numbers in a different order count once`,
-        `找出把${whole}个${fr[3]}分到两个盘子里的所有方法。两个数一样只是顺序不同算同一种`);
+        `Find every way to share ${whole} ${fr[2]} between two plates. The same two numbers in a different order count once.`,
+        `找出把${whole}个${fr[3]}分到两个盘子里的所有方法。两个数一样只是顺序不同算同一种。`);
       return {
         prompt, answer: pairs.length, answerType: 'number', widget: 'splitList',
         whole, example, ordered, minPart, caps, cmp, pairs, k: pairs.length, emoji: fr[0], keyFields: ['whole', 'example', 'cmp', 'caps', 'emoji']
@@ -774,13 +774,13 @@
       const [tok, ko, en, zh] = an;
       const story = tmpl === 'score'
         ? T3(`${ko} 팀이 이겼어요. 이긴 팀은 {0}점, 진 팀은 {1}점이에요. 모두 합쳐 {2}점이에요.`,
-          `The ${en} team won. The winners scored {0}, the losers scored {1}, and together they scored {2}.`,
+          `The ${en} team won with {0}. Losers: {1}. Total: {2}.`,
           `${zh}队赢了。赢的队得了{0}分，输的队得了{1}分，一共{2}分。`)
         : T3(`${ko} 반 친구는 모두 {0}명이에요. 빨간 모자는 {1}명, 파란 모자는 {2}명이고, 빨간 모자가 {3}명 더 많아요.`,
-          `The ${en} class has {0} friends in all. {1} wear red hats and {2} wear blue hats, so {3} more wear red.`,
+          `The ${en} class has {0} friends. {1} wear red hats, {2} wear blue. Red has {3} more.`,
           `${zh}班一共有{0}个朋友。戴红帽子的有{1}个，戴蓝帽子的有{2}个，红帽子多{3}个。`);
       return {
-        prompt: T3('이야기에 알맞은 수를 주머니에서 찾아 빈 칸에 넣어요', 'Find the right number in the pouch for each blank in the story', '从口袋里找出合适的数，填进故事的空格'),
+        prompt: T3('이야기에 알맞은 수를 주머니에서 찾아 빈 칸에 넣어요', 'Put the right numbers from the pouch in the blanks', '从口袋里找出合适的数，填进故事的空格'),
         answer: enc(sol), answerType: 'number', widget: 'storyFill',
         tmpl, story, slots: sol.length, chips, sol, scene: { emoji: tok },
         sig: tmpl + ':' + sol.join('-') + ':' + tok, keyFields: ['sig']

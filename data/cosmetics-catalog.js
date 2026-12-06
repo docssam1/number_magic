@@ -1,6 +1,6 @@
 /* Original wizard cosmetics. Load after numi-avatar.js.
    Extends existing hat/cape/bg contracts; no free unlock, network, wallet or progress mutation.
-   art.shape names identify original SVG geometry in numi-render.js, never external assets. */
+   Each item uses an embedded illustration or original vector geometry. */
 (function(root){
 'use strict';
 const prices={common:80,rare:180,epic:360,legendary:600};
@@ -10,7 +10,26 @@ function make(id,names,features,rarity,colors){
     description:text(...features),desc:text(...features),
     art:{shape:id,base:colors[0],trim:colors[1],accent:colors[2]||'#fff5d7'}};
 }
+// Only offer illustrated wearables when their artwork loaded. No additional
+// request is needed for the thumbnail, the worn hat or the town billboard.
+function illustratedHat(id,rarity,names,features){
+  const src=(root.NM_COLLECTIBLE_ART||{})[id];
+  if(typeof src!=='string'||!/^data:image\/webp;base64,[a-z0-9+/]+=*$/i.test(src))return null;
+  return {id,...text(...names),free:false,price:prices[rarity],rarity,
+    description:text(...features),desc:text(...features),art:{shape:id,src}};
+}
+const illustrated=[
+  illustratedHat('berry-beret','common',['딸기 베레모','Strawberry beret','草莓贝雷帽'],['빨갛게 익은 딸기를 쏙 닮았어요.','Shaped like a ripe strawberry.','像一颗熟透的草莓。']),
+  illustratedHat('whale-cap','common',['아기 고래 모자','Little whale cap','小鲸鱼帽'],['아기 고래가 머리 위에서 헤엄쳐요.','A little whale swims overhead.','小鲸鱼在头顶游泳。']),
+  illustratedHat('bear-band','rare',['곰 귀 머리띠','Bear ears','小熊耳朵发箍'],['동그란 곰 귀가 양쪽에 달렸어요.','A pair of round bear ears.','两侧各有一只圆圆的小熊耳朵。']),
+  illustratedHat('bunny-band','rare',['토끼 귀 머리띠','Bunny ears','兔耳发箍'],['긴 토끼 귀가 쫑긋 솟아 있어요.','Two long rabbit ears perk up.','两只长长的兔耳朵竖了起来。']),
+  illustratedHat('dragon-crown','epic',['용의 왕관','Dragon crown','龙之冠'],['왕관에 용의 뿔을 달았어요.','A crown with dragon horns.','王冠上有一对龙角。']),
+  illustratedHat('butterfly-tiara','epic',['나비 왕관','Butterfly tiara','蝴蝶头冠'],['나비가 왕관 위에 날개를 펼쳤어요.','A butterfly spreads its wings on a tiara.','蝴蝶在头冠上展开翅膀。']),
+  illustratedHat('galaxy-hat','legendary',['은하수 마법 모자','Galaxy wizard hat','银河魔法帽'],['모자에 밤하늘의 별빛을 담았어요.','A wizard hat full of starlight.','魔法帽里装满了星光。']),
+  illustratedHat('phoenix-crown','legendary',['불사조 왕관','Phoenix crown','凤凰王冠'],['불사조의 날개를 닮은 왕관이에요.','A crown shaped like phoenix wings.','王冠形似凤凰的翅膀。'])
+].filter(Boolean);
 const hats=[
+  ...illustrated,
   make('explorer-brim',['깃털 탐험모','Feather explorer hat','羽毛探险帽'],['넓은 챙에 깃털을 꽂은 탐험 모자예요.','A broad brim and a tall feather for exploring.','宽帽檐上插着羽毛的探险帽。'],'common',['#806547','#d5b779','#eae0bb']),
   make('scholar-beret',['별단추 베레모','Star-button beret','星扣贝雷帽'],['납작한 베레모에 작은 별단추를 달았어요.','A soft flat beret fastened with a little star.','扁软贝雷帽上缀着一颗星扣。'],'common',['#655276','#bca4c9','#f3d58a']),
   make('library-cap',['책갈피 학사모','Bookmark scholar cap','书签学士帽'],['네모난 윗판과 긴 책갈피 술이 달렸어요.','A square crown with a bookmark-shaped tassel.','方形帽顶配着书签形的流苏。'],'common',['#3b5259','#cfb677','#f7ead0']),
@@ -76,7 +95,7 @@ function register(){
     for(const candidate of groups[type])if(!list.some(x=>x.id===candidate.id))list.push(candidate);
   });
 }
-const api={version:'20261024-cosmetics51',groups,prices,register,item,
+const api={version:'20261203-illustrated-hats',groups,prices,register,item,
   isNewItem:(type,id)=>!!item(type,id),
   // The 3D mesh kit predates these shapes. Use the existing original-HTML billboard path
   // rather than silently dropping a purchased hat or cape. Portrait BGs stay portrait-only.

@@ -1,0 +1,1923 @@
+{
+  "threads": 352,
+  "levels": 1352,
+  "units": 295,
+  "generatedIdentical": 4056,
+  "counts": {
+    "thread": 144,
+    "level": 89,
+    "unit": 85
+  },
+  "changes": [
+    {
+      "kind": "thread",
+      "id": "NS1",
+      "before": "자릿값 읽기",
+      "after": "수 읽기와 자릿값"
+    },
+    {
+      "kind": "thread",
+      "id": "NS2",
+      "before": "모으기·가르기",
+      "after": "수의 모으기와 가르기"
+    },
+    {
+      "kind": "thread",
+      "id": "NS3",
+      "before": "보수 5·10",
+      "after": "5와 10이 되는 두 수"
+    },
+    {
+      "kind": "level",
+      "id": "NS3@1",
+      "before": "보수 5",
+      "after": "더하여 5가 되는 두 수"
+    },
+    {
+      "kind": "level",
+      "id": "NS3@2",
+      "before": "보수 10",
+      "after": "더하여 10이 되는 두 수"
+    },
+    {
+      "kind": "thread",
+      "id": "NS4",
+      "before": "보수 100·1000",
+      "after": "100과 1000이 되는 두 수"
+    },
+    {
+      "kind": "level",
+      "id": "NS4@1",
+      "before": "보수 100(몇십)",
+      "after": "더하여 100이 되는 몇십"
+    },
+    {
+      "kind": "level",
+      "id": "NS4@2",
+      "before": "보수 100",
+      "after": "더하여 100이 되는 두 수"
+    },
+    {
+      "kind": "level",
+      "id": "NS4@3",
+      "before": "보수 1000",
+      "after": "더하여 1000이 되는 두 수"
+    },
+    {
+      "kind": "thread",
+      "id": "NS5",
+      "before": "두 배 수(twin)",
+      "after": "두 배인 수"
+    },
+    {
+      "kind": "thread",
+      "id": "AD1",
+      "before": "한 자리 덧셈(올림×)",
+      "after": "받아올림이 없는 한 자리 수의 덧셈"
+    },
+    {
+      "kind": "thread",
+      "id": "AD2",
+      "before": "받아올림 덧셈(한 자리)",
+      "after": "받아올림이 있는 한 자리 수의 덧셈"
+    },
+    {
+      "kind": "thread",
+      "id": "AD3",
+      "before": "두 자리+한 자리",
+      "after": "두 자리·세 자리 수와 한 자리 수의 덧셈"
+    },
+    {
+      "kind": "level",
+      "id": "AD3@1",
+      "before": "올림×",
+      "after": "받아올림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "AD3@2",
+      "before": "올림",
+      "after": "받아올림"
+    },
+    {
+      "kind": "level",
+      "id": "AD3@5",
+      "before": "가로셈(올림)",
+      "after": "가로셈(받아올림)"
+    },
+    {
+      "kind": "level",
+      "id": "AD3@6",
+      "before": "세로셈(올림)",
+      "after": "세로셈(받아올림)"
+    },
+    {
+      "kind": "thread",
+      "id": "AD4",
+      "before": "몇십·몇백 덧뺄",
+      "after": "몇십·몇백의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "level",
+      "id": "AD4@1",
+      "before": "몇십±몇십(올림 없음)",
+      "after": "몇십±몇십(받아올림 없음)"
+    },
+    {
+      "kind": "level",
+      "id": "AD4@2",
+      "before": "몇십+몇십(올림)",
+      "after": "몇십+몇십(받아올림)"
+    },
+    {
+      "kind": "level",
+      "id": "AD4@4",
+      "before": "몇백+몇백(올림)",
+      "after": "몇백+몇백(받아올림)"
+    },
+    {
+      "kind": "thread",
+      "id": "AD9",
+      "before": "10 이용 덧셈(보정 전략)",
+      "after": "10을 이용한 덧셈"
+    },
+    {
+      "kind": "thread",
+      "id": "AD5",
+      "before": "두 자리+두 자리",
+      "after": "두 자리 수끼리의 덧셈"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@1",
+      "before": "올림 없음",
+      "after": "받아올림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@2",
+      "before": "일의 자리 올림",
+      "after": "일의 자리 받아올림"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@3",
+      "before": "십의 자리 올림",
+      "after": "십의 자리 받아올림"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@4",
+      "before": "올림 두 번(연속)",
+      "after": "받아올림 두 번(연속)"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@5",
+      "before": "올림 섞기",
+      "after": "받아올림 섞기"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@6",
+      "before": "가로셈(올림 섞기)",
+      "after": "가로셈(받아올림 섞기)"
+    },
+    {
+      "kind": "level",
+      "id": "AD5@7",
+      "before": "세로셈(올림 섞기)",
+      "after": "세로셈(받아올림 섞기)"
+    },
+    {
+      "kind": "thread",
+      "id": "AD6",
+      "before": "세 자리 덧셈",
+      "after": "세 자리 수의 덧셈"
+    },
+    {
+      "kind": "level",
+      "id": "AD6@1",
+      "before": "3d+2d(올림 없음)",
+      "after": "세 자리 수+두 자리 수(받아올림 없음)"
+    },
+    {
+      "kind": "level",
+      "id": "AD6@2",
+      "before": "3d+2d(올림)",
+      "after": "세 자리 수+두 자리 수(받아올림)"
+    },
+    {
+      "kind": "level",
+      "id": "AD6@3",
+      "before": "3d+3d(올림 없음)",
+      "after": "세 자리 수+세 자리 수(받아올림 없음)"
+    },
+    {
+      "kind": "level",
+      "id": "AD6@4",
+      "before": "3d+3d(올림 한 번)",
+      "after": "세 자리 수+세 자리 수(받아올림 한 번)"
+    },
+    {
+      "kind": "level",
+      "id": "AD6@5",
+      "before": "3d+3d(연속 올림)",
+      "after": "세 자리 수+세 자리 수(연속 받아올림)"
+    },
+    {
+      "kind": "thread",
+      "id": "AD7",
+      "before": "네 자리 덧뺄",
+      "after": "네 자리 수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "level",
+      "id": "AD7@1",
+      "before": "4d+4d(올림 없음)",
+      "after": "네 자리 수+네 자리 수(받아올림 없음)"
+    },
+    {
+      "kind": "level",
+      "id": "AD7@2",
+      "before": "4d+4d(올림)",
+      "after": "네 자리 수+네 자리 수(받아올림)"
+    },
+    {
+      "kind": "level",
+      "id": "AD7@3",
+      "before": "4d±4d(섞기)",
+      "after": "네 자리 수±네 자리 수(섞기)"
+    },
+    {
+      "kind": "thread",
+      "id": "AD8",
+      "before": "여러 수 덧셈(짝 묶기)",
+      "after": "여러 수의 덧셈"
+    },
+    {
+      "kind": "level",
+      "id": "AD8@4",
+      "before": "새치기 덧셈",
+      "after": "더하는 순서를 바꾸어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "AD11",
+      "before": "수를 이사시켜 10 만들기",
+      "after": "수를 나누어 10을 만드는 덧셈"
+    },
+    {
+      "kind": "thread",
+      "id": "AD12",
+      "before": "계단식 덧셈",
+      "after": "더하는 수를 나누어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "AD13",
+      "before": "끼리끼리 더하기",
+      "after": "자릿값에 따라 나누어 더하기"
+    },
+    {
+      "kind": "thread",
+      "id": "AD14",
+      "before": "끊어서 더하기",
+      "after": "수를 나누어 더하기"
+    },
+    {
+      "kind": "thread",
+      "id": "AD15",
+      "before": "앞부터 계산하기",
+      "after": "높은 자리부터 덧셈과 뺄셈하기"
+    },
+    {
+      "kind": "thread",
+      "id": "AD16",
+      "before": "기준수로 더하기",
+      "after": "기준이 되는 수를 이용한 덧셈"
+    },
+    {
+      "kind": "thread",
+      "id": "SB1",
+      "before": "한 자리 뺄셈",
+      "after": "한 자리 수의 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "SB2",
+      "before": "몇십−한 자리·100−수",
+      "after": "몇십과 100에서 수 빼기"
+    },
+    {
+      "kind": "level",
+      "id": "SB2@1",
+      "before": "몇십−1d",
+      "after": "몇십−한 자리 수"
+    },
+    {
+      "kind": "level",
+      "id": "SB2@2",
+      "before": "100−1d/2d",
+      "after": "100−한 자리 수/두 자리 수"
+    },
+    {
+      "kind": "thread",
+      "id": "SB3",
+      "before": "두 자리−한 자리",
+      "after": "두 자리 수에서 한 자리 수 빼기"
+    },
+    {
+      "kind": "level",
+      "id": "SB3@1",
+      "before": "내림×",
+      "after": "받아내림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "SB3@2",
+      "before": "내림",
+      "after": "받아내림"
+    },
+    {
+      "kind": "level",
+      "id": "SB3@3",
+      "before": "가로셈(내림)",
+      "after": "가로셈(받아내림)"
+    },
+    {
+      "kind": "level",
+      "id": "SB3@4",
+      "before": "세로셈(내림)",
+      "after": "세로셈(받아내림)"
+    },
+    {
+      "kind": "thread",
+      "id": "SB4",
+      "before": "두 자리−두 자리",
+      "after": "두 자리 수끼리의 뺄셈"
+    },
+    {
+      "kind": "level",
+      "id": "SB4@1",
+      "before": "내림×",
+      "after": "받아내림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "SB4@2",
+      "before": "내림",
+      "after": "받아내림"
+    },
+    {
+      "kind": "level",
+      "id": "SB4@3",
+      "before": "가로셈(내림)",
+      "after": "가로셈(받아내림)"
+    },
+    {
+      "kind": "level",
+      "id": "SB4@4",
+      "before": "세로셈(내림)",
+      "after": "세로셈(받아내림)"
+    },
+    {
+      "kind": "thread",
+      "id": "SB5",
+      "before": "더 빼고 돌려받기",
+      "after": "더 빼고 더하여 계산하기"
+    },
+    {
+      "kind": "level",
+      "id": "SB5@1",
+      "before": "2d−(7~9)",
+      "after": "두 자리 수−(7~9)"
+    },
+    {
+      "kind": "level",
+      "id": "SB5@2",
+      "before": "3d−2d",
+      "after": "세 자리 수−두 자리 수"
+    },
+    {
+      "kind": "thread",
+      "id": "SB6",
+      "before": "큰 수 뺄셈(3·4자리)",
+      "after": "세 자리·네 자리 수의 뺄셈"
+    },
+    {
+      "kind": "level",
+      "id": "SB6@1",
+      "before": "3d−3d(내림 없음)",
+      "after": "세 자리 수−세 자리 수(받아내림 없음)"
+    },
+    {
+      "kind": "level",
+      "id": "SB6@2",
+      "before": "3d−3d(내림 한 번)",
+      "after": "세 자리 수−세 자리 수(받아내림 한 번)"
+    },
+    {
+      "kind": "level",
+      "id": "SB6@3",
+      "before": "3d−3d(연속 내림)",
+      "after": "세 자리 수−세 자리 수(연속 받아내림)"
+    },
+    {
+      "kind": "level",
+      "id": "SB6@4",
+      "before": "0에서 빌리기",
+      "after": "0이 있는 수의 받아내림"
+    },
+    {
+      "kind": "level",
+      "id": "SB6@5",
+      "before": "4d−4d(연속 내림)",
+      "after": "네 자리 수−네 자리 수(연속 받아내림)"
+    },
+    {
+      "kind": "thread",
+      "id": "SB7",
+      "before": "식의 변형",
+      "after": "뺄셈식을 바꾸어 계산하기"
+    },
+    {
+      "kind": "level",
+      "id": "SB7@1",
+      "before": "끼리끼리",
+      "after": "빼는 순서를 바꾸어 계산하기"
+    },
+    {
+      "kind": "level",
+      "id": "SB7@2",
+      "before": "10s 만들기",
+      "after": "몇십을 만들어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "SB8",
+      "before": "자리별 빼기·쉬었다 빼기",
+      "after": "자릿값에 따라 나누어 빼기"
+    },
+    {
+      "kind": "level",
+      "id": "SB8@2",
+      "before": "쉬었다 빼기",
+      "after": "뺄 수를 나누어 차례로 빼기"
+    },
+    {
+      "kind": "thread",
+      "id": "SB9",
+      "before": "반대로 채우기",
+      "after": "덧셈을 이용한 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "SB10",
+      "before": "백을 떼어 빼기",
+      "after": "100을 나누어 빼기"
+    },
+    {
+      "kind": "thread",
+      "id": "SB12",
+      "before": "같은 수 더해서·빼서 빼기",
+      "after": "두 수에 같은 수를 더하거나 빼서 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "SB13",
+      "before": "쪼개서 빼기",
+      "after": "뺄 수를 나누어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "SB14",
+      "before": "999 마법과 부족한 수",
+      "after": "100·1000과 같은 수에서 빼기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML1",
+      "before": "배와 반(×2·÷2)",
+      "after": "2를 곱하거나 2로 나누기"
+    },
+    {
+      "kind": "level",
+      "id": "ML2@3",
+      "before": "2~5단 mix",
+      "after": "2~5단 섞어 계산하기"
+    },
+    {
+      "kind": "level",
+      "id": "ML3@3",
+      "before": "6~9단 mix",
+      "after": "6~9단 섞어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML4",
+      "before": "구구 mix·□채우기",
+      "after": "곱셈구구와 빈칸 채우기"
+    },
+    {
+      "kind": "level",
+      "id": "ML4@1",
+      "before": "2~9단 mix",
+      "after": "2~9단 섞어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML5",
+      "before": "몇십 곱",
+      "after": "몇십의 곱셈"
+    },
+    {
+      "kind": "level",
+      "id": "ML5@1",
+      "before": "10s×1d",
+      "after": "몇십×한 자리 수"
+    },
+    {
+      "kind": "level",
+      "id": "ML5@2",
+      "before": "10s×10s",
+      "after": "몇십×몇십"
+    },
+    {
+      "kind": "thread",
+      "id": "ML6",
+      "before": "두 자리×한 자리(분배 암산)",
+      "after": "두 자리 수와 한 자리 수의 곱셈"
+    },
+    {
+      "kind": "level",
+      "id": "ML6@1",
+      "before": "올림 없음",
+      "after": "받아올림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "ML6@2",
+      "before": "십의 자리에서 올림",
+      "after": "십의 자리에서 받아올림"
+    },
+    {
+      "kind": "level",
+      "id": "ML6@3",
+      "before": "일의 자리에서 올림",
+      "after": "일의 자리에서 받아올림"
+    },
+    {
+      "kind": "level",
+      "id": "ML6@4",
+      "before": "올림이 번져 100을 넘음",
+      "after": "받아올림이 번져 100을 넘음"
+    },
+    {
+      "kind": "level",
+      "id": "ML6@5",
+      "before": "올림 두 번",
+      "after": "받아올림 두 번"
+    },
+    {
+      "kind": "level",
+      "id": "ML6@6",
+      "before": "올림 섞기",
+      "after": "받아올림 섞기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML7",
+      "before": "세 자리×한 자리",
+      "after": "세 자리 수와 한 자리 수의 곱셈"
+    },
+    {
+      "kind": "level",
+      "id": "ML7@1",
+      "before": "올림 없음",
+      "after": "받아올림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "ML7@2",
+      "before": "올림 한 번",
+      "after": "받아올림 한 번"
+    },
+    {
+      "kind": "level",
+      "id": "ML7@3",
+      "before": "올림 두 번(연속)",
+      "after": "받아올림 두 번(연속)"
+    },
+    {
+      "kind": "thread",
+      "id": "ML8",
+      "before": "두 자리×두 자리",
+      "after": "두 자리 수끼리의 곱셈"
+    },
+    {
+      "kind": "level",
+      "id": "ML8@2",
+      "before": "올림 없음",
+      "after": "받아올림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "ML8@3",
+      "before": "올림 한 번",
+      "after": "받아올림 한 번"
+    },
+    {
+      "kind": "level",
+      "id": "ML8@4",
+      "before": "올림 두 번",
+      "after": "받아올림 두 번"
+    },
+    {
+      "kind": "level",
+      "id": "ML8@5",
+      "before": "올림 세 번 이상",
+      "after": "받아올림 세 번 이상"
+    },
+    {
+      "kind": "thread",
+      "id": "ML9",
+      "before": "세 자리×두 자리",
+      "after": "세 자리 수와 두 자리 수의 곱셈"
+    },
+    {
+      "kind": "level",
+      "id": "ML9@2",
+      "before": "올림 없음",
+      "after": "받아올림 없음"
+    },
+    {
+      "kind": "level",
+      "id": "ML9@3",
+      "before": "올림 한두 번",
+      "after": "받아올림 한두 번"
+    },
+    {
+      "kind": "level",
+      "id": "ML9@4",
+      "before": "올림 서너 번",
+      "after": "받아올림 서너 번"
+    },
+    {
+      "kind": "level",
+      "id": "ML9@5",
+      "before": "올림 다섯 번 이상",
+      "after": "받아올림 다섯 번 이상"
+    },
+    {
+      "kind": "thread",
+      "id": "ML10",
+      "before": "특수곱(19단·99단·기준곱)",
+      "after": "기준이 되는 수를 이용한 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML11",
+      "before": "제곱수·거듭제곱",
+      "after": "제곱수와 거듭제곱"
+    },
+    {
+      "kind": "thread",
+      "id": "DV1",
+      "before": "반으로 나누기(÷2)",
+      "after": "2로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "DV2",
+      "before": "두 자리÷한 자리",
+      "after": "두 자리 수를 한 자리 수로 나누기"
+    },
+    {
+      "kind": "level",
+      "id": "DV2@1",
+      "before": "나머지×",
+      "after": "나머지 없음"
+    },
+    {
+      "kind": "thread",
+      "id": "DV3",
+      "before": "나머지 있는 나눗셈",
+      "after": "나머지가 있는 나눗셈"
+    },
+    {
+      "kind": "level",
+      "id": "DV3@1",
+      "before": "2d÷1d(나)",
+      "after": "두 자리 수÷한 자리 수(나머지 있음)"
+    },
+    {
+      "kind": "thread",
+      "id": "DV4",
+      "before": "세 자리÷한 자리",
+      "after": "세 자리 수를 한 자리 수로 나누기"
+    },
+    {
+      "kind": "level",
+      "id": "DV4@1",
+      "before": "나머지×",
+      "after": "나머지 없음"
+    },
+    {
+      "kind": "thread",
+      "id": "DV5",
+      "before": "두 자리로 나누기",
+      "after": "두 자리 수로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "DV6",
+      "before": "배수판별법",
+      "after": "배수 판정법"
+    },
+    {
+      "kind": "level",
+      "id": "DV6@3",
+      "before": "7의 배수 판별",
+      "after": "7의 배수 판정"
+    },
+    {
+      "kind": "level",
+      "id": "DV6@4",
+      "before": "11의 배수 판별",
+      "after": "11의 배수 판정"
+    },
+    {
+      "kind": "thread",
+      "id": "DV7",
+      "before": "약수·배수·최대공약·최소공배",
+      "after": "약수와 배수·최대공약수와 최소공배수"
+    },
+    {
+      "kind": "thread",
+      "id": "DV8",
+      "before": "소수·소인수·소인수분해",
+      "after": "소수와 합성수·소인수분해"
+    },
+    {
+      "kind": "thread",
+      "id": "FR1",
+      "before": "진분수 합·차",
+      "after": "분모가 같은 진분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR2",
+      "before": "가분수↔대분수",
+      "after": "가분수와 대분수"
+    },
+    {
+      "kind": "thread",
+      "id": "FR3",
+      "before": "대분수 덧·뺄",
+      "after": "대분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "level",
+      "id": "FR3@1",
+      "before": "올림·내림×",
+      "after": "받아올림과 받아내림이 없는 계산"
+    },
+    {
+      "kind": "level",
+      "id": "FR3@2",
+      "before": "올림·내림",
+      "after": "받아올림과 받아내림이 있는 계산"
+    },
+    {
+      "kind": "level",
+      "id": "FR3@3",
+      "before": "큰 대분수 덧셈 (분수 올림)",
+      "after": "큰 대분수 덧셈 (분수 받아올림)"
+    },
+    {
+      "kind": "thread",
+      "id": "FR4",
+      "before": "분모가 다른 분수 덧·뺄",
+      "after": "분모가 다른 분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR5",
+      "before": "약분·통분",
+      "after": "약분과 통분"
+    },
+    {
+      "kind": "thread",
+      "id": "FR6",
+      "before": "분수 곱셈",
+      "after": "분수의 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR7",
+      "before": "분수 나눗셈",
+      "after": "분수의 나눗셈"
+    },
+    {
+      "kind": "level",
+      "id": "FR7@1",
+      "before": "기본",
+      "after": "분수끼리의 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR8",
+      "before": "분수↔소수",
+      "after": "분수와 소수"
+    },
+    {
+      "kind": "level",
+      "id": "FR8@1",
+      "before": "변환",
+      "after": "분수와 소수로 나타내기"
+    },
+    {
+      "kind": "thread",
+      "id": "DC1",
+      "before": "소수 덧·뺄",
+      "after": "소수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "DC2",
+      "before": "소수 곱셈",
+      "after": "소수의 곱셈"
+    },
+    {
+      "kind": "level",
+      "id": "DC2@1",
+      "before": "기본",
+      "after": "소수끼리의 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "DC3",
+      "before": "소수 나눗셈",
+      "after": "소수의 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "MX1",
+      "before": "사칙 혼합계산",
+      "after": "계산 순서"
+    },
+    {
+      "kind": "level",
+      "id": "MX1@1",
+      "before": "괄호×",
+      "after": "괄호가 없는 식"
+    },
+    {
+      "kind": "thread",
+      "id": "MX5",
+      "before": "분수·소수 혼합 총정리",
+      "after": "분수와 소수의 사칙계산"
+    },
+    {
+      "kind": "level",
+      "id": "MX5@1",
+      "before": "기본",
+      "after": "분수와 소수의 사칙계산"
+    },
+    {
+      "kind": "thread",
+      "id": "ML12",
+      "before": "곱해서 10·100·1000 만들기",
+      "after": "곱하여 10·100·1000이 되는 두 수"
+    },
+    {
+      "kind": "thread",
+      "id": "ML13",
+      "before": "\"9\"를 곱하라",
+      "after": "9를 곱하는 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML14",
+      "before": "더 곱해주고 빼기",
+      "after": "분배법칙을 이용한 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML15",
+      "before": "\"11\"의 곱셈법",
+      "after": "11을 곱하는 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML16",
+      "before": "\"5\"의 변신 곱셈",
+      "after": "5를 곱하거나 5로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML17",
+      "before": "\"25\"의 변신 곱셈",
+      "after": "25를 곱하거나 25로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML18",
+      "before": "자리 이동 곱셈",
+      "after": "자릿값을 이용한 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML19",
+      "before": "VEDA 1로 끝나는 곱",
+      "after": "일의 자리 숫자가 1인 두 수의 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML20",
+      "before": "차가 2인 두 수의 곱",
+      "after": "제곱을 이용한 곱셈과 여러 가지 수의 제곱"
+    },
+    {
+      "kind": "level",
+      "id": "ML20@7",
+      "before": "유명 기준수 근처",
+      "after": "기준이 되는 수에 가까운 수의 제곱"
+    },
+    {
+      "kind": "thread",
+      "id": "ML21",
+      "before": "몇 자리 수일까요",
+      "after": "곱의 자릿수 알아보기"
+    },
+    {
+      "kind": "thread",
+      "id": "ML22",
+      "before": "두 자리×한 자리 암산",
+      "after": "두 자리 수와 한 자리 수의 곱셈 암산"
+    },
+    {
+      "kind": "level",
+      "id": "ML22@1",
+      "before": "쉬움",
+      "after": "곱셈 암산 연습"
+    },
+    {
+      "kind": "level",
+      "id": "ML22@2",
+      "before": "보통",
+      "after": "곱셈 암산 익히기"
+    },
+    {
+      "kind": "thread",
+      "id": "DV9",
+      "before": "분해 나눗셈",
+      "after": "나누어지는 수를 나누어 계산하기"
+    },
+    {
+      "kind": "thread",
+      "id": "DV10",
+      "before": "약분 나눗셈",
+      "after": "나누는 수와 나누어지는 수를 같은 수로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "DV11",
+      "before": "부풀려 나눗셈",
+      "after": "나누는 수와 나누어지는 수에 같은 수를 곱하기"
+    },
+    {
+      "kind": "thread",
+      "id": "DV14",
+      "before": "같은 수를 빼서 나누기",
+      "after": "같은 수를 여러 번 빼는 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "DV15",
+      "before": "곱셈으로 나눗셈",
+      "after": "곱셈과 나눗셈의 관계"
+    },
+    {
+      "kind": "thread",
+      "id": "DV17",
+      "before": "곱셈식에서 몫 찾기",
+      "after": "곱셈구구를 이용한 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML25",
+      "before": "수직선 뛰어 세기 구구",
+      "after": "수직선으로 알아보는 곱셈구구"
+    },
+    {
+      "kind": "thread",
+      "id": "DV19",
+      "before": "세로 나눗셈",
+      "after": "나눗셈의 세로셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR9",
+      "before": "분수 덧뺄셈(같은 분모)",
+      "after": "분모가 같은 분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR10",
+      "before": "분수 덧뺄셈(다른 분모)",
+      "after": "분모가 다른 분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "thread",
+      "id": "DC4",
+      "before": "소수를 곱하기",
+      "after": "소수의 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "MX6",
+      "before": "곱을 이용한 가우스 덧셈",
+      "after": "짝지어 더하기와 제곱을 이용한 덧셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML23",
+      "before": "차근차근 곱하기",
+      "after": "분배법칙을 이용한 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "ML24",
+      "before": "9로 끝나는 수의 곱",
+      "after": "일의 자리 숫자가 9인 두 수의 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR11",
+      "before": "분수의 곱셈·나눗셈",
+      "after": "분수의 곱셈과 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "FR12",
+      "before": "분수 전환 나눗셈",
+      "after": "분수로 나타내어 계산하는 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "DC5",
+      "before": "소수를 나누기",
+      "after": "소수의 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "DC6",
+      "before": "소수의 짝꿍(1·10 만들기)",
+      "after": "더하여 1과 10이 되는 소수"
+    },
+    {
+      "kind": "thread",
+      "id": "MX7",
+      "before": "덧셈끼리·뺄셈끼리",
+      "after": "덧셈과 뺄셈의 계산 순서"
+    },
+    {
+      "kind": "thread",
+      "id": "MX8",
+      "before": "수는 몇 개·짝지어 더하기",
+      "after": "수의 개수와 수열의 합"
+    },
+    {
+      "kind": "thread",
+      "id": "CH1",
+      "before": "한쪽으로 모으기",
+      "after": "곱하는 두 수의 관계를 이용한 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "CH2",
+      "before": "100(1000) 보수 곱",
+      "after": "기준이 되는 수를 이용한 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "CH3",
+      "before": "진법·진법 곱셈법",
+      "after": "여러 가지 진법의 수와 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "CH4",
+      "before": "1001 자릿수 이동법칙",
+      "after": "1001을 곱하거나 1001로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "CH5",
+      "before": "순환소수 나눗셈",
+      "after": "순환소수를 이용한 나눗셈"
+    },
+    {
+      "kind": "level",
+      "id": "CH5@4",
+      "before": "분수로 되돌리기",
+      "after": "순환소수를 분수로 나타내기"
+    },
+    {
+      "kind": "thread",
+      "id": "CH6",
+      "before": "100(10·1000)에 가까운 수의 나눗셈",
+      "after": "10·100·1000에 가까운 수로 나누기"
+    },
+    {
+      "kind": "thread",
+      "id": "CH7",
+      "before": "50·100·1000 근처 수의 제곱",
+      "after": "기준이 되는 수를 이용한 제곱"
+    },
+    {
+      "kind": "thread",
+      "id": "CH8",
+      "before": "제곱·세제곱 계산법",
+      "after": "제곱과 세제곱"
+    },
+    {
+      "kind": "thread",
+      "id": "CH9",
+      "before": "분리 제곱법",
+      "after": "곱셈공식을 이용한 제곱"
+    },
+    {
+      "kind": "thread",
+      "id": "CH11",
+      "before": "몰아주기 곱",
+      "after": "곱하는 두 수의 관계를 이용한 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "CH12",
+      "before": "어림하기 곱셈법",
+      "after": "어림을 이용한 곱셈"
+    },
+    {
+      "kind": "thread",
+      "id": "CH13",
+      "before": "큰 수 정복",
+      "after": "큰 수의 곱셈과 나눗셈"
+    },
+    {
+      "kind": "thread",
+      "id": "MD1",
+      "before": "정수 개념·수직선",
+      "after": "정수와 수직선"
+    },
+    {
+      "kind": "thread",
+      "id": "MD8",
+      "before": "유한소수 판별",
+      "after": "유한소수로 나타낼 수 있는 분수"
+    },
+    {
+      "kind": "thread",
+      "id": "MD9",
+      "before": "순환소수를 분수로",
+      "after": "순환소수를 분수로 나타내기"
+    },
+    {
+      "kind": "thread",
+      "id": "MD16",
+      "before": "근호의 정리",
+      "after": "근호를 포함한 식의 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "MD20",
+      "before": "인수분해 기초",
+      "after": "다항식의 인수분해"
+    },
+    {
+      "kind": "thread",
+      "id": "MD25",
+      "before": "인수분해 심화",
+      "after": "여러 가지 식의 인수분해"
+    },
+    {
+      "kind": "thread",
+      "id": "MD39",
+      "before": "삼각함수의 값(특수각)",
+      "after": "특수각의 삼각함수의 값"
+    },
+    {
+      "kind": "thread",
+      "id": "MD42",
+      "before": "Σ(시그마) 계산",
+      "after": "합의 기호와 수열의 합"
+    },
+    {
+      "kind": "level",
+      "id": "MD42@1",
+      "before": "Σk(무지개 덧셈법, 연습)",
+      "after": "자연수의 합(연습)"
+    },
+    {
+      "kind": "level",
+      "id": "MD44@3",
+      "before": "미분계수 f'(a)(실전)",
+      "after": "미분계수 f\\'(a)(실전)"
+    },
+    {
+      "kind": "thread",
+      "id": "MD47",
+      "before": "문자식 표현",
+      "after": "문자를 사용한 식"
+    },
+    {
+      "kind": "thread",
+      "id": "MD50",
+      "before": "일차방정식 풀이",
+      "after": "일차방정식"
+    },
+    {
+      "kind": "thread",
+      "id": "MD51",
+      "before": "정비례·반비례 값",
+      "after": "정비례와 반비례"
+    },
+    {
+      "kind": "thread",
+      "id": "MD58",
+      "before": "0/0 유리화형 극한",
+      "after": "유리화를 이용한 극한값 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "MD59",
+      "before": "연속조건 상수 결정",
+      "after": "함수의 연속과 미정계수"
+    },
+    {
+      "kind": "thread",
+      "id": "NL3",
+      "before": "무당벌레 가르기",
+      "after": "그림으로 알아보는 수의 가르기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL5",
+      "before": "이웃 수 더하기",
+      "after": "수 피라미드와 뛰어 세기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL7",
+      "before": "이어 세기와 점 매칭",
+      "after": "이어 세기와 개수 알아보기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL9",
+      "before": "줄서기와 계단",
+      "after": "수의 순서와 순서에 따른 자리"
+    },
+    {
+      "kind": "thread",
+      "id": "NL10",
+      "before": "양팔저울 비교",
+      "after": "양팔저울로 크기 비교하기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL11",
+      "before": "수 기계 규칙",
+      "after": "수의 규칙"
+    },
+    {
+      "kind": "thread",
+      "id": "NL14",
+      "before": "탤리로 수 만들기",
+      "after": "묶음 기호로 수 나타내기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL16",
+      "before": "탤리 읽기와 규칙",
+      "after": "수 나타내기와 규칙 찾기"
+    },
+    {
+      "kind": "thread",
+      "id": "MD63",
+      "before": "연립방정식 풀이",
+      "after": "연립일차방정식"
+    },
+    {
+      "kind": "thread",
+      "id": "MD66",
+      "before": "이차방정식 풀이",
+      "after": "이차방정식"
+    },
+    {
+      "kind": "thread",
+      "id": "NL17",
+      "before": "여러 가지로 나타낸 수",
+      "after": "여러 가지 방법으로 수 나타내기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL21",
+      "before": "크기 비교와 정렬",
+      "after": "수의 크기 비교와 순서"
+    },
+    {
+      "kind": "thread",
+      "id": "NL27",
+      "before": "홀짝과 조건에 맞는 수",
+      "after": "홀수와 짝수·조건에 맞는 수"
+    },
+    {
+      "kind": "thread",
+      "id": "NL31",
+      "before": "양의 수와 순서수",
+      "after": "수의 개수와 순서"
+    },
+    {
+      "kind": "thread",
+      "id": "NL34",
+      "before": "수 기계 연쇄와 주고받기",
+      "after": "연산 규칙과 수의 관계"
+    },
+    {
+      "kind": "thread",
+      "id": "NL40",
+      "before": "수나무·꼭지점·바퀴",
+      "after": "수와 도형의 규칙"
+    },
+    {
+      "kind": "thread",
+      "id": "NL42",
+      "before": "규칙표와 수 상자",
+      "after": "표에서 수의 규칙 찾기"
+    },
+    {
+      "kind": "thread",
+      "id": "NL43",
+      "before": "숨은 구슬·그림 암호·합 잇기",
+      "after": "그림과 수의 규칙"
+    },
+    {
+      "kind": "thread",
+      "id": "NL52",
+      "before": "식 빈칸과 세로셈",
+      "after": "빈칸에 알맞은 수와 세로셈"
+    },
+    {
+      "kind": "thread",
+      "id": "NL53",
+      "before": "식 만들기와 동전 합·차",
+      "after": "식 만들기와 돈의 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "NL55",
+      "before": "수 묶기",
+      "after": "수의 묶음"
+    },
+    {
+      "kind": "thread",
+      "id": "NL61",
+      "before": "규칙 표와 숫자 기차",
+      "after": "표와 수의 규칙"
+    },
+    {
+      "kind": "thread",
+      "id": "NL62",
+      "before": "약속과 모양수",
+      "after": "규칙에 따라 나타낸 수"
+    },
+    {
+      "kind": "thread",
+      "id": "NL63",
+      "before": "화살표 사슬",
+      "after": "연산 규칙에 따른 계산"
+    },
+    {
+      "kind": "thread",
+      "id": "NL64",
+      "before": "모든 가르기와 수열",
+      "after": "수의 가르기와 규칙"
+    },
+    {
+      "kind": "unit",
+      "id": "A-02",
+      "before": "수를 이사시켜요",
+      "after": "수를 나누어 10을 만드는 덧셈"
+    },
+    {
+      "kind": "unit",
+      "id": "A-04",
+      "before": "계단식 덧셈",
+      "after": "더하는 수를 나누어 계산하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-05",
+      "before": "100의 보수 찾기",
+      "after": "더하여 100이 되는 두 수"
+    },
+    {
+      "kind": "unit",
+      "id": "A-07",
+      "before": "끼리끼리 더해요",
+      "after": "자릿값에 따라 나누어 더하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-08",
+      "before": "수를 이사시켜요 2",
+      "after": "수를 나누어 10을 만드는 덧셈의 활용"
+    },
+    {
+      "kind": "unit",
+      "id": "A-09",
+      "before": "새치기 덧셈",
+      "after": "더하는 순서를 바꾸어 계산하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-10",
+      "before": "단위별 따로따로 빼기",
+      "after": "자릿값에 따라 나누어 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-11",
+      "before": "쉬었다 빼기",
+      "after": "뺄 수를 나누어 차례로 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-12",
+      "before": "덧셈, 뺄셈 끼리끼리 1",
+      "after": "덧셈과 뺄셈의 계산 순서"
+    },
+    {
+      "kind": "unit",
+      "id": "A-13",
+      "before": "백으로 쪼개서 빼기",
+      "after": "100을 나누어 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-16",
+      "before": "끊어서 더하기 1",
+      "after": "두 자리 수를 나누어 더하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-17",
+      "before": "끊어서 더하기 2",
+      "after": "세 자리·네 자리 수를 나누어 더하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-18",
+      "before": "앞부터 더하기",
+      "after": "높은 자리부터 더하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-19",
+      "before": "반대로 채우기",
+      "after": "덧셈을 이용한 뺄셈"
+    },
+    {
+      "kind": "unit",
+      "id": "A-20",
+      "before": "같은 수 더해서 빼기",
+      "after": "두 수에 같은 수를 더하여 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-21",
+      "before": "같은 수 빼서 빼기",
+      "after": "두 수에서 같은 수를 빼서 계산하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-22",
+      "before": "쪼개서 빼기",
+      "after": "뺄 수를 나누어 계산하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-23",
+      "before": "이사시켜 빼기",
+      "after": "수를 옮겨 계산하는 뺄셈"
+    },
+    {
+      "kind": "unit",
+      "id": "A-24",
+      "before": "크기가 비슷한 수 더하기",
+      "after": "기준이 되는 수를 이용한 덧셈"
+    },
+    {
+      "kind": "unit",
+      "id": "A-25",
+      "before": "덧셈 뺄셈 끼리끼리 2",
+      "after": "덧셈과 뺄셈의 계산 순서의 활용"
+    },
+    {
+      "kind": "unit",
+      "id": "A-26",
+      "before": "은하철도 999",
+      "after": "100·1000·10000에서 수 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-27",
+      "before": "수는 몇 개?",
+      "after": "일정한 간격으로 놓인 수의 개수"
+    },
+    {
+      "kind": "unit",
+      "id": "A-28",
+      "before": "가우스 덧셈 1",
+      "after": "짝지어 더하기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-29",
+      "before": "10에서 부족한 수",
+      "after": "10에서 부족한 수를 이용한 뺄셈"
+    },
+    {
+      "kind": "unit",
+      "id": "A-30",
+      "before": "앞부터 빼기",
+      "after": "높은 자리부터 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "A-31",
+      "before": "쉬운 것 먼저 빼기",
+      "after": "빼기 쉬운 수부터 빼기"
+    },
+    {
+      "kind": "unit",
+      "id": "B-01",
+      "before": "두 배 마법",
+      "after": "두 배 알아보기"
+    },
+    {
+      "kind": "unit",
+      "id": "B-03",
+      "before": "네 배 마법 = 두 배 × 두 배",
+      "after": "4를 곱하는 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "B-09",
+      "before": "3단·6단 혼합 — 자릿수 합 마법",
+      "after": "3단과 6단의 곱셈구구"
+    },
+    {
+      "kind": "unit",
+      "id": "B-17",
+      "before": "역구구 — □ 채우기 마법",
+      "after": "곱셈구구를 이용한 나눗셈"
+    },
+    {
+      "kind": "unit",
+      "id": "B-18",
+      "before": "몇십 × 한 자리 마법",
+      "after": "몇십과 한 자리 수의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "B-19",
+      "before": "몇백 × 한 자리 마법",
+      "after": "몇백과 한 자리 수의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "B-20",
+      "before": "몇십 × 몇십 — 두 0의 마법",
+      "after": "몇십끼리의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "B-24",
+      "before": "나눗셈의 세 얼굴",
+      "after": "나눗셈의 뜻과 계산"
+    },
+    {
+      "kind": "unit",
+      "id": "C-01",
+      "before": "거듭제곱 마법",
+      "after": "제곱수와 거듭제곱"
+    },
+    {
+      "kind": "unit",
+      "id": "C-02",
+      "before": "곱해서 10 만들기",
+      "after": "곱하여 10이 되는 두 수"
+    },
+    {
+      "kind": "unit",
+      "id": "C-05",
+      "before": "가우스 덧셈 마법",
+      "after": "짝지어 더하기와 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-06",
+      "before": "×9 전략 마법",
+      "after": "9를 곱하는 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-08",
+      "before": "더 곱해주고 빼기",
+      "after": "분배법칙을 이용한 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-09",
+      "before": "자릿수 예측 마법",
+      "after": "곱의 자릿수 알아보기"
+    },
+    {
+      "kind": "unit",
+      "id": "C-13",
+      "before": "×11 마법",
+      "after": "11을 곱하는 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-15",
+      "before": "자리이동 곱셈",
+      "after": "자릿값을 이용한 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-16",
+      "before": "×5 전략",
+      "after": "5를 곱하거나 5로 나누기"
+    },
+    {
+      "kind": "unit",
+      "id": "C-17",
+      "before": "×25 전략",
+      "after": "25를 곱하거나 25로 나누기"
+    },
+    {
+      "kind": "unit",
+      "id": "C-18",
+      "before": "분해 나눗셈",
+      "after": "나누어지는 수를 나누어 계산하기"
+    },
+    {
+      "kind": "unit",
+      "id": "C-19",
+      "before": "약분 나눗셈",
+      "after": "나누는 수와 나누어지는 수를 같은 수로 나누기"
+    },
+    {
+      "kind": "unit",
+      "id": "C-20",
+      "before": "부풀려 나눗셈",
+      "after": "나누는 수와 나누어지는 수에 같은 수를 곱하기"
+    },
+    {
+      "kind": "unit",
+      "id": "C-21",
+      "before": "분수 덧뺄셈 (같은 분모)",
+      "after": "분모가 같은 분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-22",
+      "before": "분수 덧뺄셈 (다른 분모)",
+      "after": "분모가 다른 분수의 덧셈과 뺄셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-23",
+      "before": "VEDA 교차 곱셈",
+      "after": "일의 자리 숫자가 1인 두 수의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-24",
+      "before": "차가 2인 두 수의 곱",
+      "after": "차가 2인 두 수의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-25",
+      "before": "소수를 곱하기",
+      "after": "소수의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-26",
+      "before": "차근차근 곱하기",
+      "after": "분배법칙을 이용한 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-27",
+      "before": "9로 끝나는 수의 곱",
+      "after": "일의 자리 숫자가 9인 두 수의 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-32",
+      "before": "분수 전환 나눗셈",
+      "after": "분수로 나타내어 계산하는 나눗셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-33",
+      "before": "소수를 나누기",
+      "after": "소수의 나눗셈"
+    },
+    {
+      "kind": "unit",
+      "id": "C-35",
+      "before": "분수→소수 변환",
+      "after": "분수를 소수로 나타내기"
+    },
+    {
+      "kind": "unit",
+      "id": "H-01",
+      "before": "한쪽으로 모으기",
+      "after": "곱하는 두 수의 관계를 이용한 계산"
+    },
+    {
+      "kind": "unit",
+      "id": "H-02",
+      "before": "100 보수 곱",
+      "after": "기준이 되는 수를 이용한 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "H-03",
+      "before": "진법·진법 곱셈법",
+      "after": "여러 가지 진법의 수와 계산"
+    },
+    {
+      "kind": "unit",
+      "id": "H-04",
+      "before": "1001 자릿수 이동법칙",
+      "after": "1001을 곱하거나 1001로 나누기"
+    },
+    {
+      "kind": "unit",
+      "id": "H-05",
+      "before": "순환소수 나눗셈",
+      "after": "순환소수를 이용한 나눗셈"
+    },
+    {
+      "kind": "unit",
+      "id": "H-06",
+      "before": "100에 가까운 수의 나눗셈",
+      "after": "10·100·1000에 가까운 수로 나누기"
+    },
+    {
+      "kind": "unit",
+      "id": "H-07",
+      "before": "50·100·1000 근처 수의 제곱",
+      "after": "기준이 되는 수를 이용한 제곱"
+    },
+    {
+      "kind": "unit",
+      "id": "H-08",
+      "before": "제곱·세제곱 계산법",
+      "after": "제곱과 세제곱"
+    },
+    {
+      "kind": "unit",
+      "id": "H-09",
+      "before": "분리 제곱법",
+      "after": "곱셈공식을 이용한 제곱"
+    },
+    {
+      "kind": "unit",
+      "id": "H-11",
+      "before": "몰아주기 곱",
+      "after": "곱하는 두 수의 관계를 이용한 계산"
+    },
+    {
+      "kind": "unit",
+      "id": "H-12",
+      "before": "어림하기 곱셈법",
+      "after": "어림을 이용한 곱셈"
+    },
+    {
+      "kind": "unit",
+      "id": "H-13",
+      "before": "큰 수 정복",
+      "after": "큰 수의 곱셈과 나눗셈"
+    },
+    {
+      "kind": "unit",
+      "id": "M-01",
+      "before": "정수 개념·수직선",
+      "after": "정수와 수직선"
+    },
+    {
+      "kind": "unit",
+      "id": "M-08",
+      "before": "유한소수 판별",
+      "after": "유한소수로 나타낼 수 있는 분수"
+    },
+    {
+      "kind": "unit",
+      "id": "M-09",
+      "before": "순환소수를 분수로",
+      "after": "순환소수를 분수로 나타내기"
+    },
+    {
+      "kind": "unit",
+      "id": "M-16",
+      "before": "근호의 정리",
+      "after": "근호를 포함한 식의 계산"
+    },
+    {
+      "kind": "unit",
+      "id": "M-20",
+      "before": "인수분해 기초",
+      "after": "다항식의 인수분해"
+    },
+    {
+      "kind": "unit",
+      "id": "M-25",
+      "before": "인수분해 심화",
+      "after": "여러 가지 식의 인수분해"
+    },
+    {
+      "kind": "unit",
+      "id": "M-39",
+      "before": "삼각함수의 값(특수각)",
+      "after": "특수각의 삼각함수의 값"
+    },
+    {
+      "kind": "unit",
+      "id": "M-42",
+      "before": "Σ(시그마) 계산",
+      "after": "합의 기호와 수열의 합"
+    },
+    {
+      "kind": "unit",
+      "id": "M-47",
+      "before": "문자식 표현",
+      "after": "문자를 사용한 식"
+    },
+    {
+      "kind": "unit",
+      "id": "M-50",
+      "before": "일차방정식 풀이",
+      "after": "일차방정식"
+    },
+    {
+      "kind": "unit",
+      "id": "M-51",
+      "before": "정비례와 반비례 값",
+      "after": "정비례와 반비례"
+    },
+    {
+      "kind": "unit",
+      "id": "M-58",
+      "before": "0/0 유리화형 극한",
+      "after": "유리화를 이용한 극한값 계산"
+    },
+    {
+      "kind": "unit",
+      "id": "M-59",
+      "before": "연속조건 상수 결정",
+      "after": "함수의 연속과 미정계수"
+    },
+    {
+      "kind": "unit",
+      "id": "M-63",
+      "before": "연립방정식 풀이",
+      "after": "연립일차방정식"
+    },
+    {
+      "kind": "unit",
+      "id": "M-66",
+      "before": "이차방정식 풀이",
+      "after": "이차방정식"
+    },
+    {
+      "kind": "unit",
+      "id": "T-FR3",
+      "before": "약분 마법",
+      "after": "약분"
+    }
+  ],
+  "baselineCommit": "058b039bd",
+  "scope": "Korean display names only; IDs, params, generators, prerequisites, unit content and course plans unchanged."
+}

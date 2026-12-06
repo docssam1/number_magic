@@ -22,7 +22,7 @@ window.NM_UNITS['M-100'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'y=x²−4x+1은 x가 모든 실수일 때 최댓값이 없습니다. 그런데 0≤x≤5로 범위를 자르면 그래프의 양 끝이 생기고, 최댓값도 생깁니다.',
         en:'y=x²−4x+1 has no maximum when x can be any real number. But cut the domain to 0≤x≤5 and the graph gets two ends — and a maximum appears.',

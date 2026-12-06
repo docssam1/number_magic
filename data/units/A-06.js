@@ -26,7 +26,7 @@ window.NM_UNITS['A-06'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 두 자리 수도 일의 자리가 열쇠', en:'1) Ones digit is the key for 2-digit numbers too', zh:'① 两位数个位才是关键' },
         head:{ ko:'일의 자리만 보면 짝을 찾을 수 있어요', en:'Just look at the ones digit to find the pair', zh:'只看个位就能找到配对' },

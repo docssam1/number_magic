@@ -18,7 +18,7 @@ window.NM_UNITS['N-05'] = {
       zh:'朋友们排好队啦！听故事再点一点。按🔊可以再听一次' } },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 생활 속의 몇째!',en:'1) Ordinals in daily life!',zh:'① 生活中的第几个！'},
         head:{ko:'줄서기와 계단에서도 몇째를 써요',en:'We use ordinals in lines and on stairs too',zh:'排队和台阶上也会用到第几个'},

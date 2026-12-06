@@ -22,7 +22,7 @@ window.NM_UNITS['M-142'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'직각삼각형에서 배운 사인·코사인은 예각에서만 쓸 수 있었습니다. 원점에서 뻗은 동경 위의 점으로 정의를 바꾸면 둔각, 음의 각, 360° 를 넘는 각에서도 값이 생깁니다.',
         en:'The sine and cosine from right triangles only worked for acute angles. Redefining them with a point on a terminal side from the origin gives values for obtuse angles, negative angles and angles beyond 360°.',

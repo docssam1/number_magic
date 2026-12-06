@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-09'] = {
   id:'B-09', tier:'intermediate', level:'B', order:9,
   generator:'ml3_tt69',
-  title:{ ko:'3단·6단 혼합 — 자릿수 합 마법', en:'3s & 6s Mix — Digit Sum Magic', zh:'3和6的口诀混合 — 数位和魔法' },
+  title:{ ko:'3단과 6단의 곱셈구구', en:'3s & 6s Mix — Digit Sum Magic', zh:'3和6的口诀混合 — 数位和魔法' },
   subtitle:{ ko:'자릿수 합이 3의 배수면 3의 배수!', en:'If digit sum is divisible by 3, so is the number!', zh:'数位之和是3的倍数，则该数是3的倍数！' },
   icon:'🔢',
 
@@ -29,7 +29,7 @@ window.NM_UNITS['B-09'] = {
         en:'Multiply every even-position digit of the first 12 by 3, add them all, then subtract the ones place from 10 — that gives the 13th digit. If the scanner misreads, the number no longer matches and it beeps. Same root as checking multiples of 3 by adding digits.',
         zh:'把前12位中偶数位的数字乘以3后全部相加，再用10减去个位，就得到第13位数。扫描仪读错时这个数对不上，就会报错。和用数位和判断3的倍数是同一个根。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 3단·6단은 한 가족', en:'1) 3× and 6× are a family', zh:'① 3的乘法和6的乘法是一家人'},
         head:{ko:'6의 배수는 모두 3의 배수예요', en:'Every multiple of 6 is also a multiple of 3', zh:'6的倍数都是3的倍数'},

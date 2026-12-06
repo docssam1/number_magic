@@ -18,7 +18,7 @@ window.NM_UNITS['N-15'] = {
       zh:'听故事找答案！按🔊可以再听一次' } },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 이야기 속에 수학이 숨어있어요!',en:'1) Math hides inside stories!',zh:'① 故事里藏着数学！'},
         head:{ko:'더 받았으면 더하고, 나눠줬으면 빼요',en:'Got more? Add. Gave some away? Subtract.',zh:'得到更多就加，送出去就减'},

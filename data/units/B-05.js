@@ -21,7 +21,7 @@ window.NM_UNITS['B-05'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 5단 = 5씩 뛰어세기!', en:'1) ×5 = skip count by 5!', zh:'① 乘5=5个5个地数！' },
         head:{ ko:'5, 10, 15, 20... 시계 분침처럼 뛰어요', en:'5, 10, 15, 20 … like clock minute marks!', zh:'5, 10, 15, 20……像时钟的分钟刻度！' },

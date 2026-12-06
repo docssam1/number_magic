@@ -40,7 +40,7 @@ export async function mount(host,uid,lang='ko',options={}){
  const button=(action,value,label,extra='')=>`<button type="button" data-action="${action}" data-value="${esc(value??'')}" ${extra}>${esc(label)}</button>`;
  host.classList.add('nm-live-lesson','nm-journey');host.dataset.lesson=uid;
  host.innerHTML=`<header class="nm-live-head"><h2></h2><span class="nm-live-round"></span></header>
-  <p class="nm-journey-caption">${tr('마법 노트 · 틀려도 괜찮아, 마음껏 해 봐','Magic notebook · mistakes are fine, just try','魔法笔记 · 错了也没关系，尽情试试')}</p>
+  <p class="nm-journey-caption">${tr('개념 익히기 · 틀려도 괜찮아, 마음껏 해 봐','Learn the concept · mistakes are fine, just try','概念学习 · 错了也没关系，尽情试试')}</p>
   <ol class="nm-journey-roles"></ol><div class="nm-journey-board"><div class="nm-journey-visual"><p class="nm-live-question"></p>
   <div class="nm-live-stage" data-renderer="loading"><div class="nm-live-loading" role="status">${tr('입체 교구를 준비하고 있어요','Preparing the 3D pieces','正在准备立体教具')}</div><div class="nm-journey-labels" aria-hidden="true"></div><div class="nm-journey-fallback"></div></div>
   <div class="nm-journey-legend"></div></div><div class="nm-journey-work"><div class="nm-live-equation" aria-live="polite" aria-atomic="true"></div>

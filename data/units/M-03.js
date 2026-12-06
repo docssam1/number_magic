@@ -29,7 +29,7 @@ window.NM_UNITS['M-03'] = {
         en:'No — it is 15 km/h. Over 30 km each way that is 3 hours up and 1 hour down: 60 km in 4 hours. Far more time was spent at the slow speed, so you cannot just add and halve. It calls for the same care as lining up denominators before adding fractions.',
         zh:'不是，是15公里每小时。单程30公里的话，上山3小时、下山1小时，等于4小时走了60公里。慢的那段花的时间多得多，所以不能直接相加除以2。这和加分数前先对齐分母是同样的谨慎。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 분모가 같으면 분자만',en:'1) Same denominator — just the numerators',zh:'① 分母相同就只管分子'},
         head:{ko:'\\dfrac{-2}{5} + \\dfrac{-1}{5} = \\dfrac{-3}{5}',en:'\\dfrac{-2}{5} + \\dfrac{-1}{5} = \\dfrac{-3}{5}',zh:'\\dfrac{-2}{5} + \\dfrac{-1}{5} = \\dfrac{-3}{5}'},

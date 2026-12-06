@@ -21,7 +21,7 @@ window.NM_UNITS['M-18'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'1/√2를 계산기 없이 어림해야 한다면 어떨까요? 분모에 근호가 있으면 크기를 가늠하기 어렵습니다 — 분모를 "깨끗한 정수"로 만들 방법이 있을까요?',
         en:'What if you had to estimate 1/√2 without a calculator? When the denominator has a root, it\'s hard to judge its size — is there a way to make the denominator a "clean integer"?',

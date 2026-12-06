@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['M-51'] = {
   id:'M-51', tier:'middle1', level:'31', order:16,
   generator:'md51_proportion',
-  title:{ ko:'정비례와 반비례 값', en:'Direct & Inverse Proportion', zh:'正比例与反比例的值' },
+  title:{ ko:'정비례와 반비례', en:'Direct & Inverse Proportion', zh:'正比例与反比例的值' },
   subtitle:{ ko:'비율이 일정한가, 곱이 일정한가', en:'Is the ratio constant, or is the product constant?', zh:'是比值恒定，还是乘积恒定？' },
   icon:'🔄',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['M-51'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'한 자루에 500원인 연필을 x자루 사면 값은 y=500x원입니다 — 자루 수가 2배면 값도 2배! 반대로, 일정한 거리를 갈 때 속력을 2배로 하면 걸리는 시간은 절반이 됩니다 — 이건 반비례입니다.',
         en:'Pencils cost 500 won each, so buying x pencils costs y=500x won — double the count, double the cost! Conversely, traveling a fixed distance at double the speed takes half the time — that\'s inverse proportion.',

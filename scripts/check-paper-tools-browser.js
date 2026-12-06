@@ -81,19 +81,39 @@ try{for(const tool of tools)for(const lang of ['ko','en','zh']){
  }
  await ctx.close();
 }
-// The all-tools file must use twelve distinct page IDs and print as twelve A4 pages.
+// Every cut-out has an empty reverse, including tools added to the catalogue.
 {
  const ctx=await b.newContext(),p=await ctx.newPage();
  await ctx.route('**/*',r=>r.request().method()==='GET'&&r.request().url().startsWith(base+'/')?r.continue():r.abort());
  await p.goto(base+'/ws.html?tool=all&l=ko&auto=0');await p.waitForFunction(()=>window.NM_WS_READY===true);
  assert.equal(await p.locator('.nm-pt-page').count(),tools.length);assert.equal(await p.locator('.nm-w2-item').count(),0);
+ assert.equal(await p.locator('.nm-cutout-back').count(),tools.length);
+ assert(await p.locator('.nm-cutout-back').evaluateAll(es=>es.every(e=>!e.textContent.trim()&&!e.children.length)));
+ assert(await p.locator('.nm-print-sheet').evaluate(s=>[...s.children].every((e,i)=>i%2 ? e.dataset.intentionalBlank==='cutout-reverse' : e.classList.contains('nm-pt-page'))));
+ await p.evaluate(()=>{NM_PRINT_NUP.set(2);NM_PRINT_NUP.apply();});
+ assert.equal(await p.evaluate(()=>NM_PRINT_NUP.get()),1,'cut-outs must not pair front and reverse on one face');
+ assert.equal(await p.locator('html.ws-nup2').count(),0);
  assert.equal(await p.locator('.nm-pt-page').evaluateAll(es=>new Set(es.map(e=>e.id)).size),tools.length);
  await p.emulateMedia({media:'print'});await p.addStyleTag({content:'html,body,.nm-print-sheet{width:190mm!important}'});
  const overflow=await p.locator('.nm-pt-page').evaluateAll(es=>es.filter(e=>e.scrollHeight>e.clientHeight+3).map(e=>e.dataset.tool));assert.deepEqual(overflow,[]);
  if(OUT)await p.pdf({path:path.join(OUT,'all-paper-tools.pdf'),format:'A4',margin:{top:'10mm',bottom:'10mm',left:'10mm',right:'10mm'},printBackground:true});
- await ctx.close();report.allTools={pages:tools.length,uniqueIds:tools.length,questions:0};
+ await ctx.close();report.allTools={pages:tools.length*2,cutouts:tools.length,blankBacks:tools.length,uniqueIds:tools.length,questions:0};
 }
-// Visit all twelve tools through the real previous/next gallery controls.
+// A worksheet containing a cut-out protects duplex alignment; other books retain two-up.
+{
+ const ctx=await b.newContext(),p=await ctx.newPage();
+ await ctx.route('**/*',r=>r.request().method()==='GET'&&r.request().url().startsWith(base+'/')?r.continue():r.abort());
+ for(const [c,expected] of [['C1',1],['C38',2]]){
+  await p.goto(base+'/ws.html?c='+c+'&r=1&l=ko&auto=0');await p.waitForFunction(()=>window.NM_WS_READY===true);
+  await p.evaluate(()=>{NM_PRINT_NUP.set(2);NM_PRINT_NUP.apply();});
+  assert.equal(await p.evaluate(()=>NM_PRINT_NUP.get()),expected);
+  assert.equal(await p.locator('html.ws-nup2').count(),expected===2?1:0);
+  await p.evaluate(()=>NM_PRINT_NUP.ask({onPrint(){}}));
+  assert.equal(await p.locator('.nm-nup-opt[data-n="2"]').isDisabled(),expected===1);
+ }
+ await ctx.close();report.nup={cutout:1,other:2};
+}
+// Visit all tools through the real previous/next gallery controls.
 for(const width of [1440,375]){
  const ctx=await b.newContext({viewport:{width,height:900}}),p=await ctx.newPage();
  await ctx.route('**/*',r=>r.request().method()==='GET'&&r.request().url().startsWith(base+'/')?r.continue():r.abort());

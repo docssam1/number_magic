@@ -21,7 +21,7 @@ window.NM_UNITS['M-07'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 분자는 분자끼리, 분모는 분모끼리',en:'1) Numerators together, denominators together',zh:'① 分子乘分子，分母乘分母'},
         head:{ko:'\\dfrac{-2}{3} \\times \\dfrac{4}{5} = \\dfrac{-8}{15}',en:'\\dfrac{-2}{3} \\times \\dfrac{4}{5} = \\dfrac{-8}{15}',zh:'\\dfrac{-2}{3} \\times \\dfrac{4}{5} = \\dfrac{-8}{15}'},

@@ -7,7 +7,7 @@ window.NM_UNITS['M-42'] = {
   id:'M-42', tier:'algebra', level:'43', order:4,
   lineage:['rainbow-sum'],
   generator:'md42_sigmaSum',
-  title:{ ko:'Σ(시그마) 계산', en:'Sigma Notation', zh:'Σ(求和符号)计算' },
+  title:{ ko:'합의 기호와 수열의 합', en:'Sigma Notation', zh:'Σ(求和符号)计算' },
   subtitle:{ ko:'무지개 덧셈법이 새 기호 옷을 입었습니다', en:'The rainbow-sum trick, wearing a new symbol', zh:'彩虹加法法换上了新符号的外衣' },
   icon:'🌈',
   symbols:[
@@ -26,7 +26,7 @@ window.NM_UNITS['M-42'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'1부터 100까지 더하는 걸 매번 "1+2+3+…+100"이라고 길게 쓰긴 힘듭니다. 이미 무지개 덧셈법으로 답(n(n+1)÷2)까지 아는데, 식 자체를 짧게 쓰는 방법은 없을까요? <b>Σ</b>가 그 줄임말입니다.',
         en:'Writing out "1+2+3+…+100" every time is exhausting. You already know the rainbow-sum answer, n(n+1)÷2 — but is there a short way to write the expression itself? <b>Σ</b> is that shorthand.',

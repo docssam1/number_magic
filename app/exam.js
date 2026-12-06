@@ -194,17 +194,60 @@
      같은 크기여야 모눈이 모눈으로 보이기 때문이다. flex 칸 안에서 눌리지 않게 flex:0 0 auto.
      (이 블록은 JS 템플릿 문자열 안이라 역따옴표를 쓰면 안 된다 — 한 번 깨뜨렸다.) */
   .nm-gp { height: auto; flex: 0 0 auto; margin: 3px auto 2px; display: block; max-width: 100%; }
-  .nm-gp .nm-gp-frame { fill: #fff; stroke: #555; stroke-width: .7; }
-  .nm-gp .nm-gp-grid { fill: none; stroke: #707070; stroke-width: .45; }
+  .nm-gp .nm-gp-frame { fill: #fff; stroke: #777; stroke-width: .4; }
+  .nm-gp .nm-gp-grid { fill: none; stroke: #999; stroke-width: .28; }
   .nm-gp .nm-gp-axis { stroke: #000; stroke-width: 1.2; stroke-linecap: square; }
   .nm-gp .nm-gp-arrow { fill: #000; }
   .nm-gp .nm-gp-tickbig { stroke: #000; stroke-width: 1.2; }
   .nm-gp .nm-gp-ticksm { stroke: #000; stroke-width: .7; }
-  .nm-gp .nm-gp-curve { fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .nm-gp .nm-gp-pt { fill: #fff; stroke: #000; stroke-width: 1.6; }
+  /* Ten SVG units form one grid cell. Thin textbook strokes must stay
+     subordinate to the grid cell even in an enlarged concept figure. */
+  .nm-gp .nm-gp-curve { fill: none; stroke: #000; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+  .nm-gp .nm-gp-pt { fill: #000; stroke: #000; stroke-width: 1.6; }
+  .nm-gp:not(.nm-gp-nl) .nm-gp-axis { stroke-width: .7; }
+  .nm-gp:not(.nm-gp-nl) .nm-gp-pt { stroke-width: .55; }
   .nm-gp text { font-family: sans-serif; fill: #000; }
-  .nm-gp .nm-gp-tick { font-size: 8px; font-weight: 600; }
-  .nm-gp .nm-gp-ax { font-size: 9px; font-weight: 700; }
+  .nm-gp .nm-gp-tick { font-size: 8px; font-weight: 400; }
+  .nm-gp .nm-gp-ax { font-size: 9px; font-weight: 400; font-style: italic; }
+  .nm-gp .nm-gp-pt-open { fill:#fff; }
+  .nm-gp:not(.nm-gp-nl):not(.nm-gp-boxplot) :is(path,line,rect,circle) { vector-effect:non-scaling-stroke; }
+  .nm-note-model{margin:4mm 0;padding:3mm 0;border-block:1px solid #d7ccb7;break-inside:avoid}
+  .nm-fraction-row{display:grid;grid-template-columns:36mm minmax(0,1fr);align-items:center;gap:3mm;margin:2.3mm 0}
+  .nm-fraction-label{font-family:Pretendard,sans-serif;font-size:16px;line-height:1.5;text-align:center}
+  .nm-fraction-strip{display:grid;grid-template-columns:repeat(var(--fraction-den),minmax(0,1fr));height:9mm;border:1.25px solid #465a48;box-sizing:border-box}
+  .nm-fraction-cell{display:block;min-width:0;background:#fff;border-right:1px solid #687b67;box-sizing:border-box}
+  .nm-fraction-cell:last-child{border-right:0}
+  .nm-fraction-cell.is-shaded{background:#79a98b}
+  .nm-fraction-cell.is-gold{background:#d7b569}
+  .nm-note-model figcaption{font:400 12px/1.65 Pretendard,sans-serif;color:#435347;margin-top:3mm;word-break:keep-all}
+  .nm-fraction-area{display:grid;grid-template-columns:repeat(var(--fraction-cols),1fr);grid-auto-rows:8mm;width:64mm;max-width:100%;margin:1mm auto 3mm;border-top:1px solid #465a48;border-left:1px solid #465a48}
+  .nm-fraction-area .nm-fraction-cell{border-right:1px solid #687b67;border-bottom:1px solid #687b67}
+  .nm-fraction-cell.is-column{background:#dceade}
+  .nm-fraction-cell.is-row{background:#f0e3c6}
+  .nm-fraction-cell.is-overlap{background:#3f7852}
+  .nm-fraction-legend{display:flex;align-items:center;justify-content:center;gap:3mm;font-size:18px}
+  .nm-transfer-row{display:grid;grid-template-columns:1fr 6mm 1fr 6mm 1fr;align-items:center;text-align:center;gap:2mm;font:500 23px/1.5 Pretendard,sans-serif;padding:2mm 0}
+  .nm-transfer-row>span:first-child{color:#2f6b4a}
+  .nm-transfer-row>span:nth-child(3){color:#8d6524}
+  .nm-transfer-row i{font-style:normal}
+  .nm-transfer-row b{font-weight:600}
+  .nm-transfer-change{display:grid;grid-template-columns:1fr 6mm 1fr 6mm 1fr;gap:2mm;width:100%;font:500 12px/1.5 Pretendard,sans-serif;color:#6b614e;text-align:center;padding:1mm 0}
+  .nm-transfer-change>span:nth-child(2){grid-column:3}
+  .nm-note-route{display:flex;align-items:center;gap:3mm;padding:2mm 0;margin:0 0 4mm;border-bottom:1px solid #c9bda2;font:500 12px/1.4 Pretendard,sans-serif;color:#706752}
+  .nm-note-route i{font-style:normal;color:#a87c22}
+  .nm-note-route .is-current{color:#2f6b4a;font-weight:700}
+  .nm-conversion-lesson{padding:3mm 0;border:0;color:#191511}
+  .nm-conversion-lesson h3{font:700 calc(20px * var(--ws-fs,1))/1.4 "NM Workbook Serif",serif;margin:0 0 3mm}
+  .nm-conversion-lesson p{font:400 calc(15px * var(--ws-fs,1))/1.75 "NM Workbook Serif",serif;margin:0;word-break:keep-all}
+  .nm-convert-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm;margin:5mm 0 6mm}
+  .nm-convert-whole{min-width:0;text-align:center}
+  .nm-convert-whole>span{display:block;margin-top:2mm;font-size:calc(17px * var(--ws-fs,1))}
+  .nm-convert-bars figcaption{grid-column:1/-1;text-align:center;font-size:calc(20px * var(--ws-fs,1));margin-top:2mm}
+  .nm-conversion-lesson section{border-top:1px solid #c9bda2;padding-top:4mm;margin-top:5mm}
+  .nm-conversion-lesson h4{font:600 calc(15px * var(--ws-fs,1))/1.5 "NM Series Sans",Pretendard,sans-serif;color:#2f6b4a;margin:0 0 3mm}
+  .nm-convert-equation{display:flex;flex-wrap:wrap;align-items:center;gap:4mm;padding:4mm 0 2mm;font-size:calc(20px * var(--ws-fs,1))}
+  .nm-mn-head .nm-w2-tex,.nm-mzs-title .nm-w2-tex,.nm-mzs-sub .nm-w2-tex,.nm-mn-tag .nm-w2-tex,.nm-fraction-label .nm-w2-tex{font-size:inherit}
+
   .nm-gp .nm-gp-ptlabel { font-size: 10px; font-weight: 800; }
   /* MD86 상자그림 — 얇은 한 축에서 다섯 위치를 읽고 직접 그릴 수 있게 한다.
      blank는 학생용 눈금만, complete는 교사용 상자·중앙선·수염까지 그린다. */
@@ -460,6 +503,9 @@
 
   /* 오려 쓰는 교구: 실제 조각이 중심, 놀이 순서와 보호자 준비 안내는 아래에 분리. */
   .nm-pt-page { gap:0; scroll-margin-top:80px; }
+  /* A cut-out must have an unprinted reverse, including in the standalone export. */
+  .nm-w2-page.nm-cutout-back { background:#fff!important; border:0!important; padding:0!important; box-shadow:none!important; }
+  .nm-cutout-back::before, .nm-cutout-back::after { display:none!important; content:none!important; }
   .nm-pt-primary .nm-hist-head b { font-size:20px; }
   .nm-pt-intro { display:flex; align-items:center; gap:3mm; flex:0 0 auto; }
   .nm-pt-intro img { width:14mm; height:14mm; object-fit:contain; flex:none; }
@@ -500,6 +546,9 @@
   .nm-pt-page svg { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 
   @font-face { font-family:'NM Tools Sans';src:url('assets/fonts/pretendard-var.woff2') format('woff2');font-weight:100 700;font-display:swap; }
+  /* 개념 칸 머리말 「Today's Mission」 — 책 표지·마법책과 같은 손글씨 디자인 글꼴(원장 2026-11-23 「이 정도는 영어로 해도 돼 디자인 폰트」 → 「넣어」) */
+  @font-face { font-family:'NM Kalam';src:url('assets/fonts/kalam-cover.ttf') format('truetype');font-weight:400;font-display:block; }
+  .nm-mission { font-family:'NM Kalam',cursive; font-weight:400; font-size:1.3em; line-height:1; letter-spacing:.01em; color:#b38a3c; text-transform:none; }
   .nm-pt-designed { font-family:'NM Tools Sans',Pretendard,sans-serif; color:#191511; }
   .nm-pt-designed .nm-hist-head { border-color:#2f6b4a; margin-bottom:2mm; }
   .nm-pt-designed .nm-hist-head b { color:#191511;font-size:18px;font-weight:700; }
@@ -969,6 +1018,12 @@
   /* 이름·날짜·점수 — 러닝헤드 가운데, 손으로 쓸 수 있는 크기(11px, 빈칸 6mm). */
   .nm-w2-head-top { flex:1; display:flex; align-items:flex-end; justify-content:center; gap:10px; font-size:10px; color:#333; }
   .nm-w2-head-top b { color:#0E2C57; }
+  /* 칸 하나(「점수: ___ / 18」)가 줄어들며 두 줄로 접혀 첫 장 머리만 키가 커졌다 — 두 쪽 모아 찍으면
+     옆 장과 제목 높이가 어긋났다(2026-11-28). 칸은 한 줄로, 머리 줄 높이는 로고 높이로 같게. */
+  .nm-w2-head-top { min-width:0; }
+  .nm-w2-head-top > span { white-space:nowrap; display:inline-flex; align-items:flex-end; gap:2px; min-width:0; }
+  .nm-w2-head-top > span > .nm-w2-blank { flex:0 1 auto; min-width:10mm; }
+  .nm-w2-head-run { min-height:28px; }
   .nm-w2-head-no { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:9.5mm; height:9.5mm;
     border-radius:0; background:none; color:var(--w2-accent); font-family:Pretendard,'Noto Sans KR',sans-serif;
     font-weight:700; font-size:18px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
@@ -998,7 +1053,28 @@
      로드되지 않아 기기별 대체 글꼴이 달랐고, 문제 일부만 둥글고 굵게 보였다. */
   .nm-w2-big { font-family:KaTeX_Main,'Times New Roman',serif; font-weight:400;
     font-size:calc(26px * var(--ws-fs, 1)); letter-spacing:0; color:#111; white-space:nowrap; }
-  .nm-w2-abox-big { width:14mm; height:11mm; border:1.3px solid #333; border-radius:3px; display:inline-block; vertical-align:middle; margin:0 4px; }
+  /* 답 칸을 크게(2026-11-21, 원장 「답 쓰는란이 너무 작은 것 같아」) — 22×15mm, 줄 간격(25mm) 안이다.
+     ⚠️ 선택자를 .nm-w2-abox.nm-w2-abox-big 로 — 아래쪽 .nm-w2-abox(14×8mm)가 같은 무게에 더 뒤라
+     예전 14×11mm 는 한 번도 먹지 않았고 실제 칸은 14×8mm 였다. */
+  .nm-w2-abox.nm-w2-abox-big { width:22mm; height:min(15mm, calc(100% - 1.5mm)); border:1.3px solid #333; border-radius:3px; display:inline-block; vertical-align:middle; margin:0 4px; flex:0 0 auto; }
+  /* 저학년(유아·1·2학년) 쓰는 칸은 공책 칸만 하게(2026-11-22, 원장 「한글 노트 정도의 글씨 크기 이상」「1학년도 같이 키워」):
+     유아·1학년 과정(C0~C2, 시트 nm-print-write-big) 1학년 16mm 이상, 유아는 c0-paper.js 에서 19mm 이상.
+     답 상자·세로셈 답 줄·문장제 답 줄·이해 쪽 답 상자. 다른 저학년 시트는 그대로(첫 장 줄 수 표가 이 과정 유형만 큰 칸으로 잰다) */
+  .nm-print-write-big .nm-w2-abox.nm-w2-abox-big { height:min(17mm, calc(100% - 1mm)); }
+  .nm-print-write-big .nm-w2-grid-vertical .nm-print-vp:not(.nm-print-vp-2row) .nm-print-vp-bot { min-height:16mm; }
+  .nm-print-write-big .nm-w2-page .nm-print-word-blank .nm-w2-blank, .nm-print-write-big .nm-w2-grid-word .nm-w2-blank { height:16mm; }
+  .nm-print-write-big .nm-lt-abox { min-height:16mm; }
+  /* 여러 수로 가르기 틀(NL54) — 칸이 7.6×6.4mm 였다(2026-11-28 두 자리 셋·넷 가르기에서 찾음). 틀을 넓혀
+     칸 중심 사이가 16mm 이상이 되게(무당벌레 넷은 칸을 위아래로 더 벌림 — 엔진 PF) 하고 칸은 16mm. */
+  .nm-print-write-big .nm-w2-item .nm-nl-stage:has(> .nm-nl-g1012-pf) { flex:1 1 100%; width:100%; justify-content:center; }
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf { width:min(70mm, 100%); --pfw:70mm; }
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf-cell .nm-nl-g1012-bx,
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf-given { width:16mm; height:16mm; font-size:20px; }
+  .nm-print-write-big .nm-w2-item .nm-nl-g1012-pf-whole b { font-size:22px; }
+  .nm-lt-infant .nm-lt-abox, .nm-print-c0 .nm-lt-abox { min-height:19mm; }
+  /* 줄이 낮은 쪽(첫 장 아래 줄 약 16mm)에서는 칸이 줄 높이를 넘지 않게 — 식 줄을 줄 높이만큼의 flex 로 두어
+     칸 높이의 100% 가 줄 높이가 되게 한다. */
+  .nm-w2-grid-big .nm-w2-item.nm-print-item > .nm-w2-big { display:flex; align-items:center; height:100%; gap:.28em; }
   /* 세로 나눗셈 상자 */
   .nm-divbox { display:inline-block; font-family:KaTeX_Main,'Times New Roman',serif; font-variant-numeric:tabular-nums; font-size:calc(22px * var(--ws-fs, 1)); line-height:1.3; }
   .nm-dv-q { display:flex; justify-content:flex-start; margin-left:calc(2em + 10px); }
@@ -1107,7 +1183,7 @@
   .nm-w2-page-magic { gap:0; }
   /* 매거진형 개념 노트(2026-09-25) */
   .nm-mzc-head { flex:0 0 auto; margin-bottom:2mm; }
-  /* 머리 제목 줄("4 마법 노트 · …")은 매거진 띠·제목과 겹친다 — 이름·날짜 줄만 남긴다. 회차 번호는 띠로 */
+  /* 머리 제목 줄("4 개념 익히기 · …")은 매거진 띠·제목과 겹친다 — 이름·날짜 줄만 남긴다. 회차 번호는 띠로 */
   .nm-w2-page-magic .nm-w2-head-row { display:none; }
   .nm-w2-page-magic .nm-w2-head { margin-bottom:3mm; }
   .nm-mzs-no { display:inline-grid; place-items:center; min-width:5.4mm; height:5.4mm; padding:0 1mm; border-radius:99px; background:#C9A063; color:#fff;
@@ -1137,7 +1213,56 @@
     border:1px solid #d4dfdb; background:#fbfcfa; max-width:100%; break-inside:avoid; }
   .nm-mn-graph .nm-gp { width:65mm !important; max-width:100%; height:auto; }
   .nm-mn-graph figcaption { font-size:calc(11.5px * var(--ws-fs, 1)); line-height:1.4; color:#245b60; text-align:center; }
-  .nm-gp .nm-gp-asymptote { stroke:#b4512e; stroke-width:1.4; stroke-dasharray:5 4; }
+  .nm-high-foundation { font-size:calc(16px * var(--ws-fs,1)); line-height:1.65; color:#26362e; min-width:0; }
+  .nm-hf-intro:has(.nm-hf-graph) { display:grid; grid-template-columns:minmax(0,1fr) 45mm; gap:5mm; align-items:center; }
+  .nm-high-foundation { word-break:keep-all; }
+  .nm-w2-function-concept .nm-w2-concept-stage .nm-w2-stage-desc .nm-w2-tex { display:inline-block; font-size:1em; vertical-align:baseline; }
+  .nm-high-guided-only > .nm-w2-guide { flex:1 0 auto; display:flex; flex-direction:column; }
+  .nm-high-guided-only .nm-w2-guide-item { flex:1 0 auto; }
+  .nm-high-graph-example > .nm-w2-concept { margin-block:auto; }
+  .nm-high-graph-example > .nm-w2-example { margin-block:auto; }
+  .nm-print-fs-m .nm-high-graph-example > :is(.nm-w2-concept,.nm-w2-example) { --ws-fs:1.14; }
+  .nm-hf-task { font-weight:600; color:#233c34; }
+  .nm-hf-question { border-left:3px solid #497765; padding:.35em .65em; background:#f3f7f4; }
+  .nm-high-foundation .nm-hf-caution p { display:inline; margin-left:.6em; }
+  .nm-high-foundation-page .nm-hf-steps li { padding:.48em 0; }
+  .nm-high-foundation-page .nm-hf-caution { margin-top:.45em; }
+  .nm-hf-next { font-weight:700; color:#2f6b4a; padding:2mm 0; border-bottom:1px solid #cbbd9f; }
+  .nm-high-days { display:flex; gap:2mm; margin:1mm 0 4mm; }
+  .nm-high-days a { flex:1; border-top:2px solid #497765; padding:2mm 0; text-align:center; color:#214d3c; background:#f3f7f4; font:600 14px/1.5 Pretendard,sans-serif; text-decoration:none; }
+  .nm-high-days small { display:block; font-weight:500; }
+  .nm-cvw-dense .nm-high-days { margin:0 0 1mm; }
+  .nm-cvw-dense .nm-high-days a { padding:0; font-size:11px; }
+  .nm-cvw-name a { color:inherit; text-decoration:none; word-break:keep-all; }
+  .nm-high-return { font:600 12px Pretendard,sans-serif; color:#245b60; }
+  @media screen { .nm-cvw-name a { text-decoration:underline; text-underline-offset:3px; text-decoration-color:#aebfb5; } }
+  @media print { .nm-high-return { display:none!important; } }
+  .nm-high-foundation h3 { margin:0 0 .5em; font:700 1.12em/1.4 Pretendard,sans-serif; color:#2f6b4a; }
+  .nm-high-foundation p { margin:.4em 0 .85em; overflow-wrap:anywhere; }
+  .nm-hf-principle { border-left:2px solid #a88b50; padding-left:12px; }
+  .nm-hf-example { margin-top:1em; border-top:1px solid #d9cfbd; padding-top:1em; }
+  .nm-hf-question,.nm-hf-math { display:flex; flex-wrap:wrap; gap:.3em .4em; align-items:center; }
+  .nm-hf-question { font-size:1.12em; margin:.6em 0; overflow-wrap:anywhere; }
+  .nm-hf-question > span,.nm-hf-math > span { min-width:0; max-width:100%; }
+  .nm-hf-steps { list-style:none; padding:0; margin:.6em 0; counter-reset:hfs; }
+  .nm-hf-steps li { counter-increment:hfs; display:grid; grid-template-columns:24px minmax(0,1fr); gap:8px; padding:.65em 0; border-bottom:1px solid #e4dfd4; break-inside:avoid; }
+  .nm-hf-steps li:before { content:counter(hfs); font:600 14px/1.8 Pretendard,sans-serif; color:#7c6947; }
+  .nm-hf-steps p { margin:.35em 0 0; }
+  .nm-hf-math { font-size:1.1em; min-width:0; overflow-wrap:anywhere; }
+  .nm-hf-caution { margin-top:1em; padding:.65em 0; border-bottom:1px solid #cbbd9f; }
+  .nm-hf-caution b { color:#7d4d2c; }
+  .nm-hf-graph { margin:.6em auto; text-align:center; }
+  .nm-hf-graph .nm-gp { height:52mm; width:auto!important; max-width:100%; }
+  .nm-hf-graph figcaption { font-size:.88em; color:#526356; margin-top:5px; }
+  .nm-high-foundation-page > .nm-high-foundation { flex:0 0 auto; }
+  @media screen {
+    .nm-unit-view .nm-high-foundation { font-size:clamp(18px,1.2vw + 14px,22px); margin:24px 0; padding:20px 0; border-block:1px solid #d9cfbd; }
+    .nm-unit-view .nm-hf-steps li { grid-template-columns:28px minmax(0,1fr); }
+    .nm-unit-view .nm-hf-steps li:before { font-size:18px; }
+    .nm-unit-view .nm-hf-graph .nm-gp { height:260px; }
+    @media(max-width:700px){.nm-unit-view .nm-hf-intro:has(.nm-hf-graph){display:block}}
+  }
+  .nm-gp .nm-gp-asymptote { stroke:#b4512e; stroke-width:.65; stroke-dasharray:4 3; }
   .nm-mn-board { flex:0 0 auto; margin-bottom:7px; }
   .nm-mn-kicker { font-size:calc(10px * var(--ws-fs, 1)); color:#245b60; font-weight:800; letter-spacing:1px; margin-bottom:3px; }
   .nm-mn-board .nm-w2-concept-badge { font-size:calc(23px * var(--ws-fs, 1)); }
@@ -1160,6 +1285,12 @@
   .nm-mn-fills { display:flex; flex-wrap:wrap; gap:6px 28px; }
   .nm-mn-fill { display:flex; align-items:center; gap:8px; font-size:calc(15px * var(--ws-fs, 1)); }
   .nm-mn-fill .nm-w2-tex { font-size:calc(16px * var(--ws-fs, 1)); }
+  /* 긴 식은 「=」 앞에서만 줄을 바꾼다 — 아무 데서나 꺾여 □ 하나만 다음 줄로 떨어졌다(2026-11-23). */
+  /* 줄이 바뀌면 줄 사이를 띄운다(원장 2026-11-23 「식과 식 줄 바뀜 시 간격을 둬」) */
+  .nm-tex-chain { display:inline-flex; flex-wrap:wrap; align-items:baseline; column-gap:.3em; row-gap:.45em; min-width:0; max-width:100%; }
+  .nm-tex-groups { column-gap:.7em; }
+  .nm-tex-chain > .nm-w2-tex { min-width:0; }
+  .nm-tex-lines { display:inline-flex; flex-direction:column; align-items:flex-start; row-gap:.45em; min-width:0; max-width:100%; }
   .nm-mn-open { flex:0 0 auto; margin-top:8px; }
   .nm-mn-open-q { margin:0 0 2px; font-size:calc(12px * var(--ws-fs, 1)); line-height:1.55; }
   /* 고등 과정 마법 노트는 내용이 길어 쪽 번호가 8px 잘렸다(C60 1회 14쪽, 2026-11-13) — 쓰는 줄 간격만 조금 줄인다. */
@@ -1234,7 +1365,7 @@
   /* 세로셈(회차 레이아웃 vertical = 초등 덧뺄셈뿐, classifyRoundLayout 이 MD/CH/EL/MX 를 뺀다):
      14px 이던 숫자를 22px 로, 올림/내림을 쓸 줄(.nm-print-vp-carry)을 위에, 답 줄을 1.6em 으로
      (2026-09-06, 1~2학년이 손으로 쓰는 칸). 나이 밴드(.nm-print-age-*)와 무관하게 이 레이아웃만. */
-  .nm-w2-grid-vertical .nm-print-vp { font-size:21px; min-width:3.4em; margin:0 auto; }
+  .nm-w2-grid-vertical .nm-print-vp { font-size:21px; min-width:4.2em; margin:0 auto; }
   /* 섞기(종합) 장 — 나눗셈 상자 옆의 곱셈 세로셈을 같은 크기로(2026-10-05) */
   .nm-print-sheet .nm-w2-grid-visual .nm-print-vp { font-size:calc(21px * var(--ws-fs, 1)); min-width:3.4em; margin:6px auto 0; }
   /* 부분 장(첫 쪽)의 세로셈 칸은 내용이 행보다 8px 높아 문항 번호가 반쯤 잘렸다 —
@@ -1242,7 +1373,8 @@
   .nm-w2-grid-vertical .nm-w2-item.nm-print-item { padding-top:0; padding-bottom:0; }
   .nm-w2-grid-vertical .nm-print-vp-carry { min-height:.8em; font-size:.7em; color:#999;
     border-bottom:1px dotted #bbb; margin-bottom:2px; }
-  .nm-w2-grid-vertical .nm-print-vp-bot { min-height:1.3em; border-bottom:1px solid #ddd; }
+  /* 답 줄을 높게(2026-11-21, 원장 「답 쓰는란이 너무 작은 것 같아」) — 1.3em(6.6mm) → 1.9em(10.5mm), 폭도 3.4em → 4.2em */
+  .nm-w2-grid-vertical .nm-print-vp-bot { min-height:1.9em; border-bottom:1px solid #ddd; }
   /* 부분곱 두 줄짜리(곱하는 수가 두 자리) — 줄이 둘 더 붙으므로 줄 높이를 줄인다.
      ⚠️ 선택자에 .nm-print-sheet 를 붙여야 한다 — 아래 전역 크기 절의
      .nm-print-sheet .nm-print-vp (15px * --ws-fs) 가 같은 무게(0,2,0)에 더 뒤라,
@@ -1250,6 +1382,10 @@
   .nm-print-sheet .nm-w2-grid-vertical .nm-print-vp-2row .nm-print-vp-bot {
     min-height:.95em; line-height:1.15; }
   .nm-w2-item-vis.nm-print-item { align-items:center; text-align:center; }
+  /* 그림 옆 식은 한 줄로 — 큰 쓰는 칸(유아·1학년)이 들어가면 칸이 좁아 「6 = 10 −」 / □ 처럼 꺾였다(2026-11-23).
+     식은 줄지 않게 두고 그림이 남는 자리에 맞춰 줄어든다. */
+  .nm-w2-item-vis:has(> svg.nm-bond) > .nm-w2-tex { white-space:nowrap; flex:0 0 auto; }
+  .nm-w2-item-vis > svg.nm-bond { flex:0 1 auto; min-width:0; }
   .nm-w2-item-word.nm-print-item { align-items:flex-start; }
   /* 풀이 점선 칸은 **남는 높이만큼** — 문장이 길면 줄여서 칸 밖으로 밀리지 않게(2026-09-25, MD72 L2·MD87 L4
      문장제 칸 세로 넘침 5px). 문장·질문·답 줄은 줄이지 않는다. */
@@ -1258,6 +1394,10 @@
   /* 문장제 답 줄 "식: ______  답: ______ 개"(2026-09-06) — 식을 먼저 쓰는 자리와 단위. */
   .nm-w2-page .nm-print-word-blank { font-size:calc(12px * var(--ws-fs, 1)); margin-top:8px; display:flex; gap:10mm; flex-wrap:wrap; }
   .nm-w2-page .nm-print-word-blank .nm-w2-blank { height:calc(7mm * var(--ws-fs, 1)); }
+  /* English choice stories need the same full-height answer box, with less
+     repeated vertical spacing between the story, question and answer. */
+  .nm-print-sheet[lang="en"]:not(.nm-print-age-young) .nm-w2-grid-word .nm-print-wordask { margin-top:2px; }
+  .nm-print-sheet[lang="en"]:not(.nm-print-age-young) .nm-w2-grid-word .nm-print-word-blank { margin-top:4px; }
   .nm-w2-abox { display:inline-block; width:14mm; height:8mm; border:1px solid #000;
     margin-left:8px; vertical-align:middle; }
   .nm-w2-page .nm-print-ask { margin:1px 0 3px; }
@@ -1295,7 +1435,7 @@
   .nm-draw-answer-page .nm-draw-key-item .nm-gp { height:44mm!important; }
   .nm-draw-rubric { margin:2mm 0; line-height:1.5; }
   .nm-ak-subhead { margin:0 0 6px; font-size:13px; color:#0E2C57; border-bottom:1px solid #C9A227; padding-bottom:3px; }
-  .nm-ak-subcode { font-family:monospace; font-size:10px; color:#555; margin-left:8px; font-weight:400; }
+  .nm-ak-subcode { font-family:monospace; font-size:10px; color:#555; margin-left:8px; font-weight:400; overflow-wrap:anywhere; }
   /* 따라 풀기 (가)(나)(다)는 제 줄에 — 번호 답 (1)이 새 줄에서 시작해야 열을 따라 읽힌다 */
   .nm-ak-guide { grid-column:1 / -1; display:flex; gap:14px; flex-wrap:wrap; }
   /* 학습지 쪽마다 정답 격자 하나(renderRoundPages 의 pageSizes) — 정답지가 학습지 쪽 순서를
@@ -1556,6 +1696,34 @@
 .nm-w2-concept-tip p b { color:#0E2C57; margin-right:6px; font-size:1.08em; }
 .nm-w2-concept-tip p { font-size:calc(12.5px * var(--ws-fs, 1)); }
 .nm-w2-tip-brief { margin:0 0 6px; background:#F7F6F2; }
+.nm-print-sheet .nm-w2-example .nm-explain-how { color:#215c60; font-size:15px; line-height:1.5; word-break:keep-all; }
+.nm-mid-concept .nm-mid-worked { list-style:none; margin:3px 0; padding:0; font-family:inherit; }
+.nm-mid-concept .nm-mid-worked li { display:grid; grid-template-columns:1.55em minmax(0,44%) minmax(0,1fr); gap:.6em; align-items:center; padding:3px 0; line-height:1.38; border-bottom:1px solid #dce5eb; word-break:keep-all; }
+.nm-mid-worked .nm-line-no { text-align:center; font:700 .87em/1.55 system-ui; color:#215687; border:1px solid #93afc6; border-radius:50%; }
+.nm-print-sheet.nm-print-fs-xl [data-ws-topic="MD86"] :is(.nm-w2-guide-item,.nm-w2-item) { --ws-fs:1; }
+.nm-print-sheet.nm-print-fs-xl :is([data-ws-topic="MD123"],[data-ws-topic="MD127"]) .nm-w2-guide.has-wide-answers .nm-w2-guide-item { --ws-fs:1; }
+.nm-print-sheet.nm-print-fs-xl :is([data-ws-topic="MD69"],[data-ws-topic="MD79"],[data-ws-topic="MD87"]) .nm-w2-item-vis { --ws-fs:1; }
+.nm-mid-worked .nm-line-math { padding-bottom:3px; color:#194f79; text-align:center; font-size:min(1.07em,17px); }
+.nm-print-sheet .nm-mid-worked .nm-w2-tex { display:inline-block; font-size:17px; padding:1px 0; }
+.nm-mid-worked li:last-child .nm-line-math { color:#086c69; }
+.nm-mid-worked .nm-line-reason { border-left:2px solid #cedde7; padding-left:.7em; }
+.nm-mid-concept:has(.nm-mid-worked) .nm-mid-rule { padding:4px; background:#f1f6fa; }
+.nm-elem-model { margin:5px 0; color:#223747; font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.4; }
+.nm-place { display:flex; align-items:center; justify-content:space-evenly; gap:10px; text-align:center; font-size:15px; word-break:keep-all; padding:5px 2px; border-block:1px solid #c9dcd6; }
+.nm-place > div { min-width:0; }
+.nm-place strong { display:block; font-size:23px; letter-spacing:.03em; margin-bottom:3px; }
+.nm-place .nm-pv-0 { color:#086c69; }
+.nm-place .nm-pv-1 { color:#a34622; }
+.nm-place .nm-pv-2 { color:#374c91; }
+.nm-row-model { display:flex; align-items:center; justify-content:center; gap:6px; margin:2px 0; }
+.nm-exchange { display:inline-flex; border:1px solid #9cb5b3; border-radius:6px; overflow:hidden; }
+.nm-exchange > span { min-width:30px; display:grid; line-height:1.28; font-size:20px; }
+.nm-exchange > span + span { border-left:1px solid #c9dcd6; }
+.nm-exchange small { font-size:14px; background:#edf6f3; border-bottom:1px solid #c9dcd6; }
+.nm-dot-set { display:grid; grid-template-columns:repeat(5,13px); gap:4px; padding:6px; border:1.5px solid #a34622; border-radius:9px; }
+.nm-dot-set i { position:relative; width:13px; height:13px; border:2px solid #086c69; border-radius:50%; background:#086c69; box-sizing:border-box; print-color-adjust:exact; }
+.nm-dot-set.rust i,.nm-dot-set.ten i:nth-child(n+9) { background:white; border-color:#a34622; }
+.nm-dot-set.crossed i:after { content:''; position:absolute; width:17px; top:4px; left:-4px; border-top:2px solid #a34622; transform:rotate(-45deg); }
 .nm-mid-concept { border-bottom:1px solid #ccd7d9; padding:10px 12px; margin:0 0 10px; background:#fff; color:#20343b; font-size:calc(14px * var(--ws-fs,1)); line-height:1.65; }
 .nm-mid-concept h3 { margin:0 0 7px; font-size:1.12em; color:#254c57; }
 .nm-mid-concept p { margin:5px 0; overflow-wrap:anywhere; }
@@ -1571,7 +1739,7 @@
 .nm-w2-example { border-block:1px solid #ccd7d9; padding:7px 12px; margin-bottom:8px; background:#fff; }
 .nm-w2-ex-badge { display:block; font-size:calc(10px * var(--ws-fs, 1)); color:var(--w2-strong, #0E2C57); letter-spacing:2px;
   font-weight:900; margin-bottom:4px; }
-.nm-w2-ex-steps { display:flex; flex-wrap:wrap; align-items:center; gap:5px; color:#c33; font-size:calc(14px * var(--ws-fs, 1)); }
+.nm-w2-ex-steps { display:flex; flex-wrap:wrap; align-items:center; column-gap:5px; row-gap:.45em; color:#c33; font-size:calc(14px * var(--ws-fs, 1)); }
 .nm-w2-ex-arrow { color:#c33; }
 .nm-w2-ex-line { display:flex; align-items:center; gap:8px; font-size:calc(14px * var(--ws-fs, 1)); flex-wrap:wrap; }
 /* 답이 분수면 KaTeX 줄이 위아래로 커져 아랫줄(풀이 사슬)과 겹친다(2026-09-19, 중등 유리수
@@ -1658,6 +1826,8 @@
   .nm-neighbor-sum b { color:#2f6b4a; }
 .nm-w2-example > * + * { margin-top:4px; }
 .nm-w2-example .nm-w2-ex-line, .nm-w2-example .nm-w2-ex-steps { line-height:1.45; }
+/* 예시의 식 줄과 풀이 줄 사이도 띄운다 — 분수 줄끼리 붙어 보였다(2026-11-23) */
+.nm-w2-example .nm-w2-ex-line + .nm-w2-ex-steps, .nm-w2-example .nm-w2-ex-steps + .nm-w2-ex-line { margin-top:.75em; }
 .nm-w2-ex-ans, .nm-w2-ex-ans-tex { color:#c33; font-weight:700; }
 .nm-w2-ex-note { color:#c33; font-size:calc(11.5px * var(--ws-fs, 1)); margin-top:3px; }
 .nm-w2-ex-vp { display:inline-flex; flex-direction:column; font-family:monospace; font-size:14px; color:#000; }
@@ -1714,9 +1884,17 @@
 .nm-w2-guide-item:first-of-type { border-top:0; padding-top:0; }
 .nm-w2-guide-q { display:flex; align-items:baseline; gap:8px; font-size:calc(13px * var(--ws-fs, 1)); }
 .nm-w2-guide-label { font-weight:800; color:#555; flex:0 0 auto; }
-.nm-w2-guide-chain { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:calc(12.5px * var(--ws-fs, 1));
+.nm-w2-guide-chain { display:flex; flex-wrap:wrap; align-items:center; column-gap:6px; row-gap:.45em; font-size:calc(12.5px * var(--ws-fs, 1));
   color:#000; margin-top:3px; padding-left:18px; }
 .nm-w2-guide-arrow { color:#000; }
+.nm-w2-guide-step { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; }
+/* 한 줄 따라 풀기(2026-11-21) — (가) 사슬 → 문제 식을 한 줄에, 칸은 크게(WRITE_BOX_BIG) */
+.nm-w2-ex-steps.is-line { color:inherit; column-gap:10px; }
+.nm-w2-guide-item.is-line { display:flex; align-items:center; gap:10px; padding-top:6px; padding-bottom:6px; }
+.nm-w2-guide-item.is-line:first-of-type { padding-top:2px; }
+.nm-w2-guide-item.is-line .nm-w2-guide-q { flex:0 0 auto; align-items:center; }
+.nm-w2-guide-item.is-line .nm-w2-guide-chain { flex:1 1 auto; flex-wrap:nowrap; margin-top:0; padding-left:0; gap:10px;
+  font-size:calc(13px * var(--ws-fs, 1)); }
 .nm-w2-guide-blank { font-weight:700; }
 /* 온라인 세션 탭(runSessionTabs) — 기존 화면 클래스(.nm-ws-*, .nm-grid-*)를
    대부분 재사용하고, 세션 전용 몇 개만 여기서 보탠다. */
@@ -2117,7 +2295,7 @@ function runSessionTabs(container, items, meta){
     const bestHtml = best!=null
       ? `<span class="nm-grid-best">${esc(lk('최고','Best','最高'))} ${Math.round(best*100)}%</span>` : '';
     const round0Code = NM_EXAM.worksheetCode({thread:t.cfg.thread, level:t.cfg.level, count:t.cfg.count, seed:t.cfg.seed});
-    const conceptHtml = t.cfg.noTeach||t.cfg.skipConcept?'':w2ConceptPanelHtml(t.cfg.thread, t.cfg.level,{levelOnly:t.cfg.levelOnly,levelConcept:t.cfg.levelConcept,levelTitle:t.cfg.levelTitle});
+    const conceptHtml = t.cfg.noTeach||t.cfg.skipConcept?'':w2ConceptPanelHtml(t.cfg.thread, t.cfg.level,{c0:t.cfg.c0,levelOnly:t.cfg.levelOnly,levelConcept:t.cfg.levelConcept,levelTitle:t.cfg.levelTitle});
     const exampleHtml = t.cfg.noTeach?'':w2ExampleHtml(t.cfg.thread, t.cfg.level, round0Code);
     /* 따라 풀기(§4/§build 7) — 인쇄와 같은 마크업을 화면에도 그대로(읽기 전용,
        탭을 오갈 때마다 같은 시드로 다시 만들므로 매번 같은 3문제). */
@@ -2372,6 +2550,8 @@ function printWatermarkHtml(){
 /* 중·고등 과정 학습지에 초등 단계의 창의 스레드가 실릴 때(C30·C31·C33·C34) 해요체 대신 합니다체.
    concept 에 koMid 가 있으면 그 문장을 쓴다. 급은 renderRoundPagesBody 가 회차 항목에서 정한다. */
 let W2_TIER = 'elem';
+/* 유아·1학년 과정(C0~C2, item.writeBig) 학습지를 그리는 중인가 — 쓰기 상자를 공책 칸 크기로(texDisplay, 2026-11-22) */
+let W2_YOUNG = false;
 let W2_C0 = null;
 function withC0(profile,render){const old=W2_C0;W2_C0=profile||null;try{return render();}finally{W2_C0=old;}}
 function pickConcept(c){ if(c && c.koMid && W2_TIER !== 'elem' && examLang() === 'ko') return c.koMid; return pickL(c); }
@@ -2550,6 +2730,7 @@ const FONT_SIZES = [
   {k:'xl', label:{ko:'아주 크게',en:'X-Large',zh:'特大'}}
 ];
 function getFontSize(){
+  if(window.NM_WS_FONT) return window.NM_WS_FONT;
   try{ const v = localStorage.getItem(FONT_SIZE_KEY); return FONT_SIZES.some(x=>x.k===v) ? v : 'm'; }
   catch(e){ return 'm'; }
 }
@@ -2566,7 +2747,7 @@ function withPacingPrint(active, render){
   pacingPrintActive=!!active||before;
   try{return render();}finally{pacingPrintActive=before;}
 }
-function getSolveMode(){ if(pacingPrintActive||compactHighPrintActive) return false; try{ return localStorage.getItem(SOLVE_MODE_KEY) === '1'; }catch(e){ return false; } }
+function getSolveMode(){ if(pacingPrintActive||compactHighPrintActive) return false; if(typeof window.NM_WS_SOLVE==='boolean') return window.NM_WS_SOLVE; try{ return localStorage.getItem(SOLVE_MODE_KEY) === '1'; }catch(e){ return false; } }
 function setSolveMode(v){ try{ localStorage.setItem(SOLVE_MODE_KEY, v?'1':'0'); }catch(e){} }
 /* ③ 학습량 배수(2026-09-25, 원장 "고정하고 속도 양 조절하기 기능 추가하자 기본값을 두고 1.5배까지").
    기본 1배 = courses.js planCounts 가 정한 문항 수 그대로. 0.7~1.5배는 **교과 칸의 그 주 드릴**만 늘리거나 줄인다
@@ -2582,6 +2763,21 @@ function getAmount(){
   if(amountOverride != null) return amountOverride;
   if(window.NM_WS_AMOUNT != null) return normAmount(window.NM_WS_AMOUNT);
   try{ return normAmount(localStorage.getItem(AMOUNT_KEY)); }catch(e){ return 1; }
+}
+/* 과정 점검 회차도 하루 20문항(2026-11-25, 원장 「하루에 20문항씩은 공부해야지」) — 점검 회차는 3일(10분 × 3)이라 60문항.
+   과정이 배운 스레드가 하나뿐이면 점검이 8문항 한 장으로 끝났다(과정 22). 모자라면 그 과정에서 실제로 푼 같은 스레드의
+   다른 레벨을 점검에 더하고(배운 것만), 그래도 모자라면 항목마다 2씩 늘린다(항목당 36까지). 앱 안의 과정 점검(pool)은 그대로다. */
+const TEST_MIN = 60;
+function testPool(course, session){
+  const pool = (session.pool || []).map(d => ({...d}));
+  const sum = () => pool.reduce((a, d) => a + d.n, 0);
+  if(sum() >= TEST_MIN) return pool;
+  const threads = new Set(pool.map(d => d.t)), have = new Set(pool.map(d => d.t + '@' + d.lv));
+  (course.sessions || []).forEach(s => { if(s.test) return; (s.school || s.drills || []).forEach(d => {
+    const k = d.t + '@' + d.lv; if(sum() >= TEST_MIN || d.review || !threads.has(d.t) || have.has(k)) return; have.add(k); pool.push({t:d.t, lv:d.lv, n:8}); }); });
+  for(let g = 0; g < 200 && sum() < TEST_MIN; g++){
+    const d = pool.slice().sort((a, b) => a.n - b.n).find(x => x.n + 2 <= 36); if(!d) break; d.n += 2; }
+  return pool;
 }
 function withAmount(amount, render){ const before=amountOverride; amountOverride=normAmount(amount); try{return render();}finally{amountOverride=before;} }
 function setAmount(v){ try{ localStorage.setItem(AMOUNT_KEY, String(normAmount(v))); }catch(e){} }
@@ -2734,6 +2930,9 @@ function coverPageHtml(items, code, totalCount){
    courseNum 이 없거나 그 과정에 맞는 교구가 없으면 빈 문자열이라 지면이 안 생긴다. */
 // Numeric fractions are set vertically in tool instructions as well as diagrams.
 // Escape first; only digit/digit tokens become markup, never arbitrary HTML.
+function cutoutBackPageHtml(){
+  return '<div class="nm-w2-page nm-cutout-back" data-intentional-blank="cutout-reverse" aria-hidden="true"></div>';
+}
 function paperToolText(text){
   return esc(text).replace(/\b(\d+)\/(\d+)\b/g, (_, n, d) =>
     `<span class="nm-pt-frac" role="math" aria-label="${lk(`${d}분의 ${n}`,`${n} over ${d}`,`${d}分之${n}`)}"><span>${n}</span><span>${d}</span></span>`);
@@ -3033,7 +3232,7 @@ function weeklyPageCount(rounds, extra){
 }
 /* 주간 회차를 10분 안팎의 날짜별 묶음으로 안내한다. 페이지를 자르거나 문항을 바꾸지 않고,
    순서가 이어지는 회차 단위로 나누어 표지 목차와 각 문제 쪽에 같은 날짜를 표시한다. */
-function assignStudyDays(rounds, requestedDays){
+function assignStudyDays(rounds, requestedDays, countReading=false){
   const practice = rounds.filter(r => (r.problems || []).length > 0);
   if(!practice.length || !(requestedDays > 0)) return 0;
   const dayCount = Math.min(practice.length, Math.max(1, Math.floor(requestedDays)));
@@ -3065,7 +3264,14 @@ function assignStudyDays(rounds, requestedDays){
   });
   const units=pages.filter(p=>p.n>0),days=Math.min(units.length,Math.max(1,Math.floor(requestedDays)));
   if(!days)return 0;
-  const prefix=[0];units.forEach(p=>prefix.push(prefix.at(-1)+p.n));
+  // Allow time for reading and worked examples. Keep each run of teaching
+  // pages with its first exercise page. Only the balancing weight changes.
+  const prefix=[0];let reading=0;
+  pages.forEach(p=>{
+    if(!p.n){if(countReading)reading+=2;return;}
+    prefix.push(prefix.at(-1)+p.n+reading);reading=0;
+  });
+  prefix[prefix.length-1]+=reading;
   const target=prefix.at(-1)/days,dp=Array.from({length:days+1},()=>Array(units.length+1).fill(null));
   dp[0][0]={max:0,sq:0,cuts:[]};
   for(let d=1;d<=days;d++)for(let end=d;end<=units.length;end++)for(let from=d-1;from<end;from++){
@@ -3087,6 +3293,60 @@ function assignStudyDays(rounds, requestedDays){
    문장제 회차가 빠진 사실은 표지에 적지 않는다(2026-09-07) — 학부모에게 가는 표지에 태그라인의 약속과
    "없어요"가 한 장에 실렸고 '문장으로 바꿀 수 없는 유형'은 내부 용어다. 운영자용 신호는
    renderMixedSheet 의 console.warn + 시트의 data-nm-dropped-word 로 간다. */
+function linkHighContents(sheet){
+  const toc=sheet.querySelector('.nm-cvw');
+  if(!toc)return;
+  toc.id='nm-study-contents';
+  const days=new Map();
+  for(const page of sheet.children){
+    const num=parseInt(page.querySelector('.nm-w2-pg')?.textContent,10);
+    if(!num)continue;
+    page.id='nm-study-page-'+num;
+    const blocks=[...page.children].filter(e=>!e.matches('.nm-w2-head,.nm-w2-foot,.nm-w2-wm'));
+    if(blocks.length===1&&blocks[0].matches('.nm-w2-guide'))page.classList.add('nm-high-guided-only');
+    if(blocks.length===2&&blocks[0].matches('.nm-w2-function-concept')&&blocks[1].matches('.nm-w2-example'))page.classList.add('nm-high-graph-example');
+    const day=page.querySelector('.nm-w2-study-day')?.textContent;
+    if(!day)continue;
+    if(!days.has(day))days.set(day,{from:num,n:0});
+    const plan=days.get(day);plan.to=num;plan.n+=page.querySelectorAll('.nm-w2-item').length;
+    page.querySelector('.nm-w2-pg').insertAdjacentHTML('afterend','<a class="nm-high-return" href="#nm-study-contents">목차로</a>');
+  }
+  const guide=toc.querySelector('.nm-series-mentor p');
+  if(guide)guide.textContent='개념과 예제를 읽고, 풀이의 빈칸을 채운 뒤 혼자 풀어 보세요.';
+  const table=toc.querySelector('.nm-cvw-toc');
+  if(days.size)table.insertAdjacentHTML('beforebegin',`<nav class="nm-high-days" aria-label="일차별 시작 쪽">${Array.from(days,([day,{from,to,n}])=>`<a href="#nm-study-page-${from}">${esc(day)}<small>${from}–${to}쪽 · ${n}문항</small></a>`).join('')}</nav>`);
+  for(const row of table.tBodies[0].rows){
+    const num=parseInt(row.cells[4].textContent,10);
+    if(!num||!sheet.querySelector('#nm-study-page-'+num))continue;
+    const cell=row.cells[2];
+    cell.innerHTML=`<a href="#nm-study-page-${num}">${esc(cell.textContent)}</a>`;
+  }
+  // The worksheet preview is zoomed; subtract the sticky toolbar in screen pixels.
+  sheet.addEventListener('click',event=>{
+    const a=event.target.closest('a[href^="#nm-study-"]');
+    const target=a&&sheet.querySelector(a.getAttribute('href'));
+    if(!target)return;
+    event.preventDefault();
+    target.tabIndex=-1;target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+    const bar=document.querySelector('.ws-bar');
+    if(bar)window.scrollBy(0,-bar.getBoundingClientRect().height-4);
+  });
+}
+function studyPlanSummary(cover,totalCount){
+  if(cover.studyDays<=1 || !cover.studyDays)return '';
+  const days=cover.studyDays;
+  let label=lk(`하루 약 ${Math.round(totalCount/days)}문항씩 · ${days}일 학습`,
+    `About ${Math.round(totalCount/days)} problems a day · ${days} days`,
+    `每天约${Math.round(totalCount/days)}题 · 共${days}天`);
+  if(cover.compactHigh){
+    label=lk(`${days}일 학습 · 연습 ${totalCount}문항`, `${days} days · ${totalCount} practice problems`, `${days}天 · ${totalCount}道练习题`);
+    if(!cover.corePractice && cover.lessonMinutes>0){
+      label+=' · '+lk(`예상 ${cover.lessonMinutes}분`, `About ${cover.lessonMinutes} min`, `约${cover.lessonMinutes}分钟`);
+    }
+  }
+  return `<p class="nm-cvw-daily">${esc(label)}</p>`;
+}
 function weeklyCoverHtml(cv, rounds, totalCount, extra){
   extra = extra || {};
   let page = extra.series ? 3 : 2; // 시리즈 표지 + 주간 학습 안내
@@ -3095,21 +3355,32 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
   const contents=[];
   rounds.forEach(r=>{
     const previous=contents[contents.length-1];
+    const topic=cv.compactHigh && pickL(window.NM_UNITS?.[r.__magic?.item.magicUnit||window.NM_THREADS?.[r.thread]?.unit]?.title);
     if(cv.compactHigh && r.sourceSession && previous && previous.sourceSession===r.sourceSession){
+      if(topic&&!previous.topics.includes(topic))previous.topics.push(topic);
       previous.html+=r.html;previous.problems.push(...r.problems);
       previous.studyDays.push(...r.studyDays||[]);
-    }else contents.push({...r,problems:r.problems.slice(),studyDays:(r.studyDays||[]).slice(),
+    }else contents.push({...r,topics:topic?[topic]:[],problems:r.problems.slice(),studyDays:(r.studyDays||[]).slice(),
       thName:cv.compactHigh?(r.sessionLabel||r.thName):r.thName});
   });
   /* 종이 교구가 첫 지면이다(2026-11-10) — 회차 쪽 번호는 그 뒤부터 센다. */
   let paperRow = '';
   if(extra.paper){
+    page += extra.paperAlign || 0;
     paperRow = `<tr><td class="nm-cvw-day"></td><td class="nm-cvw-no"></td><td class="nm-cvw-name">${esc(lk('먼저, 이번 주 종이 교구','First: this week\'s paper tool','先看本周纸教具'))}</td><td></td><td>${pTxt(page, page)}</td><td></td></tr>`;
-    page += 1;
+    page += 2; // cut-out front and its intentionally blank reverse
   }else if(extra.paperNote){
     paperRow = `<tr><td class="nm-cvw-day"></td><td class="nm-cvw-no"></td><td class="nm-cvw-name">${esc(lk('교구 봉투에서 꺼내요','Take out of your tool envelope','从教具袋里取出'))} · ${esc(extra.paperNote)}</td><td></td><td></td><td></td></tr>`;
   }
   const rows = contents.map((r, i) => {
+    if(cv.compactHigh && examLang()==='ko'){
+      const check=r.__redo?.item.noTeach && /점검/.test(r.__redo.item.topicName||'');
+      if(check)r.thName='과정 점검';
+      else if(r.topics.length){
+        const count=contents.length<8?2:1;
+        r.thName=r.topics.slice(0,count).join(' · ')+(r.topics.length>count?` 외 ${r.topics.length-count}개`:'');
+      }else if(/^학습 /.test(r.thName))r.thName=r.__redo?.item.topicName||'복습';
+    }
     const n = r.problems.length, from = page, to = page + w2PagesOf(r) - 1; page = to + 1;
     const ds = (r.studyDays || []).filter((d, j, a) => a.indexOf(d) === j);
     const days = ds.length ? (ds.length === 1 ? dayLabel(ds[0]) : `${dayLabel(ds[0])}–${dayLabel(ds[ds.length-1])}`) : '';
@@ -3144,11 +3415,11 @@ function weeklyCoverHtml(cv, rounds, totalCount, extra){
       (cv.extensionGrades||[]).map(g=>'중'+g).join('·')+' 선택 심화 12묶음 · 표준 6주 · 기본 포함 총 16주',
       (cv.extensionGrades||[]).map(g=>'Grade '+(+g+6)).join(' / ')+' optional extension · 12 bundles · 6 standard weeks · 16 weeks including core',
       (cv.extensionGrades||[]).map(g=>'初'+g).join('·')+'选学进阶12组 · 标准6周 · 含基础共16周')
-      :cv.compactMiddle?lk('중등 연산 · 같은 20묶음, 주 1회 20주 · 주 2회 10주','Middle school arithmetic · the same 20 bundles, 20 weeks at once a week or 10 at twice','初中运算 · 相同20组，每周一次20周，每周两次10周'):cv.compactHigh?lk('주 2회, 12주에 이어 가는 고등 연산','High school arithmetic over 12 weeks at two lessons a week','每周两课，12周高中运算'):lk('하루 10분으로 연산 공부','Arithmetic practice in 10 minutes a day','每天10分钟，练习计算'))}</p>
+      :cv.compactMiddle?lk('중등 연산 · 같은 20묶음, 주 1회 20주 · 주 2회 10주','Middle school arithmetic · the same 20 bundles, 20 weeks at once a week or 10 at twice','初中运算 · 相同20组，每周一次20周，每周两次10周'):cv.compactHigh?lk('주 2회, 12주에 이어 가는 고등 연산','High school arithmetic over 12 weeks at two lessons a week','每周两课，12周高中运算'):lk('하루 20문항으로 연산 공부','Arithmetic practice, 20 problems a day','每天20题，练习计算'))}</p>
     <div class="nm-cv-rule"></div>
     <p class="nm-cvw-course">${cv.name ? `<b>${esc(cv.name)}</b> · ` : ''}${cv.courseNum ? esc(lk(`과정 ${cv.courseNum}`, `Course ${cv.courseNum}`, `课程 ${cv.courseNum}`)) + ' · ' : ''}${esc(cv.courseTitle||'')}</p>
   </div>
-  ${cv.studyDays > 1 ? `<p class="nm-cvw-daily">${esc(cv.compactHigh?lk(`이번 수업 약 ${cv.lessonMinutes}분 · ${cv.studyDays}일로 나누기 · 주 5일이면 하루 약 ${Math.ceil(cv.weeklyMinutes/5)}분`, `This lesson: about ${cv.lessonMinutes} min across ${cv.studyDays} days · about ${Math.ceil(cv.weeklyMinutes/5)} min/day over 5 days a week`, `本课约${cv.lessonMinutes}分钟，分${cv.studyDays}天 · 每周5天则每天约${Math.ceil(cv.weeklyMinutes/5)}分钟`):lk(`하루 10분씩 나눠 풀어도 좋아요 · ${cv.studyDays}일 학습`, `You can split this into about 10 minutes a day · ${cv.studyDays} days`, `也可以每天学约10分钟 · 共${cv.studyDays}天`))}</p>` : ''}
+  ${studyPlanSummary(cv,totalCount)}
   <table class="nm-cvw-toc">
     <thead><tr><th>${esc(lk('하루','Day','天'))}</th><th></th><th>${esc(lk('유형','Type','题型'))}</th><th>${esc(lk('문항','Items','题数'))}</th><th>${esc(lk('쪽','Page','页'))}</th><th>${esc(lk('완료','Done','完成'))}</th></tr></thead>
     <tbody>${rows.join('')}</tbody>
@@ -3245,6 +3516,8 @@ function schoolTierClass(threadId){ return ' nm-print-school-' + schoolTierOf(th
 function printAgeBand(config, problems){
   // Fractions keep mathematical typography even for a young accelerated learner.
   if((problems||[]).some(p=>/\\(?:[dt]?frac|sqrt)/.test(p.tex||'')))return 'senior';
+  /* 유아·1학년 과정(C0~C2)은 회차마다 글씨 밴드를 따로 고르지 않고 늘 큰 글씨(2026-11-22, 원장 「1학년도 같이 키워」) */
+  if(config && config.writeBig) return 'young';
   const g = config && config.grade;
   if(g){
     /* '1'~'12' 또는 '3A' 같은 학기 키 — 앞 숫자를 수로 읽는다('10'을 정규식 /^[12]/ 로 보면
@@ -3554,7 +3827,7 @@ function numberLineSvg(g, cellMm){
   }
   (g.pts||[]).forEach(pt => {
     if(pt.v < lo || pt.v > hi) return;
-    s += `<circle class="nm-gp-pt" cx="${X(pt.v)}" cy="${Y}" r="4"/>`;
+    s += `<circle class="nm-gp-pt${pt.open===true?' nm-gp-pt-open':''}" data-point-kind="${pt.open===true?'open':'closed'}" cx="${X(pt.v)}" cy="${Y}" r="4"/>`;
     if(pt.label) s += `<text class="nm-gp-ptlabel" x="${X(pt.v)}" y="${Y-13}" text-anchor="middle">${esc(pt.label)}</text>`;
   });
   /* 인쇄 폭 — 정수 한 칸을 **11mm** 로 잡는다(2026-09-21 실측). 처음엔 좌표평면과 같은
@@ -3569,7 +3842,7 @@ function numberLineSvg(g, cellMm){
     role="img" aria-label="${esc(lk('수직선','Number line','数轴'))}">${s}</svg>`;
 }
 
-function graphSvg(g){
+function graphSvg(g, widthMm){
   if(!g) return '';
   if(g.kind === 'numberline') return numberLineSvg(g, GP_CELL_MM);
   if(g.kind === 'boxPlot') return boxPlotSvg(g);
@@ -3590,12 +3863,16 @@ function graphSvg(g){
   s = `<defs><clipPath id="${cid}"><rect x="${pd}" y="${pd}" width="${W-pd*2}" height="${H-pd*2}"/></clipPath></defs>` + s
     + (d ? `<path class="nm-gp-curve" clip-path="url(#${cid})" d="${d}"/>` : '');
   (g.pts||[]).forEach(pt => {
-    if(pt[0]<xr[0]||pt[0]>xr[1]||pt[1]<gm.yr[0]||pt[1]>gm.yr[1]) return;
-    s += `<circle class="nm-gp-pt" cx="${X(pt[0])}" cy="${Y(pt[1])}" r="3"/>`;
+    const x=Array.isArray(pt)?pt[0]:pt.x,y=Array.isArray(pt)?pt[1]:pt.y;
+    const open=pt.open===true||(Array.isArray(pt)&&pt[2]?.open===true);
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<xr[0]||x>xr[1]||y<gm.yr[0]||y>gm.yr[1])return;
+    // Concept figures have a fixed physical width; keep their dots small in mm.
+    const radius=widthMm ? ((open ? 0.5 : 0.35)*W/widthMm).toFixed(2) : (open?1.6:1.1);
+    s += `<circle class="nm-gp-pt${open?' nm-gp-pt-open':''}" data-point-kind="${open?'open':'closed'}" cx="${X(x)}" cy="${Y(y)}" r="${radius}"/>`;
   });
   /* 폭을 mm 로 직접 준다 — 한 칸이 늘 같은 크기(GP_CELL_MM)여야 모눈이 모눈으로 보인다.
      높이는 aspect-ratio 가 따라온다(flex 칸 안에서 height:auto 만으로는 눌린다). */
-  const wMm = (gm.xs * GP_CELL_MM + 2 * pd * GP_CELL_MM / CELL).toFixed(1);
+  const wMm = (widthMm || gm.xs * GP_CELL_MM + 2 * pd * GP_CELL_MM / CELL).toFixed(1);
   return `<svg class="nm-gp" viewBox="0 0 ${W} ${H}" style="width:${wMm}mm;aspect-ratio:${W}/${H}"
     role="img" aria-label="${esc(lk('좌표평면 그래프','Graph on a coordinate plane','坐标平面上的图象'))}">${s}</svg>`;
 }
@@ -3618,6 +3895,71 @@ function scatterAnswerKeyHtml(problems){
   const plot=(problems||[]).map((p,i)=>({p,i})).filter(x=>x.p.scatterPlot&&x.p.scatterPlot.mode==='plot');
   if(!plot.length)return '';
   return `<section class="nm-scatter-ak"><h4>${esc(lk('직접 찍기 완성 산점도','Completed plots','完成的散点图'))}</h4><div class="nm-scatter-ak-grid">${plot.map(x=>`<div class="nm-scatter-ak-item"><b>(${x.i+1})</b>${scatterPlotHtml(x.p,true)}</div>`).join('')}</div></section>`;
+}
+
+/* 긴 식은 맨 바깥 「=」·「⇒ → ⟺」 앞에서만 줄을 바꾼다 — 칸이 좁으면 아무 데서나 꺾여 □ 하나·분수 반쪽·
+   「a =」 뒤의 답만 다음 줄로 떨어졌다(과정 3 개념 익히기 · 18 분수 덧셈 · 20 소수 곱셈 · 중등 예시 줄, 2026-11-23).
+   덩어리마다 flex 칸이라 다 들어가면 한 줄, 안 들어가면 「= …」 덩어리째 다음 줄, 덩어리 하나가 칸보다 길 때만
+   그 안에서 꺾인다. 맨 바깥 \\(줄 바꿈)는 그 자리에서 새 줄. */
+const TEX_CHAIN_ARROWS = new Set(['Rightarrow','rightarrow','to','Leftrightarrow','iff','implies','Longrightarrow','longrightarrow']);
+function texChainHtml(tex){
+  const src = String(tex || '');
+  const one = t => `<span class="nm-w2-tex" data-tex="${esc(t)}"></span>`;
+  /* 맨 앞 \displaystyle 같은 크기 명령은 덩어리마다 다시 붙인다 — 빠지면 뒤 덩어리 분수가 작게 찍혔다 */
+  const lead = (src.match(/^\s*((?:\\(?:displaystyle|textstyle)\s*)+)/) || ['', ''])[1];
+  const s = src.slice(lead ? src.indexOf(lead) + lead.length : 0);
+  /* 줄 → 묶음(⇒·→ 또는 「, 」로 나뉜 서로 다른 식) → 덩어리(「=」 앞) 세 단계. 넘치면 먼저 묶음 사이에서,
+     묶음 하나가 칸보다 길면 그 안의 「=」 앞에서 바뀐다(원장 2026-11-23 「연계되는 식이 아니면 바꿔도 돼 ·
+     등호 기준으로 · 화살표나」). 「1,000」처럼 뒤에 띄어쓰기가 없는 쉼표에서는 나누지 않는다. */
+  const lines = [[[]]];
+  let depth = 0, from = 0;
+  const line = () => lines[lines.length - 1], group = () => line()[line().length - 1];
+  const cut = (at, skip) => { const t = s.slice(from, at); if(t.trim()) group().push(t); from = at + (skip || 0); };
+  const newGroup = () => { if(group().length) line().push([]); };
+  for(let i = 0; i < s.length; i++){
+    const ch = s[i];
+    if(ch === '\\'){
+      if(s[i + 1] === '\\' && depth === 0){ cut(i, 2); lines.push([[]]); i++; continue; }
+      const m = /^[A-Za-z]+/.exec(s.slice(i + 1));
+      if(m){
+        if(depth === 0 && TEX_CHAIN_ARROWS.has(m[0]) && s.slice(from, i).trim()){ cut(i); newGroup(); }
+        i += m[0].length;
+        /* \begin{cases} … \end{cases}(연립 묶음)는 통째로 한 덩어리 — 안의 「=」·「\\」·「&」에서 나누지 않는다 */
+        if(m[0] === 'begin' || m[0] === 'end'){
+          depth = m[0] === 'begin' ? depth + 1 : Math.max(0, depth - 1);
+          const env = /^\s*\{[^}]*\}/.exec(s.slice(i + 1));
+          if(env) i += env[0].length;
+          continue;
+        }
+        /* \left| … \right. 처럼 괄호가 아닌 짝도 한 덩어리로 — 사이에서 나누면 수식이 깨졌다 */
+        if(m[0] === 'left' || m[0] === 'right'){
+          depth = m[0] === 'left' ? depth + 1 : Math.max(0, depth - 1);
+          let k = i + 1;
+          while(s[k] === ' ') k++;
+          if(s[k] === '\\'){ const d = /^[A-Za-z]+/.exec(s.slice(k + 1)); k += d ? d[0].length : 1; }
+          i = k;
+        }
+      }
+      else i++;
+      continue;
+    }
+    if(ch === '&' && depth === 0) return one(src);   /* 맞춤 칸(&)이 맨 바깥에 있으면 그대로 */
+    if(ch === '{' || ch === '(' || ch === '[') depth++;
+    else if(ch === '}' || ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    else if(ch === '=' && depth === 0 && s.slice(from, i).trim()) cut(i);
+    else if(ch === ',' && depth === 0 && /^(?:\s|\\[ ;,:]|\\q?quad(?![A-Za-z]))/.test(s.slice(i + 1)) && s.slice(i + 1).trim()){ cut(i + 1); newGroup(); }
+  }
+  cut(s.length);
+  const filled = lines.map(l => l.filter(g => g.length)).filter(l => l.length);
+  if(!filled.length || (filled.length === 1 && filled[0].length === 1 && filled[0][0].length < 2)) return one(src);
+  /* 덩어리 끝·앞의 띄우기 명령(\  \; \, \quad)은 뺀다 — 「=4\ 」를 다듬다 「=4\」만 남아 수식이 깨졌다 */
+  const SP = /^(?:\s|\\[ ;,:!]|\\q?quad(?![A-Za-z]))+|(?:\s|\\[ ;,:!]|\\q?quad(?![A-Za-z]))+$/g;
+  const tidy = t => lead + t.replace(SP, '');
+  const grp = parts => parts.length < 2 ? one(tidy(parts[0]))
+    : `<span class="nm-tex-chain">${parts.map(t => one(tidy(t))).join('')}</span>`;
+  const row = groups => groups.length < 2 ? grp(groups[0])
+    : `<span class="nm-tex-chain nm-tex-groups">${groups.map(grp).join('')}</span>`;
+  return filled.length === 1 ? row(filled[0]) : `<span class="nm-tex-lines">${filled.map(row).join('')}</span>`;
 }
 
 /* 전체(whole)와 아는 부분(known)으로 수 묶음 그림. 빈 동그라미가 답 자리. */
@@ -4127,7 +4469,11 @@ function nlPrintAsk(p){
     if(ext && typeof ext.ask === 'function'){ const r = ext.ask(p, nlPrintKit()); if(r != null) return r; } }
   let s = String(pickL(p.prompt) || '');
   NL_PRINT_WORDS.forEach(([a, b]) => { if(a && s.indexOf(a) >= 0) s = s.split(a).join(b); });
-  if(p.widget==='numberBond'&&p.dir==='split')s+=' '+(/무당벌레/.test(p.prompt?.ko||'')?lk('빈 날개에 점도 그려 보세요.','Draw the spots on the empty wing too.','也在空翅膀上画出点。'):lk('빈 접시에 그림도 그려 보세요.','Draw the objects on the empty plate too.','也在空盘子里画出物品。'));
+  /* 영어 지시문은 한국어보다 길어 4줄이 되며 그림 칸을 밀어 넘쳤다(과정 0 10회차, 2026-11-27) — 인쇄에서만 한국어만큼 짧게 */
+  if(p.widget==='numberBond'&&p.dir==='split'&&examLang()==='en')
+    s=s.replace(/^Split (\d+) (.+?) onto two plates\. One has (\d+) — how many on the other\? (?:Tap|Fill) the empty circle!$/,'$1 $2 on two plates. One has $3. How many on the other?')
+      .replace(/ — how many on the (left|right) wing\? (?:Tap|Fill) the empty circle!$/,'. How many on the $1 wing?');
+  if(p.widget==='numberBond'&&p.dir==='split')s+=' '+(/무당벌레/.test(p.prompt?.ko||'')?lk('빈 날개에 점도 그려 보세요.','Draw the spots on the empty wing too.','也在空翅膀上画出点。'):lk('빈 접시에 그림도 그려 보세요.','Draw them on the empty plate too.','也在空盘子里画出物品。'));
   if(p.widget==='tapCount'&&p.step===10)s=s.replace('한 닢','한 개');
   /* 점 잇기·길 잇기의 답은 "점이 모두 몇 개"다(생성기 계약) — 화면에선 다 이으면 끝이라 물음이
      프롬프트에 없다. 인쇄물엔 답 칸이 있으니 무엇을 쓰는지 한 줄 덧붙인다(2026-09-19). */
@@ -4384,9 +4730,10 @@ function fillPrintGrid(problems, problemGrid, answerGrid, opts){
 
 /* 세로셈 파싱: "a OP b = \square" 형태 */
 function parseVert(tex){
-  const m = (tex||'').match(/^([\d.]+)\s*([+\-×÷]|\\times|\\div)\s*([\d.]+)\s*=\s*\\square\s*$/);
+  /* ÷ 는 받지 않는다(2026-11-21) — 나눗셈을 덧셈처럼 세로로 쌓으면 없는 꼴이 된다. */
+  const m = (tex||'').match(/^([\d.]+)\s*([+\-×]|\\times)\s*([\d.]+)\s*=\s*\\square\s*$/);
   if(!m) return null;
-  const opMap={'\\times':'×','\\div':'÷','-':'−'};
+  const opMap={'\\times':'×','-':'−'};
   return {a:m[1], op:opMap[m[2]]||m[2], b:m[3]};
 }
 
@@ -4727,12 +5074,20 @@ function wrapHangul(tex){
    높은 상자로 바꾼다. em 단위라 저학년 배율(--ws-fs)을 그대로 따라간다. 정답지는 답이 대입된 뒤라
    \square 가 남지 않는다. */
 const WRITE_BOX = '\\boxed{\\rule[-0.45em]{0pt}{1.5em}\\kern{0.4em}\\phantom{00}\\kern{0.4em}}';
+/* 따라 풀기 한 줄 칸(2026-11-21, 원장 「한 줄로 놓고 네모칸을 더 키워야 … 답 쓰는란이 너무 작은 것 같아」) —
+   줄이 하나로 줄어든 만큼 칸을 키운다(높이 1.5em → 2em, 폭도 넓게). 한 줄 따라 풀기에서만 쓴다. */
+const WRITE_BOX_BIG = '\\boxed{\\rule[-0.7em]{0pt}{2em}\\kern{0.7em}\\phantom{00}\\kern{0.7em}}';
+/* 저학년 쓰기 칸(2026-11-22, 원장 「유아 단계에서는 한글 노트 정도의 글씨 크기 이상」 → 「고쳐 1학년도 같이 키워」) —
+   유아·1학년 과정(C0~C2, item.writeBig) 학습지의 □는 공책 칸만 하게: 높이 2.5em·폭 넓게 → 본문 글씨(19~24px)에서 16~20mm.
+   한 줄 따라 풀기의 큰 칸(WRITE_BOX_BIG)보다도 크므로 이 과정에서는 둘 다 이것을 쓴다.
+   다른 저학년(young) 학습지는 그대로 — 첫 장 줄 수 표(data/print-head.js)가 이 과정 유형만 큰 칸으로 잰다. */
+const WRITE_BOX_YOUNG = '\\boxed{\\rule[-0.85em]{0pt}{2.5em}\\kern{0.8em}\\phantom{00}\\kern{0.8em}}';
 /* 풀이 과정의 한 줄 식은 큰 네모가 글줄을 자르므로 같은 자리에 쓰기 밑줄을 둔다.
    분수 속 빈칸은 위치 구별이 중요해 기존 번호 상자를 유지한다. */
 const TRAIN_WRITE_LINE = '\\underline{\\phantom{0000}}';
-function trainTexDisplay(tex){
-  const rendered = texDisplay(tex);
-  return /\\[dt]?frac/.test(String(tex)) ? rendered : rendered.split(WRITE_BOX).join(TRAIN_WRITE_LINE);
+function trainTexDisplay(tex, bigBox, problem){
+  const rendered = texDisplay(tex, bigBox, problem);
+  return /\\[dt]?frac/.test(String(tex)) ? rendered : rendered.replace(/\\boxed\{\\rule\[[^\]]*\]\{0pt\}\{[^}]*\}(?:\\kern\{[^}]*\})?\\phantom\{00\}(?:\\kern\{[^}]*\})?\}/g, () => TRAIN_WRITE_LINE);
 }
 /* ── 분수 안의 빈칸 (2026-09-21, 원장 "단 분수인 경우 정확히 어디부터 쓰는지 가이드 선이
    있어야 돼 해당 박스를 표시하던지") ──
@@ -4748,10 +5103,34 @@ function trainTexDisplay(tex){
    화면에서 display:none 이라 getBoundingClientRect 가 전부 0 이다. 둘 다 순서를 못 준다.
    그래서 순번을 tex 에 직접 실어 보낸다(\htmlClass — renderKaTeX 의 trust:true 필요.
    우리가 만든 tex 만 그리므로 안전하고, trust 가 없으면 클래스만 조용히 빠진다). */
+const WRITE_BOX_EXP = '\\kern{0.12em}\\boxed{\\rule[-0.3em]{0pt}{1.3em}\\kern{0.25em}\\phantom{0}\\kern{0.25em}}';
 const WRITE_BOX_ROOM = '{\\vphantom{\\rule[-0.9em]{0pt}{2.9em}}' + WRITE_BOX + '}';
+function handwritingLength(answer){
+  const text = String(answer ?? '');
+  return /^-?\d+(?:\.\d+)?$/.test(text) ? Math.min(text.length, 10) : 1;
+}
+function blankWidths(tex, problem){
+  const count = (tex.match(/\\square\b/g) || []).length;
+  if(!count || !problem || window.NM_ORIGINAL_ANSWER_BOXES) return [];
+  const {answer, sameBlank, answerShape} = problem;
+  if(Array.isArray(answer)){
+    if(answer.length === count || (answerShape === 'mixed' && count === 2 && answer.length === 3)){
+      return answer.slice(0, count).map(handwritingLength);
+    }
+    if(count === 1 && answerShape) return [Math.max(...answer.map(handwritingLength))];
+    return [];
+  }
+  return count === 1 || sameBlank ? Array(count).fill(handwritingLength(answer)) : [];
+}
+function writingBox(base, length){
+  // Keep the height and make room for each extra handwritten character.
+  return length > 1 ? base.replace(/\\kern\{([\d.]+)em\}/g,
+    (_, padding) => '\\kern{' + (Number(padding) + (length - 1) * 0.30).toFixed(2) + 'em}') : base;
+}
 const WB_ORDER = ['①','②','③','④','⑤','⑥'];   /* 이 글자는 CSS(.nm-wb*::before)에도 같은 순서로 있다 */
-function writeBoxFrac(i){
-  return i < WB_ORDER.length ? `\\htmlClass{nm-wb nm-wb${i + 1}}{${WRITE_BOX_ROOM}}` : WRITE_BOX_ROOM;
+function writeBoxFrac(i, length){
+  const room = WRITE_BOX_ROOM.replace(WRITE_BOX, () => writingBox(WRITE_BOX, length));
+  return i < WB_ORDER.length ? '\\htmlClass{nm-wb nm-wb' + (i + 1) + '}{' + room + '}' : room;
 }
 /* 이 문항의 빈칸에 순번이 붙는가 — texDisplay 와 정답지가 **같은 판정**을 써야 둘이 어긋나지
    않는다. 조건: 분수이고 빈칸이 둘 이상(가로로 늘어선 빈칸은 읽는 순서가 이미 분명하다). */
@@ -4771,7 +5150,13 @@ function fractionContainsBlank(tex){
   }
   return false;
 }
-function texDisplay(tex){
+function texDisplay(tex, bigBox, problem){
+  // 이미 기약분수이면 약분 단계가 없다. 예시의 중복 등호는 빼고 연습용 빈칸은 보존한다.
+  if(typeof tex==='string' && tex.includes('\\text{약분}')){
+    tex=tex.replace(/\\frac\{(\d+)\}\{(\d+)\}\s*=\s*(\\frac\{(?:\\color\{#d33\}\{(\d+)\}|\\square)\}\{\2\})\s*\\quad\s*\(\\text\{약분\}\)/g,
+      (all,n,d,rhs,filled)=>filled===n ? rhs+' \\quad (\\text{기약분수})'
+        : filled==null ? all.replace('약분','기약분수') : all);
+  }
   /* 표기 다듬기(2026-09-20) — `1x`·`+ 0x^2`·`x--59` 를 그리기 직전에 정리한다.
      생성기 191개를 따로 고치는 대신 여기 한 곳에서(engine/tex-tidy.js 주석 참조). */
   const tidy = (window.NM_TEX && window.NM_TEX.tidy) ? window.NM_TEX.tidy(tex) : tex;
@@ -4780,7 +5165,23 @@ function texDisplay(tex){
      이미 분명하고, 상자를 키우면 줄 높이만 늘어 인쇄 배치가 흔들린다. */
   const isFrac = hasNumberedBlanks({ tex: src }),innerBlank=fractionContainsBlank(src);
   let k = 0;
-  const t = src.replace(/\\square/g, () => isFrac ? writeBoxFrac(k++) : innerBlank ? WRITE_BOX_ROOM : WRITE_BOX);
+  /* 지수 자리의 빈칸(2^□)은 작은 칸(2026-11-25) — 큰 쓰기 칸을 위첨자에 넣으면 칸이 줄 위로 솟고 앞의 「= 7」이 아래로 밀렸다
+     (DV8 L5 거듭제곱 · 소인수분해 거듭제곱 꼴). 위첨자 안이라 KaTeX가 0.7배로 줄인 위에서도 손글씨 한 자는 들어간다. */
+  const lengths = blankWidths(src, problem);
+  const box = W2_YOUNG ? WRITE_BOX_YOUNG : bigBox === true ? WRITE_BOX_BIG : WRITE_BOX;
+  if(window.NM_ORIGINAL_ANSWER_BOXES){
+    const legacy = src.replace(/\^\{\s*\\square\s*\}/g, '^{' + WRITE_BOX_EXP + '}')
+      .replace(/\\square/g, () => isFrac ? writeBoxFrac(k++) : innerBlank ? WRITE_BOX_ROOM : box);
+    return /\\frac|\\sqrt|\^|_/.test(legacy) ? '\\displaystyle ' + legacy : legacy;
+  }
+  const t = src.replace(/\^\{\s*\\square\s*\}|\\square\b/g, token => {
+    const index = k++;
+    const length = lengths[index];
+    if(token[0] === '^') return '^{' + writingBox(WRITE_BOX_EXP, length) + '}';
+    if(isFrac) return writeBoxFrac(index, length);
+    if(innerBlank) return WRITE_BOX_ROOM.replace(WRITE_BOX, () => writingBox(WRITE_BOX, length));
+    return writingBox(box, length);
+  });
   return /\\frac|\\sqrt|\^|_/.test(t) ? '\\displaystyle ' + t : t;
 }
 
@@ -4805,7 +5206,7 @@ function printLevelName(threadId,level){
   const label=pickL(lv&&(lv.title||lv.label));
   return label&&!/^(?:기본|연습|실전|심화|basic|practice|main|基本|练习|实战)$/i.test(label.trim())?label:(pickL(th.name)||threadId);
 }
-function sessionRoleItems(course, session, seed){
+function sessionRoleItems(course, session, seed, legacyMiddleStrategy){
   if(session.c0?.incomplete)throw Error('C0 activity metadata is incomplete; load all numberland thread files.');
   /* 2026-09-25 정본: 각 칸의 문항 수는 courses.js planCounts 가 정한 count(30분 분량·난이도별)를 그대로 쓴다.
      적용 칸의 그래프 직접 그리기(kind 'drawing')는 renderDrawingRound 로 간다. */
@@ -4814,7 +5215,12 @@ function sessionRoleItems(course, session, seed){
   const finish=R=>{if(session.c0)Object.values(R).flat().forEach(it=>{it.c0=session.c0;const copy=window.NM_C0?.copy(it.thread,it.level);if(copy){it.topicName=pickL(copy.title);it.levelOnly=true;it.levelTitle=copy.title;it.levelConcept=copy.concept;}});return R;};
   const at = (arr, d) => arr.indexOf(d) >= 0 ? arr.indexOf(d) : arr.findIndex(x => x.t === d.t && x.lv === d.lv);
   const drillItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n, count:d.count || undefined, seed:seed('', at(drills, d)),
-    topicName:tag ? tag + thNm(d.t,d.lv) : undefined });
+    topicName:d.optionalChallenge ? (d.optionalChallenge.kind==='competition'
+      ?lk('경시 도전 · ','Contest challenge · ','竞赛挑战 · '):lk('선택 심화 · ','Optional extension · ','选学进阶 · '))+pickL(d.optionalChallenge.label)
+      :d.highStrategy ? lk('풀이 전략 · ', 'Strategy · ', '解题策略 · ')+thNm(d.t,d.lv)
+      : tag ? tag + thNm(d.t,d.lv) : undefined,
+    ...(d.optionalChallenge ? {levelOnly:true,levelTitle:d.optionalChallenge.label,levelConcept:d.optionalChallenge.concept}
+      :d.highStrategy ? {levelOnly:true} : {}) });
   const creItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n || 4, count:d.count || d.n || 4, creative:true,
     topicName:tag + thNm(d.t,d.lv), seed:seed('cr', Math.max(0, at(cre, d))) });
   if(!session.school){
@@ -4823,10 +5229,23 @@ function sessionRoleItems(course, session, seed){
   }
   const appTag = lk('적용 · ', 'Applying · ', '应用 · ');
   const reviewTag = lk('복습 · ', 'Review · ', '复习 · ');
+  const strategy = session.strategy;
+  const practice = (legacyMiddleStrategy ? strategy?.previousPractice || strategy?.practice : strategy?.practice) || [];
   return finish({
     school: session.school.map(d => { const it = drillItem(d, d.review ? reviewTag : null);
       if(!d.review && it.count) it.count = scaleCount(d, it.count); return it; }),
-    strategy: ((session.strategy && session.strategy.practice) || []).map(d => Object.assign(creItem(d, lk('독셈 · ', 'Doc-T Math · ', '巧算 · ')), { role:'strategy' })),
+    strategy: practice.map(d => {
+      const item = Object.assign(creItem(d, lk('독셈 · ', 'Doc-T Math · ', '巧算 · ')), {role:'strategy'});
+      if(d.curriculumStrategy){
+        item.levelOnly = true;
+        if(typeof d.curriculumStrategy === 'string'){
+          const thread = window.NM_THREADS[d.t];
+          const level = thread.levels.find(l => l.id === d.lv);
+          item.levelConcept = {...(level.concept || thread.concept),ko:d.curriculumStrategy,koMid:d.curriculumStrategy};
+        }
+      }
+      return item;
+    }),
     application: (session.application || []).filter(a => a.from !== 'school').map((a, ai) => {
       if(a.kind === 'drawing') return { kind:'drawing', mode:a.mode, thread:a.t, level:a.lv, count:a.count || 6, n:a.count || 6,
         topicName:(a.title && (a.title.ko || a.title)) || thNm(a.t,a.lv), seed:seed('dr', ai) };
@@ -4915,6 +5334,9 @@ function classifyRoundLayout(problems, threadId, young, creative){
     : {type:'vertical', cols:4, rows:5, perPage:20, flow:'row', firstRows:3, pitch:52};
   /* 레벨이 정한 가로·세로가 판정보다 앞선다(2026-09-19) */
   const orient = problems[0] && problems[0].orient;
+  /* 나눗셈은 덧셈처럼 세로로 쌓지 않는다(2026-11-21) — `74 ÷ 2`가 「74 / ÷ 2 / ―」 꼴로 찍혔다
+     (ML1 L2~L4·DV2, 과정 4·6·7·8·10·11·13). 나눗셈 필산은 나눗셈 상자(divBox)가 따로 있고,
+     그 밖의 나눗셈 식은 가로 식 + 답 칸으로 둔다. parseVert 가 ÷ 를 받지 않는다. */
   if(orient === 'v' && withTex.every(p => parseVert(p.tex))) return vertLayout();
   if(orient !== 'h' && withTex.length && !excludedPrefix && withTex.every(p => parseVert(p.tex))) return vertLayout();
   if(nonWord.length < problems.length){
@@ -5120,7 +5542,7 @@ function trainCellPlan(p, idx, n){
   const src0 = bare ? [] : trainStepsOf(p);
   const src = fromSteps ? trainTidySteps(p, src0) : src0;
   const V = trainChainValue(p);
-  const steps = src.map(x => ({ tex:String(x.tex), eq:trainStepChains(x, V),
+  const steps = src.map(x => ({ tex:String(x.tex), blank:x.blank, eq:trainStepChains(x, V),
     fill:cpFill(x.orig != null ? x.orig : x.tex, x.blank) }));
   let ans = true;
   const last = src[src.length - 1];
@@ -5149,7 +5571,7 @@ function keyStepTint(stepTex, exprTex){
     done = true; return pre + '{\\color{' + (PV.COLORS ? PV.COLORS[0] : '#C62828') + '}{' + n + '}}';
   }) + rest;
 }
-function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, cellIdx, cellTotal, inlineTrainBlank, condition){
+function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, cellIdx, cellTotal, inlineTrainBlank, condition, work){
   let cls = 'nm-w2-item nm-print-item';
   let inner;
   /* Training Course(창의 회차, 2026-09-18) — 식 · 주황 밑줄 · "= …" 단계 줄(빈칸은 상자) · 점선 풀이 줄.
@@ -5171,9 +5593,9 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
       /* 원래 식을 그대로 되풀이하는 줄(「= 0.2 + 0.8 = 1」)은 뺀다(2026-11-18, 원장 「어색한 식」) — 빈칸이 든 줄은 늘 남긴다 */
       const sameAsExpr = li => !/\\square/.test(String(P.lines[li])) && cpSameTex(P.chain[li], P.expr);
       const lines = P.lines.map((t, li) => sameAsExpr(li) ? '' :
-        `<div class="nm-w2-train-step">${trainStepChains({ tex:P.chain[li] }, Vp) ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(String(t)))}"></span></div>`).join('');
-      return `<div class="${cls} nm-w2-item-train nm-w2-item-process" data-process="${P.form}"${slotAttrP}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span></span>${askP ? `<div class="nm-print-ask nm-w2-process-ask">${esc(askP)}</div>` : ''}
-  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(P.expr))}"></span></div>
+        `<div class="nm-w2-train-step">${trainStepChains({ tex:P.chain[li] }, Vp) ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(String(t), false, p))}"></span></div>`).join('');
+      return `<div class="${cls} nm-w2-item-train nm-w2-item-process" data-process="${P.form}"${slotAttrP}${work ? ' data-nm-work="guided"' : ''}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span></span>${askP ? `<div class="nm-print-ask nm-w2-process-ask">${esc(askP)}</div>` : ''}
+  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(P.expr, false, p))}"></span></div>
   ${lines}<div class="nm-w2-train-dots"><i></i></div></div>`;
     }
     /* 칸의 짜임(식·풀이 줄·"=" 로 이을지·답 줄)은 trainCellPlan 한 곳에서 — 높이 추정·검사기와 같은 판정 */
@@ -5205,16 +5627,16 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
     const stepLines = st.map((x, si) => {
       let t = String(x.tex).replace(/\\square/g, box);
       if(tintStep && si === (T.key || 0)) t = tintStep(t);
-      return `<div class="nm-w2-train-step${x.eq ? '' : ' nm-w2-train-sidestep'}">${x.eq ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(t))}"></span></div>`;
+      return `<div class="nm-w2-train-step${x.eq ? '' : ' nm-w2-train-sidestep'}">${x.eq ? TRAIN_EQUAL : TRAIN_SIDE}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(t, false, {answer:x.blank}))}"></span></div>`;
     }).join('');
     /* 답 줄 — 마지막 줄의 빈칸이 곧 답이거나 문제 식 안에 답 칸이 있으면 두지 않는다. 둘 때는 진짜 쓰기 상자로
        (전엔 \square 를 texDisplay 없이 넘겨 상자 없는 작은 "= □" 글자가 찍혔다) */
-    const ansLine = !plan.ans ? '' : `<div class="nm-w2-train-step nm-w2-train-ans">${TRAIN_EQUAL}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(box))}"></span></div>`;
+    const ansLine = !plan.ans ? '' : `<div class="nm-w2-train-step nm-w2-train-ans"${work ? ' data-pen-answer-area=""' : ''}>${TRAIN_EQUAL}<span class="nm-w2-tex" data-tex="${esc(trainDisplay(box, false, p))}"></span></div>`;
     const dots = bare ? '<i></i><i></i><i></i>' : '<i></i>';
     const askHtmlT = condition ? printConditionHtml(condition) : printAskText(p,threadId) ? `<div class="nm-print-ask">${esc(printAskText(p,threadId))}</div>` : '';
     const slotAttrT = slotAttrP + (T && PVt ? ` data-cptint="${T.kind}"` : '');
-    return `<div class="${cls} nm-w2-item-train"${slotAttrT}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span></span>${askHtmlT}
-  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(raw))}"></span></div>
+    return `<div class="${cls} nm-w2-item-train"${slotAttrT}${work ? ' data-nm-work="guided"' : ''}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span></span>${askHtmlT}
+  <div class="nm-w2-train-expr"><span class="nm-w2-tex" data-tex="${esc(trainDisplay(raw, false, p))}"></span></div>
   ${stepLines}${ansLine}<div class="nm-w2-train-dots">${dots}</div></div>`;
   }
   const ask = printAskText(p,threadId);
@@ -5229,10 +5651,11 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
     if(threadId==='NS3'&&!W2_C0&&p.tex)inner+=`<div class="nm-w2-tex" data-tex="${esc(texDisplay(p.tex))}"></div>`;
   } else if(p.scatterPlot){
     cls += ' nm-w2-item-vis nm-w2-item-scatter';
-    inner = scatterPlotHtml(p,false) + `<div class="nm-w2-tex" data-tex="${esc(texDisplay(String(p.tex||'')))}"></div>`;
+    /* 산점도 아래 식도 그래프 문항처럼 texChainHtml — 「⇒ □」가 다음 줄로 내려갈 수 있게(2026-11-26, 과정 37 영어·중국어판 칸 가로 넘침) */
+    inner = scatterPlotHtml(p,false) + `<div class="nm-w2-graph-tex">${texChainHtml(texDisplay(String(p.tex||''), false, p))}</div>`;
   } else if(p.graph){
     cls += ' nm-w2-item-vis';
-    inner = graphSvg(p.graph) + `<div class="nm-w2-tex" data-tex="${esc(texDisplay(String(p.tex||'')))}"></div>`;
+    inner = graphSvg(p.graph) + `<div class="nm-w2-graph-tex">${texChainHtml(texDisplay(String(p.tex||''), false, p))}</div>`;
   } else if(p.base10 || p.numline){
     cls += ' nm-w2-item-vis';
     inner = p.base10 ? base10Html(p.base10) : numlineSvg(p.numline);
@@ -5249,15 +5672,19 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
        클래스 .nm-print-word-blank 는 check-print.js 가 "풀 수 있는 문장제" 판정에 쓰므로 유지. */
     const unit = p.wordUnit ? pickL(p.wordUnit) : '';
     /* 보기 고르기 문항(WP1 등)은 식을 세우는 문제가 아니다 — "식:" 칸을 빼고 답 칸만(2026-09-17) */
-    const blankLine = getSolveMode() ? '' : `<div class="nm-print-word-blank">`
+    const answerLength = handwritingLength(p.wordAnswerTex ?? p.answer);
+    const wordWidth = window.NM_ORIGINAL_ANSWER_BOXES ? 22 : 22 + Math.max(0, answerLength - 3) * 3.5;
+    const blankLine = getSolveMode() ? '' : `<div class="nm-print-word-blank"${work ? ' data-pen-answer-area=""' : ''}>`
       + (wc ? '' : `<span>${esc(lk('식','Equation','算式'))}: <span class="nm-w2-blank" style="width:42mm"></span></span>`)
-      + `<span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-blank" style="width:22mm"></span>${unit ? ' ' + esc(unit) : ''}</span>`
+      + `<span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-blank" style="width:${wordWidth}mm"></span>${unit ? ' ' + esc(unit) : ''}</span>`
       + `</div>`;
     inner = `<div class="nm-print-word">${wordHtml(pickL(p.word), 'nm-w2-tex')}</div>`
       + (p.wordAsk ? `<div class="nm-print-wordask">${esc(pickL(p.wordAsk))}</div>` : '')
       + wpSceneHtml(p)
       + (wc ? wc.outerHTML : '')
-      + `<div class="nm-w2-story-work"><span>${esc(lk('풀이','Work','解答'))}</span><i></i><i></i></div>`
+      + (work
+        ? `<div class="nm-w2-story-work" data-middle-lines="${work === 'long' ? 3 : work === 'steps' ? 2 : 0}" aria-hidden="true">${'<i></i>'.repeat(work === 'long' ? 3 : work === 'steps' ? 2 : 0)}</div>`
+        : `<div class="nm-w2-story-work"><span>${esc(lk('풀이','Work','解答'))}</span><i></i><i></i></div>`)
       + (p.wordEqn
           ? `<div class="nm-print-word-eq">${esc(pickL(p.wordEqn))}</div>`
           : blankLine);
@@ -5301,7 +5728,8 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
          (2026-09-04 재작업 지시 §2). */
       /* 끝의 "= □"도 상자로 남긴다(2026-09-18, 원장 "뒤에도 넣고") — 전엔 □만 지우고 "=" 뒤 여백이었다.
          texDisplay 가 모든 \square 를 쓰기 상자로 바꾼다. */
-      const texStr = raw;
+      const texStr = work && threadId === 'MD9' && p.answerShape === 'fraction'
+        ? raw.replace(/\\square\s*$/, () => '\\dfrac{\\square}{\\square}') : raw;
       /* NL(수의 나라, 유아) 스레드는 □ 없이 "= "로 끝나는 식이 있어 작은 네모 칸을 따로 붙인다. */
       const abox = (/^NL/i.test(threadId||'') && !/\\square/.test(raw)) ? '<span class="nm-w2-abox"></span>' : '';
       /* 자릿값 색 힌트 — 칠할 수 있는 식이고 차례가 되면(2026-09-16) */
@@ -5311,9 +5739,18 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
       /* 범례("같은 자리는 같은 색")는 자리 색을 쓴 쪽에만 — 곱셈·나눗셈의 빨간 강조엔 범례가 없다 */
       if(wantTint && pvKind === 'place') pvPlaceOnPage = true;
       const placeQuestion = raw.match(/^([\d,]+)에서 (.+)의 자리 숫자 = \\square$/);
+      const digitQuestion = raw.match(/^\\text\{(\d+)÷(\d+)의 소수점 아래 (\d+)번째 자리 숫자\}\s*=\s*\\square$/);
       if(placeQuestion){
         inner = `<div class="nm-print-word">${esc(pickL(p.prompt)||`${placeQuestion[1]}에서 ${placeQuestion[2]}의 자리 숫자`)}</div>`
           + `<span class="nm-w2-tex" data-tex="${esc(texDisplay('= \\square'))}"></span>`;
+      } else if(digitQuestion){
+        /* 소수점 아래 몇째 자리 숫자(CH5 L2·L3, 2026-11-22) — 물음 한 줄을 통째로 수식 글자(\text, 19px)로 찍어
+           2열 칸 오른쪽이 6~34px 잘렸고(과정 27 6·8회차 「… 자리 숫자 =」의 = 가 안 보임), 영어·중국어판에도
+           한국어가 찍혔다. 물음은 본문 글자로(칸 안에서 줄이 바뀜), 답 칸은 그 아래 「= □」. */
+        const dq = examLang() === 'ko' ? `${digitQuestion[1]} ÷ ${digitQuestion[2]}의 소수점 아래 ${digitQuestion[3]}번째 자리 숫자` : (pickL(p.prompt) || '');
+        /* 「43 ÷ / 55?」처럼 나눗셈 식 가운데에서 줄이 바뀌지 않게 */
+        inner = `<div class="nm-print-word">${esc(dq.replace(/(\d+) ÷ (\d+)/, '$1\u00a0÷\u00a0$2'))}</div>`
+          + `<span class="nm-w2-tex" data-tex="${esc(texDisplay(examLang() === 'ko' ? '= \\square' : '\\square'))}"></span>`;
       } else if(layoutType === 'big' && !/^MD/.test(threadId || '')){
         /* 저학년 큰 숫자(참고 학습지 B03) — KaTeX 대신 둥근 글꼴(Fredoka)의 글자로, 첫 문항엔 답 상자 */
         const plain = texToPlain(texStr).replace(/\s+/g, ' ').trim();
@@ -5321,18 +5758,24 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
           : pvKind === 'key' ? PVm.spanKey(esc(seg), texStr)
           : seg.split(/(\d+)/).map(x => /^\d+$/.test(x) ? PVm.spanDigits(x) : esc(x)).join('');
         /* □ 자리마다 큰 답 상자(끝이든 가운데든) */
-        const bigHtml = plain.split('□').map(seg2).join('<span class="nm-w2-abox nm-w2-abox-big"></span>');
+        const lengths = blankWidths(texStr, p);
+        const bigHtml = plain.split('□').map((seg, i) => {
+          if(!i) return seg2(seg);
+          const length = lengths[i-1];
+          const width = length > 1 ? ' style="width:' + (22 + (length - 1) * 3.8) + 'mm"' : '';
+          return '<span class="nm-w2-abox nm-w2-abox-big"' + width + '></span>' + seg2(seg);
+        }).join('');
         inner = `<span class="nm-w2-big">${bigHtml}</span>`;
       } else {
         const tinted = wantTint ? PVm.tint(texStr) : texStr;
-        inner = `<span class="nm-w2-tex" data-tex="${esc(texDisplay(tinted))}"></span>${abox}`;
+        inner = texChainHtml(texDisplay(tinted, false, p)) + abox;
       }
     }
   }
   const steps = printSteps(p);
   const stepsHtml = steps
     ? `<div class="nm-print-steps">${steps.map(s =>
-        `<div class="nm-print-step"><span class="nm-w2-tex" data-tex="${esc(texDisplay(s.tex||''))}"></span></div>`).join('')}</div>`
+        `<div class="nm-print-step"><span class="nm-w2-tex" data-tex="${esc(texDisplay(s.tex||'', false, {answer:s.blank}))}"></span></div>`).join('')}</div>`
     : '';
   /* 알약은 램프 첫 문항 하나(§build 6). 문구는 "여기부터 도전" — 개념 패널의 "뒤 N문항"과
      맞아떨어지게(한 문항만 어렵다고 읽히지 않도록, 2026-09-06). */
@@ -5350,7 +5793,10 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
       + `</div><div class="nm-print-solve-ans">▶ ${esc(lk('답','Answer','答'))}: <span class="nm-print-solve-line"></span></div>`
     : '';
   if(getSolveMode()) cls += ' nm-print-item-solve';
-  return `<div class="${cls}"${slotAttr}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span>${rampPill}</span>${askHtml}${inner}${stepsHtml}${solveTail}</div>`;
+  const workAttr = work ? ` data-nm-work="${work}"` : '';
+  const workLines = work === 'steps' && !p.word
+    ? '<div class="nm-middle-working" aria-hidden="true"><i></i><i></i></div>' : '';
+  return `<div class="${cls}"${slotAttr}${workAttr}><span class="nm-w2-numrow"><span class="nm-w2-num">(${num})</span>${rampPill}</span>${askHtml}${inner}${stepsHtml}${solveTail}${workLines}</div>`;
 }
 
 /* 정답 한 개의 표시 HTML(2026-09-06, 번호 답·따라풀기 답 공용).
@@ -5363,24 +5809,28 @@ function w2CellHtml(p, num, threadId, isVerticalRound, isFirstRamp, layoutType, 
    분수·식·그림·고르기·문장 답은 싣지 않는다(학습지 펜 화면에서 정답을 보여 주고 O/X로 스스로 표시).
    이 학습지의 맨 뒤에 이미 정답지가 인쇄되므로 정답을 칸에 싣는 것은 새로 드러내는 것이 아니다.
    읽는 쪽: app/pen-sheet.js. 인쇄·PDF에는 아무 영향이 없는 데이터 속성이다. */
-function penAnswerSpec(p, layoutType){
-  if(!p || p.graph || p.drawing || p.answerShape || p.answerRelationTex || p.__process || layoutType === 'train') return null;
+function penAnswerSpec(p, layoutType, middle, thread){
+  if(!p || p.drawing || p.answerRelationTex || (!middle && (p.graph || p.__process || layoutType === 'train'))) return null;
+  if(p.answerShape && !(middle && thread === 'MD9' && p.answerShape === 'fraction' &&
+       /^-?\d+$/.test(p.answer[0]) && /^\d+$/.test(p.answer[1]))) return null;
   const ints = v => Array.isArray(v) ? (v.length && v.every(x => Number.isInteger(x)) ? v : null) : (Number.isInteger(v) ? [v] : null);
   if(p.word){
     const t = p.wordAnswerTex != null ? String(p.wordAnswerTex).trim() : null;
     if(t != null) return /^-?\d+$/.test(t) ? {a:[Number(t)], w:1} : null;
     const a = ints(p.answer); return a && a.length === 1 ? {a, w:1} : null;
   }
-  if(p.choices || p.options || /paint|match|dotToDot|split|group|tapMake|Rep$|compare|choice|order/i.test(p.widget || '')) return null;
+  if(p.choices || p.options || /paint|match|dotToDot|split|group|tapMake|Rep$|compare|choice|order|partsFill/i.test(p.widget || '')) return null;
   const a = ints(p.answer);
   return a && a.length <= 4 ? {a} : null;
 }
-function penAnswerAttr(h, p, layoutType){
-  let spec = null; try{ spec = penAnswerSpec(p, layoutType); }catch(e){}
+function penAnswerAttr(h, p, layoutType, middle, thread){
+  let spec = null; try{ spec = penAnswerSpec(p, layoutType, middle, thread); }catch(e){}
   const self = esc(JSON.stringify(spec || {self:1})).replace(/"/g, "&quot;");
   return h.replace(/^(\s*<div\b)/, `$1 data-pen-ans="${self}"`);
 }
 function w2AnswerValueHtml(p){
+  const rem=p.meaning==='repsub' && String(p.tex).match(/\\cdots\s*(\d+)/);
+  if(rem) return esc(p.answer+lk('번, 나머지 ',' times, remainder ','次，余 ')+rem[1]);
   /* 분수·소수 문장제(2026-09-08): 빈칸 값(분자 2)이 아니라 온전한 값(2/3 · 1.2)을 적는다 —
      문장제 답은 "몇 m"이지 "빈칸에 들어갈 수"가 아니다. */
   if(p.word && p.wordAnswerTex){
@@ -5581,7 +6031,7 @@ function w2AnswerKeySectionHtml(round){
   }).join('');
   /* 채점하는 자리에서 팁을 한 번 더(2026-09-08). 틀린 문항을 짚는 순간이 "조심"이 가장
      잘 박히는 때다 — 여기서는 '왜'를 빼고 기억 고리와 조심만(brief). */
-  const tip = mathTipHtml(round.thread || (round.cfg && round.cfg.thread), 'brief');
+  const tip = mathTipHtml(round.thread || (round.cfg && round.cfg.thread), 'brief', round.level ?? round.cfg?.level);
   /* 풀이형이면 참고 학습지 둘째 장의 구성으로 — 번호·답 표 + 해설 카드.
      빽빽하게 모드는 예전 그대로(쪽마다 번호 답 격자). */
   if(getSolveMode()){
@@ -5676,14 +6126,16 @@ function w2LevelInstruction(threadId,level){
    학습지 QR 도우미 화면. 없는 스레드는 빈 문자열이라 호출부가 그냥 붙여도 안전하다.
    mode 'full' 기억고리·왜·조심 / 'brief' 기억고리·조심(채점 자리에선 '왜'가 길다).
    평문만 오므로 esc 로 충분하다(math-tips.js 가 백슬래시를 막는다). */
-function mathTipHtml(threadId, mode){
+function mathTipHtml(threadId, mode, level){
+  // The owner's divisor-count tip follows factorisation; it is not a first definition.
+  if(threadId==='DV8'&&(!Number.isFinite(+level)||+level<3))return '';
   const tip = (window.NM_MATH_TIPS || {})[threadId];
   if(!tip) return '';
   const hook = pickL(tip.hook) || '', why = pickL(tip.why) || '', mistake = pickL(tip.mistake) || '';
   if(!hook && !why && !mistake) return '';
   const brief = mode === 'brief';
   return `<div class="nm-w2-concept-tip${brief ? ' nm-w2-tip-brief' : ''}">
-    ${hook ? `<p><b>💡 ${esc(lk('기억 고리','Remember it','记忆钩'))}</b> ${esc(hook)}</p>` : ''}
+    ${hook ? `<p><b>💡 ${esc(lk('기억해요','Remember','记住'))}</b> ${esc(hook)}</p>` : ''}
     ${(!brief && why) ? `<p><b>${esc(lk('왜','Why','为什么'))}</b> ${esc(why)}</p>` : ''}
     ${mistake ? `<p><b>${esc(lk('조심','Watch out','小心'))}</b> ${esc(mistake)}</p>` : ''}
   </div>`;
@@ -5714,15 +6166,42 @@ function w2StrategyBandHtml(threadId, level){
    별표 두 개가 그대로 찍히고 있었다(2026-09-21, 학습지 렌더로 발견 — MD69 "x와 y를
    **곱하면**"). 스레드 데이터 수십 곳이 이 표기를 쓰므로 데이터가 아니라 여기서 푼다.
    esc() 로 먼저 막은 뒤 별표만 태그로 바꾼다 — 그래야 데이터의 <b> 가 살아나지 않는다. */
-/* Keep prose in its reading font; typeset powers, indices and log bases as math. */
+/* Keep prose in its reading font; use the same math layout for Unicode and TeX scripts. */
+const NOTE_SUPERS='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿˣᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷʸᶻ';
+const NOTE_SUBS='₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ꜀';
+const NOTE_SUPER_MAP=Object.fromEntries([...NOTE_SUPERS].map((c,i)=>[c,[...'0123456789+-=()nxabcdefghijklmoprstuvwyz'][i]]));
+const NOTE_SUB_MAP=Object.fromEntries([...NOTE_SUBS].map((c,i)=>[c,[...'0123456789+-=()aehijklmnoprstuvxc'][i]]));
+const NOTE_GROUP='\\((?:[^()\\n]|\\([^()\\n]*\\))*\\)';
+const NOTE_SCRIPT_CHARS=NOTE_SUPERS+NOTE_SUBS;
+const NOTE_SCRIPT_SEQ='['+NOTE_SCRIPT_CHARS+']+(?:…['+NOTE_SUPERS+']+)*';
+const NOTE_PROSE_BASE='(?:[A-Za-z0-9α-ωΑ-Ω]+|[가-힣一-鿿]+(?=['+NOTE_SUPERS+']|\\^)|[★∫∑]|\\|[^|\\n]+\\||（[^（）\\n]+）|'+NOTE_GROUP+')';
+const NOTE_OPERATORS='log|ln|sin|cos|tan|cot|sec|csc';
+const NOTE_PROSE_MATH_RE=new RegExp([
+  '['+NOTE_SUBS+']+[CP]['+NOTE_SUBS+']+',
+  '['+NOTE_SUPERS+']+√'+NOTE_GROUP,
+  '(?:'+NOTE_OPERATORS+')['+NOTE_SCRIPT_CHARS+']+(?:[A-Za-zα-ωΑ-Ω](?![A-Za-z])|[0-9]+)?['+NOTE_SCRIPT_CHARS+']*',
+  NOTE_PROSE_BASE+'(?:'+NOTE_SCRIPT_SEQ+')',
+  'log_\\(\\d+\\/\\d+\\)[A-Za-z]?',
+  'log_[A-Za-z0-9]+\\s+[A-Za-z][A-Za-z0-9]*',
+  NOTE_PROSE_BASE+'(?:[_^](?:\\{[^{}\\n]+\\}|'+NOTE_GROUP+'|[−-]?(?:[A-Za-z]|[0-9]+)))+',
+  '(?:√\\d+|\\b\\d+)\\/(?:√\\d+|\\d+)\\b'
+].join('|'),'g');
 function prosePowersHtml(raw,escapeText){
-  const input=String(raw==null?'':raw), encode=escapeText||esc;
-  const re=/log_\(\d+\/\d+\)[A-Za-z]?|\(\d+\/\d+\)[ˣⁿᵃ]?|log_[A-Za-z0-9]+\s+[A-Za-z][A-Za-z0-9]*|(?:[A-Za-z0-9]+|\([^()\n]+\))(?:[_^](?:\{[^{}\n]+\}|\([^()\n]+\)|[A-Za-z0-9−-]+))+|\b\d+\/\d+\b/g;
-  let out='',last=0,m;
+  const input=String(raw==null?'':raw), encode=escapeText||esc,re=NOTE_PROSE_MATH_RE;
+  let out='',last=0,m;re.lastIndex=0;
   while((m=re.exec(input))){
     out+=encode(input.slice(last,m.index));
-    let tex=m[0].replace(/\^\(([^()]+)\)/g,'^{$1}').replace(/^log_/,'\\log_');
-    tex=tex.replace(/(\d+)\/(\d+)/g,'\\dfrac{$1}{$2}').replace(/([ˣⁿᵃ])/g,(_,c)=>`^{${{ˣ:'x',ⁿ:'n',ᵃ:'a'}[c]}}`);
+    let tex=m[0].replace(/\^\(([^()]+)\)/g,'^{$1}').replace(/[（）]/g,c=>c==='（'?'(':')');
+    const root=tex.match(new RegExp('^(['+NOTE_SUPERS+']+)√('+NOTE_GROUP+')$'));
+    if(root)tex='\\sqrt['+[...root[1]].map(c=>NOTE_SUPER_MAP[c]).join('')+']{'+root[2].slice(1,-1)+'}';
+    tex=tex.replace(new RegExp('['+NOTE_SUPERS+']+(?:…['+NOTE_SUPERS+']+)*','g'),s=>'^{'+[...s].map(c=>c==='…'?'\\cdots ':NOTE_SUPER_MAP[c]).join('')+'}')
+      .replace(new RegExp('['+NOTE_SUBS+']+','g'),s=>'_{'+[...s].map(c=>NOTE_SUB_MAP[c]).join('')+'}')
+      .replace(/^(_\{[^{}]+\})/,'{}$1')
+      .replace(new RegExp('(^|[0-9])('+NOTE_OPERATORS+')(?=[_^])','g'),'$1\\$2')
+      .replace(/[가-힣一-鿿]+|★/g,s=>'\\text{'+s+'}').replace(/∫/g,'\\int').replace(/∑/g,'\\sum');
+    // A multi-character exponent/index needs braces; a following baseline −1 stays outside.
+    tex=tex.replace(/([_^])([−-](?:[A-Za-z]|[0-9]+)|[0-9]{2,})/g,'$1{$2}');
+    tex=tex.replace(/(√?\d+)\/(√?\d+)/g,(_,n,d)=>'\\dfrac{'+n.replace(/√(\d+)/g,'\\sqrt{$1}')+'}{'+d.replace(/√(\d+)/g,'\\sqrt{$1}')+'}');
     tex=tex.replace(/\\log_\((\\dfrac\{\d+\}\{\d+\})\)/,'\\log_{$1}');
     out+=`<span class="nm-w2-tex" data-tex="${esc(tex)}"></span>`;
     last=m.index+m[0].length;
@@ -5743,16 +6222,21 @@ function w2ConceptPanelHtml(threadId, level, extra){
     const sentence=pickConcept(extra.levelConcept||(lvObj&&lvObj.concept))||'';
     return `<section class="nm-w2-concept nm-level-only-concept" data-level-only="${esc(threadId+'@'+level)}"><h3>${esc(pickL(extra.levelTitle)||pickL(lvObj&&lvObj.label)||nm)}</h3><p>${escEmph(sentence)}</p></section>`;
   }
-  const visual = window.NM_CONCEPT_VISUALS ? NM_CONCEPT_VISUALS.html(threadId, level, examLang()) : '';
-  const middle = examLang() === 'ko' && (window.NM_MIDDLE_CONCEPTS || {})[threadId];
+  const existing = window.NM_CONCEPT_VISUALS?.html(threadId, level, examLang()) || '';
+  const model = !existing && !extra.c0 && examLang()==='ko' &&
+    (window.NM_PLACE_MODEL?.(threadId,level)||window.NM_ELEM_MODELS?.html(threadId,level));
+  const visual = existing || (model ? `<div class="nm-elem-model" data-model="${esc(threadId+'@'+level)}">${model}</div>` : '');
+  let middle = examLang() === 'ko' && (window.NM_MIDDLE_CONCEPTS || {})[threadId];
   if(middle){
+    if(middle.levelExamples?.[level])middle={...middle,...middle.levelExamples[level]};
     // 레벨의 목표를 공통 개념으로 덮어쓰지 않는다. 원본 재구성 설명은 한국어만 제공한다.
-    const focus = pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
+    const focus = middle.focus || pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
     return `<section class="nm-w2-concept nm-mid-concept" aria-label="개념 이해" data-middle-concept="${esc(threadId)}">
-      <h3>개념 이해 · ${esc(nm)}</h3>
+      <h3>${esc(nm)}</h3>
       <p><b>왜 이렇게 할까요?</b> ${escEmph(middle.why)}</p>
       <div class="nm-mid-rule"><span class="nm-w2-tex" data-tex="${esc(middle.rule)}"></span></div>
-      <ol>${middle.steps.map(s => `<li>${escEmph(s)}</li>`).join('')}</ol>
+      ${middle.worked ? `<ol class="nm-mid-worked" aria-label="풀이와 이유">${middle.worked.map(([expr,reason],i)=>`<li><span class="nm-line-no">${i+1}</span><span class="nm-line-math"><span class="nm-w2-tex" data-tex="${esc(expr.replace(/\\frac/g,'\\dfrac'))}"></span></span><span class="nm-line-reason">${escEmph(reason)}</span></li>`).join('')}</ol>` :
+        `<ol>${middle.steps.map(s => `<li>${escEmph(s)}</li>`).join('')}</ol>`}
       ${middle.tip ? `<p class="nm-mid-tip"><b>풀이 팁</b> ${escEmph(middle.tip)}</p>` : ''}
       <p class="nm-mid-caution"><b>헷갈리지 않기</b> ${escEmph(middle.caution)}</p>
       ${focus ? `<p class="nm-mid-focus"><b>이번 단계에서는</b> ${escEmph(focus)}</p>` : ''}
@@ -5762,8 +6246,8 @@ function w2ConceptPanelHtml(threadId, level, extra){
   }
   /* extra.skipSentence — 공부 전략 띠가 이미 같은 문장을 썼을 때(풀이형). 한 쪽에
      같은 문장이 두 번 찍히면 읽는 사람이 둘 중 하나를 못 읽은 것으로 여긴다. */
-  const sentence = extra.skipSentence ? ''
-    : pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
+  const sentence = extra.skipSentence ? '' : model && window.NM_PLACE_INTRO?.(threadId,level)
+    ? NM_PLACE_INTRO(threadId,level) : pickConcept((lvObj && lvObj.concept) || W2_LEVEL_CONCEPTS[threadId + ':' + level] || info.thread.concept) || '';
   const stages = !(lvObj&&lvObj.concept) && (info.unit && info.unit.discover && Array.isArray(info.unit.discover.stages))
     ? info.unit.discover.stages.slice(0, 2) : [];
   const stageLines = stages.map((s, i) => {
@@ -5773,7 +6257,7 @@ function w2ConceptPanelHtml(threadId, level, extra){
        그대로 찍힌다(2026-09-05 발견, C36 개념 패널). */
     const headHtml = !headRaw ? ''
       : /\\|[A-Za-z0-9})]\s*[_^]/.test(headRaw) ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(headRaw))}"></span>`
-      : `<b>${esc(headRaw)}</b>`;
+      : `<b>${noteTextHtml(headRaw)}</b>`;
     const descTrunc = truncateConceptLine(stripConceptTags(pickL(s.desc) || ''), 90);
     if(!headRaw && !descTrunc) return '';
     if(/^MD13[6-9]$/.test(threadId)){
@@ -5783,8 +6267,8 @@ function w2ConceptPanelHtml(threadId, level, extra){
   }).join('');
   const rule = lvObj&&lvObj.rule ? pickL(lvObj.rule) : lvObj&&lvObj.concept ? '' : (info.unit && info.unit.discover && info.unit.discover.rule)
     ? pickL(info.unit.discover.rule) : '';
-  const tipHtml = mathTipHtml(threadId);
-  if(!sentence && !stageLines && !rule && !tipHtml) return '';
+  const tipHtml = mathTipHtml(threadId, undefined, level);
+  if(!sentence && !stageLines && !rule && !tipHtml && !visual) return '';
   /* 칠판(참고 학습지 '창의수연', 2026-09-18) — 제목·개념 문장·단계는 초록 칠판에 흰 글씨, 왼쪽에 마스코트.
      '마법의 규칙'은 칠판 아래 "!" 쪽지로(①②③를 줄로 나눠), 팁은 초록 메모장으로. */
   const ruleLines = splitRuleLines(rule);
@@ -5792,8 +6276,8 @@ function w2ConceptPanelHtml(threadId, level, extra){
   <div class="nm-w2-board">
     <img class="nm-w2-board-mascot" src="assets/characters/docssam.png" alt="">
     <div class="nm-w2-board-body">
-      <div class="nm-mn-kicker">${esc(lk('개념','CONCEPT','概念'))} · ${esc(nm)}</div>
-      ${sentence ? `<p class="nm-w2-concept-sentence">${escEmph(sentence)}</p>` : ''}
+      <div class="nm-mn-kicker"><span class="nm-mission">${examLang()==='ko'?'오늘 배울 내용':'Today’s Mission'}</span> · ${esc(nm)}</div>
+      ${sentence ? `<p class="nm-w2-concept-sentence">${extra.strategyLabel?`<b>${esc(lk('풀이 전략','Strategy','解题策略'))}</b> `:''}${escEmph(sentence)}</p>` : ''}
       ${visual ? '' : stageLines}
     </div>
   </div>
@@ -6047,12 +6531,106 @@ function w2DropHeadRepeat(steps, headTex){
   const kept = steps.filter(s => !cpSameTex(String(s && s.tex || ''), headTex));
   return kept.length ? kept : steps;
 }
+/* 풀이 사슬이 문제 식으로 끝나면 한 줄로(2026-11-21, 원장 「한 줄로 놓고 네모칸을 더 키워야」) —
+   `80 ÷ 2 = □` 아래에 `80 = □ + □`를 따로 두던 것을 `80 = □ + □ → 80 ÷ 2 = □` 한 줄로 놓는다
+   (문제 식이 사슬의 마지막 칸이 된다). 짧고 쉬운 식일 때만: 줄 2~3개, 분수·근호·지수·글자 없음,
+   빈칸 4개까지, 한 줄에 들어갈 길이. 아니면 null 을 돌려 예전 두 줄 배치 그대로. */
+function w2OneLineChain(p, steps, headTex, forWriting){
+  if(!p || p.word || p.graph || p.scatterPlot || p.base10 || p.numline || p.divBox) return null;
+  if(!Array.isArray(steps) || steps.length < 2 || steps.length > 3) return null;
+  const head = String(headTex || '');
+  if(!head.trim() || !cpSameTex(String(steps[steps.length - 1].tex || ''), head)) return null;
+  if(steps.slice(0, -1).some(st => cpSameTex(String(st.tex || ''), head))) return null;
+  let units = 0, blanks = 0;
+  for(const st of steps){
+    const t = String(st.tex || '');
+    if(/\\d?frac|\\sqrt|\\text|\\boxed|[\^_{}]|[가-힣a-zA-Z]/.test(t.replace(/\\(square|times|div|cdots|to|rightarrow)\b/g, ''))) return null;
+    const n = (t.match(/\\square/g) || []).length; blanks += n;
+    /* 폭 어림(em) — 칸 하나 3.3, 글자·기호 하나 0.62, 사슬 화살표 1.6 */
+    if(forWriting) units += blankWidths(t, {answer:st.blank}).reduce((sum, length) => sum + .60 * (length - 1), 0);
+    units += n * 3.3 + t.replace(/\\[a-zA-Z]+/g, 'x').replace(/\s+/g, '').length * 0.62;
+  }
+  units += (steps.length - 1) * 1.6;
+  if(blanks > 4 || units > 22) return null;
+  return steps;
+}
+/* A worked example must explain its own numbers. Never insert an unrelated
+   numerical sentence pulled from a thread, or change the draw/exclusion set. */
+function arithmeticReason(p,threadId){
+  if(examLang()!=='ko')return '';
+  const t=String(p.tex||'').trim(),v=parseVert(t);
+  if(threadId==='NS3'&&typeof p.answer==='number'&&/\b10\b/.test(t)&&p.answer>=0&&p.answer<=10)
+    return '빈칸에 들어갈 수를 10에서 찾아요. 10 − '+(10-p.answer)+' = '+p.answer+'. 두 수를 더해 10이 되는지 확인해요.';
+  if(!v||typeof p.answer!=='number')return '';
+  const a=+v.a,b=+v.b;
+  if(v.op==='×' && /^(ML|DC)/.test(threadId)){
+    if(!Number.isInteger(a)||!Number.isInteger(b)){
+      const digits=x=>(x.split('.')[1]||'').length;
+      const n=digits(v.a)+digits(v.b);
+      const x=Number(v.a.replace('.','')),y=Number(v.b.replace('.',''));
+      return x+' × '+y+' = '+(x*y)+'. 소수점 아래 자릿수의 합이 '+n+'자리이므로 곱에서 오른쪽부터 '+n+'자리 앞에 소수점을 찍어요.';
+    }
+    if(a<10&&b<10){
+      if(b<2)return b?'한 묶음에 '+a+'개 있어요. 한 묶음이니 그대로 '+a+'개예요.':'묶음이 0개이므로 전체도 0개예요.';
+      const k=b>5?5:b-1;
+      return a+'개씩 '+k+'묶음과 '+(b-k)+'묶음으로 나눠 세어요. '+(a*k)+' + '+(a*(b-k))+' = '+(a*b);
+    }
+    const split=b>=10?b:a, other=b>=10?a:b;
+    const terms=String(split).split('').map((d,i)=>Number(d)*10**(String(split).length-1-i)).filter(Boolean);
+    if(terms.length===1){
+      const z=String(split).length-1;
+      return other+' × '+split/10**z+' = '+(other*split/10**z)+'. 여기에 '+(10**z)+'을 곱해요.';
+    }
+    return split+' = '+terms.join(' + ')+'. 각 수에 '+other+([2,4,5,9].includes(other%10)?'를':'을')+' 곱한 뒤 더해요. '+terms.map(x=>x*other).join(' + ')+' = '+a*b;
+  }
+  if(!/^(AD|SB|EL2)/.test(threadId)||!Number.isInteger(a)||!Number.isInteger(b)||!['+','−'].includes(v.op))return '';
+  const sub=v.op==='−';
+  if(a<10&&b<10){
+    if(!sub&&a+b>=10)return b+' = '+(10-a)+' + '+(a+b-10)+'. 먼저 '+a+' + '+(10-a)+' = 10을 만들어요. 10 + '+(a+b-10)+' = '+(a+b);
+    return a+'에서 '+b+'만큼 '+(sub?'거꾸로':'이어서')+' 세어 봐요.';
+  }
+  // Count in units of the current place, including any previous exchange.
+  let carry=0;
+  const steps=[];
+  for(let i=0;i<String(Math.max(a,b)).length;i++){
+    const x=Math.floor(a/10**i)%10,y=Math.floor(b/10**i)%10;
+    if(i>4)return '';
+    const value=sub?x-carry-y:x+y+carry,borrow=value<0;
+    const left=sub?String(x-carry+(borrow?10:0))+'−'+y:x+'+'+y+(carry?'+1':'');
+    steps.push(['일','십','백','천','만'][i]+' '+left+'='+(borrow?value+10:value));
+    carry=+(borrow||value>=10);
+  }
+  return '일의 자리부터 계산해요. '+steps.join(' → ');
+}
+
 function w2ExampleHtml(threadId, level, code, exclude, young, exactSkip, meta){
   const rng = NM_RNG.mulberry32(NM_RNG.hashSeed('ex' + code));
   const p = drawUnique(threadId, level, rng, exclude, 12, exactSkip);
   if(meta){meta.skip=p.__uniqueSkip||0;meta.key=problemKey(p);}
   if(exclude) exclude.add(problemKey(p));
+  // FR2 mixes both directions. Explain both before any randomly drawn practice.
+  if(threadId==='FR2')return fractionConversionExampleHtml(p);
   return w2ExampleBodyHtml(p, threadId, young, levelPrintCondition(threadId,level) || printAskText(p,threadId));
+}
+function fractionConversionExampleHtml(p){
+  const raw=String(p.tex||''),mixed=raw.match(/^(\d+)\\frac\{(\d+)\}\{(\d+)\}/),improper=raw.match(/^\\frac\{(\d+)\}\{(\d+)\}/);
+  const d=+(mixed?mixed[3]:improper?.[2]),n=mixed?+mixed[1]*d+ +mixed[2]:+improper?.[1];
+  const w=Math.floor(n/d),r=n%d;
+  if(!Number.isInteger(d)||d<2||!Number.isInteger(n)||r<1)throw Error('Invalid fraction-conversion example');
+  const math=tex=>`<span class="nm-w2-tex" data-tex="${esc(tex)}"></span>`;
+  const frac=`\\dfrac{${n}}{${d}}`,mix=`${w}\\dfrac{${r}}{${d}}`;
+  const bars=Array.from({length:w+1},(_,i)=>`<div class="nm-convert-whole"><div class="nm-fraction-strip" style="--fraction-den:${d}" data-denominator="${d}" data-numerator="${i<w?d:r}">${Array.from({length:d},(_,j)=>`<span class="nm-fraction-cell${i<w||j<r?' is-shaded':''}"></span>`).join('')}</div><span>${math(i<w?'1':`\\dfrac{${r}}{${d}}`)}</span></div>`).join('');
+  return `<div class="nm-w2-example nm-conversion-lesson" data-worked-widget="fraction-conversion" data-example-numerator="${n}" data-example-denominator="${d}">
+    <h3>${esc(lk('같은 양을 두 가지 분수로 나타내요','Two ways to write the same amount','同一个量，两种分数写法'))}</h3>
+    <p>${noteTextHtml(lk(`막대 한 개가 1이에요. 한 막대를 똑같이 ${d}부분으로 나누었어요. 색칠한 부분은 모두 ${n}개예요.`,`Each bar is one whole, split into ${d} equal parts. There are ${n} shaded parts in all.`,`每根长条表示1，平均分成${d}份。一共有${n}份涂色。`))}</p>
+    <figure class="nm-convert-bars">${bars}<figcaption>${math(`${mix}=${frac}`)}</figcaption></figure>
+    <section data-conversion-direction="mixed-to-improper"><h4>${esc(lk('① 대분수를 가분수로 나타내기','1. Mixed number → improper fraction','① 带分数化为假分数'))}</h4>
+      <p>${esc(lk(`자연수 ${w}는 ${d}부분짜리 막대 ${w}개예요. ${w}×${d}=${w*d}부분에 남은 ${r}부분을 더하면 모두 ${n}부분이에요. 분모는 ${d} 그대로예요.`,`${w} wholes contain ${w}×${d}=${w*d} parts. Add the remaining ${r} parts to get ${n}. Keep the denominator ${d}.`,`${w}个整体包含${w}×${d}=${w*d}份，再加上剩下的${r}份，共${n}份。分母${d}不变。`))}</p>
+      <div class="nm-convert-equation">${math(`${mix}=\\dfrac{${w}\\times${d}+${r}}{${d}}=${frac}`)}</div></section>
+    <section data-conversion-direction="improper-to-mixed"><h4>${esc(lk('② 가분수를 대분수로 나타내기','2. Improper fraction → mixed number','② 假分数化为带分数'))}</h4>
+      <p>${esc(lk(`${n}부분을 ${d}부분씩 묶으면 막대 ${w}개가 되고 ${r}부분이 남아요. 몫 ${w}는 자연수 부분, 나머지 ${r}은 분자가 돼요. 분모는 ${d} 그대로예요.`,`Group ${n} parts in sets of ${d}: ${w} whole bars and ${r} parts remain. The quotient ${w} is the whole-number part; the remainder ${r} is the numerator. Keep the denominator ${d}.`,`${n}份每${d}份组成一根完整长条，得到${w}根，还剩${r}份。商${w}是整数部分，余数${r}是分子，分母${d}不变。`))}</p>
+      <div class="nm-convert-equation">${math(`${n}\\div${d}=${w}\\cdots${r}`)}<span>→</span>${math(`${frac}=${mix}`)}</div></section>
+  </div>`;
 }
 /* 예시 본체 — 문항 하나를 "완성된 식 + 풀이 사슬"로. 이야기(p.word)가 있으면 이야기를
    먼저, 나눗셈 뜻 그림(divPictureHtml)이 있으면 사슬 앞에 붙인다(2026-09-17). 문장제만인
@@ -6063,11 +6641,11 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     const values=Array.isArray(p.answer)?p.answer:[p.answer],template=String(pickL(p.wordEqn)||'');
     if((template.match(/□/g)||[]).length!==values.length)throw new Error('Story equation blank/answer mismatch');
     let i=0;const filled=template.replace(/○/g,p.wp.op).replace(/□/g,()=>String(values[i++]));
-    return `<div class="nm-w2-example" data-worked-word="equation"><span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span><div class="nm-w2-ex-story">${esc(pickL(p.word))} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-w2-ex-line" data-word-template>${esc(template)}</div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(filled)}</div></div>`;
+    return `<div class="nm-w2-example" data-worked-word="equation"><span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span><div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-w2-ex-line" data-word-template>${esc(template)}</div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(filled)}</div></div>`;
   }
   if(p.word&&p.scene&&p.wp){
     const equation=`${p.wp.n1} ${p.wp.op} ${p.wp.n2} = ${p.answer}`;
-    return `<div class="nm-w2-example nm-paper-worked" data-worked-widget="wpScene"><span class="nm-w2-ex-badge">${esc(lk('예시 · 먼저 함께 풀어요','Example · Let’s solve one','示例·一起做一题'))}</span><div class="nm-w2-ex-story">${esc(pickL(p.word))} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-pe-panels"><section><h4>${esc(lk('문제를 봐요','Look at the problem','看题目'))}</h4>${wpSceneHtml(p)}</section><section><h4>${esc(lk('이렇게 풀어요','Work it out','这样解答'))}</h4>${wpCompletedSceneHtml(p)}</section></div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(equation)}</div></div>`;
+    return `<div class="nm-w2-example nm-paper-worked" data-worked-widget="wpScene"><span class="nm-w2-ex-badge">${esc(lk('예시 · 먼저 함께 풀어요','Example · Let’s solve one','示例·一起做一题'))}</span><div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')} <b>${esc(pickL(p.wordAsk)||'')}</b></div><div class="nm-pe-panels"><section><h4>${esc(lk('문제를 봐요','Look at the problem','看题目'))}</h4>${wpSceneHtml(p)}</section><section><h4>${esc(lk('이렇게 풀어요','Work it out','这样解答'))}</h4>${wpCompletedSceneHtml(p)}</section></div><div class="nm-w2-ex-line nm-w2-ex-ans" data-word-filled>${esc(equation)}</div></div>`;
   }
   /* 보기 고르기 문항(WP1처럼 식이 없는 것) — 이야기·보기·답 번호와 그 문장.
      식 자리에 " = 2"가 찍히는 것을 막는다(2026-09-17). */
@@ -6076,14 +6654,18 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     const note = p.answerNote ? pickL(p.answerNote) : '';
     return `<div class="nm-w2-example">
   <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
-  <div class="nm-w2-ex-story">${esc(pickL(p.word))}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>
+  <div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>
   <ul class="nm-print-choices">${ch.map((c, i) => `<li>${i + 1}) ${esc(c)}</li>`).join('')}</ul>
   <div class="nm-w2-ex-line"><span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${esc(String(p.answer))}${note ? ') ' + esc(note) : ''}</span></span></div>
 </div>`;
   }
   /* steps(드릴 위젯용) 또는 solution(예시 전용 풀이 — 중·고등 생성기가 2026-09-04부터 제공,
      위젯·인쇄 채점에는 쓰이지 않는다) 둘 중 있는 것을 풀이 줄로 쓴다. */
-  const stepSrc = (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
+  let stepSrc = (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
+  if(threadId==='ML19' && stepSrc?.length===4){
+    const [one,cross,ten]=stepSrc.map(s=>s.blank);
+    stepSrc=stepSrc.slice(0,3).concat({tex:ten+'\\times100+'+cross+'\\times10+'+one+'=\\square',blank:p.answer});
+  }
   const hasSteps = !!(stepSrc && stepSrc.length);
   let bodyHtml;
   const c0Beads=W2_C0&&window.NM_C0_CONCRETE&&NM_C0_CONCRETE.html(p,true,threadId,examLang());
@@ -6101,19 +6683,21 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
     const bare = !/\\square|\\bigcirc/.test(String(p.tex || ''));
     const completedTex = p.completedTex || (bare ? String(p.tex || '')
       : fixNegSigns(texSubstituteAnswer(p.tex, p.answer, p.sameBlank, ansTex(p))));
-    const completedHtml = String(completedTex).trim() ? `<div class="nm-w2-ex-line"><span class="nm-w2-tex" data-tex="${esc(texDisplay(completedTex))}"></span></div>` : "";
-    const stepParts = w2DropHeadRepeat(stepSrc.filter(s=>!W2_C0||!['AD1','SB1'].includes(threadId)||String(s.tex||'').trim()!==String(p.tex||'').trim()), p.tex).map(s => {
+    const completedHtml = String(completedTex).trim() ? `<div class="nm-w2-ex-line">${texChainHtml(texDisplay(completedTex))}</div>` : "";
+    /* 따라 풀기가 한 줄(사슬 → 문제 식)로 나가는 문항은 예시도 같은 차례 한 줄로 */
+    const exLine = (!W2_C0 && !p.completedTex && !bare && !divPictureHtml(p, {young: !!young}) && !concreteTeachingHtml(p,true,threadId)) ? w2OneLineChain(p, stepSrc, p.tex) : null;
+    const stepParts = (exLine || w2DropHeadRepeat(stepSrc.filter(s=>!W2_C0||!['AD1','SB1'].includes(threadId)||String(s.tex||'').trim()!==String(p.tex||'').trim()), p.tex)).map(s => {
       /* blank가 없는 줄은 그대로(변형만 보여주는 줄), 배열 blank는 \square 개수만큼 차례로 채운다 */
       const t = ('blank' in s && /\\square/.test(String(s.tex||''))) ? fixNegSigns(texSubstituteAnswer(String(s.tex||''), s.blank)) : String(s.tex||'');
-      return `<span class="nm-w2-tex" data-tex="${esc(texDisplay(t))}"></span>`;
+      return texChainHtml(texDisplay(t));
     });
     /* 이야기가 있는 문항은 답에 단위를 붙여 한 번 더(식만 보면 "8"이 무엇의 8인지 모른다) */
     const unitAns = (p.word && p.wordUnit)
       /* wordAnswerTex(3√2 같은 온전한 값)가 있으면 정답지와 같은 함수로 — 없으면 "3, 2cm"로 찍혔다(2026-09-25) */
-      ? `<div class="nm-w2-ex-line"><span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${p.wordAnswerTex ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + (pickL(p.wordUnit) || ''))}</span></span></div>`
+      ? `<div class="nm-w2-ex-line"><span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${(p.wordAnswerTex || p.meaning==='repsub') ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + (pickL(p.wordUnit) || ''))}</span></span></div>`
       : '';
-    bodyHtml = completedHtml
-      + `<div class="nm-w2-ex-steps">${stepParts.join('<span class="nm-w2-ex-arrow">→</span>')}</div>` + unitAns;
+    bodyHtml = (exLine ? '' : completedHtml)
+      + `<div class="nm-w2-ex-steps${exLine ? ' is-line' : ''}">${stepParts.join('<span class="nm-w2-ex-arrow">→</span>')}</div>` + unitAns;
   } else {
     const v = !p.word && parseVert(p.tex);
     if(v){
@@ -6125,17 +6709,19 @@ function w2ExampleBodyHtml(p, threadId, young, condition){
 </div>`;
     } else {
       const completedTex = fixNegSigns(texSubstituteAnswer(p.tex, p.answer, p.sameBlank, ansTex(p)));
-      bodyHtml = p.word&&!p.tex?`<div class="nm-w2-ex-line">${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${esc(p.answerNote?pickL(p.answerNote):fmtAns(p.answer))}</span></div>`:`<div class="nm-w2-ex-line"><span class="nm-w2-tex" data-tex="${esc(texDisplay(completedTex))}"></span></div>`;
+      bodyHtml = p.word&&!p.tex?`<div class="nm-w2-ex-line">${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${esc(p.answerNote?pickL(p.answerNote):fmtAns(p.answer))}</span></div>`:`<div class="nm-w2-ex-line">${texChainHtml(texDisplay(completedTex))}</div>`;
     }
     /* steps가 없을 때만 — concept "예)" 문장은 이미 있는 단계별 대입을
        대신할 필요가 없으니 그때만 덧붙인다(2026-09-04 재작업 지시). */
     const th = (window.NM_THREADS||{})[threadId] || {};
     const sentence = th.concept ? pickL(th.concept) : '';
     const digitSentence = sentence.split(/(?:[.!?](?=\s|$))|\n/).map(s=>s.trim()).find(s => /\d/.test(s));
-    if(digitSentence&&!p.word) bodyHtml += `<div class="nm-w2-ex-note">${esc(digitSentence)}</div>`;
+    const how=!W2_C0&&!p.word&&arithmeticReason(p,threadId);
+    if(how)bodyHtml+=`<div class="nm-w2-ex-note nm-explain-how">${esc(how)}</div>`;
+    else if(digitSentence&&!p.word) bodyHtml += `<div class="nm-w2-ex-note">${esc(digitSentence)}</div>`;
   }
   const storyHtml = p.word
-    ? `<div class="nm-w2-ex-story">${esc(pickL(p.word))}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
+    ? `<div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
     : '';
   return `<div class="nm-w2-example">
   <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
@@ -6158,35 +6744,49 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
   const labs = guideLabels();
   const problems = [];
   const seedBase = guideSeedOverride || ('guide' + code);
-  const itemHtmls = [0, 1, 2].map(i => {
+  const itemPairs = [0, 1, 2].map(i => {
     const rng = NM_RNG.mulberry32(NM_RNG.hashSeed(seedBase + i));
     const lv = (Array.isArray(levels) && levels[i]) || level;
     const exact=Array.isArray(exactSkips)?exactSkips[i]:undefined;
     const p = drawUnique(threadId, lv, rng, exclude, 12, exact);
     if(exclude) exclude.add(problemKey(p));
     problems.push(p);
-    const stepSrc = (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
+    const stepSrc = p.independentGuide ? null : (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
     const raw = String(p.tex || '');
     const c0Beads=W2_C0&&window.NM_C0_CONCRETE&&NM_C0_CONCRETE.html(p,false,threadId,examLang());
     const qTex = c0Beads?'':raw;   /* 그림의 답칸과 같은 식을 반복하지 않는다. */
-    const qHtml = qTex.trim() ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(qTex))}"></span>` : '';
+    const qHtml = qTex.trim() ? texChainHtml(texDisplay(qTex, false, p)) : '';
+    const condHtml = printConditionHtml(levelPrintCondition(threadId,lv) || printAskText(p,threadId));
+    const picHtml = `${p.scatterPlot ? `<div class="nm-teach-graph">${scatterPlotHtml(p,false)}</div>` : p.graph ? `<div class="nm-teach-graph">${graphSvg(p.graph)}</div>` : ''}${concreteTeachingHtml(p,false,threadId)}${(i === 0 && !young) ? divPictureHtml(p, {compact:true}) : ''}`;
+    /* 사슬이 문제 식으로 끝나고 그림·조건 글이 없으면 한 줄(큰 칸) — w2OneLineChain */
+    const oneLine = (!c0Beads && !W2_C0 && !condHtml && !picHtml.trim()) ? w2OneLineChain(p, stepSrc, raw, true) : null;
+    const lineHtml = oneLine ? `<div class="nm-w2-guide-item is-line">
+  <div class="nm-w2-guide-q"><span class="nm-w2-guide-label">(${esc(labs[i])})</span></div>
+  <div class="nm-w2-guide-chain">${oneLine.map(s => `<span class="nm-w2-tex" data-tex="${esc(texDisplay(String(s.tex || ''), true, {answer:s.blank}))}"></span>`).join('<span class="nm-w2-guide-arrow">→</span>')}</div>
+</div>` : '';
     const teachingSteps=w2DropHeadRepeat((stepSrc||[]).filter(s=>!W2_C0||!['AD1','SB1'].includes(threadId)||String(s.tex||'').trim()!==raw.trim()), raw);
-    const chainHtml = c0Beads?'':(teachingSteps.length)
-      ? teachingSteps.map(s => `<span class="nm-w2-tex" data-tex="${esc(texDisplay(String(s.tex || '')))}"></span>`)
-          .join('<span class="nm-w2-guide-arrow">→</span>')
+    const chainHtml = c0Beads || p.independentGuide && /\\square/.test(raw) ? '' : (teachingSteps.length)
+      ? teachingSteps.map((s, j) => {
+          const math = texChainHtml(texDisplay(String(s.tex || ''), false, {answer:s.blank}));
+          const arrow = j ? '<span class="nm-w2-guide-arrow">→</span>' : '';
+          return window.NM_ORIGINAL_ANSWER_BOXES ? arrow + math : '<span class="nm-w2-guide-step">' + arrow + math + '</span>';
+        }).join('')
       : W2_C0&&['AD1','SB1'].includes(threadId)?'':(p.word && p.choices && !p.tex)
       ? `<ul class="nm-print-choices" style="flex-basis:100%;margin:0">${(pickChoices(p) || []).map((c, j) => `<li>${j + 1}) ${esc(c)}</li>`).join('')}</ul><span class="nm-w2-guide-blank">${esc(lk('답','Answer','答'))}: ____</span>`
       : `<span class="nm-w2-guide-blank">${esc(lk('답','Answer','答'))}: ____</span>`;
     /* 이야기가 있는 문항(DV12·13 등)은 식 앞에 이야기, 사슬 앞에 뜻 그림(2026-09-17) */
     const storyHtml = p.word
-      ? `<div class="nm-w2-guide-story">${esc(pickL(p.word))}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
+      ? `<div class="nm-w2-guide-story">${wordHtml(pickL(p.word),'nm-w2-tex')}${p.wordAsk ? ' <b>' + esc(pickL(p.wordAsk)) + '</b>' : ''}</div>${wpSceneHtml(p)}`
       : '';
-    return `<div class="nm-w2-guide-item">
-  <div class="nm-w2-guide-q"><span class="nm-w2-guide-label">(${esc(labs[i])})</span><span>${printConditionHtml(levelPrintCondition(threadId,lv) || printAskText(p,threadId))}${storyHtml}${qHtml}</span></div>
-  ${p.scatterPlot ? `<div class="nm-teach-graph">${scatterPlotHtml(p,false)}</div>` : p.graph ? `<div class="nm-teach-graph">${graphSvg(p.graph)}</div>` : ''}${concreteTeachingHtml(p,false,threadId)}${(i === 0 && !young) ? divPictureHtml(p, {compact:true}) : ''}<div class="nm-w2-guide-chain">${chainHtml}</div>
-</div>`;
+    return { line: lineHtml, html: `<div class="nm-w2-guide-item">
+  <div class="nm-w2-guide-q"><span class="nm-w2-guide-label">(${esc(labs[i])})</span><span>${condHtml}${storyHtml}${qHtml}</span></div>
+  ${picHtml}<div class="nm-w2-guide-chain">${chainHtml}</div>
+</div>` };
   });
-  const wrap = items => `<div class="nm-w2-guide${(window.NM_MIDDLE_CONCEPTS || {})[threadId] ? ' nm-mid-guide' : ''}">
+  /* 한 줄 배치는 세 문제가 모두 될 때만 — 하나만 한 줄이면 (가)(나)(다)의 모양이 갈린다(ML3 L2 실측). */
+  const allLine = itemPairs.every(x => x.line);
+  const itemHtmls = itemPairs.map(x => allLine ? x.line : x.html);
+  const wrap = items => `<div class="nm-w2-guide${window.NM_ORIGINAL_ANSWER_BOXES ? '' : ' has-wide-answers'}${(window.NM_MIDDLE_CONCEPTS || {})[threadId] ? ' nm-mid-guide' : ''}">
     <div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('따라 풀어 보세요.','Try it the same way.','照着做一做。'))}</div>
     ${items.join('')}</div>`;
   const c0Beads=!!(W2_C0&&threadId==='AD1'&&window.NM_C0_CONCRETE);
@@ -6198,7 +6798,7 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
     /* MD30@3(행렬 곱셈) — 문제 행렬 + 성분 네 줄 + 답 행렬이라 세 문제가 한 쪽을 471px 넘쳤다(2026-09-29, C48 둘째 장). */
     /* 2026-10-05 — 2+1 로 나눠도 첫 쪽(두 문제 987px)이 52px 넘쳤다(C49·C51 둘째 장 복습). 행렬 곱셈은 한 쪽에 하나. */
     pages: c0Beads?(leadConcrete?[wrap(itemHtmls.slice(1))]:[wrap(itemHtmls.slice(0,2)),wrap(itemHtmls.slice(2))]):leadConcrete?[wrap(itemHtmls.slice(1))]:((threadId==='MD30' && level===3)||(['MD83','MD65'].includes(threadId)&&level===5&&getFontSize()==='xl')) ? itemHtmls.map(h => wrap([h]))
-      : (problems.some(p=>p.graph||p.base10||p.numline)||BOND_THREADS[threadId] || (threadId==='MD66' && level===4) || (threadId==='MD58' && level===2) || (threadId==='MD83' && level===5) || (['CH6','MD21'].includes(threadId)&&['l','xl'].includes(getFontSize()))) ? [wrap(itemHtmls.slice(0,2)),wrap(itemHtmls.slice(2))] : [wrap(itemHtmls)],
+      : (problems.some(p=>p.graph||p.base10||p.numline)||BOND_THREADS[threadId] || (threadId==='MD66' && (level===4 || level===8)) || (threadId==='MD58' && level===2) || (threadId==='MD83' && level===5) || (['CH6','MD21'].includes(threadId)&&['l','xl'].includes(getFontSize()))) ? [wrap(itemHtmls.slice(0,2)),wrap(itemHtmls.slice(2))] : [wrap(itemHtmls)],
     problems,
     skips:problems.map(p=>p.__uniqueSkip||0)
   };
@@ -6271,10 +6871,23 @@ function w2WordExampleHtml(threadId, level, code, exclude, young, exactSkip, met
   if(exclude) exclude.add(problemKey(p));
   /* 생성기가 이야기를 직접 낸 문항(DV12·13)은 새로 문장을 입히지 않는다 — 원래 이야기와
      뜻 그림·풀이 사슬이 그대로 예시가 된다(2026-09-17). */
-  if(p.word && Array.isArray(p.solution) && p.solution.length) return w2ExampleBodyHtml(p, threadId, young);
+  if(p.word) return w2ExampleBodyHtml(p, threadId, young);
   const wrng = NM_RNG.mulberry32(NM_RNG.hashSeed('exw' + code));
-  const w = wordifyProblem(p, wrng);
+  const w = wordifyProblem(p, wrng, {names:new Set(),items:new Set()});
   const v = parseVert(p.tex || '');
+  if(w?.answerTex){
+    const d=parseFracExpr(p.tex)||parseDecExpr(p.tex)||parseAvgExpr(p.tex)||parsePercentExpr(p.tex);
+    if(d){
+      const reason=d.kind==='avg'?(d.blankIndex<0?'자료의 값을 모두 더한 뒤 자료의 개수로 나누어요.':'평균과 자료의 개수를 곱하면 전체 합이에요. 여기서 알고 있는 값들의 합을 빼요.')
+        :d.kind==='pct'?(d.mode==='base'?'비교하는 양을 비율로 나누면 기준량이에요.':'기준량에 비율을 곱하면 비교하는 양이에요.')
+        :d.kind==='frac'?({'+':'같은 크기의 조각끼리 더해요. 자연수 부분이 있으면 따로 더해요.','−':'조각의 크기를 같게 맞춘 뒤 조각 수를 빼요.','×':'자연수는 분모가 1인 분수로 나타낼 수 있어요. 분자끼리, 분모끼리 곱하고 약분해요.','÷':'나누는 분수의 분자와 분모를 바꾸어 곱해요.'})[d.op]
+        :d.op==='×'?arithmeticReason(p,threadId):d.op==='÷'?'나누는 수가 자연수가 되도록 두 수의 소수점을 똑같이 옮겨요.':'소수점을 맞추면 같은 자리끼리 계산할 수 있어요.';
+      const extended={...p,word:w,wordUnit:w.unit,wordAnswerTex:w.answerTex};
+      const body=w2ExampleBodyHtml(extended,threadId,young);
+      const answer=!(p.steps?.length||p.solution?.length)?`<div class="nm-w2-ex-line nm-w2-ex-ans">${w2AnswerValueHtml(extended)}</div>`:'';
+      return body.replace(/<\/div>$/,()=>`${examLang()==='ko'&&reason?`<div class="nm-w2-ex-note nm-explain-how">${esc(reason)}</div>`:''}${answer}</div>`);
+    }
+  }
   if(!w || !v) return '';
   const unit = pickL(w.unit) || '';
   const eq = `${v.a} ${v.op} ${v.b} = ${fmtAns(p.answer)}`;
@@ -6287,7 +6900,7 @@ function w2WordExampleHtml(threadId, level, code, exclude, young, exactSkip, met
   <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
   <div class="nm-print-word" style="font-size:12.5px">${esc(pickL(w))}</div>
   <div class="nm-w2-ex-line"><span>${esc(lk('식','Equation','算式'))}: <span class="nm-w2-ex-ans">${esc(eq)}</span></span>
-    <span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${p.wordAnswerTex ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + unit)}</span></span></div>
+    <span>${esc(lk('답','Answer','答'))}: <span class="nm-w2-ex-ans">${(p.wordAnswerTex || p.meaning==='repsub') ? w2AnswerValueHtml(p) : esc(String(fmtAns(p.answer)) + unit)}</span></span></div>
   <div class="nm-w2-ex-note">${esc(hint)}</div>
 </div>`;
 }
@@ -6302,17 +6915,48 @@ function magicStepHtml(step){
   /* 백슬래시가 있으면 KaTeX, 아니면 글자 그대로(한글 주석·"= 33" 같은 줄) — 앱 kid 노트와 같은 규칙 */
   return /\\|[A-Za-z0-9})]\s*[_^]/.test(t)
     ? `<div class="nm-mn-line"><span class="nm-w2-tex" data-tex="${esc(texDisplay(t))}"></span></div>`
-    : `<div class="nm-mn-line nm-mn-plain">${esc(t)}</div>`;
+    : `<div class="nm-mn-line nm-mn-plain">${noteTextHtml(t)}</div>`;
 }
 /* 유닛 문장 → 종이용 HTML. <b> 만 남기고 알려진 꾸밈 태그는 떼고, 남은 < 는 글자로 바꾼다(2026-09-25).
    전에는 "<로 시작해 >까지"를 태그로 보고 지워서, 부등식 문장("2<x<5 …")이 <x …> 요소로 읽혀
    장의 구조가 깨졌다(M-29 개념 노트가 두 장 모두 넘침). */
 function noteTextHtml(raw){
   return stripInlineSvg(String(raw || ''))
+    .replace(/<sup\b[^>]*>([^<>]*)<\/sup>/gi,'^{$1}')
+    .replace(/<sub\b[^>]*>([^<>]*)<\/sub>/gi,'_{$1}')
+    .replace(/<b>\s*([+−-])\s*<\/b>/g,'\\mathbf{$1}')
     .replace(/<\/?(?:u|span|br|i|em|strong|small|sup|sub|p|div)\b[^>]*>/gi, '')
     .replace(/<(?!\/?b>)/g, '&lt;')
     .split(/(<\/?b>)/).map(part=>/^<\/?b>$/.test(part)?part:prosePowersHtml(part,t=>t)).join('');
 }
+/* Exact teaching models: every cell represents an equal part of the same whole.
+   HTML/CSS bars remain sharp in print; they are not decorative illustrations. */
+function noteModelFigure(model){
+  if(!model)return '';
+  const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+  const caption=pickL(model.caption)||'';
+  let body='';
+  if(model.kind==='fractionBars'){
+    if(!integer(model.den,1,24)||!Array.isArray(model.rows)||!model.rows.length)throw Error('Invalid fraction-bar model');
+    body=model.rows.map(row=>{
+      const den=row.den||model.den,n=row.parts;
+      if(!integer(den,1,24)||!integer(n,0,den))throw Error('Invalid equal-part count');
+      const segments=row.segments||[n];
+      if(segments.some(x=>!integer(x,0,den))||segments.reduce((a,b)=>a+b,0)!==n)throw Error('Invalid fraction-bar segments');
+      return `<div class="nm-fraction-row"><div class="nm-fraction-label">${noteTextHtml(row.label||`${n}/${den}`)}</div><div class="nm-fraction-strip" style="--fraction-den:${den}" data-denominator="${den}" data-numerator="${n}">${Array.from({length:den},(_,i)=>`<span class="nm-fraction-cell${i<n?' is-shaded'+(row.tone==='gold'||segments.length>1&&i>=segments[0]?' is-gold':''):''}" aria-hidden="true"></span>`).join('')}</div></div>`;
+    }).join('');
+  }else if(model.kind==='fractionArea'){
+    const c=model.cols,r=model.rows,a=model.selectedCols,b=model.selectedRows;
+    if(!integer(c,1,12)||!integer(r,1,12)||!integer(a,0,c)||!integer(b,0,r))throw Error('Invalid fraction-area model');
+    body=`<div class="nm-fraction-area" style="--fraction-cols:${c}" data-area-whole="${c*r}" data-area-overlap="${a*b}">${Array.from({length:c*r},(_,i)=>{const col=i%c,row=Math.floor(i/c);return `<span class="nm-fraction-cell${col<a?' is-column':''}${row<b?' is-row':''}${col<a&&row<b?' is-overlap':''}" aria-hidden="true"></span>`;}).join('')}</div><div class="nm-fraction-legend"><span>${noteTextHtml(`${a}/${c}`)}</span><span>×</span><span>${noteTextHtml(`${b}/${r}`)}</span><span>=</span><span>${noteTextHtml(`${a*b}/${c*r}`)}</span></div>`;
+  }else if(model.kind==='productTransfer'){
+    const rows=model.rows,product=rows?.[0]?.[0]*rows?.[0]?.[1];
+    if(!Array.isArray(rows)||!rows.length||!Number.isFinite(product)||rows.some(r=>!Array.isArray(r)||!r.every(Number.isFinite)||r[0]*r[1]!==product))throw Error('Invalid equivalent products');
+    body=rows.map(([a,b],i)=>`<div class="nm-transfer-row" data-equivalent-product="${product}"><span>${a}</span><i>×</i><span>${b}</span><i>=</i><b>${product}</b></div>`+(i<rows.length-1?`<div class="nm-transfer-change"><span>× ${rows[i+1][0]/a}</span><span>÷ ${b/rows[i+1][1]}</span></div>`:'')).join('');
+  }else throw Error('Unknown note model: '+model.kind);
+  return `<figure class="nm-note-model" data-note-model="${model.kind}">${body}${caption?`<figcaption>${noteTextHtml(caption)}</figcaption>`:''}</figure>`;
+}
+
 /* Concrete pictures for preschool notes, drawn from the note's existing examples.
    These are teaching illustrations, never new scored questions or audio sources. */
 function preschoolNoteFigure(id,stage){
@@ -6348,27 +6992,53 @@ function preschoolNoteFigure(id,stage){
 }
 function renderMagicNotePage(item, opts){
   opts = opts || {};
+  const oldYoung = W2_YOUNG; W2_YOUNG = !!item.writeBig;
+  try{ return renderMagicNotePageBody(item, opts); } finally { W2_YOUNG = oldYoung; }
+}
+function highFoundationQuestionHtml(tex){
+  return String(tex||'').split(/(\\text\{[^{}]*\})/g).map((s,i)=>{
+    if(i%2)return `<span>${esc(s.slice(6,-1))}</span>`;
+    const math=s.replace(/^(?:\s|\\[ ,;:!]|\\q?quad\b)+|(?:\s|\\[ ,;:!]|\\q?quad\b)+$/g,'');
+    return math?`<span>${texChainHtml(math.replace(/\\frac\b/g,'\\dfrac').replace(/\\lim\b/g,'\\displaystyle\\lim'))}</span>`:'';
+  }).join('');
+}
+function highFoundationHtml(id,part){
+  const lesson=examLang()==='ko'&&window.NM_HIGH_FOUNDATIONS?.get(id);
+  if(!lesson)return '';
+  const intro=part!=='example',example=part!=='intro';
+  return `<section class="nm-high-foundation" data-high-foundation="${esc(id)}">
+    ${intro?`<div class="nm-hf-intro"><div><h3>먼저 알아둘 뜻</h3><p>${noteTextHtml(lesson.meaning)}</p>
+      <div class="nm-hf-principle"><h3>이렇게 푸는 까닭</h3><p>${noteTextHtml(lesson.why)}</p></div></div>
+      ${lesson.graph?`<figure class="nm-hf-graph">${graphSvg(lesson.graph)}<figcaption>${noteTextHtml(lesson.graphLabel||'')}</figcaption></figure>`:''}</div>`:''}
+    ${example?`<div class="nm-hf-example"><h3>예제 · 한 줄씩 이해하기</h3>
+      <div class="nm-hf-task">${noteTextHtml(lesson.task||'')}</div>
+      <div class="nm-hf-question">${highFoundationQuestionHtml(lesson.question)}</div>
+      <ol class="nm-hf-steps">${lesson.steps.map(s=>`<li><div><div class="nm-hf-math">${highFoundationQuestionHtml(s.tex)}</div><p>${noteTextHtml(s.note)}</p></div></li>`).join('')}</ol>
+      <aside class="nm-hf-caution"><b>헷갈리지 않기</b><p>${noteTextHtml(lesson.caution)}</p></aside></div>`:''}
+  </section>`;
+}
+function renderMagicNotePageBody(item, opts){
   const u = (window.NM_UNITS || {})[item.magicUnit];
   if(!u || !u.discover) return null;
   const d = u.discover;
   const title = pickL(u.title) || item.magicUnit;
   const sub = pickL(u.subtitle) || '';
-  const noteTitle = pickL(d.title) || lk('누미의 마법 노트',"Numi's Magic Note",'努米的魔法笔记');
+  const noteTitle = pickL(d.title) || lk('개념 익히기',"Learn the Concept",'概念学习');
   const stages = (d.stages || []).slice(0, 3);
   const stageHtml = stages.map((st, i) => {
     const tag = pickL(st.tag) || '';
     const headRaw = pickL(st.head) || '';
-    const headHtml = /\\|[A-Za-z0-9})]\s*[_^]/.test(headRaw) ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(headRaw))}"></span>` : esc(headRaw);
+    const headHtml = /\\|[A-Za-z0-9})]\s*[_^]/.test(headRaw) ? `<span class="nm-w2-tex" data-tex="${esc(texDisplay(headRaw))}"></span>` : noteTextHtml(headRaw);
     /* <b>만 남기고 다른 태그는 뗀다. SVG 는 stripInlineSvg 가 먼저 통째로 걷어낸다. */
     const descHtml = noteTextHtml(pickL(st.desc) || '');
-    const figure=preschoolNoteFigure(item.magicUnit,i);
-    const steps = figure&&['N-05','N-06','N-07','N-09','N-11','N-12','N-14'].includes(item.magicUnit)?'':Array.isArray(st.mathSteps) ? st.mathSteps.map(magicStepHtml).join('') : '';
-    const result = pickL(st.result) || '';
+    const figure=preschoolNoteFigure(item.magicUnit,i)+noteModelFigure(st.figure);
+    const steps = ['productTransfer','fractionArea'].includes(st.figure?.kind)?'':figure&&['N-05','N-06','N-07','N-09','N-11','N-12','N-14'].includes(item.magicUnit)?'':Array.isArray(st.mathSteps) ? st.mathSteps.map(magicStepHtml).join('') : '';
+    const result = st.figure?.caption?'':pickL(st.result) || '';
     /* 교과서 말(유닛 stage.book) — 앱의 개념 노트에는 있었는데 종이에는 빠져 있었다(2026-09-25 매거진형) */
     const book = noteTextHtml(pickL(st.book) || '');
-    const graph=st.graph ? `<figure class="nm-mn-graph">${graphSvg(st.graph)}<figcaption>${escEmph(pickL(st.graphLabel)||'')}</figcaption></figure>` : '';
+    const graph=st.graph ? `<figure class="nm-mn-graph">${graphSvg(st.graph,65)}<figcaption>${escEmph(pickL(st.graphLabel)||'')}</figcaption></figure>` : '';
     return `<div class="nm-mn-stage">
-  <div class="nm-mn-tag">${escEmph(tag)}</div>
+  <div class="nm-mn-tag">${noteTextHtml(tag)}</div>
   <div class="nm-mn-body">
     ${headRaw ? `<div class="nm-mn-head">${headHtml}</div>` : ''}
     ${descHtml ? `<p class="nm-mn-desc">${descHtml}</p>` : ''}
@@ -6376,7 +7046,7 @@ function renderMagicNotePage(item, opts){
     ${steps ? `<div class="nm-mn-steps">${steps}</div>` : ''}
     ${graph}
     ${result ? `<div class="nm-mn-result">✓ ${escEmph(result)}</div>` : ''}
-    ${book ? `<div class="nm-mn-book"><b>${esc(lk('교과서 말','In the textbook','课本里的说法'))}</b>${book}</div>` : ''}
+    ${book ? `<div class="nm-mn-book"><b>${esc(lk('원리 확인','Check the idea','原理确认'))}</b>${book}</div>` : ''}
   </div>
 </div>`;
   });
@@ -6387,18 +7057,19 @@ function renderMagicNotePage(item, opts){
     : '';
   const labs = guideLabels();
   const fills = (u.check && Array.isArray(u.check.fills)) ? u.check.fills.slice(0, 3) : [];
-  const fillsHtml = fills.length ? `<div class="nm-mn-check">
-  <div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('핵심 체크 — □를 채워 보세요.','Key check — fill the □.','核心检查——填□。'))}</div>
-  <div class="nm-mn-fills">${fills.map((f, i) => {
-    const tex = typeof f.tex === 'string' ? f.tex : (pickL(f.tex) || '');
-    return `<div class="nm-mn-fill"${f.prompt?' style="flex-wrap:wrap;width:100%"':''}><span class="nm-w2-guide-label">(${esc(labs[i] || (i+1))})</span>${f.prompt?`<span style="flex-basis:90%">${escEmph(pickL(f.prompt))}</span>`:''}<span class="nm-w2-tex" data-tex="${esc(texDisplay(tex))}"></span></div>`;
-  }).join('')}</div>
-</div>` : '';
+  const fillsHtmlFor = indices => indices.length ? `<div class="nm-mn-check" data-learning-step="check">
+  <div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('직접 확인 · 빈칸을 채워 보세요.','Try it · fill the blanks.','自己试一试·填空。'))}</div>
+  <div class="nm-mn-fills">${indices.map(i=>{
+    const f=fills[i],tex=typeof f.tex==='string'?f.tex:pickL(f.tex)||'';
+    return `<div class="nm-mn-fill" data-check-index="${i}"${f.prompt?' style="flex-wrap:wrap;width:100%"':''}><span class="nm-w2-guide-label">(${esc(labs[i]||(i+1))})</span>${f.prompt?`<span style="flex-basis:90%">${escEmph(pickL(f.prompt))}</span>`:''}${texChainHtml(texDisplay(tex))}</div>`;
+  }).join('')}</div></div>`:'';
+  const fillsHtml=fillsHtmlFor(fills.map((_,i)=>i));
+  const inlineChecks=d.printLayout==='illustrated'&&Array.isArray(d.checkAfterStage)&&d.checkAfterStage.length===fills.length&&d.checkAfterStage.every(i=>Number.isInteger(i)&&i>=0&&i<stageHtml.length);
   const open = (u.check && u.check.open) ? pickL(u.check.open) : '';
   const openHtml = open ? `<div class="nm-mn-open"><div class="nm-w2-guide-title"><i class="nm-w2-sq"></i>${esc(lk('생각해 보기','Think about it','想一想'))}</div>
   <p class="nm-mn-open-q">${escEmph(open)}</p><div class="nm-w2-train-dots"><i></i><i></i></div></div>` : '';
   const code = 'MAGIC-' + item.magicUnit;
-  const headItem = Object.assign({}, item, { topicName: lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title, codeLabel: item.magicUnit });
+  const headItem = Object.assign({}, item, { topicName: lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ') + title, codeLabel: item.magicUnit });
   const wm = `<div class="nm-w2-wm" aria-hidden="true">${esc(printStudentName() ? printStudentName() + ' · Numbers of Magic' : 'Numbers of Magic')}</div>`;
   /* 매거진형 개념 노트(2026-09-25, 원장 "이렇게 디자인 둘 다") — 띠·금색 점선·키커·큰 제목, 단계는 번호 붙은 절. */
   const boardHtml = `<div class="nm-mzc-head">
@@ -6406,8 +7077,8 @@ function renderMagicNotePage(item, opts){
     <div class="nm-mzs-dash"></div>
     <div class="nm-mzc-top">
       <div>
-        <h2 class="nm-mzs-title">${esc(title)}</h2>
-        ${sub ? `<p class="nm-mzs-sub">${esc(sub)}</p>` : ''}
+        <h2 class="nm-mzs-title">${noteTextHtml(title)}</h2>
+        ${sub ? `<p class="nm-mzs-sub">${noteTextHtml(sub)}</p>` : ''}
       </div>
       <img class="nm-mzc-mascot" src="assets/characters/docssam.png" alt="">
     </div>
@@ -6426,7 +7097,7 @@ function renderMagicNotePage(item, opts){
         <section class="nm-n01-section"><h3>${esc(lk('② 세어 보고 따라 써요','2. Count and trace','② 数一数，描一描'))}</h3><p>${esc(lk('그림 아래의 수 이름을 따라 써 보세요.','Count, then trace the number words.','数一数，再描一描下面的数名。'))}</p>${row(4,true)}<p>${esc(lk('넷! 병아리는 모두 4마리예요.','Four! There are 4 chicks in all.','四！一共有4只小鸡。'))}</p></section>
         <aside class="nm-n01-remember"><b>${esc(lk('기억해요','Remember','记住'))}</b><p>${esc(lk('한 마리씩 한 번만 짚어요.','Touch each chick once.','每只只点一次。'))}</p><p>${esc(lk('마지막에 말한 수가 모두 몇 마리인지 알려 줘요.','The last number tells how many chicks there are in all.','最后说的数，告诉我们一共有几只小鸡。'))}</p></aside>
       </div>${foot}</div>`;
-    return {html,problems:[],thName:lk('마법 노트 · ','Magic Note · ','魔法笔记 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
+    return {html,problems:[],thName:lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
   }
   if(item.magicUnit === 'N-04'){
     const row=(ns,eq)=>`<div class="nm-n04-row">${ns.map(n=>`<div class="nm-n04-cell"><span class="nm-n04-digit">${n}</span>${nlTallySvg(n)}${eq?`<span class="nm-n04-equation">5 + ${n-5} = ${n}</span>`:''}</div>`).join('')}</div>`;
@@ -6437,11 +7108,11 @@ function renderMagicNotePage(item, opts){
       <section class="nm-n04-section"><h3>${esc(lk('③ 다섯 개 옆에 더 그려요','3. Add strokes beside the group of five','③ 在五笔一组的旁边接着画'))}</h3><p>${esc(lk('다섯 개를 묶은 그림 옆에, 막대를 하나씩 더 그려요.','Keep the group of five, then draw extra strokes beside it.','保留五笔的一组，在旁边一笔一笔地加。'))}</p>${row([6,7,8,9],true)}</section>
       <aside class="nm-n04-remember">${esc(lk('막대를 하나씩 짚으며 세어 보세요. 숫자와 막대 그림은 같은 수를 나타내요.','Point to each stroke and count. The numeral and the marks show the same number.','一笔一笔点着数。数字和记号表示相同的数量。'))}</aside>
     </div>${foot}</div>`;
-    return {html,problems:[],thName:lk('마법 노트 · ','Magic Note · ','魔法笔记 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
+    return {html,problems:[],thName:lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ')+title,code,thread:null,level:null,magic:true,akHtml:'',guidedProblems:[],pageSizes:[]};
   }
   /* 단계가 셋이면 두 장(①②는 판과 함께, ③은 규칙·체크와 함께) — 한 장에 다 넣으면 ②가 잘렸다(측정). */
-  const stageParts = stageHtml.length ? stageHtml : [];
-  const tailHtml = ruleHtml + fillsHtml + openHtml;
+  const stageParts = stageHtml.map((html,i)=>html+(inlineChecks?fillsHtmlFor(d.checkAfterStage.flatMap((stage,j)=>stage===i?[j]:[])):''));
+  const tailHtml = ruleHtml + (inlineChecks?'':fillsHtml) + openHtml;
   /* 장 나누기 — 잰 높이가 있으면(data/print-head.js 의 NM_PRINT_MAGIC, scripts/build-print-head.js) 그것으로 채운다.
      매거진형(교과서 말 상자·큰 제목)은 저학년 큰 글씨에서 두 단계도 첫 장에 들지 않았다(C20 C-22 ①② 226mm,
      주간 학습지 +102px). 잰 값: 밴드별 [판 높이, [단계 높이…], 규칙·체크 높이, 첫 장 쓸 높이, 다음 장 쓸 높이] mm.
@@ -6470,16 +7141,27 @@ function renderMagicNotePage(item, opts){
     groups = n >= 2 ? [[...Array(split).keys()], [...Array(n - split).keys()].map(i => i + split)] : [[...Array(n).keys()]];
     groups.tail = groups.length - 1;
   }
-  // The graph fills the first teaching page; moving stage ② below it clips its text in A4.
-  // Stage ② and ③ plus the short recap fit together on the following page.
-  if(/^M-13[6-9]$/.test(item.magicUnit) && stageParts.length===3){
-    groups=[[0],[1,2]];
-    groups.tail=1;
+  if(d.printLayout==='illustrated'){
+    groups=stageParts.map((_,i)=>[i]);
+    groups.tail=groups.length-1;
   }
-  const html = groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
+  // The graph fills the first teaching page; moving stage ② below it clips its text in A4.
+  // At larger type sizes, give each stage a page so its graph and recap stay legible.
+  if(/^M-13[6-9]$/.test(item.magicUnit) && stageParts.length===3){
+    groups=['l','xl'].includes(getFontSize())?[[0],[1],[2]]:[[0],[1,2]];
+    groups.tail=groups.length-1;
+  }
+  const foundation=examLang()==='ko'&&window.NM_HIGH_FOUNDATIONS?.get(item.magicUnit);
+  const foundationParts=foundation?((getFontSize()==='xl'||foundation.graph&&getFontSize()==='l')?['intro','example']:['all']):[];
+  const totalNotePages=foundationParts.length+groups.length;
+  const foundationHtml=foundationParts.map((part,i)=>`<div class="nm-w2-page nm-w2-page-magic nm-high-foundation-page">${wm}
+    ${w2HeadHtml(headItem,code,(i+1)+'/'+totalNotePages,null,{roundNo:opts.roundNo,name:opts.name,first:i===0})}
+    ${i===0?boardHtml:`<div class="nm-hf-next">${noteTextHtml(title)} · 예제</div>`}${highFoundationHtml(item.magicUnit,part)}${foot}</div>`).join('');
+  const html = foundationHtml+groups.map((g, pi) => `<div class="nm-w2-page nm-w2-page-magic${/^N-(?:0[2-9]|1[0-5])$/.test(item.magicUnit)?' nm-preschool-note':''}${/^M-13[6-9]$/.test(item.magicUnit)?' nm-math-graph-note':''}${d.printLayout==='illustrated'?' nm-illustrated-note':''}${item.magicUnit==='C-22'?' nm-magic-c22':''}">
   ${wm}
-  ${w2HeadHtml(headItem, code, (pi + 1) + '/' + groups.length, null, {roundNo: opts.roundNo, name: opts.name, first: pi === 0})}
-  ${pi === 0 ? boardHtml : ''}
+  ${w2HeadHtml(headItem, code, (foundationParts.length+pi+1) + '/' + totalNotePages, null, {roundNo: opts.roundNo, name: opts.name, first: pi === 0&&foundationParts.length===0})}
+  ${foundation ? `<div class="nm-hf-next">${noteTextHtml(title)} · ${pi===groups.tail?'핵심 확인':'유형별 풀이'}</div>` : pi === 0 ? boardHtml : ''}
+  ${d.printLayout==='illustrated'?`<div class="nm-note-route" aria-label="${esc(lk('공부 순서','Learning sequence','学习顺序'))}"><span${pi===0?' class="is-current"':''}>1 ${esc(lk('개념 이해','Understand','理解概念'))}</span><i>→</i><span${pi>0?' class="is-current"':''}>2 ${esc(lk('예시로 확인','See the example','看例子'))}</span><i>→</i><span${(pi===groups.tail||inlineChecks&&g.some(i=>d.checkAfterStage.includes(i)))?' class="is-current"':''}>3 ${esc(lk('직접 확인','Try it','自己试一试'))}</span></div>`:''}
   ${g.length ? `<div class="nm-mn-stages"${g[0] ? ` style="counter-reset:mzc ${g[0]}"` : ''}>${g.map(i => stageParts[i]).join('')}</div>` : ''}
   ${pi === groups.tail ? tailHtml : ''}
   ${foot}
@@ -6502,10 +7184,10 @@ function renderMagicNotePage(item, opts){
   };
   const akHtml = fills.length ? `
 <div class="nm-ak-section">
-  <h4 class="nm-ak-subhead">${esc(lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title)} <span class="nm-ak-subcode">${esc(code)}</span></h4>
-  <div class="nm-ak-guide">${fills.map((f, i) => `<div class="nm-ak-guide-item">(${esc(labs[i] || (i+1))}) ${esc(fillAnsText(f))}</div>`).join('')}</div>
+  <h4 class="nm-ak-subhead">${esc(lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ') + title)} <span class="nm-ak-subcode">${esc(code)}</span></h4>
+  <div class="nm-ak-guide">${fills.map((f, i) => `<div class="nm-ak-guide-item">(${esc(labs[i] || (i+1))}) ${escEmph(fillAnsText(f))}</div>`).join('')}</div>
 </div>` : '';
-  return { html, problems: [], thName: lk('마법 노트 · ','Magic Note · ','魔法笔记 · ') + title, code, thread: null, level: null,
+  return { html, problems: [], thName: lk('개념 익히기 · ','Learn the Concept · ','概念学习 · ') + title, code, thread: null, level: null,
     magic: true, akHtml, guidedProblems: [], pageSizes: [] };
 }
 
@@ -6819,10 +7501,11 @@ function renderDrawingRound(item, opts){
   if(showLesson){
     pages.push(`<div class="nm-w2-page nm-draw-teaching">${w2HeadHtml(headItem,code,lk('개념','Concept','概念'),null,opts)}<div class="nm-draw-lesson"><h3>${esc(lk('왜 이렇게 그릴까요?','Why do we draw it this way?','为什么这样画？'))}</h3><p>${esc(lesson.why)}</p><ol>${lesson.steps.map(s=>`<li>${escEmph(s)}</li>`).join('')}</ol><p><b>${esc(lk('기억할 팁','Tip','记住'))}</b> ${esc(lesson.tip)}</p><p><b>${esc(lk('주의','Watch out','注意'))}</b> ${esc(lesson.caution)}</p><div class="nm-draw-example"><b>${esc(lk('방법을 보는 예시','Worked example','示范例题'))}</b><div class="nm-w2-tex" data-tex="${esc(lesson.example.tex)}"></div>${drawingTableHtml(lesson.example,true)}${graphSvg(lesson.example.solutionGraph)}</div></div><div class="nm-w2-foot"><span>${esc(code)} · ${esc(lk('예시를 본 뒤 다음 장은 스스로 그립니다.','After the example, draw the next page on your own.','看完例题后，下一页自己画。'))}</span></div></div>`);
   }
-  for(let start=0;start<problems.length;start+=6){
-    pages.push(`<div class="nm-w2-page nm-draw-practice">${w2HeadHtml(headItem,code,`${start/6+1}/${Math.ceil(count/6)}`,null,opts)}<div class="nm-w2-instr">${esc(lk('y값을 표에 쓰고 점을 찍은 뒤 그래프를 그리세요. 모눈 한 칸은 1입니다.','Write the y-values in the table, plot the points, then draw the graph. One grid square is 1.','把y值填进表格，标出各点后画出图像。每一小格是1。'))}</div><div class="nm-draw-grid">${problems.slice(start,start+6).map((p,i)=>`<div class="nm-w2-item nm-draw-item"><div class="nm-draw-title"><b>${start+i+1}.</b> <span class="nm-w2-tex" data-tex="${esc(p.tex)}"></span></div>${drawingTableHtml(p,false)}${graphSvg(p.graph)}</div>`).join('')}</div><div class="nm-w2-foot"><span>${esc(code)} · ${esc(lk('직접 그리기 / 완성 그림과 비교','Draw it yourself / compare with the finished graph','动手画 / 与完成图对比'))}</span></div></div>`);
+  const perPage=opts.middlePaper && ['l','xl'].includes(getFontSize()) ? 4 : 6;
+  for(let start=0;start<problems.length;start+=perPage){
+    pages.push(`<div class="nm-w2-page nm-draw-practice"${perPage === 4 ? ' data-middle-graph-rows="2"' : ''}>${w2HeadHtml(headItem,code,`${start/perPage+1}/${Math.ceil(count/perPage)}`,null,opts)}<div class="nm-w2-instr">${esc(lk('y값을 표에 쓰고 점을 찍은 뒤 그래프를 그리세요. 모눈 한 칸은 1입니다.','Write the y-values in the table, plot the points, then draw the graph. One grid square is 1.','把y值填进表格，标出各点后画出图像。每一小格是1。'))}</div><div class="nm-draw-grid">${problems.slice(start,start+perPage).map((p,i)=>`<div class="nm-w2-item nm-draw-item"${opts.middlePaper ? ` data-pen-ans='{"self":1}' data-nm-work="diagram"` : ''}><div class="nm-draw-title"><b${opts.middlePaper ? ' class="nm-w2-num"' : ''}>${start+i+1}.</b> <span class="nm-w2-tex" data-tex="${esc(p.tex)}"></span></div>${drawingTableHtml(p,false)}${graphSvg(p.graph)}</div>`).join('')}</div><div class="nm-w2-foot"><span>${esc(code)} · ${esc(lk('직접 그리기 / 완성 그림과 비교','Draw it yourself / compare with the finished graph','动手画 / 与完成图对比'))}</span></div></div>`);
   }
-  return {html:pages.join(''),problems,code,thName:headItem.topicName,thread:item.thread,level:item.level,drawing:true,guidedProblems:[],pageSizes:[...(showLesson?[0]:[]),...Array.from({length:Math.ceil(count/6)},(_,i)=>Math.min(6,count-i*6))]};
+  return {html:pages.join(''),problems,code,thName:headItem.topicName,thread:item.thread,level:item.level,drawing:true,guidedProblems:[],pageSizes:[...(showLesson?[0]:[]),...Array.from({length:Math.ceil(count/perPage)},(_,i)=>Math.min(perPage,count-i*perPage))]};
 }
 /* Use the same SVG source as the questions: no platform-dependent numeral glyphs. */
 function ancientNumberIntroHtml(item,code,opts){
@@ -6835,7 +7518,8 @@ function ancientNumberIntroHtml(item,code,opts){
 function renderRoundPages(item, opts){
   opts=opts||{};
   const local=Object.assign({},opts,{exclude:new Set(opts.exclude||[])});
-  const result=withC0(item.c0,()=>withCompactHighPrint(item.compactHigh,()=>withPacingPrint(item.pacing,()=>renderRoundPagesBody(item,local))));
+  const oldYoung=W2_YOUNG;let result;
+  try{result=withC0(item.c0,()=>withCompactHighPrint(item.compactHigh,()=>withPacingPrint(item.pacing,()=>renderRoundPagesBody(item,local))));}finally{W2_YOUNG=oldYoung;}
   result.uniqueKeys=Array.from(local.exclude);
   if(opts.exclude) result.uniqueKeys.forEach(key=>opts.exclude.add(key));
   return result;
@@ -6867,9 +7551,18 @@ function renderRoundPagesBody(item, opts){
   /* 묶음 학습지는 장 전체의 밴드로 다시 짤 수 있게 opts.band 를 받는다(renderMixedSheetBody) */
   const band = opts.band || printAgeBand(item, problems);
   const young = band === 'young';
-  const layout = classifyRoundLayout(problems, item.thread, young, !!item.creative);
+  W2_YOUNG = !!item.writeBig;
+  // EP1 asks for a single value. Keep the worked method with the example,
+  // and render the learner's own box through the numeric grading path.
+  const layout = classifyRoundLayout(problems, item.thread, young, !!item.creative && item.thread!=='EP1');
   // 약수·배수 문장제는 맥락 두 줄과 풀이칸이 필요하다. 첫 쪽의 예시·따라 풀기 아래에는 두 문항만 둔다.
   if(item.thread==='WP11')Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:2,pitch:62});
+  if(['EP1','HP1'].includes(item.thread) && !['solve','train','visual','word'].includes(layout.type)){
+    const wide=['l','xl'].includes(getFontSize()) && [48,70].includes(item.level);
+    const rows=[48,70].includes(item.level) ? 4 : 5;
+    const cols=wide ? 1 : 2;
+    Object.assign(layout,{type:'long',cols,rows,perPage:rows*cols,firstRows:1,pitch:rows===4?53:42});
+  }
   if(item.thread==='NS3'&&!item.c0)Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
   if(problems.some(p=>p.numline))Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:1,pitch:100});
   // Each path needs room for explicit endpoint words, arrows and a written total.
@@ -6880,18 +7573,23 @@ function renderRoundPagesBody(item, opts){
   // Joining concrete groups needs room for both the pictures and the number model.
   if(problems.some(p=>p.widget==='numberBond'&&p.dir==='join'))Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
   if(problems.some(p=>p.widget==='numberBond'&&p.dir==='split'))Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:0,pitch:100});
-  if(item.c0&&problems.some(p=>/g13Count|mysteryBox|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))){
+  if(item.c0&&problems.some(p=>/g13Count|mysteryBox|storyFill|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))){
     Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:0,pitch:100});
   }
   if(item.c0&&item.thread==='NS2')Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:0,pitch:100});
   // Six large answer slots and multi-row candle plates need the full writing width.
   if(item.c0&&problems.some(p=>(p.widget==='g13Order'||p.widget==='numberTrain')))Object.assign(layout,{cols:1,rows:3,perPage:3,firstRows:0,pitch:74});
+  // 유아 G1-10~12호(NL47~NL56)는 쓰는 칸이 19mm라(2026-11-22) 한 쪽 세 줄이면 칸을 넘친다 — 두 줄로
+  if(item.c0&&/^NL(4[7-9]|5[0-6])$/.test(item.thread)&&layout.type==='visual'&&layout.rows>2)Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:Math.min(layout.firstRows||0,1),pitch:100});
   if(item.c0&&problems.some(p=>p.widget==='gridSum'||p.widget==='splitDraw'&&p.skin==='cake'||p.widget==='numberBond'&&/무당벌레/.test(p.prompt?.ko||'')))Object.assign(layout,{cols:1,rows:2,perPage:2,firstRows:0,pitch:110});
   const middleSix = !!(window.NM_MIDDLE_CONCEPTS || {})[item.thread] && ['visual','word'].includes(layout.type);
   if(middleSix || (item.pacing && ['visual','word'].includes(layout.type))){
     // 원문/정답/모눈 비율은 유지하고, 그래프·문장제의 연습 지면은 2열×3행으로.
     Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:3,pitch:74});
     if(problems.some(p=>p.graph?.kind==='numberline'))Object.assign(layout,{cols:1,rows:6,perPage:6,pitch:37});
+  }
+  if(opts.middlePaper==='middle-4' && item.thread==='MD75' && item.level===2 && layout.type==='visual' && getFontSize()==='xl'){
+    Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:1,pitch:100});
   }
   // 간격만 넓힌다. 기존 판정 type은 정렬/부분 빈칸/그림 표시의 계약이므로 바꾸지 않는다.
   if(((window.NM_MIDDLE_CONCEPTS || {})[item.thread] || item.pacing) && !['solve','train','visual'].includes(layout.type)){
@@ -6905,6 +7603,18 @@ function renderRoundPagesBody(item, opts){
   if((['MD84','MD86'].includes(item.thread)||(item.compactHigh&&item.thread==='MD78'))&&!['solve','train','visual','word'].includes(layout.type)){
     Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:3,pitch:39});
   }
+  // Wide choices and prime-factor answer boxes need a wider/taller writing grid.
+  if(!['solve','train','word'].includes(layout.type)){
+    const xl=getFontSize()==='xl';
+    if((item.thread==='DV8'&&item.level===4)||((xl || !window.NM_ORIGINAL_ANSWER_BOXES)&&item.thread==='MD78'&&item.level===4))
+      Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:2,pitch:39});
+    if(item.thread==='DV8'&&[6,7].includes(item.level))
+      Object.assign(layout,{cols:2,rows:4,perPage:8,firstRows:1,pitch:55});
+    if(xl && !window.NM_ORIGINAL_ANSWER_BOXES && item.thread==='MD124' && item.level===3)
+      Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:1,pitch:53});
+    if(xl&&item.thread==='MD85'&&item.level===3)
+      Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:0,pitch:74});
+  }
   // 유리화는 분자/분모 쓰기 상자가 두 층이다. 짧은 문자열 길이만으로 높이를 판정하지 않는다.
   if(item.thread==='MD83'&&item.level===5&&!['solve','train','word'].includes(layout.type)){
     Object.assign(layout,getFontSize()==='xl'?{cols:2,rows:2,perPage:4,pitch:100}:{cols:2,rows:5,perPage:10,pitch:40});
@@ -6915,16 +7625,22 @@ function renderRoundPagesBody(item, opts){
   if(item.thread==='MD58'&&item.level===3&&!['solve','train','word','visual'].includes(layout.type)){
     Object.assign(layout,{cols:2,rows:6,perPage:12,firstRows:3,pitch:42});
   }
+  // MD156 L2 (monotonicity) and MD159 L2 (integral limits) combine a
+  // multiline condition with tall math. Eight rows overlap in C72/C73.
+  if(['MD156','MD159'].includes(item.thread)&&item.level===2&&layout.type==='long'){
+    Object.assign(layout,{cols:1,rows:6,perPage:6,firstRows:3,pitch:39});
+  }
   /* 장마다 줄 수를 **잰 높이**로 줄인다(2026-09-25, data/print-head.js — scripts/build-print-head.js).
      판정별 고정표의 줄 수가 그 레벨 문항의 실제 높이보다 많으면 1fr 로 나눈 줄이 내용보다 낮아져
      문항이 겹쳐 찍혔다(가득 찬 장: ML2·ML8·MD25 등). 한 줄 높이는 글자 크기만큼 커진다고 본다. */
-  const headRow = (window.NM_PRINT_HEAD || {})[item.thread + '@' + item.level];
+  const measuredLevel = item.thread==='MD66' && item.level===8 ? 4 : item.level;
+  const headRow = (window.NM_PRINT_HEAD || {})[item.thread + '@' + measuredLevel];
   /* 여러 회차를 묶는 학습지(주간 봉투·편집기)는 글씨 크기 밴드를 장 전체(첫 항목 + 모든 문항)로 정한다 —
      회차 하나로 고른 밴드와 다를 수 있어(C4: 회차는 mid, 장은 young 큰 글씨) 세 밴드 중 가장 좁은 값을 쓴다. */
   const worstBand = row => { const v = (row || []).filter(Boolean); if(!v.length) return null;
     const lo = i => { const a = v.map(x => x[i]).filter(x => x != null); return a.length ? Math.min(...a) : null; };
     const hi = i => { const a = v.map(x => x[i]).filter(x => x != null); return a.length ? Math.max(...a) : null; };
-    return [lo(0), hi(1), hi(2), lo(3), lo(4), hi(5), lo(6)]; };
+    return [lo(0), hi(1), hi(2), lo(3), lo(4), hi(5), lo(6), hi(7), hi(8), lo(9)]; };
   const headBand = headRow && (opts.mixed && !opts.band ? worstBand(headRow)
     : (headRow[{ young:0, mid:1, senior:2 }[band]] || headRow.find(Boolean)));
   const fsR = ({ s:0.88, m:1, l:1.16, xl:1.34 })[getFontSize()] || 1;
@@ -6939,7 +7655,34 @@ function renderRoundPagesBody(item, opts){
      식 한 줄 높이로 칸을 짜면 카드가 칸을 넘었다(1.5배 학습량 C2 NS5 L1 young: 식 12.7mm, 카드 37mm). */
   const wordRow = problems.some(p => p.word) ? (window.NM_PRINT_WORD || {})[item.thread + '@' + item.level] : null;
   const wordNeed = wordRow ? (wordRow[{ young:0, mid:1, senior:2 }[band]] || (opts.mixed && !opts.band ? Math.max(...wordRow.filter(x => x != null)) : 0) || 0) : 0;
-  const rowNeed = headBand && (headBand[2] || mixNeed || wordNeed) ? Math.max(headBand[2] || 0, mixNeed, wordNeed) * fsR + 3 : 0;
+  const middle = opts.middlePaper && window.NM_MIDDLE_PAPER;
+  const work = middle ? new Map(problems.map(p => [p,middle.work(p,layout.type,pickL(p.word) || '')])) : null;
+  const profiles = work ? [...work.values()] : [];
+  const writeRows = profiles.includes('long') ? 3 : profiles.includes('steps') ? 2 : 0;
+  const compactWork = profiles.length > 0 && profiles.every(p => p === 'short') &&
+    layout.cols === 2 && ['short','medium'].includes(layout.type);
+  if(compactWork){
+    const rows = layout.type === 'short' ? 8 : 6;
+    Object.assign(layout,{rows,perPage:rows*2,pitch:layout.type === 'short' ? 23 : 28});
+  }
+  if(writeRows && layout.type === 'word'){
+    const rows = writeRows === 3 || ['l','xl'].includes(getFontSize()) ? 2 : 3;
+    Object.assign(layout,{rows,perPage:rows*layout.cols,firstRows:Math.min(layout.firstRows,rows),pitch:rows === 2 ? 100 : 74});
+  }
+  // Two stacked integer boxes take more height than the old single fraction box.
+  // A one-column data exercise also needs its full two writing lines.
+  if(writeRows && (item.thread === 'MD9' || layout.cols === 1) &&
+       !['train','solve','visual','word'].includes(layout.type)){
+    const large = ['l','xl'].includes(getFontSize());
+    const tallArray = large && problems.some(p => String(p.tex || '').includes('\\begin{array}'));
+    const maxRows = tallArray ? 3 : item.thread === 'MD9' ? (large ? 3 : 4) : (large ? 4 : 5);
+    layout.rows = Math.min(layout.rows,maxRows);
+    layout.perPage = layout.rows * layout.cols;
+    layout.firstRows = Math.min(layout.firstRows,layout.rows);
+  }
+  const minBody = Math.max(headBand?.[2] || 0, mixNeed, wordNeed);
+  const rowNeed = writeRows ? (minBody || (layout.type === 'word' ? 42 : 20)) * fsR + 7 + writeRows * 7
+    : headBand && minBody ? minBody * fsR + 3 : 0;
   const midPage = !!(window.NM_MIDDLE_CONCEPTS || {})[item.thread] || !!item.pacing;
   /* A new level can initially put every practice item on the first page, so the
      measuring pass has no later full-page grid and [3] is null. Still cap rows
@@ -6949,7 +7692,7 @@ function renderRoundPagesBody(item, opts){
     const fit = Math.max(1, Math.floor(fullPageAvail / rowNeed));
     /* 중등 연습 면은 한 쪽 6문항 이상(GPT 지면 규칙, 중등 검사기들이 본다) — 그 밑으로는 줄이지 않는다.
        초등 문장제 카드(WP)는 원래 한 쪽 4~6장으로 설계됐고, 6장을 억지로 넣으면 글이 잘린다 — 잰 높이를 따른다. */
-    const minRows = midPage ? Math.ceil(Math.min(6, layout.perPage) / layout.cols) : 1;
+    const minRows = midPage && !writeRows ? Math.ceil(Math.min(6, layout.perPage) / layout.cols) : 1;
     if(fit < layout.rows){ layout.rows = Math.max(fit, minRows); layout.perPage = layout.rows * layout.cols; }
   }
   problems = sortRoundProblems(problems, layout.type);
@@ -6984,9 +7727,10 @@ function renderRoundPagesBody(item, opts){
   /* 풀이형에서는 참고 학습지처럼 맨 위에 한 줄짜리 공부 전략 띠를 올린다.
      그 띠가 개념 문장을 쓰면 개념 패널에서는 그 문장을 뺀다(중복 방지). */
   const middleLesson = examLang() === 'ko' && !!(window.NM_MIDDLE_CONCEPTS || {})[item.thread];
-  const strategyHtml = !noTeach && !middleLesson && getSolveMode() ? w2StrategyBandHtml(item.thread, item.level) : '';
+  const strategyHtml = !noTeach && !middleLesson && !(item.role==='strategy'&&item.levelOnly) && getSolveMode()
+    ? w2StrategyBandHtml(item.thread, item.level) : '';
   const conceptHtml = (wordOnly || noTeach || item.skipConcept || ancientLesson) ? ''
-    : w2ConceptPanelHtml(item.thread, item.level, {rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle});
+    : w2ConceptPanelHtml(item.thread, item.level, {c0:item.c0,rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle,strategyLabel:item.strategyLabel});
   const exampleMeta={};
   const pictureWorked = pictureOnly && !opts.suppressPictureWorked && hasPaperPictureExample(item.thread);
   const exampleExclude=pictureWorked?new Set([...(opts.pictureTeachingKeys||[]),...exclude]):exclude;
@@ -7003,11 +7747,15 @@ function renderRoundPagesBody(item, opts){
     overrides:item.overrides, guideSeed:item.guideSeed,exampleSkip:item.exampleSkip,guideSkips:item.guideSkips});
   /* 잰 머리(개념·예시·따라 풀기) 높이가 한 장을 넘으면 따라 풀기를 제 장으로 뗀다(2026-09-25) — 저학년 큰 글씨·
      고등 긴 개념에서 문항 없는 첫 장이 종이보다 길었다(MD19 L6 473mm, 주간 학습지 36쪽). */
-  const headTooTall = !!(headBand && headBand[1] != null && headBand[1] * fsR > 250);
+  // Head measurements predate the illustrated strips and the paired reasoning rows.
+  const teachingExtraMm = conceptHtml.includes('class="nm-elem-model"') ? 29 :
+    conceptHtml.includes('class="nm-mid-worked"') ? 12 : 0;
+  const headTooTall = !!(headBand && headBand[1] != null && headBand[1] * fsR + teachingExtraMm > 250);
   const editorialExamplePage=opts.editorialC4&&examLang()==='ko'&&item.thread==='ML1'&&item.level===1&&['l','xl'].includes(getFontSize());
-  const separateGuide = ((item.c0&&item.thread==='AD1') || middleLesson || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || headTooTall || (item.thread==='MD83' && item.level===5)) && !!guided.html;
+  let separateGuide = (item.thread==='FR2' || (item.c0&&item.thread==='AD1') || middleLesson || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || headTooTall || (item.thread==='MD83' && item.level===5)) && !!guided.html;
+  const otherGuideSplit = (item.thread==='FR2' || (item.c0&&item.thread==='AD1') || (!!(window.NM_MIDDLE_CONCEPTS||{})[item.thread]&&getFontSize()==='xl') || (item.thread==='ML9'&&getFontSize()==='xl') || editorialExamplePage || graphRound || problems.some(p=>p.base10||p.numline)||BOND_THREADS[item.thread]||problems.some(p=>p.scene)&&['l','xl'].includes(getFontSize()) || (headTooTall && !middleLesson) || (item.thread==='MD83' && item.level===5));
   const separateExample=(editorialExamplePage||(['MD15','MD65'].includes(item.thread)&&item.level===5&&getFontSize()==='xl'))&&separateGuide;
-  const guidePages = separateGuide ? (guided.pages || [guided.html]).slice() : [];
+  let guidePages = separateGuide ? (guided.pages || [guided.html]).slice() : [];
   if(separateExample)guidePages[0]=exampleHtml+guidePages[0];
 
   /* 첫 장 용량(2026-09-06) — 판정별 고정표 layout.firstRows(classifyRoundLayout 주석). 개념 패널이
@@ -7064,10 +7812,11 @@ function renderRoundPagesBody(item, opts){
     if(problems.length <= firstRows * layout.cols) avail -= (window.NM_PRINT_HEAD_QR || 0);
     const fitRows = Math.floor(avail / (rowNeed || layout.pitch || 20));
     /* 중등 연습 면은 한 쪽 6문항 이상(가득 찬 장의 minRows 와 같은 규칙) — 점검 6문항을 4+2 로 쪼개지 않는다 */
-    const minFirst = midPage ? Math.ceil(Math.min(6, problems.length) / layout.cols) : 1;
+    const minFirst = midPage && !writeRows ? Math.ceil(Math.min(6, problems.length) / layout.cols) : 1;
     firstRows = Math.max(minFirst, Math.min(firstRows, fitRows));
+    if(middle)firstRows=Math.min(layout.rows,firstRows);
   } else if(headBand && headBand[0] != null && firstRows > 0){
-    let avail = headBand[0] - headBand[1] * (fsR - 1);
+    let avail = headBand[0] - headBand[1] * (fsR - 1) - teachingExtraMm;
     if(problems.length <= firstRows * layout.cols && !item.pacing) avail -= (window.NM_PRINT_HEAD_QR || 0);
     /* Training Course(독셈)는 잰 한 줄 높이가 드릴 칸 기준이라 맞지 않는다 — 제 줄 간격(pitch)으로 */
     const fitRows = Math.floor(avail / (layout.type === 'train' ? (layout.pitch || 78) : (rowNeed || layout.pitch || 20)));
@@ -7079,7 +7828,24 @@ function renderRoundPagesBody(item, opts){
     if(midPage && cap1 > 0 && cap1 < Math.min(6, problems.length)) firstRows = 0;
   }
   /* DC3·MD118은 따라 풀기가 높아 첫 장에 문항을 싣지 않는다 — 문장제만인 회차는 따라 풀기가 없어 빈 장이 됐다(C23 DC3, 2026-11-18) */
+  if(middle && writeRows && !noTeach && !wordOnly) firstRows=0;
   if((pictureWorked&&exampleHtml)||(['DC3','MD118'].includes(item.thread)&&!noTeach&&!wordOnly))firstRows=0;
+  // The wider ML7 guide wraps above the vertical work. Give that work its full writing height.
+  if(!window.NM_ORIGINAL_ANSWER_BOXES && guided.html && item.thread==='ML7' && item.level===1 && layout.type==='vertical') firstRows=0;
+  /* 합칠지는 이 회차 글씨 밴드의 잰 값으로 본다 — 여러 회차를 묶은 학습지의 「세 밴드 중 가장 좁은 값」(worstBand)은
+     중등 회차에도 유아 큰 글씨 값을 써서 아무것도 합치지 못했다. 혹시 넘치면 fitOverflowingPages 가 받는다. */
+  const midGuideBand = headRow && (headRow[{ young:0, mid:1, senior:2 }[band]] || headBand);
+  /* 중등 개념 쪽은 따라 풀기를 늘 다음 장으로 뗐다(middleLesson) — 개념·예시가 반쪽, 따라 풀기가 반쪽인 장 둘이
+     생겼다(원장 2026-11-23 「한 페이지 맞추기로 했잖아」, C37 MD78: 53% + 41%). 첫 장에 문항이 없고(firstRows 0),
+     따라 풀기가 한 장뿐이며, 잰 높이(data/print-head.js [7] 따라 풀기 · [8] 개념·예시 · [9] 종이 바닥)로 둘이 한 장에
+     들어가면 한 장에 싣는다. 다른 까닭(그래프·큰 글씨·너무 긴 머리 등)으로 떼는 것은 그대로. */
+  if(separateGuide && middleLesson && !(item.thread==="MD7" && item.level===5) && !otherGuideSplit && !separateExample && firstRows === 0 && guidePages.length === 1
+    && midGuideBand && midGuideBand[7] != null && midGuideBand[8] != null && midGuideBand[9] != null
+    /* 여유 8mm — 3mm로는 인쇄할 때 두 쪽(C37 MD78 L2·C36 MD19 L8)이 넘쳐 96%로 줄었다 */
+    && (midGuideBand[8] + midGuideBand[7]) * fsR + teachingExtraMm + 8 <= midGuideBand[9]){
+    separateGuide = false;
+    guidePages = [];
+  }
   const firstCap = firstRows * layout.cols;
   const pages = [];
   /* 중등 개념 쪽에 연습 6문항을 실은 경우(midFirstSix), 따라 풀기 한 장은 **다음 연습 6문항과 같은 장**에 —
@@ -7169,7 +7935,7 @@ function renderRoundPagesBody(item, opts){
     /* Training Course 는 위에서부터 차곡차곡(남는 높이를 칸에 나눠 주면 문항 하나가 장 가운데 떠 버린다) */
     if(layout.type === 'train') return 'grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:max-content;align-content:start;gap:7mm 0;flex:0 0 auto;';
     // 첫 장은 개념/따라풀기 뒤의 실제 남은 높이를 쓴다. 고정 pitch는 문항을 종이 밖으로 밀었다.
-    const fixedPitch = partial && !first && !balanced;
+    const fixedPitch = (partial && !first && !balanced) || (compactWork && !first);
     /* 부분 장의 고정 줄 높이 — 잰 한 줄 높이보다 낮지 않게, 그러나 가득 찬 장 높이를 줄 수로 나눈 값을 넘지 않게
        (줄 간격 pitch × 줄 수가 종이보다 길어 아래 줄이 종이 밖으로 나갔다 — AD1 L1 18문항) */
     const fullH = headBand && headBand[3];
@@ -7194,6 +7960,8 @@ function renderRoundPagesBody(item, opts){
   pvSeen = 0;             // 자릿값 색 힌트는 회차마다 다시 센다(세 문항에 하나)
   const th = (window.NM_THREADS||{})[item.thread] || {};
   const instrText = item.c0&&window.NM_C0 ? pickL(NM_C0.copy(item.thread,item.level).instr) : item.instr ? pickL(item.instr)
+    : middle && item.thread === 'MD9' && problems.every(p => p.answerShape === 'fraction')
+    ? lk('순환소수를 기약분수로 나타내세요.','Write each repeating decimal as a fraction in lowest terms.','将循环小数化为最简分数。')
     : layout.type === 'word'
     ? lk('다음 물음에 답하시오.','Answer each question.','请回答下列各题。')
     : pickL(((th.levels || []).find(l => l.id === item.level) || {}).instr) || w2LevelInstruction(item.thread,item.level) || lk('계산을 하시오.','Solve each problem.','请计算下列各题。');
@@ -7209,7 +7977,7 @@ function renderRoundPagesBody(item, opts){
     const instrPage = !headOnly && !pages.slice(0,pi).some(p=>p.length);
     const instrHtml = !instrPage ? ''
       : layout.type === 'train'
-      ? `<div class="nm-w2-train-banner"><img src="assets/characters/momo-8-happy.png" alt=""><span>Training Course</span></div>`
+      ? `<div class="nm-w2-train-banner"><img src="assets/characters/momo-8-happy.png" alt=""><span>${middle ? esc(item.role === 'strategy' ? lk('독셈','Mental strategies','巧算') : lk('적용 연습','Practice applying the skill','应用练习')) : 'Training Course'}</span></div>`
       : `<div class="nm-w2-instr"><i class="nm-w2-sq"></i>${esc(instrText)}</div>`;
     /* 열 흐름(짧은식·중간식) 부분 페이지: grid-auto-flow:column 이면 남은 10문항이 왼쪽 한 열에만
        세로로 늘어선다(2026-09-06 확인). 열 수만큼 나눠 위에서부터 채우도록 자리를 직접 지정한다. */
@@ -7220,9 +7988,9 @@ function renderRoundPagesBody(item, opts){
       const isFirstRamp = !!p.__ramp && !rampTagged;
       if(isFirstRamp) rampTagged = true;
       let h = w2CellHtml(p, num, item.thread, layout.type === 'vertical', isFirstRamp, layout.type, num - 1, problems.length,
-        !!(opts.editorialC4 && examLang() === 'ko'),levelPrintCondition(item.thread,item.level)); num++;
-      h = penAnswerAttr(h, p, layout.type);
-      if(item.c0&&/g13Count|mysteryBox|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))h=h.replace('class="nm-w2-item','class="nm-w2-item nm-c0-draw');
+        !!(opts.editorialC4 && examLang() === 'ko'),levelPrintCondition(item.thread,item.level),work?.get(p)); num++;
+      h = penAnswerAttr(h, p, layout.type, middle, item.thread);
+      if(item.c0&&/g13Count|mysteryBox|storyFill|pairUp|bondNum|overlapSum|gridSum|crossPlace|pyramid|treeFill|vertexSum|shapeEq|ruleTable|numberBond|tapMake|Paint|paint|split|Split|Group|group|match|Match|Rep|dotToDot/.test(p.widget||''))h=h.replace('class="nm-w2-item','class="nm-w2-item nm-c0-draw');
       if(item.c0&&(p.widget==='numberTrain'||p.widget==='g13Order'||p.widget==='gridSum'||p.widget==='splitDraw'&&p.skin==='cake'||p.widget==='numberBond'&&/무당벌레/.test(p.prompt?.ko||'')))h=h.replace('class="nm-w2-item','class="nm-w2-item nm-c0-wide');
       if(partialCol){
         const r = (i % rowsPerCol) + 1, c = Math.floor(i / rowsPerCol) + 1;
@@ -7246,7 +8014,7 @@ function renderRoundPagesBody(item, opts){
     const editorialC4 = !!(first && headOnly && opts.editorialC4 && conceptHtml && examLang() === 'ko');
     const editorialFeature = editorialC4 && item.thread === 'ML1' && item.level === 1;
     const editorialStudy = editorialC4 && !editorialFeature ? w2C4StudyFeatureHtml(item.thread, item.level) : '';
-    return `<div class="nm-w2-page${first && item.thread === 'MD119' ? ' nm-w2-tangent-intro' : ''}${middleSix ? ' nm-mid-six' : ''}${editorialC4 ? ' nm-w2-teaching-page' : ''}${editorialFeature || editorialStudy ? ' nm-w2-teaching-feature' : ''}"${item.creative ? ` data-cre="${esc(item.role || 'creative')}"` : ''}>
+    return `<div class="nm-w2-page${first && item.thread === 'MD119' ? ' nm-w2-tangent-intro' : ''}${middleSix ? ' nm-mid-six' : ''}${editorialC4 ? ' nm-w2-teaching-page' : ''}${editorialFeature || editorialStudy ? ' nm-w2-teaching-feature' : ''}" data-ws-topic="${esc(item.thread)}"${item.creative ? ` data-cre="${esc(item.role || 'creative')}"` : ''}>
   <div class="nm-w2-wm" aria-hidden="true">${esc(printStudentName() ? printStudentName() + ' · Numbers of Magic' : 'Numbers of Magic')}</div>
   ${w2HeadHtml(item, code, `${pi+1}/${totalPages}`, count, {roundNo: opts.roundNo, name: opts.name, first})}
   ${editorialC4 ? `<div class="nm-w2-lesson-body">${strategyHtml}${conceptHtml}${editorialFeature ? w2C4EditorialFeatureHtml() : editorialStudy}${separateExample?'':exampleHtml}${separateGuide ? '' : guided.html}</div>`
@@ -7420,7 +8188,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
     let candidateSeen=new Set(seen);
     const seenBefore=new Set(seen);
     let r = null, initialExhausted = null, usedItem = it;
-    const renderFirst=()=>renderRoundPages(it, { count: it.count || perTypeCount, name: studentName, roundNo: rounds.length + 1, exclude:candidateSeen, mixed:true, editorialC4,suppressPictureWorked:opts.suppressPictureWorked,pictureTeachingKeys:opts.pictureTeachingKeys });
+    const renderFirst=()=>renderRoundPages(it, { count: it.count || perTypeCount, name: studentName, roundNo: rounds.length + 1, exclude:candidateSeen, mixed:true, editorialC4,middlePaper:opts.middlePaper,suppressPictureWorked:opts.suppressPictureWorked,pictureTeachingKeys:opts.pictureTeachingKeys });
     try {
       r = renderFirst();
     } catch(e) {
@@ -7445,7 +8213,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
         const altSeen=new Set(seen);
         let rr;
         try {
-          rr = renderRoundPages(cand, { count: cand.count || perTypeCount, name: studentName, roundNo: rounds.length + 1, exclude:altSeen, mixed:true, editorialC4,suppressPictureWorked:opts.suppressPictureWorked,pictureTeachingKeys:opts.pictureTeachingKeys });
+          rr = renderRoundPages(cand, { count: cand.count || perTypeCount, name: studentName, roundNo: rounds.length + 1, exclude:altSeen, mixed:true, editorialC4,middlePaper:opts.middlePaper,suppressPictureWorked:opts.suppressPictureWorked,pictureTeachingKeys:opts.pictureTeachingKeys });
         } catch(e) {
           if(e && e.code === 'NM_UNIQUE_POOL_EXHAUSTED'){ exhausted = exhausted || e; continue; }
           throw e;
@@ -7475,7 +8243,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
     if(!r.__redo || !r.band || r.band === sheetBand) return;
     try {
       const rr = renderRoundPages(r.__redo.item, { count:r.__redo.count, name:studentName, roundNo:r.__redo.roundNo,
-        exclude:new Set(r.__redo.seenBefore), mixed:true, band:sheetBand, editorialC4,suppressPictureWorked:opts.suppressPictureWorked,pictureTeachingKeys:opts.pictureTeachingKeys?new Set([...opts.pictureTeachingKeys].filter(k=>k!==r.pictureExampleKey)):null });
+        exclude:new Set(r.__redo.seenBefore), mixed:true, band:sheetBand, editorialC4,middlePaper:opts.middlePaper,suppressPictureWorked:opts.suppressPictureWorked,pictureTeachingKeys:opts.pictureTeachingKeys?new Set([...opts.pictureTeachingKeys].filter(k=>k!==r.pictureExampleKey)):null });
       const same = rr.problems.length === r.problems.length && rr.problems.every((p, k) => problemKey(p) === problemKey(r.problems[k]));
       if(same) rounds[i] = Object.assign(rr,{sourceSession:r.sourceSession,sessionLabel:r.sessionLabel});
     } catch(e){ /* 다시 짜지 못하면 처음 것을 둔다 */ }
@@ -7483,7 +8251,13 @@ function renderMixedSheetBody(items, envelopeCode, opts){
 
   if(opts.collectPictureBase)return new Set(rounds.flatMap(r=>[...(r.uniqueKeys||[]),...r.problems.map(problemKey)]));
   const sheet = document.createElement('div');
-  sheet.className = 'nm-print-sheet nm-print-age-' + printAgeBand(items[0], allProblems) + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '');
+  // Small numbers in statistics exercises do not make this a primary worksheet.
+  // Older printed editions still replay with the typography they were graded on.
+  const middleStandard = opts.middlePaper && [window.NM_MIDDLE_PAPER?.VERSION,'middle-3'].includes(opts.middlePaper) && opts.cover?.compactMiddle;
+  const ageBand = middleStandard ? 'senior' : printAgeBand(items[0], allProblems);
+  sheet.className = 'nm-print-sheet nm-print-age-' + ageBand + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '') + (items.some(it => it && it.writeBig) ? ' nm-print-write-big' : '');
+  if(opts.middlePaper)sheet.classList.add('nm-middle-paper');
+  if(opts.middlePaper && opts.middlePaper !== 'middle-1')sheet.classList.add('nm-middle-type');
   sheet.setAttribute('aria-hidden', 'true');
   sheet.setAttribute('lang', examLang());
   /* 문장제 회차가 빠졌다는 사실은 운영자에게만(2026-09-07) — 표지에 적지 않는다.
@@ -7535,18 +8309,20 @@ function renderMixedSheetBody(items, envelopeCode, opts){
      뽑을 때까지 읽을거리를 딸려 보내면 문제보다 읽을거리가 많아진다. */
   const magazineHtml = opts.cover && !opts.pacing && rBand !== 'young'
     ? w2MagazinePageHtml(items, envelopeCode, readingAgeBand(opts, items, allProblems)) : '';
-  const extraPages = (historyHtml ? 1 : 0) + (langHtml ? 1 : 0) + (magazineHtml ? 1 : 0) + (paperHtml ? 1 : 0);
   const series=opts.cover&&window.NM_WORKSHEET_SERIES;
+  const paperAlign = paperHtml && !series ? 1 : 0;
+  const extraPages = (historyHtml ? 1 : 0) + (langHtml ? 1 : 0) + (magazineHtml ? 1 : 0) + (paperHtml ? 2 + paperAlign : 0);
   const totalPages = weeklyPageCount(rounds, { history: extraPages, answerKey: true,series:!!series });
-  const studyDays = opts.cover ? assignStudyDays(rounds, opts.cover.studyDays) : 0;
+  const studyDays = opts.cover ? assignStudyDays(rounds, opts.cover.studyDays, !!opts.cover.compactHigh) : 0;
   if(opts.cover && studyDays) opts.cover.studyDays = studyDays;
-  const coverHtml = opts.cover ? (series?series.front(opts.cover,series.model(opts.cover,examLang())):'')+weeklyCoverHtml(opts.cover, rounds, allProblems.length, { history: !!(historyHtml || langHtml), historyLabel: langHtml ? lk('언어사고력','Language & Thinking','语言思考力') : '', magazine: !!magazineHtml, paper: !!paperHtml, paperNote, answerKey: true,series:!!series })
+  const coverHtml = opts.cover ? (series?series.front(opts.cover,series.model(opts.cover,examLang())):'')+weeklyCoverHtml(opts.cover, rounds, allProblems.length, { history: !!(historyHtml || langHtml), historyLabel: langHtml ? lk('언어사고력','Language & Thinking','语言思考力') : '', magazine: !!magazineHtml, paper: !!paperHtml, paperAlign, paperNote, answerKey: true,series:!!series })
     : (getCoverOn() ? coverPageHtml(items, envelopeCode, allProblems.length) : '');
   /* 통산 쪽 번호(2026-09-06) — 회차 발치 왼쪽에 "n / 총". 회차 안 "1/2"는 머리띠에 그대로(편지함 편집기가
      회차 단위로 쓰는 표시). 문자열 후처리라 renderRoundPages 는 모른다. */
   let pg = coverHtml ? series?3:2 : 1;
   const stampPg = html => html.replace(/<div class="nm-w2-foot">/g, () => `<div class="nm-w2-foot"><span class="nm-w2-pg">${opts.pacing?'학습 '+pg+++'쪽':pg+++' / '+totalPages}</span>`);
-  if(studyDays){
+  const finalRound = opts.middlePaper && rounds.findLast(r => r.problems.length);
+  if(studyDays || finalRound){
     rounds.forEach(r => {
       const holder=document.createElement('template');holder.innerHTML=r.html;
       [...holder.content.querySelectorAll('.nm-w2-page')].forEach((page,i)=>{
@@ -7557,11 +8333,14 @@ function renderMixedSheetBody(items, envelopeCode, opts){
         const title=page.querySelector('.nm-w2-head-mid b,.nm-mzs-title');
         if(title){const heading=document.createElement('span');heading.className='nm-w2-day-heading';heading.textContent=label;title.prepend(heading);}
       });
+      if(r === finalRound)window.NM_MIDDLE_PAPER.markFinal(holder.content,lk('파이널 체크','Final Check','最终检查'));
       r.html=holder.innerHTML;
     });
   }
   /* 종이 교구는 표지 바로 다음, 문제보다 먼저(원장 2026-11-10 「교구부터」). 쪽 번호도 이 순서로 찍는다. */
-  const paperStamped = paperHtml ? stampPg(paperHtml) : '';
+  if(paperAlign)pg++;
+  const paperStamped = paperHtml ? (paperAlign ? cutoutBackPageHtml() : '') + stampPg(paperHtml) + cutoutBackPageHtml() : '';
+  if(paperHtml)pg++; // physical page count includes the unnumbered reverse
   const roundsHtml = stampPg(rounds.map(r => r.html).join(''));
   const historyStamped = historyHtml ? stampPg(historyHtml) : '';
   const langStamped = langHtml ? stampPg(langHtml) : '';
@@ -7590,9 +8369,11 @@ ${magazineStamped}
 ${rounds.filter(r=>r.drawing).map(r=>`<div class="nm-print-answer-key nm-draw-answer-key">${drawingAnswerKeyHtml(r)}</div>`).join('')}`;
 
   if(series)series.decorate(sheet,opts.cover);
+  if(opts.cover?.compactHigh && examLang()==='ko'&&!opts.pacing)linkHighContents(sheet);
   if(W2_C0&&window.NM_C0_PAPER)NM_C0_PAPER.decorate(sheet,W2_C0,examLang());
   document.body.appendChild(sheet);
   sheet.querySelectorAll('.nm-w2-tex, .nm-cp-tex').forEach(el => renderKaTeX(el.dataset.tex || '', el));
+  if(opts.middlePaper)window.NM_MIDDLE_PAPER.verifyAnswerAreas(sheet);
   // 정답지를 A4 높이로 나눈다. 흐름 조판은 발치만 다음 장으로 밀려날 수 있다.
   const answerRoot=sheet.querySelector('.nm-print-answer-key:not(.nm-draw-answer-key)');
   const answerHead=answerRoot.querySelector('.nm-w2-head');
@@ -7635,17 +8416,47 @@ ${rounds.filter(r=>r.drawing).map(r=>`<div class="nm-print-answer-key nm-draw-an
     });
     let current=answerRoot,sectionCount=0;
     const pages=[answerRoot];
-    answerSections.forEach(section=>{
-      current.insertBefore(section,current.lastElementChild);
-      if(current.scrollHeight>current.clientHeight+1&&sectionCount){
-        const next=answerRoot.cloneNode(false);
-        next.classList.add('nm-answer-continuation');
-        next.append(answerHead.cloneNode(true),answerFoot.cloneNode(true));
-        current.after(next);next.insertBefore(section,next.lastElementChild);
-        current=next;pages.push(next);sectionCount=0;
+    const over=()=>current.scrollHeight>current.clientHeight+1;
+    const newPage=()=>{
+      const next=answerRoot.cloneNode(false);
+      next.removeAttribute('id');
+      next.classList.add('nm-answer-continuation');
+      next.append(answerHead.cloneNode(true),answerFoot.cloneNode(true));
+      current.after(next);current=next;pages.push(next);sectionCount=0;
+    };
+    /* 한 유형의 답이 한 쪽보다 길면(2026-11-25 하루 20문항으로 한 유형이 36문항까지 늘었다) 그 유형의 마지막 답 격자를
+       뒤에서부터 덜어 다음 쪽에 같은 머리말로 잇는다 — 예전에는 그 쪽이 아래로 넘쳤다. */
+    const splitSection=section=>{
+      const head=section.querySelector(':scope > .nm-ak-subhead'),rest=section.cloneNode(false);
+      if(head)rest.append(head.cloneNode(true));
+      /* 답 줄이 섹션 바로 아래 조각(.nm-ak-page 등)으로 놓인 꼴은 그 조각을, 아니면 마지막 답 격자의 칸을 덜어낸다 */
+      const parts=[...section.children].filter(el=>el!==head);
+      if(parts.length>=2){
+        const moved=[];
+        while(over()&&parts.length-moved.length>1){const el=parts[parts.length-1-moved.length];moved.unshift(el);el.remove();}
+        moved.forEach(el=>rest.append(el));
+        if(moved.length)return rest;
       }
+      const grids=section.querySelectorAll('.nm-ak-grid'),grid=grids[grids.length-1];
+      if(!grid||grid.children.length<2)return null;
+      const tail=grid.cloneNode(false);rest.append(tail);
+      while(over()&&grid.children.length>1)tail.prepend(grid.lastElementChild);
+      return tail.children.length?rest:null;
+    };
+    const place=section=>{
+      current.insertBefore(section,current.lastElementChild);
+      if(over()&&sectionCount){newPage();current.insertBefore(section,current.lastElementChild);}
       sectionCount++;
-    });
+      if(over()){
+        // Fonts and print media trigger further pagination. Splitting an
+        // original section loses its continuation on the next pass.
+        const copy=section.cloneNode(true);
+        section.replaceWith(copy);
+        const rest=splitSection(copy);
+        if(rest){newPage();place(rest);}
+      }
+    };
+    answerSections.forEach(place);
     if(!opts.pacing){
       const count=totalPages+pages.length-1;
       sheet.querySelectorAll('.nm-w2-pg').forEach(el=>{el.textContent=el.textContent.replace(/\/\s*\d+$/, '/ '+count);});
@@ -7937,6 +8748,34 @@ function stageCheckItem(course, courseKey, seedBase){
 
 /* 중·고등 수업 묶음은 정규 회차의 참조다. 원본 회차·진도 번호는 바꾸지 않는다. */
 function highLessons(course){ return course && course.studyPlan && course.studyPlan.lessons || null; }
+/* A high-school source session may introduce several topics. Its matching notes
+   can be several sessions (even a whole printed lesson) later. Place each note
+   once, directly before its first drill. Keep the canonical sessions, drill
+   order and generator seeds intact for printed, personal and scheduled sets. */
+function highSchoolItems(course,sessionNo,school,makeNote){
+  const threads=window.NM_THREADS||{},first=new Map(),before=new Map();
+  course.sessions.forEach((s,i)=>{
+    if(s.test)return;
+    (s.school||s.drills||[]).forEach((d,j)=>{
+      const id=threads[d.t]?.unit;
+      if(id&&!first.has(id))first.set(id,{session:i+1,index:j});
+    });
+  });
+  course.sessions.forEach((s,i)=>{
+    if(s.test)return;
+    (s.magic||[]).forEach((uid,mi)=>{
+      // A standalone concept without a matching drill stays in its own session.
+      const slot=first.get(uid)||{session:i+1,index:0};
+      if(slot.session!==sessionNo)return;
+      const note=makeNote(uid,mi,i+1);
+      if(!note)return;
+      if(!before.has(slot.index))before.set(slot.index,[]);
+      before.get(slot.index).push(note);
+    });
+  });
+  if(!school.length)return before.get(0)||[];
+  return school.flatMap((item,j)=>[...(before.get(j)||[]),item]);
+}
 function compactHighEnvelope(course, courseKey, weekKey, opts){
   const pacing=window.NM_HIGH_PACING, lessons=highLessons(course);
   if(!pacing || !lessons || !opts.compactHigh || opts.legacySession)return null;
@@ -7950,7 +8789,8 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   let first=null;
   sourceIndices.forEach(index=>{
     const source=course.sessions[index];
-    const child=NM_EXAM.weeklyEnvelope(course,courseKey,weekKey,{...opts,compactHigh:false,legacySession:true,k:1,
+    const child=NM_EXAM.weeklyEnvelope(course,courseKey,weekKey,{...opts,compactHigh:false,legacySession:true,highConceptFirst:true,
+      legacyOuterCurriculum:!!opts.legacyOuterCurriculum,k:1,
       startSession:index+1,sessionIdx:index,seedScope:'h'+lesson.index+'k'+k+'s'+index});
     if(!child)return;
     if(!first)first=child;
@@ -7984,7 +8824,7 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   });
   const concepts=new Set();
   items.forEach(it=>{
-    if(!it.thread||it.noTeach)return;
+    if(!it.thread||it.noTeach||(it.role==='strategy'&&it.levelOnly))return;
     const key=it.thread+'@'+it.level;
     if(concepts.has(key))it.skipConcept=true;
     else concepts.add(key);
@@ -8005,6 +8845,24 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   items.forEach(it=>{it.schoolTier=SCHOOL_TIER_OF_COURSE[course.tier]||'elem';if(grade!=null)it.grade=grade;});
   return {...first,wsId,items,units,cover,k,cad:cover.cadence,lesson,sourceSessions:sourceIndices.map(i=>i+1),
     compactHigh:true,courseSessions:course.sessions.filter(s=>!s.test).length};
+}
+function coreHighWorksheet(envelope){
+  const seenTypes=new Set();
+  const items=[];
+  for(const item of envelope.items){
+    if(item.magicUnit || item.noTeach || item.kind==='drawing' || !item.thread){
+      items.push(item);
+      continue;
+    }
+    const type=JSON.stringify([item.thread,item.wordType,item.role,item.kind,item.threadMix]);
+    if(seenTypes.has(type))continue;
+    seenTypes.add(type);
+    // Start with the first level assigned to each skill. Later levels are in the full edition.
+    const count=Math.min(6,item.count || item.n || 6);
+    items.push({...item,count});
+  }
+  const wsId=envelope.wsId+'-core';
+  return {...envelope,items,wsId,cover:{...envelope.cover,code:wsId,corePractice:true}};
 }
 /* 시작일 이후의 예정 회차만 배정한다. 달력은 실제 학습 완료 기록을 바꾸지 않는다. */
 function scheduledHighEnvelope(course, courseKey, weekKey, opts){
@@ -8062,7 +8920,7 @@ function plannedEnvelope(refs, weekKey, opts){
     const canonical=extension?.reference(ref.grade,ref.extensionIndex);
     if(ref?.kind==='middle-extension'&&(!canonical||ref.extensionId!==canonical.extensionId||ref.courseKey!==canonical.courseKey
       ||ref.lessonIndex!==canonical.lessonIndex||!Array.isArray(ref.sourceIndices)||ref.sourceIndices.length))return null;
-    const course=canonical?extension.course(canonical.grade):ref&&courses[ref.courseKey];
+    const course=canonical?extension.course(canonical.grade,opts.legacyMiddleCurriculum):ref&&courses[ref.courseKey];
     if(!course||!Array.isArray(course.sessions))return null;
     const high=!!highLessons(course);
     let start=canonical?canonical.extensionIndex+1:ref.startSession!=null?Number(ref.startSession):ref.sessionIndex!=null?Number(ref.sessionIndex):null;
@@ -9451,14 +10309,14 @@ ${printWatermarkHtml()}
      "renderPrint는 같은 회차 렌더러를 쓰되 옵션이 바뀌지 않는다"). */
   renderPrint(config){
     const { thread, level, count, seed, wordType } = config;
-    const item = { thread, level, wordType, seed, topicName: config.topicName, grade: config.grade, noTeach:config.noTeach, creative:!!config.creative };
+    const item = { thread, level, wordType, seed, topicName: config.topicName, grade: config.grade, noTeach:config.noTeach, creative:!!config.creative, writeBig:!!config.writeBig };
     const round = renderRoundPages(item, { count });
 
     const old = document.querySelector('.nm-print-sheet');
     if(old) old.remove();
 
     const sheet = document.createElement('div');
-    sheet.className = 'nm-print-sheet nm-print-age-' + printAgeBand(config, round.problems) + sheetOptClass() + schoolTierClass(config);
+    sheet.className = 'nm-print-sheet nm-print-age-' + printAgeBand(config, round.problems) + sheetOptClass() + schoolTierClass(config) + (config.writeBig ? ' nm-print-write-big' : '');
     sheet.setAttribute('aria-hidden', 'true');
     /* 줄바꿈 규칙이 언어마다 다르다(인쇄 CSS의 [lang=] 절 참조) — 시트에 박아 둔다 */
     sheet.setAttribute('lang', examLang());
@@ -9505,6 +10363,9 @@ ${round.html}
   weeklyEnvelope(course, courseKey, weekKey, opts){
     opts = opts || {};
     if(!course || !course.sessions) return null;
+    if(opts.legacyMiddleCurriculum && course.previousMiddle)course={...course,sessions:course.previousMiddle};
+    const oldOuter = opts.legacyOuterCurriculum ?? !!opts.legacySession;
+    if(oldOuter && course.previousOuter)course={...course,sessions:course.previousOuter};
     if(opts.compactHigh && !opts.legacySession && highLessons(course))return opts.highStartDate
       ?scheduledHighEnvelope(course,courseKey,weekKey,opts):compactHighEnvelope(course,courseKey,weekKey,opts);
     const c = courseKey, w = weekKey;
@@ -9537,18 +10398,27 @@ ${round.html}
     /* 세 층 순서(2026-09-25): 교과 → 마법 노트 → 창의 전략 → 적용·문장제 → 심화.
        시드는 예전처럼 drills·creative 배열의 원래 자리 번호로 만든다 — 층을 나눠도 같은 주의
        같은 칸은 같은 문항이 나온다(이미 받은 학습지 링크와 PDF 가 달라지지 않게). */
-    const R = session.test ? {school:(session.pool||[]).map((d,i)=>({thread:d.t,level:d.lv,n:d.n,count:d.n,threadMix:[{t:d.t,lv:d.lv}],noTeach:true,seed:seedOf(seedWeek,i),topicName:lk('과정 점검 · ','Course check · ','课程检查 · ')+thName(d.t,d.lv)})),strategy:[],application:[],stretch:[]}
-      : withAmount(amount, () => sessionRoleItems(course, session, (p, i) => seedOf(seedWeek + p, i)));
-    const items = R.school.slice();
+    const R = session.test ? {school:testPool(course,session).map((d,i)=>({thread:d.t,level:d.lv,n:d.n,count:d.n,threadMix:[{t:d.t,lv:d.lv}],noTeach:true,seed:seedOf(seedWeek,i),topicName:lk('과정 점검 · ','Course check · ','课程检查 · ')+thName(d.t,d.lv)})),strategy:[],application:[],stretch:[]}
+      : withAmount(amount, () => sessionRoleItems(course, session, (p, i) => seedOf(seedWeek + p, i), opts.legacyMiddleStrategy));
     /* 마법 노트(2026-09-18, 원장 "교과 연산 사이에 매직 오브 넘버스 개념 넣었어?") — 그 세션의 마법 유닛
-       (누미의 마법 노트 단계·규칙·핵심 체크)을 교과 회차 다음, 창의 회차(Training Course) 앞에 한 장씩.
+       (개념 익히기 단계·규칙·핵심 체크)을 교과 회차 다음, 창의 회차(Training Course) 앞에 한 장씩.
        전엔 드릴 스레드에 unit 이 걸린 회차(DV12→B-24 등)만 개념 카드에 실려 대부분의 세션에서
        마법 유닛이 종이에 나오지 않았다. */
-    (session.magic || []).forEach((uid, mi) => {
+    const makeNote=(uid,mi,sourceNo=sessionNo)=>{
       const u = (window.NM_UNITS || {})[uid];
       if(!u || !u.discover || !Array.isArray(u.discover.stages) || !u.discover.stages.length) return;
-      const note={ c0:session.c0, magicUnit:uid, thread:null, level:null, n:0, count:0,
-        topicName:(u.title && (u.title.ko || u.title)) || uid, seed:seedOf(seedWeek + 'mg', mi) };
+      const wk=opts.standard?'S'+sourceNo:seedWeek+(sourceNo===sessionNo?'':'s'+sourceNo);
+      return { c0:session.c0, magicUnit:uid, thread:null, level:null, n:0, count:0,
+        topicName:(u.title && (u.title.ko || u.title)) || uid, seed:seedOf(wk + 'mg', mi) };
+    };
+    const conceptFirst=opts.highConceptFirst&&!session.test&&SCHOOL_TIER_OF_COURSE[course.tier]==='high';
+    if(!oldOuter && !session.test && SCHOOL_TIER_OF_COURSE[course.tier]==='high'){
+      R.school.forEach(it=>{if(!it.topicName)it.strategyLabel=true;});
+    }
+    const items=conceptFirst?highSchoolItems(course,sessionNo,R.school,makeNote):R.school.slice();
+    if(!conceptFirst)(session.worksheetNotes || session.magic || []).forEach((uid, mi) => {
+      const note=makeNote(uid,mi);
+      if(!note)return;
       // Counting starts with the concrete example before the practice; source seeds stay unchanged.
       if(c==='C0')items.unshift(note);else items.push(note);
     });
@@ -9590,7 +10460,7 @@ ${round.html}
       : amount > 1 ? lk(`많은 연습량 ${amount}배`, `More practice · ${amount}×`, `加量练习 ${amount}倍`) : '';
     const cover = { name, weekLabel, courseNum: course.order, courseTitle: title, k, cadence: cad, code: wsId, amount, amountLabel,
       stage: stage ? (stage.name.ko || '') : '',
-      studyDays: c==='C0'?3:Math.max(1, Math.ceil((session.minutes || 30) / 10)),
+      studyDays: c==='C0'?3:session.studyDays||Math.max(1, Math.ceil((session.minutes || 30) / 10)),
       sessionIdx: (opts.sessionIdx != null && isFinite(+opts.sessionIdx)) ? Math.max(0, Math.floor(+opts.sessionIdx)) : null };
     const units = [].concat.apply([], (session.magic || []))
       .concat([].concat.apply([], course.sessions.filter(s => !s.test).map(s => [].concat.apply([], s.magic || []))))
@@ -9601,6 +10471,8 @@ ${round.html}
     /* 학교 급(색)은 과정이 정한다 — 중등 과정의 복습 회차(초등 스레드)까지 같은 파란 띠(2026-09-18) */
     const schoolTier = SCHOOL_TIER_OF_COURSE[course.tier] || 'elem';
     items.forEach(it => { if(!it.schoolTier) it.schoolTier = schoolTier; });
+    /* 유아·1학년 과정(C0~C2)은 글씨 밴드가 mid 로 잡힌 회차도 쓰는 칸을 공책 칸만 하게(2026-11-22, 원장 「1학년도 같이 키워」) */
+    if(/^C[012]$/.test(c)) items.forEach(it => { it.writeBig = true; });
     return { wsId, session, items, cover, units, k, cad, title, courseSessions: course.sessions.filter(x => !x.test).length };
   },
 
@@ -9613,10 +10485,10 @@ ${round.html}
     const old=document.querySelector('.nm-print-sheet');if(old)old.remove();
     const sheet=document.createElement('div');
     sheet.className='nm-print-sheet nm-print-school-elem';sheet.lang=examLang();
-    sheet.innerHTML=tools.map(t=>w2PaperToolPageHtml(null,'TOOL-'+t.key,t)).join('');
+    sheet.innerHTML=tools.map(t=>w2PaperToolPageHtml(null,'TOOL-'+t.key,t)+cutoutBackPageHtml()).join('');
     [...sheet.querySelectorAll('.nm-pt-page')].forEach((page,i)=>{
       if(tools.length>1)page.id='nm-paper-tool-'+tools[i].key;
-      page.querySelector('.nm-w2-foot').insertAdjacentHTML('afterbegin','<span>'+(i+1)+' / '+tools.length+'</span>');
+      page.querySelector('.nm-w2-foot').insertAdjacentHTML('afterbegin','<span>'+(i*2+1)+' / '+(tools.length*2)+'</span>');
     });
     document.body.appendChild(sheet);
     window.NM_LAST_PRINT_READY=Promise.all([document.fonts.ready,...[...sheet.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))]);
@@ -9624,8 +10496,19 @@ ${round.html}
     }finally{paperToolPreviewLang=priorLang;}
   },
 
+  // The lesson and printed note use identical mathematical models and prose tokens.
+  noteProseHtml(raw){ return noteTextHtml(raw); },
+  coreHighWorksheet,
+  highFoundationHtml(id,lang){
+    const prior=paperToolPreviewLang;paperToolPreviewLang=normLang(lang||document.documentElement.lang);
+    try{return highFoundationHtml(id,'all');}finally{paperToolPreviewLang=prior;}
+  },
+  noteModelHtml(model,lang){
+    const prior=paperToolPreviewLang;paperToolPreviewLang=normLang(lang||document.documentElement.lang);
+    try{return noteModelFigure(model);}finally{paperToolPreviewLang=prior;}
+  },
   /* 수학 팁 HTML — 학습지 QR 도우미 화면(main.js)이 같은 팁을 같은 모양으로 쓴다. */
-  mathTipHtml(threadId, mode){ return mathTipHtml(threadId, mode); },
+  mathTipHtml(threadId, mode, level){ return mathTipHtml(threadId, mode, level); },
 
   renderPrintMulti(items, envelopeCode, opts){
     if(!items || !items.length) return;
@@ -9760,7 +10643,7 @@ ${answerSectionsHtml}`;
       topicName: it.topicName, grade: it.grade, schoolTier:it.schoolTier,
       kind:it.kind,mode:it.mode,variant:it.variant,pacing:it.pacing,noTeach:it.noTeach,
       magicUnit:it.magicUnit,sourceSession:it.sourceSession,courseKey:it.courseKey,compactHigh:it.compactHigh,legacySession:it.legacySession,
-      compactHigh:it.compactHigh,skipConcept:it.skipConcept,levelOnly:it.levelOnly,levelConcept:it.levelConcept,levelTitle:it.levelTitle,
+      compactHigh:it.compactHigh,skipConcept:it.skipConcept,levelOnly:it.levelOnly,levelConcept:it.levelConcept,levelTitle:it.levelTitle,strategyLabel:it.strategyLabel,
       creative:it.creative,role:it.role,threadMix:it.threadMix,subLabel:it.subLabel,sessionLabel:it.sessionLabel,
       overrides: Object.assign({}, it.overrides || {}),
       guideSeed: it.guideSeed || null,
@@ -10178,8 +11061,19 @@ ${answerSectionsHtml}`;
         try{ navigator.clipboard && navigator.clipboard.writeText(text); }catch(err){}
       });
       overlay.querySelector('#nm-pe-print').addEventListener('click', () => {
-        NM_EXAM.renderPrintMulti(rounds, label, { mixed: perTypeCount, cover: opts.cover || null, units: opts.units || null, pacing:!!opts.pacing,compactHigh:opts.compactHigh||rounds.some(r=>r.compactHigh) });
+        /* 한 장에 한 쪽 / 두 쪽(2026-11-28, app/print-nup.js) — 문자 링크 학습지(ws.html)와 같은 창. 시트를 다 그려
+           쪽 수를 안 뒤 창을 띄우고, 「인쇄」에서만 인쇄한다(그동안 renderPrintMulti 의 자동 인쇄는 잠깐 끈다) */
+        const nup = window.NM_PRINT_NUP;
+        const prevNoAuto = window.NM_NO_AUTOPRINT;
+        if(nup) window.NM_NO_AUTOPRINT = true;
+        try{
+          NM_EXAM.renderPrintMulti(rounds, label, { mixed: perTypeCount, cover: opts.cover || null, units: opts.units || null, pacing:!!opts.pacing,compactHigh:opts.compactHigh||rounds.some(r=>r.compactHigh) });
+        }catch(err){ if(nup) window.NM_NO_AUTOPRINT = prevNoAuto; throw err; }
         if(typeof opts.onPrint === 'function') opts.onPrint();
+        if(nup) Promise.resolve(window.NM_LAST_PRINT_READY).then(() => setTimeout(() => {
+          window.NM_NO_AUTOPRINT = prevNoAuto;
+          nup.ask({ pages: nup.pageCount() });
+        }, 120));
       });
 
       mountRounds();

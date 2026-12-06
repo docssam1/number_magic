@@ -22,7 +22,7 @@ window.NM_UNITS['M-111'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'다섯 명 가운데 세 명을 뽑아 1·2·3등 자리에 세우면, 첫 자리는 5가지, 둘째 자리는 남은 4가지, 셋째 자리는 3가지입니다. 곱의 법칙으로 5×4×3 입니다.',
         en:'To pick three of five people for 1st, 2nd and 3rd place: 5 choices for the first spot, 4 left for the second, 3 for the third. By the multiplication rule, 5×4×3.',

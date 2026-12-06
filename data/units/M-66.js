@@ -7,7 +7,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['M-66'] = {
   id:'M-66', tier:'middle3', level:'36', order:7,
   generator:'md66_quadEquation',
-  title:{ ko:'이차방정식 풀이', en:'Solving Quadratic Equations', zh:'一元二次方程的解法' },
+  title:{ ko:'이차방정식', en:'Solving Quadratic Equations', zh:'一元二次方程的解法' },
   subtitle:{ ko:'곱해서 0이 되려면 둘 중 하나는 0이어야 합니다', en:'For a product to be zero, one of the factors must be zero', zh:'乘积要等于0，两个因式中必有一个是0' },
   icon:'🎯',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['M-66'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'두 수를 곱해서 0이 나왔습니다. 그럼 두 수 중 적어도 하나는 반드시 0입니다 — 5×7도, 0.001×0.001도 절대 0이 될 수 없기 때문입니다. 너무 당연해 보이는 이 사실 하나가 이차방정식을 푸는 열쇠입니다.',
         en:'Two numbers multiply to zero. Then at least one of them must be zero — five times seven cannot give zero, and neither can a tiny decimal times a tiny decimal. This fact looks too obvious to matter, and yet it is the whole key to solving quadratics.',

@@ -18,7 +18,7 @@ window.NM_UNITS['N-02'] = {
       zh:'数字像梯子一样排好队啦！空格里该是谁呢？' } },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 수의 줄서기',en:'1) Numbers in line',zh:'① 数字排队'},
         head:{ko:'앞으로도, 거꾸로도, 건너뛰며도!',en:'Forward, backward, and skipping!',zh:'往前、倒着、还能跳着数！'},

@@ -18,7 +18,7 @@ window.NM_UNITS['M-68'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'영화관 표에 적힌 "F열 12번"을 생각해 보세요. 글자 하나와 숫자 하나면 그 넓은 객석에서 자리 하나가 딱 정해집니다. 좌표도 똑같습니다 — 가로로 얼마, 세로로 얼마, 이 두 수만 있으면 평면 위 어디든 가리킬 수 있습니다.', en:'Think of a cinema ticket that says "row F, seat 12". One letter and one number pick out a single seat in the whole hall. Coordinates work the same way: how far across and how far up, and those two numbers point anywhere on the plane.', zh:'想想电影票上写的"F排12号"。一个字母加一个数字，就在整个放映厅里定下了一个座位。坐标也一样——横着多少、竖着多少，有这两个数就能指向平面上任何地方。' },
       history:{ ko:'이 방법을 만든 사람은 데카르트입니다. 천장에 앉은 파리의 자리를 두 벽에서 잰 거리로 적을 수 있다는 걸 깨달았다는 이야기가 전해집니다. 덕분에 "도형"과 "식"이 처음으로 한 언어가 됐습니다 — 원도, 직선도 식으로 쓸 수 있게 된 것입니다.', en:'The idea is credited to Descartes. The story goes that he realised a fly resting on the ceiling could be located by its distances from two walls. It let shapes and equations become one language for the first time - suddenly a circle or a line could be written as a formula.', zh:'这个方法出自笛卡儿。传说他意识到停在天花板上的苍蝇，可以用它到两面墙的距离来确定位置。从此"图形"和"式子"第一次成了同一种语言——圆和直线都能写成式子了。' }

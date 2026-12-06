@@ -26,7 +26,7 @@ window.NM_UNITS['N-04'] = {
         en:'A notch, and a stick. People cut one notch into a wooden stick for each animal they owned — the stick was their bank book. The philosopher Russell put it this way: it took humanity thousands of years to see that the 2 of two chickens and the 2 of two days are the same 2. All of that time is folded into the one, two, three we count so easily.',
         zh:'是刻痕，是木棍。古人每有一头牲畜，就在木棍上刻一道痕——那根木棍就是他们的存折。哲学家罗素说过：人类花了几千年，才明白两只鸡的2和两天的2是同一个2。我们轻松数出的一、二、三里，藏着那么长的时间。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 같은 수도 여러 모습이 있어요!',en:'1) The same number has many looks!',zh:'① 同一个数有很多种样子！'},
         head:{ko:'숫자 "5"와 탤리 막대는 같은 수예요',en:'The numeral "5" and tally marks are the same number',zh:'数字"5"和计数符号是同一个数'},

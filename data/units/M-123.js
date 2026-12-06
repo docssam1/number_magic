@@ -22,7 +22,7 @@ window.NM_UNITS['M-123'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'축구부 명단과 합창부 명단을 합치면 합집합, 두 명단에 모두 있는 친구들이 교집합, 축구부에만 있는 친구들이 차집합입니다. 학교 전체에서 축구부가 아닌 친구들은 여집합입니다.',
         en:'Merge the soccer list and the choir list: that is the union. Friends on both lists form the intersection, those only in soccer the difference, and everyone in school not in soccer the complement.',

@@ -27,7 +27,7 @@ window.NM_UNITS['N-11'] = {
         en:'Three. Written as an equation it is 5 − □ = 2. The equals sign (=) was invented long ago by an English mathematician who thought nothing is more alike than two parallel lines of the same length — so he drew two of them.',
         zh:'是3颗。写成算式就是 5 − □ = 2。等号(＝)是很久以前一位英国数学家发明的，他觉得没有什么比两条一样长的平行线更相像了，所以就画了两条。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 식은 수의 이야기!',en:'1) An equation tells a story!',zh:'① 算式是数的故事！'},
         head:{ko:'별의 수는 전체, 식은 부분을 맞춰 줘요',en:'The stars are the whole; the equation fits the parts together',zh:'星星的数量是总数，算式把各部分对起来'},

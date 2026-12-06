@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-12'] = {
   id:'A-12', tier:'beginner', level:'A', order:12,
   generator:'addSubGroup',
-  title:{ ko:'덧셈, 뺄셈 끼리끼리 1', en:'Group the Plus & Minus Terms', zh:'加减各自归类 1' },
+  title:{ ko:'덧셈과 뺄셈의 계산 순서', en:'Group the Plus & Minus Terms', zh:'加减各自归类 1' },
   subtitle:{ ko:'더하는 수끼리, 빼는 수끼리 묶어요', en:'Group all the plus-terms, group all the minus-terms', zh:'加数归加数，减数归减数' },
   icon:'🧲',
 
@@ -26,7 +26,7 @@ window.NM_UNITS['A-12'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 더하기 뺴기가 섞여 있을 때', en:'1) When plus and minus mix', zh:'① 加减混在一起时' },
         head:{ ko:'뺄셈을 여러 번 할 땐 한꺼번에 묶어서 빼도 돼요', en:'When subtracting multiple times, you can group them and subtract all at once', zh:'多次相减时，可以合起来一次减完' },

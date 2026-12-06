@@ -22,7 +22,7 @@ window.NM_UNITS['M-126'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'둘레가 같은 직사각형 가운데 넓이가 가장 큰 것은 정사각형입니다. 두 수의 합이 같을 때 두 수가 같으면 곱이 가장 크다는 사실이 바로 산술평균과 기하평균의 관계입니다.',
         en:'Among rectangles with the same perimeter, the square has the largest area. That two numbers with a fixed sum have the largest product when they are equal is exactly the AM–GM inequality.',

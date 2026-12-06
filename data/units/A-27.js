@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-27'] = {
   id:'A-27', tier:'beginner', level:'A', order:27,
   generator:'countBetween',
-  title:{ ko:'수는 몇 개?', en:'How Many Numbers?', zh:'有多少个数？' },
+  title:{ ko:'일정한 간격으로 놓인 수의 개수', en:'How Many Numbers?', zh:'有多少个数？' },
   subtitle:{ ko:'a부터 b까지 자연수는 b-a+1개예요', en:'Integers from a to b: there are b−a+1 of them', zh:'从a到b的整数个数是b-a+1' },
   icon:'🔢',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-27'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 세어서 확인해봐요', en:'1) Check by counting', zh:'① 数一数验证' },
         head:{ ko:'작은 예시로 공식을 확인해요', en:'Verify the formula with a small example', zh:'用小例子验证公式' },

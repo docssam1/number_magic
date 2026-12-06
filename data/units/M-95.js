@@ -22,7 +22,7 @@ window.NM_UNITS['M-95'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'제곱해서 −1이 되는 실수는 없습니다. 그래서 그런 수를 새로 정하고 i라고 부릅니다(i²=−1). a+bi 꼴의 수는 i를 문자처럼 두고 다항식처럼 더하고 곱할 수 있습니다.',
         en:'No real number squares to −1, so we define a new number i with i²=−1. Numbers of the form a+bi can be added and multiplied like polynomials, treating i as a letter.',

@@ -7,7 +7,7 @@ window.NM_UNITS['C-35'] = {
   id:'C-35', tier:'intermediate', level:'C', order:35,
   generator:'fr8_frDec',
   lineage:['ten-friends'],
-  title:{ ko:'분수→소수 변환', en:'Fraction to Decimal', zh:'分数化小数' },
+  title:{ ko:'분수를 소수로 나타내기', en:'Fraction to Decimal', zh:'分数化小数' },
   subtitle:{ ko:'분모 속 2와 5를 찾아 부풀리면 분수가 소수로 변신해요', en:'Find the hidden 2s and 5s and inflate the denominator to turn a fraction into a decimal', zh:'找到分母里的2和5，把它变大，分数就变成小数了' },
   icon:'✨',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['C-35'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 분모를 부풀리자',en:'1) Inflate the denominator',zh:'① 把分母变大'},
         head:{ko:'1/5 = 2/10 = 0.2',en:'1/5 = 2/10 = 0.2',zh:'1/5 = 2/10 = 0.2'},

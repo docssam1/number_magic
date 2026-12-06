@@ -7,7 +7,7 @@ window.NM_UNITS['M-08'] = {
   id:'M-08', tier:'middle1', level:'31', order:14,
   lineage:['ten-friends'],
   generator:'md8_terminating',
-  title:{ ko:'유한소수 판별', en:'Terminating or Repeating?', zh:'判断有限小数' },
+  title:{ ko:'유한소수로 나타낼 수 있는 분수', en:'Terminating or Repeating?', zh:'判断有限小数' },
   subtitle:{ ko:'분모 속 2와 5만 있으면 끝나는 소수, 다른 수가 숨어 있으면 영원히 반복됩니다', en:'Only 2s and 5s in the denominator? It ends. Any other prime hiding there? It repeats forever', zh:'分母只有2和5就会结束，藏着别的质因数就会永远循环' },
   icon:'♾️',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['M-08'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'유한은 "세다 보면 끝이 있다", 무한은 "끝이 없다"입니다. 그럼 소수점 아래는요? 0.375는 끝나는데 1/3=0.333…은 왜 안 끝날까요?',
         en:'Finite means "counting eventually ends," infinite means "it never does." What about after the decimal point? 0.375 ends, so why does 1/3=0.333… never stop?',

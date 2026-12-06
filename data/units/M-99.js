@@ -22,7 +22,7 @@ window.NM_UNITS['M-99'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'포물선 y=x²과 직선 y=2x−1을 그리면 딱 한 점에서 스치듯 만납니다. 그림을 그리지 않고도 이것을 알 수 있을까요? x²=2x−1을 풀어 보면 됩니다.',
         en:'Draw the parabola y=x² and the line y=2x−1 and they just touch at one point. Can we tell without drawing? Solve x²=2x−1.',

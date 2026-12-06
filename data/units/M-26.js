@@ -21,7 +21,7 @@ window.NM_UNITS['M-26'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'이차방정식은 근이 2개, 1개, 또는 0개일 수 있습니다. 근의 공식으로 직접 풀어보지 않고도 몇 개인지 미리 알 방법이 있을까요?',
         en:'A quadratic equation can have 2, 1, or 0 roots. Is there a way to know the count in advance, without solving with the quadratic formula first?',

@@ -7,7 +7,7 @@ window.NM_UNITS['C-16'] = {
   id:'C-16', tier:'intermediate', level:'C', order:16,
   lineage:['ten-friends'],
   generator:'ml_x5',
-  title:{ ko:'×5 전략', en:'The ×5 Strategy', zh:'×5策略' },
+  title:{ ko:'5를 곱하거나 5로 나누기', en:'The ×5 Strategy', zh:'×5策略' },
   subtitle:{ ko:'5는 10의 절반! ×5 = ×10 ÷ 2', en:'5 is half of 10! ×5 = ×10 ÷ 2', zh:'5是10的一半！×5 = ×10 ÷ 2' },
   icon:'✋',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['C-16'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① ×5 = ×10 ÷ 2',en:'1) ×5 = ×10 ÷ 2',zh:'① ×5 = ×10 ÷ 2'},
         head:{ko:'48×5: 480의 절반 = 240!',en:'48×5: half of 480 = 240!',zh:'48×5：480的一半=240！'},

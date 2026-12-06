@@ -18,7 +18,7 @@ window.NM_UNITS['M-73'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'자판기에 동전을 넣으면 음료가 나옵니다. 같은 동전을 넣으면 언제나 같은 음료가 나오죠. 함수도 똑같습니다 — x를 넣으면 정해진 하나의 y가 나옵니다. f(3)은 "3을 넣었을 때 나오는 값"이지, f와 3을 곱한 것이 <b>아닙니다</b>. 이 표기를 오해하면 그 뒤가 전부 어긋납니다.', en:'Put a coin into a vending machine and a drink comes out - the same coin always gives the same drink. A function works the same way: put in x and exactly one y comes out. So f(3) is "what comes out for 3", and it is <b>not</b> f times 3. Misread that notation and everything after it goes wrong.', zh:'往自动售货机投币就出来饮料，投同样的币总出同样的饮料。函数也一样——代入x就得到唯一确定的y。所以f(3)是"代入3得到的值"，<b>不是</b>f乘以3。看错这个记号，后面就全乱了。' },
       history:{ ko:'f(x)라는 표기를 만든 사람은 18세기 스위스의 오일러입니다. function의 첫 글자를 따서 f라 썼고, 괄호 안에 넣는 것을 적기로 했습니다. 그 전에는 "어떤 양이 다른 양에 따라 변한다"는 말을 문장으로 길게 써야 했는데, 기호 하나가 생기자 그 관계를 식처럼 다룰 수 있게 됐습니다.', en:'The notation f(x) is due to Euler, an eighteenth-century Swiss mathematician: f for function, with whatever goes in written inside the brackets. Before that, saying that one quantity varies with another took a long sentence. One symbol turned the relation itself into something you could calculate with.', zh:'f(x)这个记号出自18世纪瑞士的欧拉：取function的首字母f，把代入的东西写在括号里。在那以前，"一个量随另一个量变化"要用一长句话来说。有了这个符号，这种关系本身就能像式子一样运算了。' }

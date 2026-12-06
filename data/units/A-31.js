@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-31'] = {
   id:'A-31', tier:'beginner', level:'A', order:31,
   generator:'subEasyFirst',
-  title:{ ko:'쉬운 것 먼저 빼기', en:'Subtract Easy Parts First', zh:'先减容易的部分' },
+  title:{ ko:'빼기 쉬운 수부터 빼기', en:'Subtract Easy Parts First', zh:'先减容易的部分' },
   subtitle:{ ko:'받아내림 없는 쉬운 부분을 먼저 빼서 부담을 줄여요', en:'Subtract the easy borrow-free part first to reduce the mental load', zh:'先减不需要借位的简单部分，减轻计算负担' },
   icon:'🎈',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-31'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 받아내림 없는 자리부터 빼요', en:'1) Subtract borrow-free digits first', zh:'① 先减不需要借位的那位' },
         head:{ ko:'쉬운 부분 먼저, 어려운 부분 나중에', en:'Easy part first, then tackle the tricky part', zh:'先减简单的，再减复杂的' },

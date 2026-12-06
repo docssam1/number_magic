@@ -22,7 +22,7 @@ window.NM_UNITS['M-22'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'(x+2)²는 x²+4x+4로 이미 압니다. 그럼 한 번 더 곱한 (x+2)³은요? 매번 괄호를 세 번 곱해 펼치기엔 너무 번거롭습니다 — 패턴이 있지 않을까요?',
         en:'You already know (x+2)²=x²+4x+4. But what about one more multiplication, (x+2)³? Expanding three brackets every time is tedious — isn\'t there a pattern?',

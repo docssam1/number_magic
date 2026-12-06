@@ -7,7 +7,7 @@ window.NM_UNITS['H-02'] = {
   id:'H-02', tier:'advanced', level:'26', order:2,
   lineage:['nine-next-door'],
   generator:'adv_comp100',
-  title:{ ko:'100 보수 곱', en:'Complement-of-100 Multiplication', zh:'100补数乘法' },
+  title:{ ko:'기준이 되는 수를 이용한 곱셈', en:'Complement-of-100 Multiplication', zh:'100补数乘法' },
   subtitle:{ ko:'96×93 = 89 | 28: 100에서 모자란 만큼으로 계산해요!', en:'96×93 = 89 | 28: use how far each is from 100!', zh:'96×93 = 89 | 28：用离100还差多少来算！' },
   icon:'💯',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['H-02'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 모자란 만큼을 적어요',en:'1) Write down what\'s missing',zh:'① 写下差多少'},
         head:{ko:'96×93 = 89 28 = 8928',en:'96×93 = 89 28 = 8928',zh:'96×93 = 89 28 = 8928'},

@@ -26,7 +26,7 @@ window.NM_UNITS['N-14'] = {
         en:'Everywhere, counting began by laying out sticks: counting rods in China, Ⅰ Ⅱ Ⅲ in Rome. The neat part is that China used red rods for adding and black rods for subtracting — plus and minus, done in colour.',
         zh:'各地最早都是摆小棍来数数：中国用算筹，罗马写Ⅰ Ⅱ Ⅲ。有趣的是中国用红色算筹表示加、黑色算筹表示减——用颜色分出了加号和减号。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 세는 것과 규칙 찾기!',en:'1) Counting and finding rules!',zh:'① 数数和找规律！'},
         head:{ko:'묶음으로 세면 빠르고, 화살표는 규칙을 보여줘요',en:'Bundles make counting fast, arrows show the rule',zh:'成捆数得快，箭头能看出规律'},

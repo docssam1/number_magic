@@ -1,0 +1,25 @@
+'use strict';
+// Real Korean first-learning notes; no real accounts, messages or database writes.
+const fs=require('fs'),path=require('path'),vm=require('vm'),http=require('http'),assert=require('assert/strict');
+const {chromium}=require('./lib/playwright'),root=path.resolve(__dirname,'../..'),out=process.env.NM_HIGH_FOUNDATION_OUT;
+const box={window:{}};
+for(const f of fs.readdirSync(path.join(root,'number_magic/data/units')).filter(f=>f.endsWith('.js')))vm.runInNewContext(fs.readFileSync(path.join(root,'number_magic/data/units',f),'utf8'),box);
+vm.runInNewContext(fs.readFileSync(path.join(root,'number_magic/data/high-foundations.js'),'utf8'),box);
+const ids=Object.keys(box.window.NM_UNITS).filter(id=>/^high/.test(box.window.NM_UNITS[id].tier)||['algebra','calculus1'].includes(box.window.NM_UNITS[id].tier));
+assert.equal(ids.length,106);assert.equal(Object.keys(box.window.NM_HIGH_FOUNDATIONS.lessons).length,106);
+for(const id of ids){const f=box.window.NM_HIGH_FOUNDATIONS.get(id);assert(f,id+' missing foundation');for(const k of ['meaning','why','question','caution'])assert(f[k]&&f[k].length>(k==='question'?0:5),id+' '+k);assert(f.steps.length>=3);assert(f.steps.every(s=>s.tex&&s.note));}
+const report={print:[],screens:[],errors:[],writes:[]},types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{const f=path.resolve(root,'.'+decodeURIComponent(req.url.split('?')[0]));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',types[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f));});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,b=await chromium.launch();if(out)fs.mkdirSync(out,{recursive:true});
+try{const p=await b.newPage({viewport:{width:1100,height:1100}});await p.route('**/*',r=>{if(!['GET','HEAD'].includes(r.request().method())){report.writes.push(r.request().url());return r.abort();}return r.request().url().startsWith(base+'/')?r.continue():r.abort();});p.on('pageerror',e=>report.errors.push(e.message));
+await p.goto(base+'/number_magic/ws.html?c=C60&r=1&auto=0');await p.waitForFunction(()=>window.NM_WS_READY===true);for(const id of ids)if(!await p.evaluate(id=>!!NM_UNITS[id],id))await p.addScriptTag({url:base+'/number_magic/data/units/'+id+'.js'});
+await p.emulateMedia({media:'print'});await p.addStyleTag({content:'html,body,.nm-print-sheet{width:190mm!important}'});
+for(const size of ['m','l','xl'])for(const id of ids){
+ await p.evaluate(({id,size})=>{document.documentElement.lang='ko';localStorage.setItem('nm_ws_fontsize',size);NM_EXAM.renderPrintMulti([{magicUnit:id,grade:10,schoolTier:'high',compactHigh:true,seed:'high-foundation'}],'HIGH',{mixed:12,compactHigh:true});},{id,size});await p.evaluate(()=>NM_LAST_PRINT_READY);await p.evaluate(()=>document.fonts.ready);
+ const d=await p.evaluate(()=>{const sheet=document.querySelector('.nm-print-sheet'),pages=[...sheet.querySelectorAll('.nm-high-foundation-page')],all=[...sheet.querySelectorAll('.nm-w2-page-magic')];return{zoom:pages.map(e=>Number(e.querySelector('.nm-high-foundation').style.zoom||1)),pages:pages.length,steps:sheet.querySelectorAll('.nm-hf-steps li').length,meaning:sheet.innerText.includes('먼저 알아둘 뜻'),why:sheet.innerText.includes('이렇게 푸는 까닭'),example:sheet.innerText.includes('예제 · 한 줄씩 이해하기'),caution:sheet.innerText.includes('헷갈리지 않기'),oldStages:sheet.querySelectorAll('.nm-mn-stage').length,checks:sheet.querySelectorAll('.nm-mn-fill').length,bad:pages.filter(e=>e.scrollHeight>e.clientHeight+3||e.scrollWidth>e.clientWidth+3).map(e=>({x:e.scrollWidth-e.clientWidth,y:e.scrollHeight-e.clientHeight})),mathErrors:sheet.querySelectorAll('.katex-error,[mathcolor="#cc0000"]').length,total:all.length};});
+ assert(d.pages>0&&d.meaning&&d.why&&d.example&&d.caution,id+' incomplete first-learning note');assert.equal(d.steps,3,id+' worked steps');assert.equal(d.checks,Math.min(3,box.window.NM_UNITS[id].check?.fills.length||0),id+' original checks');assert.equal(d.mathErrors,0,id+' math');
+ report.print.push({id,size,...d});if(out&&size==='m'&&['M-95','M-111','M-136','M-138','M-44'].includes(id))await p.locator('.nm-high-foundation-page').first().screenshot({path:path.join(out,id+'.png')});
+}
+const bad=report.print.filter(r=>r.bad.length);const shrunk=report.print.filter(r=>r.zoom.some(z=>z<1));assert.deepEqual(shrunk,[],'Keep the selected font size; split the lesson instead of shrinking it');assert.deepEqual(bad,[],'First-learning pages overflow');
+assert.deepEqual(report.errors,[]);assert.deepEqual(report.writes,[]);console.log('HIGH_FOUNDATIONS_OK '+JSON.stringify({units:ids.length,print:report.print.length,overflow:bad.length,errors:0,writes:0}));
+}finally{if(out)fs.writeFileSync(path.join(out,'foundations.json'),JSON.stringify(report,null,2));await b.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -34,7 +34,7 @@ window.NM_UNITS['A-15'] = {
         en:'Robert Recorde introduced it in 1557 with a simple reason: no two things can be more equal than a pair of parallel lines. His version was much longer than ours. Before that, people wrote the word equals out in full every time. Every chain of = we write when expanding a number rests on his idea.',
         zh:'1557年英国人雷科德第一次使用它，理由很简单——没有什么比两条平行线更相等了。他写的符号比现在长得多。在那之前，人们每次都要把相等两个字写出来。我们把数展开时用=一路连下去，靠的正是他的这个主意。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 두 수를 모두 몇십으로 올려요', en:'1) Round both numbers up', zh:'① 把两个数都凑成整十' },
         head:{ ko:'87은 90보다 3 작은 수예요', en:'87 is 3 less than 90', zh:'87比90小3' },

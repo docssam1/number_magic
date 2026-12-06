@@ -22,7 +22,7 @@ window.NM_UNITS['M-27'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'무지개 덧셈법에서 두 수의 합과 곱만 알면 그 두 수를 다룰 수 있다는 걸 배웠습니다. 이차방정식의 두 근도 "어떤 두 수"인데, 근을 직접 구하지 않고 합과 곱만 바로 알 수 있을까요?',
         en:'From rainbow addition, you learned that knowing just the sum and product of two numbers lets you work with them. The two roots of a quadratic are also "some two numbers" — can you find their sum and product directly, without solving for them?',

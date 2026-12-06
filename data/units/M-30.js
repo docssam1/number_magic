@@ -21,7 +21,7 @@ window.NM_UNITS['M-30'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'표 두 개를 한꺼번에 더하거나 곱하고 싶을 때가 있습니다. 숫자를 네모 칸(2×2)에 정리한 "행렬"이라는 게 있는데, 이걸 어떻게 계산할까요?',
         en:'Sometimes you want to add or multiply two tables of numbers at once. There\'s a way to arrange numbers in a 2×2 grid called a "matrix" — how do you compute with it?',

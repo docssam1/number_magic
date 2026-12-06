@@ -21,7 +21,7 @@ window.NM_UNITS['M-24'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'P(x)=x²+3x-1을 (x-2)로 나눈 나머지가 궁금합니다. 조립제법으로 나눌 수도 있지만, 더 빠른 지름길이 있다고 합니다 — 나눗셈을 아예 안 하고 나머지를 구할 수 있을까요?',
         en:'You want the remainder when P(x)=x²+3x-1 is divided by (x-2). You could use synthetic division, but there\'s a faster shortcut — can you find the remainder without dividing at all?',

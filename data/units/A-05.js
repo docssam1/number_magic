@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-05'] = {
   id:'A-05', tier:'beginner', level:'A', order:5,
   generator:'comp100',
-  title:{ ko:'100의 보수 찾기', en:'Find Pairs to 100', zh:'找出凑百数' },
+  title:{ ko:'더하여 100이 되는 두 수', en:'Find Pairs to 100', zh:'找出凑百数' },
   subtitle:{ ko:'더해서 100이 되는 짝을 먼저 묶어요', en:'Group pairs that sum to 100 and add first', zh:'先把凑成100的配对圈起来' },
   icon:'💯',
 
@@ -26,7 +26,7 @@ window.NM_UNITS['A-05'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 100의 짝이란?', en:'1) What are 100-pairs?', zh:'① 什么是凑百配对？' },
         head:{ ko:'10의 짝처럼 100의 짝도 있어요!', en:'Just like pairs to 10, there are pairs to 100!', zh:'就像凑十一样，凑百也有配对！' },

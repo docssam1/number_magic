@@ -21,7 +21,7 @@ window.NM_UNITS['M-29'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'이차방정식은 등호(=)로 특정 x만 찾았습니다. 그런데 (x-2)(x-5)<0처럼 부등호가 있으면 답은 특정 값이 아니라 범위입니다 — 어떤 x들이 이 부등식을 만족할까요?',
         en:'A quadratic equation with an equals sign finds specific x-values. But with an inequality like (x-2)(x-5)<0, the answer isn\'t a single value — it\'s a range. Which x-values satisfy it?',

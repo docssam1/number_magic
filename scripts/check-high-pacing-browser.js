@@ -38,6 +38,7 @@ async function checkScheduled(page){
     for(const [name,e]of [['fast',fast],['cross',cross],['wholeWeek',wholeFast]]){
       const expected=e.items.reduce((n,it)=>n+(it.magicUnit?0:it.count||20),0);
       NM_EXAM.renderPrintMulti(e.items,e.wsId,{mixed:20,cover:e.cover,units:e.units,compactHigh:true});
+      await window.NM_LAST_PRINT_READY;
       await document.fonts.ready;
       const sheet=document.querySelector('.nm-print-sheet');
       const actual=sheet.querySelectorAll('.nm-w2-item').length,keys=sheet.querySelectorAll('.nm-ak-item').length;
@@ -72,10 +73,12 @@ async function checkCalculusScheduled(page){
       const e=NM_EXAM.weeklyEnvelope(course,'C70',week,{...options,...extra});
       if(!e)throw Error(name+' calculus envelope missing');
       const expected=e.items.reduce((n,it)=>n+(it.magicUnit?0:it.count||20),0);
-      NM_EXAM.renderPrintMulti(e.items,e.wsId,{mixed:20,cover:e.cover,units:e.units,compactHigh:true});await document.fonts.ready;
+      NM_EXAM.renderPrintMulti(e.items,e.wsId,{mixed:20,cover:e.cover,units:e.units,compactHigh:true});
+      await window.NM_LAST_PRINT_READY;
+      await document.fonts.ready;
       const sheet=document.querySelector('.nm-print-sheet');
       const actual=sheet.querySelectorAll('.nm-w2-item').length,keys=sheet.querySelectorAll('.nm-ak-item').length;
-      const overflow=[...sheet.querySelectorAll('.nm-w2-page,.nm-w2-item,.nm-cvw')].filter(el=>el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+3).map(el=>el.className);
+      const overflow=[...sheet.querySelectorAll('.nm-w2-page,.nm-w2-item,.nm-cvw')].filter(el=>el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+3).map(el=>({cls:el.className,code:el.closest('.nm-w2-page')?.querySelector('.nm-w2-head-code')?.textContent,text:el.innerText.slice(0,120),dx:el.scrollWidth-el.clientWidth,dy:el.scrollHeight-el.clientHeight}));
       if(actual!==expected||keys!==actual||overflow.length)throw Error(name+' calculus scheduled render '+JSON.stringify({actual,expected,keys,overflow}));
       if(!Number.isFinite(e.cover.lessonMinutes)||!Number.isFinite(e.cover.weeklyMinutes)||e.cover.weeklyMinutes+0.5<e.cover.lessonMinutes)throw Error(name+' calculus time missing '+JSON.stringify({lesson:e.cover.lessonMinutes,weekly:e.cover.weeklyMinutes}));
       if(e.cover.highPlanVersion!=='20261026-calculus3m-v2')throw Error(name+' calculus compact version missing');
@@ -127,7 +130,8 @@ async function checkCalculusScheduled(page){
           const e=NM_EXAM.weeklyEnvelope(c,key,'2026-W43',{compactHigh:true,startSession:i});
           if(e.sourceSessions[0]!==i)throw Error(key+' partial start '+i);
           const old=NM_EXAM.weeklyEnvelope(c,key,'2026-W43',{startSession:i,legacySession:true,k:2});
-          if(JSON.stringify(old.session.drills)!==JSON.stringify(c.sessions[i-1].test?c.sessions[i-1].pool:c.sessions[i-1].drills))throw Error(key+' legacy '+i);
+          const source=(c.previousOuter||c.sessions)[i-1];
+          if(JSON.stringify(old.session.drills)!==JSON.stringify(source.test?source.pool:source.drills))throw Error(key+' legacy '+i);
         }
       }
       if(before!==JSON.stringify(Object.fromEntries(Object.entries(NM_COURSES).map(([k,c])=>[k,c.sessions]))))throw Error('sessions mutated');
@@ -135,17 +139,21 @@ async function checkCalculusScheduled(page){
     },tiers);
     assert.equal(selections,calculus?20:72);
     if(calculus)assert.equal(await page.evaluate(()=>Object.values(NM_COURSES).filter(c=>c.tier==='calculus1').reduce((n,c)=>n+c.sessions.filter(s=>s.test).length,0)),4,'all four calculus checks retained');
-    const legacySource=execFileSync('git',['show','HEAD:number_magic/app/exam.js'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024});
+    const legacySource=execFileSync('git',['show',(process.env.NM_LEGACY_HIGH_REF||'HEAD')+':number_magic/app/exam.js'],{cwd:root,encoding:'utf8',maxBuffer:4*1024*1024});
     const legacyCases=await page.evaluate(({source,tiers})=>{
-      const current=window.NM_EXAM;let count=0;
+      const current=window.NM_EXAM, courses=window.NM_COURSES;
+      const previous=Object.fromEntries(Object.entries(courses).map(([key,c])=>[key,
+        c.previousOuter?{...c,sessions:c.previousOuter}:c]));
+      let count=0;
       try{
+        window.NM_COURSES=previous;
         (0,eval)(source);const old=window.NM_EXAM;
-        for(const [key,c]of Object.entries(NM_COURSES).filter(([,c])=>c.studyPlan&&tiers.includes(c.tier)))for(let i=1;i<=c.sessions.length;i++)for(const k of [1,2]){
-          const opts={startSession:i,k,cad:'w2',sessionIdx:i-1};
-          if(JSON.stringify(old.weeklyEnvelope(c,key,'2026-W43',opts))!==JSON.stringify(current.weeklyEnvelope(c,key,'2026-W43',{...opts,legacySession:true})))throw Error(key+' legacy output differs at '+i+' k'+k);
+        for(const [key,c]of Object.entries(previous).filter(([,c])=>c.studyPlan&&tiers.includes(c.tier)))for(let i=1;i<=c.sessions.length;i++)for(const k of [1,2]){
+          const opts={startSession:i,k,cad:'w2',sessionIdx:i-1,legacyOuterCurriculum:true};
+          if(JSON.stringify(old.weeklyEnvelope(c,key,'2026-W43',opts))!==JSON.stringify(current.weeklyEnvelope(courses[key],key,'2026-W43',{...opts,legacySession:true})))throw Error(key+' legacy output differs at '+i+' k'+k);
           count++;
         }
-      }finally{window.NM_EXAM=current;}
+      }finally{window.NM_EXAM=current;window.NM_COURSES=courses;}
       return count;
     },{source:legacySource,tiers});
     const targets=await page.evaluate(({all,tiers})=>all?Object.entries(NM_COURSES).filter(([,c])=>c.studyPlan&&tiers.includes(c.tier)).flatMap(([c,v])=>v.studyPlan.lessons.map(l=>({c,lesson:l.index,amount:1}))):[
@@ -160,6 +168,7 @@ async function checkCalculusScheduled(page){
         const e=NM_EXAM.weeklyEnvelope(NM_COURSES[t.c],t.c,'2026-W43',{compactHigh:true,lesson:t.lesson,amount:t.amount,cad:'w2'});
         const expected=e.items.reduce((n,it)=>n+(it.magicUnit?0:it.count||20),0);
         NM_EXAM.renderPrintMulti(e.items,e.wsId,{mixed:20,cover:e.cover,units:e.units,compactHigh:true});
+        await window.NM_LAST_PRINT_READY;
         await document.fonts.ready;
         const sheet=document.querySelector('.nm-print-sheet');
         const overflow=[...sheet.querySelectorAll('.nm-w2-page,.nm-w2-item,.nm-cvw')].filter(el=>el.scrollWidth>el.clientWidth+3||el.scrollHeight>el.clientHeight+3).map(el=>({cls:el.className,text:el.textContent.slice(0,180),w:el.clientWidth,sw:el.scrollWidth,h:el.clientHeight,sh:el.scrollHeight,code:el.closest('.nm-w2-page')?.querySelector('.nm-w2-head-code')?.textContent}));
@@ -184,7 +193,14 @@ async function checkCalculusScheduled(page){
     },previewCourse);
     const preview=await page.evaluate(()=>({expected:__highExpected,actual:document.querySelectorAll('#nm-pe-overlay .nm-w2-item').length,errors:document.querySelectorAll('[data-nm-unique-error]').length}));
     assert.equal(preview.errors,0);assert.equal(preview.actual,preview.expected,'preview count');
+    // Confirm the delayed pages-per-sheet dialog before leaving the editor.
+    // Capture what would go to the printer without opening a system dialog.
+    await page.evaluate(()=>{window.print=()=>{window.__printedCount=document.querySelectorAll('.nm-print-sheet .nm-w2-item').length;};});
     await page.click('#nm-pe-print');
+    await page.locator('.nm-nup-opt[data-n="1"]').click();
+    await page.locator('.nm-nup-go').click();
+    await page.waitForFunction(()=>Number.isInteger(window.__printedCount));
+    assert.equal(await page.evaluate(()=>window.__printedCount),preview.actual,'questions sent to print');
     assert.equal(await page.locator('.nm-print-sheet .nm-w2-item').count(),preview.actual,'preview and print count');
     assert.equal(await page.evaluate(()=>localStorage.getItem('nm_ws_solve')),'1','saved solve setting preserved');
     await page.click('#nm-pe-close');
@@ -220,6 +236,7 @@ async function checkCalculusScheduled(page){
     if(noteIndex>=0)await page.locator('#high-road-test [data-tabidx]').nth(noteIndex).click();
     await page.click('#high-road-test #nm-ws-back');
     assert.equal(await page.locator('[data-course-wrap="'+previewCourse+'"] .nm-ex-road-session').count(),expectedRows);
+    // Keep this screen check in addition to the print-only --schedule-only path.
     const scheduled=calculus?await checkCalculusScheduled(page):undefined;
     const legacyExactLinks=[];
     if(calculus)for(const [courseKey,session]of [['C70',2],['C73',5]]){

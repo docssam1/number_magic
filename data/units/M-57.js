@@ -22,7 +22,7 @@ window.NM_UNITS['M-57'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'그네를 탈 때 가장 높이 올라갔다가 가장 낮게 내려오는 걸 반복하죠? 이걸 그래프로 그리면 sin·cos 곡선과 똑같은 모양입니다. 얼마나 높이 흔들리는지(진폭)와 한 번 왕복하는 데 얼마나 걸리는지(주기)가 궁금해집니다.',
         en:'When you swing, you repeatedly go up to the highest point and down to the lowest, right? Graphing that motion looks exactly like a sin/cos curve. That makes you wonder: how high does it swing (amplitude), and how long is one full back-and-forth (period)?',

@@ -7,7 +7,7 @@ window.NM_UNITS['M-25'] = {
   id:'M-25', tier:'highmath1', level:'39', order:25,
   lineage:['place-magic'],
   generator:'md25_factorAdvanced',
-  title:{ ko:'인수분해 심화', en:'Advanced Factoring', zh:'因式分解进阶' },
+  title:{ ko:'여러 가지 식의 인수분해', en:'Advanced Factoring', zh:'因式分解进阶' },
   subtitle:{ ko:'곱셈공식을 거꾸로 읽고, 치환으로 낯선 식을 익숙한 모양으로', en:'Read multiplication formulas backward, and substitute to turn unfamiliar shapes familiar', zh:'把乘法公式反着读，用换元把陌生的式子变熟悉' },
   icon:'🧩',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['M-25'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'x²+bx+c 인수분해는 이제 익숙합니다. 그런데 x³+27이나 x⁴+5x²+6처럼 차수가 더 높은 식은 어떻게 인수분해할까요? 아는 공식으로 되돌릴 방법이 있을까요?',
         en:'Factoring x²+bx+c is familiar by now. But what about higher-degree expressions like x³+27 or x⁴+5x²+6? Is there a way to turn them back into formulas you already know?',

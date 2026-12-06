@@ -22,7 +22,7 @@ window.NM_UNITS['M-125'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'"x 는 4 이하이다" 같은 조건은 x 에 따라 참이 되기도 하고 거짓이 되기도 합니다. 참이 되게 하는 x 를 모두 모으면 집합이 되고, 조건 사이의 관계는 집합 사이의 관계로 바뀝니다.',
         en:'A condition such as "x is at most 4" is true for some x and false for others. Collect every x that makes it true and you get a set — and relations between conditions become relations between sets.',

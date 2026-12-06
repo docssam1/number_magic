@@ -22,7 +22,7 @@ window.NM_UNITS['M-156'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'산길을 걸을 때 발밑의 기울기가 양수이면 오르막, 음수이면 내리막입니다. 그래프 위의 각 점에서 접선의 기울기 f′(x) 가 바로 그 발밑의 기울기입니다.',
         en:'On a mountain path, a positive slope underfoot means uphill and a negative one downhill. At each point of a graph, the tangent slope f′(x) is exactly that slope underfoot.',

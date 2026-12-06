@@ -17,7 +17,7 @@ const MODELS={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=(v,l)=>typeof v==='string'?v:v[l]||v.ko;
-const ink='#1A2233',blue='#16417C',gold='#C9A063',green='#2E9E6B';
+const ink='#1A2233',blue='#16417C',gold='#AB7430',green='#147050';
 function text(x,y,s,size=22,col=ink,anchor='middle'){
  return `<text x="${x}" y="${y}" font-size="${size}" fill="${col}" text-anchor="${anchor}" font-weight="700">${esc(s)}</text>`;
 }
@@ -40,27 +40,32 @@ function decimal(m,l){
    chars.forEach((c,i)=>{if(c!==' ') out+=text(48+i*27,53+r*35,c,25,c==='.'?green:ink);});
  });
  out+=text(21,88,m.op,25)+`<path d="M26 100h235" stroke="${blue}" stroke-width="2"/>`;
- out+=arrow(303,78)+text(303,47,'×'+scale,16,blue);
- out+=text(469,35,`${m.a} ${m.op} ${m.b}`,23)+text(469,78,'= '+m.answer,25,blue);
- out+=text(469,125,`÷ ${scale} = ${fmt(m.answer)}`,23,green);
+ out+=arrow(290,78);
+ out+=text(470,31,pick(T('두 수를 각각 '+scale+'배 해요','Multiply both by '+scale,'两数都乘以'+scale),l),19);
+ out+=text(470,76,`${m.a} ${m.op} ${m.b} = ${m.answer}`,23,blue);
+ out+=text(470,122,`${m.answer} ÷ ${scale} = ${fmt(m.answer)}`,23,green);
  return out;
 }
 function mixed(m,l){
  const carry=m.kind==='carry',den=m.den,total=carry?m.parts[0]+m.parts[1]:m.parts[0]+den;
- let out=text(120,22,pick(carry?T('분수끼리 더해요','Add the fractions','分数相加'):T('1을 같은 조각으로 바꿔요','Trade 1 for equal parts','把1换成等份'),l),16);
- out+=bar(20,39,den,carry?m.parts[0]:den,blue);
- out+=text(20+den*22+20,60,carry?'+':'+',20);
- out+=bar(20,80,den,carry?m.parts[1]:m.parts[0],green);
- out+=arrow(264,76);
- out+=bar(303,39,den,den,blue)+bar(303,80,den,carry?total-den:m.parts[0],green);
- if(!carry) for(let i=0;i<m.parts[1];i++) out+=`<path d="M${305+i*22} 42l16 19m0-19-16 19" stroke="#D9534F" stroke-width="2.5"/>`;
- out+=text(560,60,carry?'1':`− ${m.parts[1]}/${den}`,19);
- out+=text(560,101,`${m.resultPart}/${den}`,21,green);
- out+=text(310,139,carry?`${m.whole[0]} + ${m.whole[1]} + 1 = ${m.resultWhole}`:`${m.whole[0]} − 1 − ${m.whole[1]} = ${m.resultWhole}`,22);
+ const op=carry?'+':'−';
+ let out=text(155,24,pick(carry?T('분수 부분을 모아요','Combine the parts','合并分数部分'):T('1을 '+den+'칸으로 바꿔요','Trade 1 for '+den+' parts','把1换成'+den+'份'),l),19);
+ const x=145-den*11;
+ out+=bar(x,38,den,carry?m.parts[0]:den,blue)+bar(x,72,den,carry?m.parts[1]:m.parts[0],green);
+ out+=text(155,137,carry?`${m.parts[0]}/${den} + ${m.parts[1]}/${den} = ${total}/${den}`:
+   `1 + ${m.parts[0]}/${den} = ${total}/${den}`,22);
+ out+=arrow(285,70);
+ out+=text(464,27,carry?`${total}/${den} = 1 + ${m.resultPart}/${den}`:
+   `${total}/${den} − ${m.parts[1]}/${den} = ${m.resultPart}/${den}`,23,green);
+ out+=text(464,71,carry?`${m.whole[0]} + ${m.whole[1]} + 1 = ${m.resultWhole}`:
+   `(${m.whole[0]} − 1) − ${m.whole[1]} = ${m.resultWhole}`,22,blue);
+ const mixedNumber=(x,w,n)=>text(x,130,w,23,blue)+fraction(x+40,123,n,den,green);
+ out+=mixedNumber(328,m.whole[0],m.parts[0])+text(407,130,op)+
+   mixedNumber(442,m.whole[1],m.parts[1])+text(521,130,'=')+mixedNumber(556,m.resultWhole,m.resultPart);
  return out;
 }
 function split(m,l){
- let out=text(320,23,pick(T('같은 크기로 나누면 차이가 보여요','Use equal parts to see the difference','分成同样大小就能看出差'),l),17);
+ let out=text(320,23,pick(T('분모는 2 × 3, 분자는 3 − 2예요','The denominator is 2 × 3, the numerator is 3 − 2','分母是2 × 3，分子是3 − 2'),l),19);
  // Both bars use SIX equal cells: 1/2=3/6, 1/3=2/6. The remaining cell is 1/6.
  out+=bar(24,45,6,3,blue)+fraction(187,62,1,2)+text(231,65,'−');
  out+=bar(263,45,6,2,green)+fraction(425,62,1,3)+text(464,65,'=');
@@ -69,13 +74,13 @@ function split(m,l){
  return out;
 }
 function chain(m,l){
- let out=text(320,23,pick(T('같은 분수가 더해졌다가 빠져요','Matching fractions cancel','相同分数加上又减去'),l),17);
+ let out=text(320,24,'1/(1 × 2) + 1/(2 × 3) + 1/(3 × 4)',23);
  const xs=[55,146,229,320,403,494];
- out+=text(xs[0],74,'1',24)+text(97,74,'−')+fraction(xs[1],66,1,2,blue);
+ out+=text(22,74,'=')+text(xs[0],74,'1',24)+text(97,74,'−')+fraction(xs[1],66,1,2,blue);
  out+=text(189,74,'+')+fraction(xs[2],66,1,2,blue)+text(273,74,'−')+fraction(xs[3],66,1,3,green);
  out+=text(362,74,'+')+fraction(xs[4],66,1,3,green)+text(447,74,'−')+fraction(xs[5],66,1,4);
  for(const x of [146,229,320,403]) out+=`<path d="M${x-24} 93l48-51" stroke="${gold}" stroke-width="2"/>`;
- out+=text(320,140,'1 − 1/4 = 3/4',24,blue);
+ out+=text(320,140,'= 1 − 1/4 = 3/4',24,blue);
  return out;
 }
 function factorial(m,l){
@@ -86,7 +91,7 @@ function factorial(m,l){
    out+=text(x,74,n,28,blue);
    if(i<m.n-1) out+=text(x+67,74,'×',24);
  }
- out+=text(320,139,`${m.n}! = ${Array.from({length:m.n},(_,i)=>i+1).join(' × ')} = ${m.answer}`,23);
+ out+=text(320,139,`${m.n}! = ${Array.from({length:m.n},(_,i)=>m.n-i).join(' × ')} = ${m.answer}`,23);
  return out;
 }
 function factorialDeep(m,l){

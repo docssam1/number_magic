@@ -16,33 +16,59 @@
      앱 상태(main.js)는 싣지 않는다. 라이선스 원문 없음 — 전부 생성기 산출물. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" href="assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="app/styles.css?v=20261116-trialsave">
 <style>
-  /* 글꼴: Pretendard(저장소 가변 글꼴 — app/styles.css 맨 위 @font-face, 2026-11-18 CDN에서 옮김) → Noto Sans KR/CJK(Actions 러너에 apt로 설치) → 시스템 한글 순. 표지 이름은 Gowun Batang. */
+  /* 글꼴: Pretendard(저장소 가변 글꼴 — app/styles.css 맨 위 @font-face, 2026-11-18 CDN에서 옮김) → Noto Sans KR/CJK(Actions 러너에 apt로 설치) → 시스템 한글 순. 표지·메타정보는 Pretendard, 인쇄 본문은 로컬 Noto Serif KR. */
   /* app/styles.css 는 앱 셸용이라 html,body{height:100%} + body{overflow:hidden} 을 건다.
      그 시트를 여기서도 불러오기 때문에 학습지 페이지가 통째로 스크롤되지 않았다
      (2026-09-07, 원장 "학습지 html까지는 나오는데 스크롤이 안 된다"). 여기서 되돌린다. */
   html,body{height:auto;min-height:100%;overflow:visible}
   body,.nm-print-sheet{margin:0;background:#f4efe6;font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
-  .ws-bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-    padding:10px 14px;background:#fffaf0;border-bottom:1px solid #e6dcc8}
-  .ws-bar b{font-size:15px}
-  .ws-bar .ws-sub{color:#6b6257;font-size:13px}
-  .ws-bar button{margin-left:auto;padding:10px 16px;border:0;border-radius:10px;background:#2f6f4e;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+  /* 위 막대(2026-11-21 다시 짬, 원장 「AI 티가 나지 않게 · 이에 따른 디자인도」): 흰 바탕에 과정 이름만 크게. 이모지·내부 코드(2026-W47 · C4.)·영문 상표를 뺐다.
+     누르는 것은 남색 하나 — 주 단추 하나만 채우고 나머지는 테두리만. 사진 채점이 있으면 그것이 주 단추, 없으면 인쇄. */
+  .ws-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    padding:10px 16px;background:#fff;border-bottom:1px solid #e6ebf5;color:#1b2340;-webkit-font-smoothing:antialiased}
+  .ws-bar .ws-head{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ws-bar b{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ws-bar .ws-sub{color:#6b7391;font-size:13px;font-weight:500}
+  .ws-bar button{min-height:44px;padding:0 16px;border:1px solid #cfd6e6;border-radius:12px;background:#fff;color:#243184;font:700 15px/1 inherit;cursor:pointer}
+  .ws-bar button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
+  .ws-bar #wsPrint,.ws-bar .ws-photo{background:#243184;border-color:#243184;color:#fff}
+  .ws-bar button:disabled{opacity:.5}
+  .ws-bar select{width:84px;min-height:44px;border:1px solid #cfd6e6;border-radius:12px;padding:0 10px;color:#243184;background:white;font:600 15px Pretendard,sans-serif}
+  .ws-editions{display:flex;gap:4px;align-items:center}
+  .ws-editions a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:#2e6250;font-size:14px;font-weight:600;text-underline-offset:3px}
+  .ws-editions a[aria-current=page]{background:#eaf2ed;border-radius:8px;text-decoration:none}
+  @media(max-width:600px){.ws-editions{flex-basis:100%}}
   .ws-err{margin:40px auto;max-width:520px;padding:20px;background:#fff;border-radius:12px;color:#7a2e2e;line-height:1.6}
-  .ws-tools{min-height:44px;display:inline-flex;align-items:center;padding:8px;color:#2f6b4a;font-size:14px;text-underline-offset:3px}
+  .ws-tools{min-height:44px;display:inline-flex;align-items:center;padding:8px;color:#6b7391;font-size:14px;font-weight:600;text-underline-offset:3px}
   @media screen{body.ws-tool-page{background:#f1ece1!important}body.ws-tool-page::before,body.ws-tool-page::after{display:none!important}}
   .ws-tool-embed .ws-bar{display:none}
   .ws-tool-embed>.nm-print-sheet{margin-top:0}
-  .ws-bar .ws-ghost{margin-left:0;background:#fffaf0;color:#2f6f4e;border:1px solid #cfe0d5}
-  /* 태블릿 펜으로 풀기(2026-11-16, app/pen-sheet.js) — 인쇄 단추 앞 */
-  .ws-bar .ws-pen{background:#243184}
-  .ws-bar .ws-pen[aria-pressed=true]{background:#141b5d}
-  .ws-bar .ws-pen + button{margin-left:0}
+  /* 태블릿 펜으로 풀기(2026-11-16, app/pen-sheet.js) — 인쇄 단추 앞. 켜져 있으면 채운다 */
+  .ws-bar .ws-pen[aria-pressed=true]{background:#141b5d;border-color:#141b5d;color:#fff}
+  /* One toolbar, three exclusive modes. Keep all three reachable on a phone. */
+  .ws-bar .ws-modes{display:flex;align-items:stretch;padding:3px;gap:3px;background:#edf0f8;border-radius:14px;max-width:100%}
+  #wsBar .ws-modes button{flex:1 1 auto;min-width:0;border:0;background:transparent;color:#24346b;
+    font:700 15px/1.15 Pretendard,system-ui,sans-serif;padding:0 14px;border-radius:11px;word-break:keep-all}
+  #wsBar .ws-modes button[aria-pressed=true]{background:#243184;color:white;box-shadow:0 2px 6px #18246930}
+  @media screen{
+    body:not([data-ws-mode=photo]) :is(.nm-ph-marks,.nm-ph-dock){display:none!important}
+    body[data-ws-mode=pen] :is(.nm-ph-qr,.nm-ph-mark){visibility:hidden!important}
+    body:is([data-ws-mode=pen],[data-ws-mode=photo]) .ws-editions{display:none}
+  }
+  @media(max-width:720px){
+    .ws-bar{padding:4px 8px;gap:2px 6px}
+    .ws-bar .ws-head{flex:1 1 100px}
+    .ws-bar b{font-size:15px}
+    .ws-bar .ws-sub{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ws-bar select{width:64px;padding:0 4px;font-size:13px}
+    .ws-bar .ws-tools{font-size:13px;padding:4px}
+    .ws-bar .ws-modes{flex:1 0 100%;box-sizing:border-box}
+    #wsBar .ws-modes button{font-size:14px;padding:0 3px}
+  }
+  @media print{html.ws-nup2 :is(.nm-ph-qr,.nm-ph-mark){display:none!important}}
   /* 화면에서도 학습지를 그대로 보여 준다(2026-09-07, 원장 "먼저 html이 나오고 저장 또는 인쇄가
      되어야 하는데 인쇄 페이지가 먼저 뜨고 html은 스크롤이 안 돼"). 예전엔 인쇄 대화상자가 뜬 뒤
      A4 폭(210mm=794px) 시트가 폰 화면(390px) 밖으로 넘쳐 내용을 확인할 수 없었다.
@@ -61,27 +87,27 @@
     body>.nm-print-sheet .nm-print-answer-key{border-bottom:0} }
 </style>
 <script src="vendor/katex/katex.min.js"></script>
+<script src="app/print-nup.js?v=20261202-cutout-back"></script>
 </head>
 <body>
 <div class="ws-bar" id="wsBar">
-  <b id="wsTitle">Numbers of Magic · 주간 학습지</b>
-  <span class="ws-sub" id="wsSub">불러오는 중…</span>
+  <div class="ws-head"><b id="wsTitle">주간 학습지</b><span class="ws-sub" id="wsSub">불러오는 중…</span></div>
   <a id="wsTools" class="ws-tools" href="paper-tools.html">교구 목록</a>
-  <button id="wsPrint" type="button">🖨 인쇄 · PDF로 저장</button>
+  <button id="wsPrint" type="button">인쇄하기</button>
 </div>
 <div id="wsBody"></div>
 
 <script src="engine/generators.js"></script>
 <script src="engine/rng.js?v=20261117-negkey"></script>
 <script src="engine/tex-tidy.js?v=20261120-opsp"></script>
-<script src="engine/tex-i18n.js?v=20261118-tenths"></script>
+<script src="engine/tex-i18n.js?v=20261126-c37fit"></script>
 <script src="../geometry/worksheet/render.js"></script>
 <script>if(!window.GW_RENDER)document.write('<scr'+'ipt src="geometry/worksheet/render.js"></scr'+'ipt>');</script>
 <script src="engine/scene-model.js"></script>
 <script src="engine/threads/ns_ad.js?v=20261117-noneg"></script>
 <script src="engine/threads/sb.js"></script>
-<script src="engine/threads/ml.js?v=20261115-dedupe"></script>
-<script src="engine/threads/dv.js?v=20261116-mul"></script>
+<script src="engine/threads/ml.js?v=20261121-div"></script>
+<script src="engine/threads/dv.js?v=20261206-common-multiples-line"></script>
 <script src="engine/threads/fr.js?v=20261026-review2"></script>
 <script src="engine/threads/dc_mx.js?v=20261119-decform2"></script>
 <script src="engine/threads/el.js"></script>
@@ -93,8 +119,10 @@
 <script src="engine/threads/g1-10-12.js"></script>
 <script src="engine/threads/g1-13-15.js"></script>
 <script src="engine/threads/wp.js?v=20261106-release-audit"></script>
-<script src="engine/threads/adv.js?v=20261117-noneg"></script>
-<script src="engine/threads/mid.js?v=20261026-review1"></script>
+<script src="engine/threads/adv.js?v=20261125-daily20"></script>
+<script src="engine/threads/mid.js?v=20261206-middle-strategy"></script>
+<script src="engine/threads/middle-strategy.js?v=20261206-middle-curriculum"></script>
+<script src="engine/threads/lesson-strategy.js?v=20261206-lesson-connection"></script>
 <script src="engine/threads/mid2.js?v=20261026-review1"></script>
 <script src="engine/threads/mid3.js?v=20261026-review2"></script>
 <script src="engine/threads/mid4.js"></script>
@@ -102,8 +130,8 @@
 <script src="engine/threads/mid6.js?v=20261116-fit"></script>
 <script src="engine/threads/mid7.js?v=20261026-review5"></script>
 <script src="engine/threads/mid8.js?v=20261026-review1"></script>
-<script src="engine/threads/mid9.js?v=20261026-review2"></script>
-<script src="engine/threads/mid10.js?v=20261104-twolines1"></script>
+<script src="engine/threads/mid9.js?v=20261206-middle-curriculum"></script>
+<script src="engine/threads/mid10.js?v=20261203-selfstudy"></script>
 <script src="engine/threads/mid11.js?v=20261026-review1"></script>
 <script src="engine/threads/mid12.js"></script>
 <script src="engine/threads/mid13.js?v=20261104-twolines1"></script>
@@ -117,22 +145,23 @@
 <script src="engine/threads/mid21.js"></script>
 <script src="engine/threads/mid22.js"></script>
 <script src="engine/threads/mid23.js"></script>
-<script src="data/threads.js?v=20261118-decform"></script>
-<script src="data/g1/1-3-threads.js"></script>
-<script src="data/g1/4-6-threads.js"></script>
-<script src="data/g1/7-9-threads.js"></script>
-<script src="data/g1/10-12-threads.js"></script>
-<script src="data/g1/13-15-threads.js"></script>
-<script src="data/middle-concepts.js?v=20261026-review1"></script>
-<script src="data/concept-visuals.js"></script>
+<script src="data/threads.js?v=20261206-finalcopy"></script>
+<script src="data/g1/1-3-threads.js?v=20261203-names"></script>
+<script src="data/g1/4-6-threads.js?v=20261203-names"></script>
+<script src="data/g1/7-9-threads.js?v=20261203-names"></script>
+<script src="data/g1/10-12-threads.js?v=20261203-names"></script>
+<script src="data/g1/13-15-threads.js?v=20261203-names"></script>
+<script src="data/middle-concepts.js?v=20261203-reasons"></script>
+<script src="data/concept-visuals.js?v=20261203-selfstudy"></script>
+<script src="data/elementary-models.js?v=20261203-selfstudy"></script>
 <link rel="stylesheet" href="app/concept-visuals.css">
 <script src="data/middle-pacing.js"></script>
 <script src="data/graph-drawing.js?v=20261116-i18n"></script>
-<script src="data/math-tips.js?v=20261026-review1"></script>
+<script src="data/math-tips.js?v=20261203-spacing"></script>
 <script src="data/wordable.js"></script>
-<script src="data/courses.js?v=20261026-middle3-sequence"></script>
-<script src="data/high-pacing.js?v=20261026-middle3-sequence"></script>
-<script src="data/middle-extension.js?v=20261024-middle-extension1"></script>
+<script src="data/courses.js?v=20261206-middle-curriculum"></script>
+<script src="data/high-pacing.js?v=20261125-middaily20"></script>
+<script src="data/middle-extension.js?v=20261206-middle-curriculum"></script>
 <script src="app/learning-plan.js?v=20261102-carry1"></script>
 <script src="app/plan-control.js?v=20261024-middle-extension1"></script>
 <script src="data/delivery-courses-v1.js?v=22d782b1"></script>
@@ -147,13 +176,14 @@
 <script src="vendor/qrcode.js"></script>
 <!-- 분수·소수 문장제 프레임(2026-09-08) — exam.js 의 wordifyExtended 가 window.NM_WORD_FRAMES 를 본다. exam.js보다 먼저. -->
 <script src="app/word-frames-fraction.js"></script>
-<script src="app/word-frames-decimal.js"></script>
+<script src="app/word-frames-decimal.js?v=20261203-selfstudy"></script>
 <script src="app/word-frames-ratio.js"></script>
 <!-- 자릿값 색 힌트(2026-09-16) — 앱과 학습지가 같은 규칙을 쓰도록 공용. exam.js·main.js보다 먼저. -->
 <script src="app/place-color.js"></script>
 <!-- 독셈 과정 빈칸·색 힌트 표(2026-09-26) — exam.js applyProcessBlank 보다 먼저 -->
 <script src="data/creative-process.js"></script>
-<script src="data/print-head.js?v=20261106-release-audit"></script>
+<script src="data/high-foundations.js?v=20261203-high-order"></script>
+<script src="data/print-head.js?v=20261203-powers"></script>
 <script src="data/real-art.js?v=20261009-real4"></script>
 <script src="app/object-art.js?v=20261004-obj4"></script>
 <script src="app/g1/1-3.art.js"></script>
@@ -164,14 +194,20 @@
 <script src="app/g1/1-3.print.js?v=20261025-elementary-review1"></script>
 <script src="app/g1/4-6.print.js?v=20261025-elementary-review1"></script>
 <script src="app/g1/7-9.print.js?v=20261025-elementary-review1"></script>
-<script src="app/g1/10-12.print.js?v=20261025-elementary-review1"></script>
-<script src="app/g1/13-15.print.js?v=20261112-ineq"></script>
-<link rel="stylesheet" href="app/worksheet-series.css?v=20261103-cover1">
-<script src="app/worksheet-series.js?v=20261105-open-points"></script>
+<script src="app/g1/10-12.print.js?v=20261126-nl54two"></script>
+<script src="app/g1/13-15.print.js?v=20261127-c0en"></script>
+<link rel="stylesheet" href="app/worksheet-series.css?v=20261203-spacing">
+<script src="app/worksheet-series.js?v=20261202-workbook"></script>
 <script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
 <script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
-<script src="app/c0-paper.js?v=20261112-ineq"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261026-review5"></script><script src="app/exam.js?v=20261118-norepeat"></script><script src="app/pen-sheet.js?v=20261116-pen1"></script>
+<script src="app/c0-paper.js?v=20261206-example-layout"></script>
+<script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
+<script src="data/middle-examples-b.js?v=20261203-selfstudy"></script>
+<link rel="stylesheet" href="app/prime-worksheet.css?v=20261206-prime">
+<script src="app/prime-worksheet.js?v=20261206-prime"></script>
+<link rel="stylesheet" href="app/middle-paper.css?v=20261206-type">
+<script src="app/middle-paper.js?v=20261206-middle-curriculum"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261206-tip-label"></script><script src="app/pen-sheet.js?v=20261206-middle-curriculum"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -194,8 +230,8 @@
   var lang = ['ko','en','zh'].indexOf(q.get('l')) >= 0 ? q.get('l') : 'ko';
   document.documentElement.lang = lang;
   function text(ko,en,zh){ return lang==='en'?en:lang==='zh'?zh:ko; }
-  document.getElementById('wsTitle').textContent = 'Numbers of Magic · ' + text('주간 학습지','Weekly worksheet','每周学习单');
-  document.getElementById('wsPrint').textContent = text('🖨 인쇄 · PDF로 저장','🖨 Print · Save as PDF','🖨 打印 · 另存为PDF');
+  document.getElementById('wsTitle').textContent = text('주간 학습지','Weekly worksheet','每周学习单');
+  var printBtn = document.getElementById('wsPrint'); printBtn.textContent = text('인쇄하기','Print','打印'); printBtn.title = text('인쇄 창에서 PDF로 저장할 수도 있어요','You can also save as PDF from the print dialog','也可在打印窗口另存为PDF');
   var toolList=document.getElementById('wsTools');toolList.textContent=text('교구 목록','Paper tools','纸教具目录');toolList.href='paper-tools.html?l='+lang;
   var w = (q.get('w') || isoWeekKey(new Date(Date.now() + 9*3600000))).trim();
   var c = (q.get('c') || '').trim();
@@ -204,7 +240,7 @@
      먼저 학습지를 화면으로 읽고, 인쇄·저장은 버튼으로 고른다. auto=1 을 붙이면 예전처럼 자동으로 뜬다. */
   var auto = q.get('auto') === '1';
   window.NM_PRINT_NAME = name;
-  if(!auto) window.NM_NO_AUTOPRINT = true;
+  window.NM_NO_AUTOPRINT = !auto || !q.has('tool'); // Print linked worksheets only after registration marks are ready.
 
   var sub = document.getElementById('wsSub');
   sub.textContent = text('불러오는 중…','Loading…','正在加载…');
@@ -217,6 +253,13 @@
     document.getElementById('wsPrint').disabled = true;
     window.NM_WS_READY = 'error';
   }
+  /* 한 장에 한 쪽 / 두 쪽(app/print-nup.js) — 인쇄하기를 누르면 작은 창에서 고른다. 주소 nup=1|2 는 고른 값을 미리 정해 둔다.
+     사진 채점 시험판(marks=1)은 귀퉁이 표시가 쪽마다 A4 그대로여야 하므로 한 쪽씩만(창 없이 바로 인쇄) */
+  function setupNup(){
+    if(!window.NM_PRINT_NUP) return;
+    if(q.get('marks') === '1'){ NM_PRINT_NUP.disable(); return; }
+    if(q.get('nup') === '1' || q.get('nup') === '2') NM_PRINT_NUP.set(+q.get('nup'));
+  }
   // Optional standalone paper-tool view; same renderer, no learner state or cloud API.
   if(q.has('tool')){
     document.body.classList.add('ws-tool-page');
@@ -225,13 +268,18 @@
     if(q.has('dp') || q.has('dv') || !NM_EXAM.renderPaperTool(toolKey,lang)) return fail(text('교구 주소를 확인해 주세요.','Check the tool link.','请检查教具链接。'));
     var currentTool=NM_PAPER_TOOLS.find(function(t){return t.key===toolKey;});
     document.getElementById('wsTitle').textContent=text('수의 마법 · 종이 교구','Numbers of Magic · Paper tools','数的魔法 · 纸教具');
-    sub.textContent=currentTool ? (currentTool.name[lang] || currentTool.name.ko) : text('전체 교구 12종','All 12 tools','全部12种教具');
+    sub.textContent=currentTool ? (currentTool.name[lang] || currentTool.name.ko) : text('전체 교구 '+NM_PAPER_TOOLS.length+'종','All '+NM_PAPER_TOOLS.length+' tools','全部'+NM_PAPER_TOOLS.length+'种教具');
+    if(window.NM_PRINT_NUP) NM_PRINT_NUP.disable(); /* 종이 교구는 오려 쓰는 실제 크기 — 늘 한 쪽씩 */
     document.getElementById('wsPrint').onclick=function(){window.print();};
     function fitTool(){document.documentElement.style.setProperty('--ws-zoom',Math.min(1,(document.documentElement.clientWidth-16)/794));}
     fitTool();window.addEventListener('resize',fitTool);
     Promise.resolve(window.NM_LAST_PRINT_READY).then(function(){window.NM_WS_READY=true;});
     return;
   }
+  printBtn.disabled=true;
+  // A scanned sheet must use its printed settings, never change the reader's preferences.
+  if(/^(s|m|l|xl)$/.test(q.get('fs')))window.NM_WS_FONT=q.get('fs');
+  if(/^[01]$/.test(q.get('solve')))window.NM_WS_SOLVE=q.get('solve')==='1';
   var course = window.NM_COURSES && NM_COURSES[c];
   if(!c || !course) return fail(text('학습지 주소가 올바르지 않아요.','The worksheet address is invalid.','学习单地址无效。'));
   var k = Math.max(1, Math.min(2, parseInt(q.get('k') || '1', 10) || 1));
@@ -251,6 +299,28 @@
     window.NM_WS_DELIVERY_PLAN=personalPlan;
     window.NM_WS_AMOUNT=String(personalPlan.amount);
   }
+  // Anonymous weekly assignment on a printed QR. Only the selected lessons,
+  // never the family's plan, student, token, or future schedule.
+  if(q.has('refs')){
+    var bad=text('사진 채점 주소를 확인해 주세요.','Check the photo grading link.','请检查拍照评分链接。');
+    var refs=q.get('refs').split('-');
+    if(hasPersonal||q.has('hp')||q.has('r')||q.has('highPlanVersion')||refs.length>20||
+       ![0.7,0.85,1,1.25,1.5].includes(Number(q.get('amt'))))return fail(bad);
+    window.NM_COURSES=NM_DELIVERY_PLAN.resolveCourses(NM_COURSES,
+      q.get('legacy')==='1'?NM_DELIVERY_PLAN.LEGACY_VERSION:NM_DELIVERY_PLAN.VERSION);
+    course=NM_COURSES[c];
+    var lessons=refs.map(function(id){
+      var m=/^(E[123]|[0-9]{1,2})\.([0-9]{1,3})$/.exec(id);
+      if(!m)return null;
+      var i=Number(m[2]);
+      if(m[1][0]==='E')return NM_MIDDLE_EXTENSION.reference(Number(m[1][1]),i);
+      var key='C'+m[1], co=NM_COURSES[key];
+      return co && (co.studyPlan?.lessons || co.sessions)[i] ? {courseKey:key,lessonIndex:i} : null;
+    });
+    if(!course||lessons.some(function(x){return !x;}))return fail(bad);
+    personalPlan={amount:Number(q.get('amt')),cadence:cad};
+    personalAt={weekLessons:lessons};
+  }
   if(!hasPersonal && q.has('highPlanVersion')){
     var managed=NM_DELIVERY_PLAN.managedVersion(c,q.get('highPlanVersion'));
     if(!managed)return fail(text('학습지 버전을 확인해 주세요.','Check the worksheet version.','请检查学习单版本。'));
@@ -262,18 +332,22 @@
   /* 유닛 데이터는 이 과정에 쓰는 것만 불러온다(2026-09-25). 앱(index.html)은 214개를 다 싣지만 링크 학습지는
      과정 하나라 몇 개면 된다. 이게 없으면 마법 노트 장이 빠지고, 매거진형 수학 이야기(수학사 지면)의
      여는 물음·역사 문단·생각해 보기가 비었다(앱 편지함 인쇄와 다른 학습지가 나갔다). */
+  var requestedLayout = q.get('layout');
+  var unversionedMiddlePrint = !requestedLayout && (q.has('ck') || q.get('marks') === '1' || q.get('boxes') === 'original');
+  var legacyMiddleStrategy = ['middle-1','middle-2','legacy'].includes(requestedLayout) || unversionedMiddlePrint;
+  var legacyMiddleCurriculum = requestedLayout === 'middle-3' || legacyMiddleStrategy;
   var unitIds = {};
   var sParam = parseInt(q.get('s') || '', 10);
   var scheduled = q.get('hp')==='1' && q.get('hs') && window.NM_HIGH_PACING
     ? NM_HIGH_PACING.assignment(NM_COURSES,{courseKey:c,startSession:sParam,startDate:q.get('hs'),speed:Number(q.get('hv')||1),cadence:cad,weekKey:w,k:k}) : null;
-  var sourceCourses = personalAt ? personalAt.weekLessons.map(function(ref){return ref.kind==='middle-extension'?NM_MIDDLE_EXTENSION.course(ref.grade):NM_COURSES[ref.courseKey];})
+  var sourceCourses = personalAt ? personalAt.weekLessons.map(function(ref){return ref.kind==='middle-extension'?NM_MIDDLE_EXTENSION.course(ref.grade,legacyMiddleCurriculum):NM_COURSES[ref.courseKey];})
     : scheduled ? [...new Set(scheduled.lessons.map(function(ref){return ref.courseKey;}))].map(function(key){return NM_COURSES[key];}) : [course];
   sourceCourses.forEach(function(sourceCourse){sourceCourse.sessions.forEach(function(s){
     (s.magic || []).forEach(function(u){ (Array.isArray(u) ? u : [u]).forEach(function(x){ if(x) unitIds[x] = 1; }); });
     (s.drills || []).concat(s.creative || []).forEach(function(d){ var th = d && NM_THREADS[d.t]; if(th && th.unit) unitIds[th.unit] = 1; });
   });});
   var loads = Object.keys(unitIds).filter(function(id){ return /^[A-Za-z0-9-]+$/.test(id) && !(window.NM_UNITS && NM_UNITS[id]); }).map(function(id){
-    return new Promise(function(res){ var sc = document.createElement('script'); sc.src = 'data/units/' + id + '.js?v=20261026-c17c60';
+    return new Promise(function(res){ var sc = document.createElement('script'); sc.src = 'data/units/' + id + '.js?v=' + (id==='C-23'?'20261203-selfstudy':/^M-13[68]$/.test(id)?'20261203-high-order':'20261203-powers');
       sc.onload = sc.onerror = function(){ res(); }; document.head.appendChild(sc); });
   });
   Promise.all(loads).then(build);
@@ -285,33 +359,153 @@
   /* 표준 학습지(2026-10-28, 원장 「같은 과정·같은 회차는 같은 시험지 — 몇월 몇주는 표지·문자에만」).
      문항은 과정 + 회차로만 정해진다(exam.js standard). r = 회차(1부터) — 중·고등 묶음 과정은 수업 번호,
      나머지는 세션 번호. 주차(w)는 표지의 날짜 글자에만 쓴다. */
+  var outerEdition = window.NM_PEN_ARCHIVED_OUTER ? null : window.NM_MIDDLE_PAPER.outerEdition(q);
+  var legacyOuterCurriculum = window.NM_MIDDLE_PAPER.outerEligible(q) && !outerEdition;
+  if(legacyOuterCurriculum){
+    window.NM_COURSES=Object.fromEntries(Object.entries(NM_COURSES).map(function([key,c]){
+      return [key,c.previousOuter?{...c,sessions:c.previousOuter}:c];
+    }));
+    course=NM_COURSES[c];
+  }
   var compact = !!(course.studyPlan && course.studyPlan.lessons);
   var rParam = parseInt(q.get('r') || '', 10);
   var round = !personalPlan && q.get('hp') !== '1' && rParam >= 1 && rParam <= (compact ? course.studyPlan.lessons.length : course.sessions.length) ? rParam : null;
   if(q.has('r') && !round && !personalPlan && q.get('hp') !== '1') return fail(text('이 과정에 그 회차가 없어요. 학원에 새 링크를 요청해 주세요.','That round does not exist in this course. Ask the academy for a new link.','本课程没有这个回次，请向学院申请新链接。'));
-  var wk = personalPlan ? NM_EXAM.plannedEnvelope(personalAt.weekLessons,w,{name:name,cad:personalPlan.cadence,amount:personalPlan.amount,standard:true})
+  var wk = personalPlan ? NM_EXAM.plannedEnvelope(personalAt.weekLessons,w,{name:name,cad:personalPlan.cadence,amount:personalPlan.amount,standard:true,legacyMiddleStrategy:legacyMiddleStrategy,legacyMiddleCurriculum:legacyMiddleCurriculum,legacyOuterCurriculum:legacyOuterCurriculum})
     : round ? NM_EXAM.weeklyEnvelope(course, c, w, { k: 1, name: name, cad: 'w1', standard: true, compactHigh: compact,
-        lesson: compact ? round - 1 : undefined, startSession: compact ? null : round, sessionIdx: compact ? course.studyPlan.lessons[round - 1].startSession - 1 : round - 1 })
-    : NM_EXAM.weeklyEnvelope(course, c, w, { k: k, name: name, cad: cad, standard: true, sessionIdx: isNaN(sParam) ? null : sParam - 1, startSession:q.get('p')==='1'?sParam:null, compactHigh:q.get('p')!=='1'||q.get('hp')==='1', highStartDate:q.get('hp')==='1'?q.get('hs'):null, highSpeed:Number(q.get('hv')||1), legacySession:q.get('p')==='1'&&q.get('hp')!=='1' });
+        legacyMiddleStrategy:legacyMiddleStrategy,legacyMiddleCurriculum:legacyMiddleCurriculum, legacyOuterCurriculum:legacyOuterCurriculum, lesson: compact ? round - 1 : undefined, startSession: compact ? null : round, sessionIdx: compact ? course.studyPlan.lessons[round - 1].startSession - 1 : round - 1 })
+    : NM_EXAM.weeklyEnvelope(course, c, w, { k: k, name: name, cad: cad, standard: true, legacyMiddleStrategy:legacyMiddleStrategy,legacyMiddleCurriculum:legacyMiddleCurriculum, legacyOuterCurriculum:legacyOuterCurriculum, sessionIdx: isNaN(sParam) ? null : sParam - 1, startSession:q.get('p')==='1'?sParam:null, compactHigh:q.get('p')!=='1'||q.get('hp')==='1', highStartDate:q.get('hp')==='1'?q.get('hs'):null, highSpeed:Number(q.get('hv')||1), legacySession:q.get('p')==='1'&&q.get('hp')!=='1' });
   if(!wk) return fail(q.get('hs') ? text('이 주에 배정된 학습지가 없어요. 시작일과 학습 속도를 확인해 주세요.','No worksheet is scheduled for this week. Check the start date and pace.','本周未安排学习单，请确认开始日期和学习速度。') : text('이 과정에는 아직 학습지가 없어요.','No worksheet is available for this course yet.','本课程暂时没有学习单。'));
+  var prime = window.NM_PRIME_WORKSHEET?.use(q);
+  var primeEdition = window.NM_PRIME_WORKSHEET?.available(q);
+  var middlePaper = (wk.cover.compactMiddle || (!wk.planned && /^middle[123]$/.test(course.tier)))
+    ? window.NM_MIDDLE_PAPER?.edition(q) : null;
+  // Keep explicitly assigned amounts and old numbered delivery links on their original set.
+  var hasEdition = round && wk.cover.compactHigh && !wk.cover.compactMiddle && (!q.has('amt') || q.get('view') === 'core');
+  var core = hasEdition && q.get('view') !== 'full' && (q.get('marks') !== '1' || q.get('view') === 'core');
+  if(core)wk=NM_EXAM.coreHighWorksheet(wk);
   var items = wk.items, wsId = wk.wsId, cover = wk.cover, units = wk.units, title = wk.title;
   if(round && cover){
     /* 학습 안내 쪽 첫 줄에 「N회차 · 연습량」만 붙인다. 날짜(월·주차)는 쓰지 않는다 — 2026-10-24 원장 「과정만 쓰면 되지」
        (표지·학습 안내에 월호·달력 월·주차 금지, gfield-textbook-design 스킬). 날짜는 문자에만. 묶음 과정은 제목에 「수업 N」이 이미 있다. */
-    var parts = []; if(!compact) parts.push(round + '회차');
-    if(cover.amount != null && cover.amount > 1) parts.push(text('문제 UP','Problems UP','题量 UP'));   // 1.25배 판(원장 「많은 연습량 말고 문제 up」)
+    var parts = []; if(!compact) parts.push(text(round + '회차', 'Round ' + round, '第' + round + '次'));   // 영어·중국어판에 「8회차」가 한국어로 찍혔다(2026-11-22)
+    if(core)parts.push(text('핵심 학습','Core practice','核心练习'));
+    else if(hasEdition && q.get('view') === 'full')parts.push(text('전체 연습','Full practice','完整练习'));
+    else if(cover.amount != null && cover.amount > 1) parts.push(text('문제 UP','Problems UP','题量 UP'));   // 1.25배 판(원장 「많은 연습량 말고 문제 up」)
     cover = Object.assign({}, cover, { roundLabel: parts.join(' · ') });
   }
   if(personalPlan)window.NM_WS_ENVELOPE=wk;
   document.title = 'Numbers of Magic' + (name ? ' · ' + name : '') + ' — ' + wsId;
-  sub.textContent = (name ? name + ' · ' : '') + w + ' · ' + (personalPlan?'':c+'. ') + title;
+  /* 막대에는 과정 이름과 이름·회차만. 주차 열쇠(2026-W47)·과정 번호(C4.) 같은 안쪽 표시는 보이지 않는다(쪽 제목 document.title 에는 남는다) */
+  document.getElementById('wsTitle').textContent = title;
+  sub.textContent = [name && name !== 'check' ? name : '', round && !compact ? text(round + '회차', 'Round ' + round, '第' + round + '次') : ''].filter(Boolean).join(' ') || text('주간 학습지','Weekly worksheet','每周学习单');
 
   try{
-    NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions });
+    if(prime){
+      document.body.classList.add('ws-prime');
+      var paperSize = document.createElement('style');
+      paperSize.textContent = '@page{size:A4;margin:10mm}';
+      document.head.appendChild(paperSize);
+      NM_PRIME_WORKSHEET.render(name === 'check' ? '' : name);
+      document.title = '소인수분해 · 수의 마법';
+      document.getElementById('wsTitle').textContent = '소인수분해';
+      sub.textContent = '중1 · 1회차';
+    }else{
+      NM_EXAM.renderPrintMulti(items, wsId, { mixed: 20, cover: cover, units: units, courseSessions: wk.courseSessions, middlePaper:middlePaper });
+    }
   }catch(e){ return fail(text('학습지를 만드는 중 문제가 생겼어요: ','Could not create the worksheet: ','生成学习单时出现问题：') + (e && e.message || e)); }
+  if((hasEdition || primeEdition) && q.get('marks') !== '1'){
+    var editions=document.createElement('nav');
+    editions.className='ws-editions';
+    editions.setAttribute('aria-label',text('학습지 종류','Worksheet edition','学习单版本'));
+    var active = prime ? 'prime' : core ? 'core' : 'full';
+    var editionsList = primeEdition ? [['prime','기본 학습지'],['full','전체 연습']]
+      : [['core',text('핵심 학습','Core practice','核心练习')],['full',text('전체 연습','Full practice','完整练习')]];
+    editionsList.forEach(function(entry){
+      var link=document.createElement('a'),url=new URL(location.href);
+      url.searchParams.set('view',entry[0]);
+      url.searchParams.delete('auto');
+      url.searchParams.delete('mode');
+      url.hash='';
+      link.href=url.href;
+      link.textContent=entry[1];
+      if(entry[0]===active)link.setAttribute('aria-current','page');
+      editions.appendChild(link);
+    });
+    printBtn.after(editions);
+  }
   /* renderPrintMulti 는 시트를 body 직속으로 붙인다. 인쇄 CSS가 body>*:not(.nm-print-sheet)를 숨기므로
      다른 요소 안으로 옮기면 인쇄(PDF)가 백지가 된다 — 그대로 둔다(2026-09-05 확인). */
-  document.getElementById('wsPrint').onclick = function(){ window.print(); };
+  setupNup();
+  function setupModes(interactive){
+    var pen=document.getElementById('wsPen'), photo=document.getElementById('wsPhoto');
+    var body=document.body, group=document.createElement('div');
+    group.className='ws-modes'; group.setAttribute('role','group');
+    group.setAttribute('aria-label',text('학습지 모드','Worksheet mode','学习单模式'));
+    if(interactive){
+      printBtn.before(group);
+      [pen,photo,printBtn].forEach(function(b){if(b)group.appendChild(b);});
+    }
+    if(pen)pen.title=text('두 손가락으로 확대하거나 이동해요. 배율을 누르면 화면에 맞아요.',
+      'Pinch to zoom or pan. Tap the percentage to fit the page.', '双指缩放或移动。轻触百分比可适应屏幕。');
+    if(interactive && !photo && window.NM_PHOTO_GRADE && !NM_PHOTO_GRADE._pages().length){
+      var help=document.createElement('button');
+      help.type='button';
+      help.textContent=text('정답지 보기','Answer key','查看答案');
+      var key=document.querySelector('.nm-print-answer-key');
+      if(key){
+        help.onclick=function(){
+          select('read');
+          window.scrollTo(0,window.scrollY + key.getBoundingClientRect().top - document.getElementById('wsBar').offsetHeight - 8);
+        };
+        printBtn.before(help);
+      }
+      if(q.get('mode')==='photo')sub.textContent=text('사진으로 채점할 수 있는 문제가 없어요. 종이 정답지를 확인해 주세요.',
+        'No photo grading on this sheet. Use the printed key.', '本学习单不支持拍照评分。请对照打印的答案。');
+    }
+    function select(mode){
+      body.dataset.wsMode=mode;
+      if(pen && NM_PEN_SHEET.isOn()!==(mode==='pen'))NM_PEN_SHEET.setOn(mode==='pen');
+      if(photo)photo.setAttribute('aria-pressed',String(mode==='photo'));
+      printBtn.setAttribute('aria-pressed',String(mode==='print'));
+    }
+    window.addEventListener('nm-pen-change',function(){
+      if(!pen)return;
+      if(NM_PEN_SHEET.isOn())select('pen');
+      else if(body.dataset.wsMode==='pen')select('read');
+    });
+    var returnMode='read';
+    function openPhoto(pg){
+      returnMode=body.dataset.wsMode;
+      select('photo');
+      NM_PHOTO_GRADE.open(pg);
+    }
+    if(photo){
+      photo.setAttribute('aria-haspopup','dialog');
+      photo.onclick=function(){openPhoto();};
+      window.addEventListener('nm-photo-close',function(){
+        if(body.dataset.wsMode==='photo')select(returnMode);
+      });
+    }
+    printBtn.onclick=function(){
+      var prev=body.dataset.wsMode;
+      select('print');
+      if(!window.NM_PRINT_NUP){window.print();return;}
+      NM_PRINT_NUP.ask({onCancel:function(){select(prev);}});
+      var options=document.querySelector('.nm-nup-opts');
+      if(options && document.querySelector('.nm-ph-qr')){
+        var tip=document.createElement('p');
+        tip.textContent=text('사진 채점은 한 장에 한 쪽씩 인쇄하세요. 두 쪽씩 인쇄하면 채점 QR이 빠져요.',
+          'Print one page per sheet for photo grading. Two-page prints omit the grading QR code.',
+          '拍照评分请每张打印一页。每张两页时不印评分二维码。');
+        options.before(tip);
+      }
+    };
+    var initial=q.get('mode');
+    select(initial==='print'?'print':pen && (initial==='pen'||NM_PEN_SHEET.isOn())?'pen':
+      photo && q.get('marks')==='1'?'photo':'read');
+    if(initial==='photo' && photo)openPhoto(Number(q.get('pg'))||undefined);
+  }
   /* A4 폭을 화면 폭에 맞춘다(여백 16px). 넓은 화면에서는 1(원본 크기). */
   function fitWidth(){
     var sheetPx = 794; // 210mm @96dpi
@@ -320,13 +514,55 @@
   }
   fitWidth();
   window.addEventListener('resize', fitWidth);
-  /* 글꼴(Pretendard·Gowun Batang·KaTeX)이 다 내려온 뒤에 준비 표시 — PDF 생성기가 이 플래그를 기다린다 */
+  /* 글꼴(Pretendard·Noto Serif KR·KaTeX)이 다 내려온 뒤에 준비 표시 — PDF 생성기가 이 플래그를 기다린다 */
   var fontsReady = window.NM_LAST_PRINT_READY || ((document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve());
   var timeout = new Promise(function(r){ setTimeout(r, 8000); });
-  Promise.race([fontsReady, timeout]).then(function(){ setTimeout(function(){ window.NM_WS_READY = true;
-    if(window.NM_PEN_SHEET && q.get('auto') !== '0') NM_PEN_SHEET.mount();
-    if(location.hash === '#nm-paper-tool'){
-      var tool = document.getElementById('nm-paper-tool');
+  Promise.race([fontsReady, timeout]).then(function(){ setTimeout(function(){
+   // auto=0 is also used by managed SMS links. Keep these interactive.
+   var interactive=prime||middlePaper||q.get('auto')!=='0'||q.has('mode')||q.get('p')==='1'||hasPersonal;
+   var ready = function(){
+    printBtn.disabled=false;
+    if(window.NM_PEN_SHEET && interactive) NM_PEN_SHEET.mount();
+    setupModes(interactive);
+    var previousLayout = (middlePaper || outerEdition) && window.NM_PEN_SHEET?.previousInkLayout();
+    if(previousLayout || window.NM_PEN_ARCHIVED_OUTER){
+      var older = new URL(location.href);
+      older.searchParams.set('layout',previousLayout || window.NM_MIDDLE_PAPER.OUTER_VERSION);
+      ['auto','mode','pg','ck','marks','boxes'].forEach(function(key){older.searchParams.delete(key);});
+      older.hash = '';
+      var legacyLink = document.createElement('a');
+      legacyLink.className = 'ws-tools';
+      legacyLink.href = older.href;
+      legacyLink.textContent = previousLayout ? text('이전 필기 보기','View previous handwriting','查看以前的手写记录')
+        : text('새 학습지 보기','Open the new worksheet','打开新版学习单');
+      document.getElementById('wsBar').appendChild(legacyLink);
+    }
+    window.NM_WS_READY = true;
+    if(auto)Promise.resolve(fontsReady).then(function(){setTimeout(function(){window.print();},50);});
+    var contents=document.getElementById('nm-study-contents');
+    if(contents){
+      // A native menu stays legible even when the A4 preview is scaled down.
+      var menu=document.createElement('select');
+      menu.setAttribute('aria-label','학습일 또는 단원으로 이동');
+      menu.add(new Option('목차',''));
+      menu.add(new Option('전체 목차',contents.id));
+      var finalCheck = document.querySelector('.nm-middle-final[id]');
+      if(finalCheck)menu.add(new Option(text('파이널 체크','Final Check','最终检查'),finalCheck.id));
+      contents.querySelectorAll('.nm-high-days a,.nm-cvw-name a').forEach(function(a){
+        menu.add(new Option(a.innerText.replace(/\s+/g,' '),a.hash.slice(1)));
+      });
+      var concepts=document.createElement('optgroup');
+      concepts.label='개념 바로 보기';
+      document.querySelectorAll('.nm-high-foundation-page .nm-mzs-title').forEach(function(title){
+        var page=title.closest('.nm-high-foundation-page');
+        if(page.id)concepts.appendChild(new Option(title.innerText.trim()+' · '+page.id.split('-').pop()+'쪽',page.id));
+      });
+      if(concepts.children.length)menu.appendChild(concepts);
+      menu.onchange=function(){jumpToPage(menu.value);menu.selectedIndex=0;};
+      document.getElementById('wsTools').before(menu);
+    }
+    function jumpToPage(id){
+      var tool = document.getElementById(id);
       if(tool){
         // zoom으로 줄인 종이의 scroll-margin도 작아진다. 화면 메뉴 높이는 실제 px로 뺀다.
         var bar = document.getElementById('wsBar');
@@ -334,6 +570,20 @@
         window.scrollTo(0, window.scrollY + tool.getBoundingClientRect().top - offset);
       }
     }
+    if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
+   };
+   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261206-lesson-connection';
+   function photoUnavailable(){
+     sub.textContent=text('사진 채점을 불러오지 못했어요. 새로고침해 주세요.','Photo grading unavailable. Reload to try again.','拍照评分加载失败。请刷新。');
+     ready();
+   }
+   ph.onload = function(){
+     try{ NM_PHOTO_GRADE.mount({ marksOnly:!interactive, week:w, core:!!core, prime:prime, middlePaper:middlePaper, outerEdition:outerEdition,
+       plan:personalPlan, lessons:wk.planned ? wk.lessons : null }); }
+     catch(e){ console.error(e); photoUnavailable(); return; }
+     ready();
+   };
+   ph.onerror=photoUnavailable; document.head.appendChild(ph);
   }, 300); });
   }
 })();

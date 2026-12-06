@@ -22,7 +22,7 @@ window.NM_UNITS['M-157'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'정해진 등산로 구간에서 가장 높은 곳은 봉우리일 수도 있지만, 오르막이 계속되는 길이라면 구간의 끝이 가장 높을 수도 있습니다. 그래서 극값과 끝점을 모두 봐야 합니다.',
         en:'On a set stretch of trail the highest point may be a peak, but if the path keeps climbing, the end of the stretch may be highest. So look at both the extreme values and the end points.',

@@ -29,7 +29,7 @@ window.NM_UNITS['M-41'] = {
         en:'In the legend the answer is 18,446,744,073,709,551,615 grains. Only doubling each square, yet no kingdom could pay it. Doubling starts slow and then turns terrifyingly fast.',
         zh:'传说中的答案是18,446,744,073,709,551,615粒。每格只翻一倍，却是整个王国也付不起的数目。翻倍一开始很慢，随后快得吓人。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 일반항 aₙ=a₁×r^(n-1)',en:'1) The general term aₙ=a₁×r^(n-1)',zh:'① 通项公式aₙ=a₁×r^(n-1)'},
         head:{ko:'a_1=2,\\;r=3 \\;\\Rightarrow\\; a_4 = 54',en:'a_1=2,\\;r=3 \\;\\Rightarrow\\; a_4 = 54',zh:'a_1=2,\\;r=3 \\;\\Rightarrow\\; a_4 = 54'},

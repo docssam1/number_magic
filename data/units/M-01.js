@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['M-01'] = {
   id:'M-01', tier:'middle1', level:'29', order:1,
   generator:'md1_intConcept',
-  title:{ ko:'정수 개념·수직선', en:'Integers & the Number Line', zh:'整数概念与数轴' },
+  title:{ ko:'정수와 수직선', en:'Integers & the Number Line', zh:'整数概念与数轴' },
   subtitle:{ ko:'해발과 해저, 득점과 실점 — 0을 기준으로 반대 방향에 이름을 붙입니다', en:'Above and below sea level, points scored and lost — naming the two directions from 0', zh:'海拔与海拔以下，得分与失分——给0两侧的方向起名字' },
   icon:'🌋',
   symbols:[
@@ -25,7 +25,7 @@ window.NM_UNITS['M-01'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'해발 500m인 산도 있고, 해저 500m인 바다도 있습니다. 둘 다 "500"인데 왜 반대일까요?',
         en:'There is a mountain 500m above sea level, and an ocean floor 500m below it. Both are "500" — so why are they opposites?',

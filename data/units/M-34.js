@@ -21,7 +21,7 @@ window.NM_UNITS['M-34'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'두 직선이 평행한지, 수직인지 그림 없이 식만 보고 알 수 있을까요? 계수 안에 그 답이 숨어 있다고 합니다.',
         en:'Can you tell whether two lines are parallel or perpendicular just from their equations, without drawing them? The answer is hidden in the coefficients.',

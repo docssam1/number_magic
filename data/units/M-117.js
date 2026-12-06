@@ -22,7 +22,7 @@ window.NM_UNITS['M-117'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'바닥에 놓인 공은 바닥에 딱 한 점에서 닿습니다. 공의 중심 높이가 곧 반지름입니다. 좌표평면에서 x축이 바닥이면, 중심의 y 좌표가 반지름을 알려 줍니다.',
         en:'A ball resting on the floor touches it at exactly one point, and the height of its center is the radius. If the x-axis is the floor, the center’s y-coordinate tells you the radius.',

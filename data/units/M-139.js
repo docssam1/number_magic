@@ -22,7 +22,7 @@ window.NM_UNITS['M-139'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'소리의 크기를 나타내는 데시벨처럼, 로그는 큰 범위를 작은 눈금으로 줄여 줍니다. 1 부터 8 까지의 x 가 log₂x 에서는 0 부터 3 까지로 줄어듭니다.',
         en:'Like decibels for loudness, logarithms squeeze a huge range into a small scale: x from 1 to 8 becomes log₂x from 0 to 3.',

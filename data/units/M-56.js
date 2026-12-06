@@ -21,7 +21,7 @@ window.NM_UNITS['M-56'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'피타고라스 정리(a²=b²+c²)는 직각(90°)일 때만 쓸 수 있습니다. 그런데 각이 90°가 아니라면 어떻게 할까요? 코사인법칙은 피타고라스 정리를 어떤 각에서도 쓸 수 있게 "확장"한 공식입니다.',
         en:'The Pythagorean theorem (a²=b²+c²) only works for a right angle (90°). But what if the angle isn\'t 90°? The law of cosines is a formula that "extends" the Pythagorean theorem to work for any angle.',

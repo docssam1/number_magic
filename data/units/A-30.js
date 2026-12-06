@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-30'] = {
   id:'A-30', tier:'beginner', level:'A', order:30,
   generator:'subFromFront',
-  title:{ ko:'앞부터 빼기', en:'Subtract from the Front', zh:'从前往后减' },
+  title:{ ko:'높은 자리부터 빼기', en:'Subtract from the Front', zh:'从前往后减' },
   subtitle:{ ko:'높은 자리수부터 차례로 빼서 결과를 누적해요', en:'Subtract digit by digit from the highest place value, accumulating the result', zh:'从最高位开始逐位相减，累积结果' },
   icon:'⬅️',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-30'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 높은 자리부터 차례로 빼요', en:'1) Subtract from the highest place first', zh:'① 从最高位开始依次减' },
         head:{ ko:'백 → 십 → 일 순서로 빼요', en:'Hundreds → Tens → Ones', zh:'百位→十位→个位，依次相减' },

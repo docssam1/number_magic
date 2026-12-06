@@ -88,7 +88,7 @@
     ] };
 
   /* ── NL40 수나무·꼭지점·바퀴 ── */
-  T.NL40 = { name: { ko: '수나무·꼭지점·바퀴', en: 'Number Trees, Corners & Wheels', zh: '数树、顶点与圆盘' }, gen: 'nl40_diagram', prereq: ['NL5'],
+  T.NL40 = { name: { ko: '수와 도형의 규칙', en: 'Number Trees, Corners & Wheels', zh: '数树、顶点与圆盘' }, gen: 'nl40_diagram', prereq: ['NL5'],
     instr: { ko: '규칙에 맞게 빈 곳에 알맞은 수를 쓰시오.', en: 'Write the right number in each empty spot.', zh: '按规则在空处填上合适的数。' },
     concept: C('그림 속 칸들은 더하기로 이어져 있어요. 수나무는 부모 = 두 자식의 합, 꼭지점 도형은 변 위의 수 = 양쪽 꼭지점의 합이에요.',
       'The spots in these pictures are linked by adding: a tree circle is the sum of its two branches, and a number on a side is the sum of the two corners beside it.',
@@ -122,7 +122,7 @@
     ] };
 
   /* ── NL42 규칙표와 수 상자 ── */
-  T.NL42 = { name: { ko: '규칙표와 수 상자', en: 'Rule Tables & Number Boxes', zh: '规则表与数字盒' }, gen: 'nl42_rules', prereq: ['NL11'],
+  T.NL42 = { name: { ko: '표에서 수의 규칙 찾기', en: 'Rule Tables & Number Boxes', zh: '规则表与数字盒' }, gen: 'nl42_rules', prereq: ['NL11'],
     instr: { ko: '규칙을 찾아 빈 칸을 채우시오.', en: 'Find the rule and fill the blanks.', zh: '找出规则，填空。' },
     concept: C('규칙대로 수가 바뀌어요. +2 규칙이면 3은 5가 되고, 5는 7이 돼요. 규칙이 안 보이면 이미 채워진 두 칸을 비교해서 찾아요.',
       'Numbers change by a rule: with +2, 3 becomes 5 and 5 becomes 7. If the rule is hidden, compare two filled columns to find it.',
@@ -141,7 +141,7 @@
     ] };
 
   /* ── NL43 숨은 구슬·암호·합 잇기 ── */
-  T.NL43 = { name: { ko: '숨은 구슬·그림 암호·합 잇기', en: 'Hidden Beads, Codes & Sum Match', zh: '藏起来的珠子·图案密码·连和' }, gen: 'nl43_hidden', prereq: ['NL2'],
+  T.NL43 = { name: { ko: '그림과 수의 규칙', en: 'Hidden Beads, Codes & Sum Match', zh: '藏起来的珠子·图案密码·连和' }, gen: 'nl43_hidden', prereq: ['NL2'],
     instr: { ko: '그림을 보고 알맞은 수를 쓰거나 이으시오.', en: 'Look at the picture and write or join.', zh: '看图，写出合适的数或连线。' },
     concept: C('보이지 않는 부분은 전체에서 보이는 부분을 빼면 알 수 있어요. 구슬이 모두 8개인데 5개가 보이면 상자에는 3개 있어요.',
       'You can find the hidden part by taking the part you can see away from the whole: 8 beads in all and 5 showing means 3 are in the box.',

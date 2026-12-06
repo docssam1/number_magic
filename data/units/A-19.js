@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-19'] = {
   id:'A-19', tier:'beginner', level:'A', order:19,
   generator:'fillReverse',
-  title:{ ko:'반대로 채우기', en:'Reverse Fill', zh:'反向填空' },
+  title:{ ko:'덧셈을 이용한 뺄셈', en:'Reverse Fill', zh:'反向填空' },
   subtitle:{ ko:'A-B=□ 대신 B+□=A 로 생각해요', en:'Think B + □ = A instead of A - B = □', zh:'把A-B=□想成B+□=A' },
   icon:'🔄',
 
@@ -23,7 +23,7 @@ window.NM_UNITS['A-19'] = {
         en:'7,000 won. Walk the story backwards and it unravels in one line: before the last payment 8,000, before doubling 4,000, before that 4,000+8,000 = 12,000, and so on. It is the same magic as turning a subtraction into an addition.',
         zh:'7000元。从结尾倒着推，一行就解开了：最后付款前是8000，翻倍前是4000，再往前是4000+8000=12000……这和把减法反过来当加法想是同一个魔法。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 뺄셈을 덧셈으로 뒤집어요', en:'1) Flip subtraction to addition', zh:'① 把减法翻转成加法' },
         head:{ ko:'빼는 대신 더해서 채우기!', en:'Instead of subtracting, fill by adding!', zh:'不用减，用加法来填！' },

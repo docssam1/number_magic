@@ -13,7 +13,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-02'] = {
   id:'A-02', tier:'beginner', level:'A', order:2,
   generator:'move10',
-  title:{ ko:'수를 이사시켜요', en:'Move the Numbers', zh:'把数字搬过去' },
+  title:{ ko:'수를 나누어 10을 만드는 덧셈', en:'Move the Numbers', zh:'把数字搬过去' },
   subtitle:{ ko:'부족한 만큼 이웃 수에서 빌려와 10을 만들기', en:'Borrow just enough from the other number to make 10', zh:'从旁边的数借一点凑成10' },
   icon:'🚚',
 
@@ -32,7 +32,7 @@ window.NM_UNITS['A-02'] = {
 
   /* ── STEP2 디스커버: 수를 이사시키는 개념 3단(mathSteps로 순서대로 전개) ── */
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 수는 나뉘어 있어요',en:'1) Numbers are made of parts',zh:'① 数字是拼出来的'},
         head:{ko:'7은 그냥 7이 아니에요',en:'7 isn\'t just 7',zh:'7不只是7'},

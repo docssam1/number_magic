@@ -18,8 +18,8 @@ const entries={
  reader:['펼쳐진 수의 마법 책','Numbers of Magic open book','展开的数字魔法书'],
  home:['책 표지로 돌아가기','Return to the cover','返回封面'],
  consult:['오픈톡 상담 ↗','Contact us ↗','咨询我们 ↗'],
- discovery:['작은 발견이, 수학의 자신감으로.','Small discoveries. Growing confidence.','小小发现，建立数学自信。'],
- hero:['수를 움직이면<br>생각이 보입니다.','Move the numbers.<br>See the thinking.','动一动数字，<br>看见思路。'],
+ discovery:['태블릿 펜 풀이 · 사진 채점','Tablet pen practice and photo grading','平板手写与拍照批改'],
+ hero:['필산·창의연산·문장제<br>연산을 한 흐름으로', 'Written arithmetic, creative strategies and word problems<br>Learn them together', '笔算、创意运算与应用题<br>连起来学'],
  heroFoot:['유아 · 똑같이 만들기','Early years · equal sharing','幼儿 · 平均分一分'],
  tryLabs:['중·고등 체험하기 ↗','Explore the labs ↗','体验数学实验 ↗'],
  invitation:['교과와 사고력을 이어 주는<br>연산과 언어사고력.','Calculation and reasoning.<br>From patterns to word problems.','运算与语言思考，<br>连接课内数学与思维。'],
@@ -33,7 +33,7 @@ const entries={
  labLevels:['체험 단계','Lab level','实验阶段'], sheetLevels:['학습지 단계','Worksheet level','学习单阶段'],
  preschool:['유아','Early years','幼儿'], elementary:['초등','Primary','小学'], middle:['중등','Middle','初中'], high:['고등','High','高中'],
  village:['마을 소개','Explore the village','探索村庄'],
- villageFrame:['숫자 친구와 함께 둘러보는 실제 수의 마법 3D 마을','Explore the real 3D village with number friends','和数字朋友一起探索真实3D村庄'],
+ villageFrame:['숫자 친구와 함께 둘러보는 수의 마법 3D 체험 마을','Explore the 3D village tour with number friends','和数字朋友一起探索3D体验村庄'],
  sheetLead:['발견한 원리를, 내 것으로.','Make each discovery your own.','把发现的原理变成自己的本领。'],
  sheetTitle:['읽고, 생각하고, 직접 풉니다.','Read. Think. Solve.','读一读，想一想，动手解题。'],
  concept:['개념 이해','Understand','理解概念'], practice:['연산 연습','Practise','运算练习'], extend:['생각의 확장','Think further','拓展思考'],
@@ -51,12 +51,13 @@ const entries={
  controls:['소개 영상 재생 조작','Film playback controls','视频播放控制'],play:['재생','Play','播放'],pause:['일시정지','Pause','暂停'],mute:['음소거','Mute','静音'],unmute:['소리 켜기','Unmute','开启声音'],seek:['영상 재생 위치','Playback position','播放位置'],
  previous:['이전 책장','Previous spread','上一跨页'],next:['다음 책장','Next spread','下一跨页'],chapters:['책의 차례','Book chapters','书本目录'],
  navVideo:['영상','Film','视频'],navMenu:['발견','Discover','发现'],navLabs:['체험','Labs','实验'],navVillage:['마을','Village','村庄'],navWorksheet:['학습지','Practice','学习单'],navRoadmap:['로드맵','Journey','路线'],
+ worksheetCut:['풀이와 채점','Practice and grading','练习与批改'],
  videoNote:['','Original film in Korean','韩语原版视频'],sampleNote:['','Original worksheet samples in Korean','韩语原版学习单节选']
 };
 function t(key,vars){const values=entries[key];let result=values?values[languages.indexOf(language)]:key;Object.entries(vars||{}).forEach(([k,v])=>{result=result.split('{'+k+'}').join(String(v));});return result;}
 const bindings=[
  ['.skip-link','skip'],['.cover-kicker','kicker'],['.cover-edition','edition'],['.cover-name-ko','name'],['.cover-math-caption','caption'],['.open-hint','open'],['#openBook','openAria','aria-label'],['[data-scene="reader"]','reader','aria-label'],['#bookHome','home','aria-label'],['.consult-link','consult'],
- ['.welcome-heading p','discovery'],['#menuTitle','hero','html'],['.welcome-foot>span','heroFoot'],['.welcome-foot [data-route="labs"]','tryLabs'],['.invitation-copy>p','invitation','html'],['.invitation-copy [data-route="video"]','travel'],['#teaserVideo','preview','aria-label'],['[data-panel="video"],#introVideo','film','aria-label'],['.cut-switch','chooseFilm','aria-label'],['[data-cut="full"]','full'],['[data-cut="short"]','short'],['#videoFinish [data-route="worksheet"],#openSamples','openSample'],
+ ['[data-cut=worksheet]','worksheetCut'], ['.welcome-heading p','discovery'],['#menuTitle','hero','html'],['.welcome-foot>span','heroFoot'],['.welcome-foot [data-route="labs"]','tryLabs'],['.invitation-copy>p','invitation','html'],['.invitation-copy [data-route="video"]','travel'],['#teaserVideo','preview','aria-label'],['[data-panel="video"],#introVideo','film','aria-label'],['.cut-switch','chooseFilm','aria-label'],['[data-cut="full"]','full'],['[data-cut="short"]','short'],['#videoFinish [data-route="worksheet"],#openSamples','openSample'],
  ['.panel-labs>.section-heading p','labLead'],['.panel-labs .level-tabs,.lab-page-switch','labLevels','aria-label'],['.panel-worksheet .level-tabs','sheetLevels','aria-label'],['[data-panel="village"]','village','aria-label'],['#villageFrame','villageFrame','title'],['.panel-worksheet>.section-heading p','sheetLead'],['#worksheetTitle','sheetTitle'],['.sample-sequence span:nth-of-type(1)','concept'],['.sample-sequence span:nth-of-type(2)','practice'],['.sample-sequence span:nth-of-type(3)','extend'],['#wordPreview','wordPreview'],['#samplePreview','openSample','aria-label'],['#samplePreview>span','excerpt'],['[data-zoom="0"]','leftSheet','aria-label'],['[data-zoom="1"]','rightSheet','aria-label'],['#closeSamples','backIntro'],['#sheetPrev','previousSheet','aria-label'],['#sheetNext','nextSheet','aria-label'],['#zoomSheet','zoom'],['#sheetZoom','zoomTitle','aria-label'],['#zoomClose','close'],['#zoomClose','closeZoom','aria-label'],['#zoomImage','zoomTitle','alt'],
  ['.panel-roadmap>.section-heading p','roadmapLead'],['#roadmapTitle','roadmapTitle'],['.pace-control>div','paceGroup','aria-label'],['[data-pace="1"]','once'],['[data-pace="2"]','twice'],['#roadmapRows','journey','aria-label'],['.roadmap-note>span','starting'],['#stageExample>p','example'],['.roadmap-footer .primary-button','enter'],['.roadmap-footer .text-button:not(.join-link)','startingConsult'],['.roadmap-footer .join-link','joinKeep'],['.roadmap-footer .join-link','joinKeepTip','title'],['#cinemaControls','controls','aria-label'],['#videoProgress','seek','aria-label'],['#bookBack','previous','aria-label'],['#bookNext','next','aria-label'],['.chapter-nav','chapters','aria-label']
 ];

@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-22'] = {
   id:'A-22', tier:'beginner', level:'A', order:22,
   generator:'splitSubtract',
-  title:{ ko:'쪼개서 빼기', en:'Split & Subtract', zh:'拆分相减' },
+  title:{ ko:'뺄 수를 나누어 계산하기', en:'Split & Subtract', zh:'拆分相减' },
   subtitle:{ ko:'빼는 수를 □0 + 나머지로 쪼개서 두 번에 나눠 빼요', en:'Split the subtrahend into a round ten plus remainder, then subtract twice', zh:'把减数拆成整十数加余数，分两步相减' },
   icon:'🔪',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-22'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 빼는 수를 □0 + 나머지로 쪼개요', en:'1) Split subtrahend into □0 + remainder', zh:'① 把减数拆成整十数加余数' },
         head:{ ko:'먼저 큰 부분(□0)을 빼고, 남은 수를 또 빼요', en:'Subtract the big part (□0) first, then the remainder', zh:'先减大的部分（整十数），再减余数' },

@@ -142,7 +142,7 @@ function front(cv,m){
  const ko=m.lang==='ko',zh=m.lang==='zh',course=ko?'과정':zh?'课程':'Course',nameLabel=ko?'이름':zh?'姓名':'Name';
  return '<section class="nm-print-cover nm-series-front '+(m.academic?'nm-series-academic':'nm-series-children')+'" style="--series-ground:'+m.ground+';--series-accent:'+m.accent+'" data-series-level="'+esc(m.level)+'">'
  +'<div class="nm-series-brand"><img src="assets/gfield-logo.svg" alt="GFIELD"><span>NUMBERS OF MAGIC</span></div>'
- +'<div class="nm-series-front-copy"><p class="nm-series-level">'+esc(m.level)+(m.number?' · '+course+' '+esc(m.number):'')+'</p><h1>'+esc(m.title)+'</h1></div>'
+ +'<div class="nm-series-front-copy"><p class="nm-series-level">'+esc(m.level)+'</p><div class="nm-series-course"><span>'+course+'</span><strong>'+esc(m.number||'0')+'</strong></div><h1>'+esc(m.title)+'</h1></div>'
  +'<div class="nm-series-front-art">'+illustration(m)+(!m.academic?'<img class="nm-series-hero" src="assets/characters/'+m.hero+'.png" alt="">':'')+'</div>'
  +'<div class="nm-series-front-bottom"><div><span>'+nameLabel+'</span><b>'+esc(cv.name||'________________')+'</b></div><div><span>'+esc(ko?'나의 수학 노트':zh?'我的数学笔记':'My mathematics notebook')+'</span><b>'+esc(ko?'수의 마법':'Numbers of Magic')+'</b></div></div></section>';
 }
@@ -151,6 +151,38 @@ function decorate(sheet,cv){
  sheet.classList.add('nm-series-sheet',m.academic?'nm-series-academic':'nm-series-children');
  sheet.style.setProperty('--series-accent',m.academic?'#2f6b4a':m.accent);
  sheet.dataset.seriesLevel=m.level;
+ // Story pockets repeat one instruction in every cell. Print it once above
+ // the grid so the 19 mm writing boxes keep their full size.
+ if(m.number==='0')for(const page of sheet.querySelectorAll('.nm-w2-page')){
+  const items=[...page.querySelectorAll('.nm-w2-item')];
+  if(items.length<2||!items.every(it=>it.querySelector('.nm-nl-g1315-story')))continue;
+  const asks=items.map(it=>it.querySelector(':scope > .nm-print-ask'));
+  if(asks.some(a=>!a)||!asks.every(a=>a.textContent===asks[0].textContent))continue;
+  let instruction=page.querySelector(':scope > .nm-w2-instr');
+  if(!instruction){instruction=document.createElement('div');instruction.className='nm-w2-instr';page.querySelector(':scope > .nm-w2-grid').before(instruction);}
+  instruction.textContent=asks[0].textContent;
+  page.dataset.commonInstruction=instruction.textContent;
+  asks.forEach(a=>a.remove());
+ }
+ // Korean score stories: keep each large answer box with its label and unit,
+ // instead of breaking a sentence around 19 mm inline boxes.
+ if(m.number==='0'&&m.lang==='ko')for(const story of sheet.querySelectorAll('.nm-w2-item .nm-nl-g1315-story')){
+  const boxes=[...story.querySelectorAll('.nm-nl-g1315-blank')],text=story.textContent;
+  if(boxes.length!==3||!text.includes('이긴 팀은')||!text.includes('모두 합쳐'))continue;
+  const animal=story.querySelector('.nm-nl-g1315-psv'),title=document.createElement('div');
+  title.className='nm-c0-story-title';if(animal)title.append(animal);
+  let heading=text.split('.')[0].trim();
+  const animalText=(animal?.textContent||'').trim();
+  if(animalText&&heading.startsWith(animalText))heading=heading.slice(animalText.length).trim();
+  title.append(document.createTextNode(heading+'.'));
+  const rows=['이긴 팀','진 팀','모두 합쳐'].map((label,i)=>{
+   const row=document.createElement('div');row.className='nm-c0-story-row';
+   const name=document.createElement('span');name.textContent=label;
+   const unit=document.createElement('span');unit.textContent='점';
+   row.append(name,boxes[i],unit);return row;
+  });
+  story.replaceChildren(title,...rows);
+ }
  const toc=sheet.querySelector('.nm-cvw');
  if(toc){
    toc.classList.add('nm-series-contents');
@@ -166,6 +198,6 @@ function decorate(sheet,cv){
  }
  if(!m.academic)sheet.querySelectorAll('.nm-w2-head-tier').forEach(el=>{el.textContent='';el.innerHTML='<img src="assets/characters/'+m.buddy+'.png" alt="">';});
 }
-root.NM_WORKSHEET_SERIES={version:'20261103-course-art1',model,front,decorate,artKind:key=>COURSE_ART[key]||''};
+root.NM_WORKSHEET_SERIES={version:'20261202-workbook',model,front,decorate,artKind:key=>COURSE_ART[key]||''};
 })(typeof window!=='undefined'?window:globalThis);
 

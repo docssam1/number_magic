@@ -21,7 +21,7 @@ window.NM_UNITS['B-21'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 분배법칙이란?', en:'1) What is the Distributive Law?', zh:'① 什么是分配律？' },
         head:{ ko:'쪼개서 곱한 다음 더해요!', en:'Split, multiply, then add!', zh:'拆开来乘，再加在一起！' },

@@ -137,14 +137,20 @@ const COURSE_SPEC = [
     magic[i] 와 creative[i] 가 짝이다. 레벨은 전부 @ 로 고정해 과정 사이 자동 오르기가 순서를 흔들지 않게 했다. */
  {id:1, tier:'level1', title:{ko:'100까지의 수와 받아올림 시작',en:'Numbers to 100 & First Carrying',zh:'100以内的数与进位入门'},
    drills:['NS1@7','NS3@2', 'AD2@1','AD10@1', 'AD3@1','NS4@1', 'SB2@1','SB3@1', 'AD4@1','AD3@2'], minSessions:5,
+   /* 두 자리 수를 세 수로 가르기(NL54@9, 원장 2026-11-26) — 세 수 덧셈 회차에 셋째 드릴로 */
+   perSessionDrills:[['NS1@7','NS3@2'],['AD2@1','AD10@1','NL54@9'],['AD3@1','NS4@1'],['SB2@1','SB3@1'],['AD4@1','AD3@2']],
    magic:[['A-01'],['A-02'],['A-03'],['A-10'],['A-04']],
    creative:['AD8@1','AD11@1','AD9@1','SB8@1','AD12@1']},
  {id:2, tier:'level1', title:{ko:'받아내림과 1학년 마무리',en:'Borrowing & Grade 1 Wrap-up',zh:'退位与一年级总结'},
    drills:['AD2@2','SB3@2', 'AD10@2','SB2@2', 'AD3@5','SB3@3', 'NS5@1','AD10@3', 'EL1@4','NS5@2'], minSessions:5,
+   /* 두 자리 수를 세 수(NL54@10, 두 자리 가로셈 회차)·네 수(NL54@11, 네 수 연이은 덧뺄 회차)로 가르기 */
+   perSessionDrills:[['AD2@2','SB3@2'],['AD10@2','SB2@2'],['AD3@5','SB3@3','NL54@10'],['NS5@1','AD10@3','NL54@11'],['EL1@4','NS5@2']],
    magic:[['A-11'],['A-19'],[],[],['A-05']],
    creative:['SB8@2','SB9@1','AD8@2','SB5@1','AD11@2','WP1@1','WP1@2','WP2@1']},
  {id:3, tier:'level1', title:{ko:'세 자리 수와 두 자리 덧뺄셈',en:'Three-digit Numbers & Two-digit ±',zh:'三位数与两位数加减'},
    drills:['NS1@1','AD4@2', 'AD5@1','SB4@1', 'AD5@2','NS1@4', 'SB4@2','AD5@3', 'AD5@4','SB4@3', 'AD5@5','SB4@4', 'AD5@7','NS4@2'], minSessions:7,
+   /* 두 자리 수(50까지)를 네 수로 가르기(NL54@12) — 몇십 덧뺄 회차에 */
+   perSessionDrills:[['NS1@1','AD4@2','NL54@12'],['AD5@1','SB4@1'],['AD5@2','NS1@4'],['SB4@2','AD5@3'],['AD5@4','SB4@3'],['AD5@5','SB4@4'],['AD5@7','NS4@2']],
    magic:[['A-06'],['A-07'],['A-08'],['A-20'],['A-09'],['A-21'],['A-12']],
    creative:['AD8@3','AD13@1','AD11@3','SB12@1','AD8@4','SB12@2','MX7@1']},
  {id:4, tier:'level1', title:{ko:'곱셈구구',en:'Times Tables',zh:'乘法口诀'},
@@ -315,16 +321,22 @@ const COURSE_SPEC = [
       → 최대공약수·최소공배수 → 정수·유리수 덧뺄셈 순서를 따른다. */
    /* Book 1-1A p.4: prime/composite → powers → factor/prime factor → factorization
       → GCD/LCM → signed addition/subtraction. Branch ids 4~6 are pinned on purpose. */
-   drills:['DV8@4','DV8@5','DV8@6','DV8@1','DV8@2','DV8@3','DV7@2','DV7@3','DV7@2','DV7@3',
-     'MD1','MD82','MD2','MD1@2','MD82@2','MD2@2','MD3','MD1@3','MD82@3','MD2@3',
-     'MD3@2','MD1@4','MD2@4','MD3@3','MD2@4','MD3@3','MD2@5'],
+   /* 2026-11-25 디딤돌 개념연산 중1-1A 44유형 대조로 빠진 유형을 차례 자리에 넣었다(원장 「시중 교재와 너무 차이」):
+      나눗셈 소인수분해(DV8@7)·제곱인 수(@8) · 소인수분해·나눗셈으로 최대공약수/최소공배수(DV7@4~7)·관계(@8) ·
+      부호(MD1@5)·정수/유리수 분류(@6·7)·부등호(@8)·절댓값의 성질(@2) · 덧셈 법칙(MD2@6)·관계(@7)·절댓값 두 수(@8)·
+      소수 섞인 유리수(MD3@4). 같은 단계를 두 번 싣던 자리(DV7@2·3, MD2@4, MD3@3)는 새 유형이 받는다. */
+   drills:['DV8@4','DV8@5','DV8@6','DV8@1','DV8@7','DV8@2','DV8@8','DV8@3',
+     'DV7@2','DV7@4','DV7@6','DV7@3','DV7@5','DV7@7','DV7@8',
+     'MD1@5','MD1@6','MD1@7','MD1','MD82','MD1@2','MD1@3','MD1@8','MD82@2',
+     'MD2','MD2@2','MD2@6','MD3','MD82@3','MD2@3','MD2@7','MD3@2','MD1@4','MD2@4','MD3@3','MD3@4','MD2@8','MD2@5'],
    minSessions:15, magic:[[],[],[],['M-01'],['M-82'],['M-02'],['M-03']],
    /* MD89(정수의 활용 — 기온·해발과 해저·수위)는 이 과정의 적용 회차다(2026-09-25). */
-   creative:['DV7@1','MD89@1','MD3@3','MD89@2','MD82@3','MD89@3']},
+   creative:['DV7@1','DV7@9','MD89@1','DV7@10','MD3@3','MD89@2','MD82@3','MD89@3']},
  /* 30 — 중1-1A의 정수·유리수 곱나눗셈과 거듭제곱을 마친 뒤 31에서 문자식으로 넘어간다. */
  {id:30, tier:'middle1', title:{ko:'부호의 규칙과 유리수의 곱셈·나눗셈',en:'Signs & Rational Multiplication',zh:'符号与有理数乘除'},
-   drills:['MD4','MD5','MD6','MD4@2','MD5@2','MD6@2','MD4@3','MD5@3','MD6@3','MD4@4','MD5@4','MD4@5',
-     'MD7','MD7@2','MD7@3','MD7@4'], minSessions:10, magic:[['M-04'],['M-05'],['M-06'],['M-07']],
+   /* 2026-11-25 곱셈 법칙(MD4@6)·분배법칙(@7)·역수(MD7@5)·거듭제곱과 괄호가 있는 혼합 계산(MD6@4)을 교재 차례 자리에 */
+   drills:['MD4','MD4@6','MD5','MD6','MD4@2','MD5@2','MD6@2','MD4@3','MD4@7','MD5@3','MD6@3','MD4@4','MD5@4','MD4@5',
+     'MD7@5','MD7','MD7@2','MD7@3','MD7@4','MD6@4'], minSessions:10, magic:[['M-04'],['M-05'],['M-06'],['M-07']],
    creative:['MD6@3','MD7@3','MD7@4']},
  /* 31 — 중1-1B의 문자식 → 일차방정식 → 활용 → 좌표·비례 그래프 순서.
     MD51의 값 계산 뒤에 MD69의 그래프가 이어진다. */
@@ -569,7 +581,7 @@ const COURSE_SPEC = [
 const APPLY_THREADS = { WP1:1, WP2:1, WP3:1, WP4:1, WP5:1, WP6:1, WP7:1, WP8:1, WP9:1, WP10:1,
   MD70:1, MD71:1, MD72:1, MD76:1, MD77:1, MD89:1, MD90:1 };
 /* 스레드 전체가 아니라 그 레벨만 적용인 것 — params.mode 로 확인했다 */
-const APPLY_LEVELS = { 'MD19@4':1, 'MD19@5':1, 'MD11@5':1 };
+const APPLY_LEVELS = { 'MD19@4':1, 'MD19@5':1, 'MD11@5':1, 'DV7@9':1, 'DV7@10':1 };
 /* 창의수연 전략 유닛(A·B·C·H)에 걸리지 않았지만 이름 그대로 전략인 드릴 */
 /* SB5(더 빼고 돌려받기)는 초급 F-2 이사시켜 빼기(A-23)를 통합한 전략이다(설계 §2-2 M3 ③, 2026-09-26 추가) */
 const STRATEGY_THREADS = { AD8:1, AD9:1, SB5:1, DC6:1, NL5:1, NL11:1, NL12:1, ML10:1 };
@@ -578,17 +590,7 @@ const BAND_OF = { level0:'pre', level1:'elem', level2:'elem', level3:'elem', cha
   middle1:'middle', middle2:'middle', middle3:'middle',
   highmath1:'high', highmath2:'high', algebra:'high', calculus1:'high' };
 const RECENT_REVIEW = 8;       /* 복습은 같은 구간에서 가장 최근에 배운 8유형 안에서만 */
-/* 중등 독셈 — 창의수연 고급 전략 가운데 **그 단원 계산과 같은 구조**인 것만 붙인다.
-   (원본의 초급·중급·고급 배열이 아니라 넘버스 매직 과정 순서로 다시 놓는다.)
-     29 정수·유리수      CH5 순환소수 나눗셈 — 유리수를 소수로, 되풀이 마디 찾기
-     30 부호의 규칙·방정식 CH1 한쪽으로 모으기 — 같은 수를 묶어 분배법칙으로(일차식 정리와 같은 손)
-     31 유리수·좌표·대표값 MX6 곱을 이용한 가우스 덧셈 — 합 = 평균 × 개수(대표값의 평균)
-     32 지수와 식의 계산   CH3 진법 — 자릿값이 거듭제곱 · CH8 제곱·세제곱 계산법
-     33 부등식과 연립      CH12 어림하기 곱셈법 — 범위를 먼저 잡는 부등식 감각
-     34 일차함수·경우의 수 MX6 가우스 덧셈(등차 = 일차함수 값의 합)
-     35 제곱근            CH8 제곱·세제곱 계산법 · CH10 제곱수의 합
-     36 곱셈공식·인수분해  CH7 50·100 근처 수의 제곱 · CH9 분리 제곱법 · ML20 차가 2인 두 수의 곱
-     37 이차함수·자료      CH9 분리 제곱법(완전제곱식 = 꼭짓점) · CH7 */
+/* 초기 인쇄본의 독셈을 재현하기 위한 선택표. 현재 중등은 아래의 회차별 교과 독셈을 쓴다. */
 const COURSE_STRATEGY = {
   /* 초등 2·6·7 의 옛 항목(ML1@1 · ML25@3·@4 · AD8@3)은 지웠다(2026-09-26) — 구구단 드릴이 창의 칸을 차지했다.
      과정 1~10 의 창의 목록은 COURSE_SPEC 의 creative 가 정본이다(설계 §4-2 표). */
@@ -606,6 +608,308 @@ const COURSE_STRATEGY = {
   35:['CH8@1','CH8@2','CH10@1','CH10@2'], 36:['CH7@1','CH7@2','CH9@1','CH9@2','ML20@3','ML20@5'],
   37:['CH9@2','CH9@3','CH7@3']
 };
+/* One strategy for each middle-school source session, in teaching order.
+   The old entries above still define the earlier printed editions and pacing. */
+const MIDDLE_STRATEGY = {
+  29:[
+    ['DV6@1','일의 자리만 보면 2, 5, 10으로 나누어떨어지는지 확인할 수 있어요.'],
+    ['DV6@2','각 자리 숫자의 합으로 3과 9의 배수인지 확인해요. 6의 배수는 2의 배수이면서 3의 배수예요.'],
+    ['DV8@8','제곱수에서 각 소인수의 지수는 짝수예요. 지수가 홀수인 소인수를 찾아 한 번씩 곱해 보세요.'],
+    ['DV7@4','두 수에 공통으로 있는 소인수만 골라, 더 작은 지수를 써요.'],
+    ['DV7@8','두 수의 곱은 최대공약수와 최소공배수의 곱과 같아요. 하나를 알면 나눗셈 한 번으로 나머지를 구할 수 있어요.'],
+    ['MD1@7','표현이 달라도 값이 같으면 같은 종류의 수예요. 분수를 약분해서 정수로 나타낼 수 있는지 먼저 보세요.'],
+    ['MD1@2','절댓값은 0에서 떨어진 거리예요. 양수는 0의 오른쪽, 음수는 0의 왼쪽에 있어요.'],
+    ['MD1@3','부호를 먼저 보세요. 두 수가 모두 음수라면 0에 더 가까운 수가 커요.'],
+    ['MD2@6','서로 더해서 0이 되는 두 수를 먼저 묶으면 남은 수만 계산하면 돼요.'],
+    ['MD3@1','분모가 같으면 분자는 부호 있는 정수처럼 계산해요. 분모는 그대로 두세요.'],
+    ['MD1@4','수직선에서 두 점 사이의 거리는 오른쪽 수에서 왼쪽 수를 빼면 돼요.'],
+    ['MD2@6','뺄셈을 덧셈으로 고쳤다면, 더해서 0이 되는 수끼리 먼저 묶을 수 있어요.'],
+    ['MD2@8','절댓값으로 0에서 떨어진 거리를 알아내고, 부호나 조건으로 0의 어느 쪽에 있는지 정해요.']
+  ],
+  30:[
+    ['MD4@6','곱하는 순서를 바꿔 절댓값의 곱이 10, 20, 100처럼 계산하기 쉬운 두 수를 먼저 묶어요.'],
+    ['MD4@8',''],
+    ['MD4@7','100에 가까운 수는 100에 조금 더하거나 뺀 수로 생각해요. 같은 수를 곱한 두 항을 묶을 때도 분배법칙을 써요.'],
+    ['MD4@4','곱셈과 나눗셈으로만 이어진 식에서는 음수의 개수로 답의 부호를 먼저 정해요. 절댓값은 왼쪽부터 계산하세요.'],
+    ['MD7@5','서로 곱해서 1이 되는 수를 찾아요. 소수는 먼저 분수로 나타내면 역수가 바로 보여요.'],
+    ['MD7@3','나눗셈을 역수의 곱셈으로 고친 뒤, 분자와 분모에 공통인 인수를 먼저 약분해요.'],
+    ['MD7@4','괄호 안의 계산부터 시작해요. 나눗셈을 곱셈으로 고치고 약분할 수 있는 곳을 찾아보세요.']
+  ],
+  31:[
+    ['MD47@2','문자를 수로 나눈 식은 분수로 나타내면 나누는 수가 분모에 보이므로 식을 읽기 쉬워요.'],
+    ['MD48@2','음수를 문자에 넣을 때는 괄호로 묶으세요. 제곱하는 수와 그 밖의 부호를 구별할 수 있어요.'],
+    ['MD49@3','괄호 앞의 수를 괄호 안 각 항에 곱한 다음, 문자가 같은 항끼리 모으세요.'],
+    ['MD50@3','양변에서 같은 항을 빼거나 같은 수를 더해 문자 항은 한쪽에, 수만 있는 항은 다른 쪽에 모아요.'],
+    ['MD50@4','양변에 같은 수를 곱해 분모나 소수점을 없앤 뒤 풀면 계산이 짧아져요.'],
+    ['MD68@2','좌표의 숫자 크기까지 계산할 필요 없이 x좌표와 y좌표의 부호로 사분면을 찾을 수 있어요.'],
+    ['MD68@3','x축에 대칭이면 y좌표의 부호, y축에 대칭이면 x좌표의 부호를 바꿔요.'],
+    ['MD69@2','반비례 그래프에서는 보이는 점 하나의 x좌표와 y좌표를 곱하면 일정한 값을 찾을 수 있어요.'],
+    ['MD84@1','자료를 크기순으로 놓고 바깥쪽부터 같은 개수씩 짝지으면 중앙값 자리 하나가 남아요.'],
+    ['MD84@2','자료가 짝수 개이면 크기순으로 정리한 뒤 가운데 두 수만 찾아 평균을 내요.'],
+    ['MD84@6','평균은 합을 자료 수로 나누고, 중앙값은 순서를 살펴보고, 최빈값은 나온 횟수를 세어요. 필요한 계산만 고르세요.']
+  ],
+  32:[
+    ['MD8@2','약분을 먼저 하세요. 기약분수의 분모에 2와 5 이외의 소인수가 남는지만 확인하면 돼요.'],
+    ['MD9@3','소수점을 옮겨 두 식의 반복되는 부분을 맞춰 놓고 빼면, 반복되는 부분이 한꺼번에 지워져요.'],
+    ['MD9@5','몇 번째 자리인지 알아볼 때 순환마디의 길이로 나눈 나머지만 보세요. 나머지가 0이면 마디의 끝이에요.'],
+    ['MD10@5','곱 전체를 거듭제곱할 때는 각 인수에 같은 지수를 적용해요.'],
+    ['MD11@3','계수는 계수끼리, 밑이 같은 문자는 문자끼리 모아 계산해 보세요.'],
+    ['MD11@4','빈칸이 들어간 곱셈식이나 나눗셈식은 반대 연산을 써서 빈칸에 들어갈 단항식을 찾으세요.'],
+    ['MD12@5','가장 안쪽 괄호부터 풀고, 괄호 앞이 −이면 안의 모든 항의 부호를 바꿔요.'],
+    ['MD13@3','괄호 앞의 단항식을 안의 세 항에 하나씩 곱해요. 빠뜨린 항이 없는지 세어 보세요.'],
+    ['MD13@6','다항식을 단항식으로 나눌 때는 각 항을 그 단항식으로 나누고, 계수와 문자를 각각 정리해요.']
+  ],
+  33:[
+    ['MD64@1','부등식의 양변을 같은 양수로 나눌 때는 부등호 방향이 그대로예요.'],
+    ['MD63@1','한 문자만 남게 정리된 식을 먼저 찾아 다른 식에 대입하면 한 단계가 줄어요.'],
+    ['MD63@2','계수를 비교해 적은 곱셈으로 맞출 수 있는 문자를 고르세요. 부호가 같으면 빼고, 반대면 더해요.'],
+    ['MD64@3','양변의 문자 항을 먼저 모아 새 계수를 확인하세요. 음수로 나눌 때에만 부등호 방향을 바꿔요.'],
+    ['MD63@3','한 문자가 홀로 있는 식이 보이면 대입법, 계수가 같은 문자가 보이면 가감법으로 시작해 보세요.'],
+    ['MD64@4','부등호 방향을 결정하는 것은 양변에 곱하거나 나누는 수의 부호예요.']
+  ],
+  34:[
+    ['MD65@1','좌표가 얼마나 변했는지 보세요. 같은 방향으로 잰 y의 변화량을 x의 변화량으로 나누면 기울기예요.'],
+    ['MD75@1','식에서 y항만 남기고 y의 계수로 양변을 나누면 기울기와 y절편을 바로 읽을 수 있어요.'],
+    ['MD75@2','교점에서는 두 직선의 x좌표와 y좌표가 각각 같아요. y를 나타낸 두 식을 같다고 놓으면 x를 먼저 구할 수 있어요.'],
+    ['MD73@3','두 함숫값의 차를 이용하면 y절편을 없애고 기울기를 먼저 구할 수 있어요.'],
+    ['MD75@3','평행한 두 직선은 기울기가 같아요. 두 식을 y에 대해 정리해서 x의 계수끼리 비교하세요.'],
+    ['MD65@4','그래프에서 격자선이 만나는 점 두 개를 고르면 가로와 세로 칸 수로 기울기를 구하기 쉬워요.'],
+    ['MD88@2','동시에 일어날 수 없는 두 경우를 각각 센 뒤 더해요. 같은 경우를 두 번 세지 않도록 나누세요.'],
+    ['MD88@5','자리가 정해진 대상부터 놓으면 나머지 자리만 세면 돼요.']
+  ],
+  35:[
+    ['MD15@3','제곱한 뒤 제곱근 기호를 씌우면 처음 수의 절댓값이 나와요. 처음 수가 음수여도 결과는 음수가 아니에요.'],
+    ['MD15@6','두 수가 모두 0 이상이면 각각 제곱한 값을 비교해요. 둘 다 음수라면 절댓값이 큰 수가 더 작아요.'],
+    ['MD16@3','근호 안에서 제곱인 인수를 찾고, 그 인수의 제곱근을 밖으로 꺼내 앞의 계수에 곱해요.'],
+    ['MD17@3','근호 안에서 곱한 뒤 제곱인 인수를 꺼내거나, 각 근호를 먼저 간단히 해 보세요. 계산이 짧은 쪽을 고르면 돼요.'],
+    ['MD83@2','근호 안에 있는 수가 달라 보이면 먼저 간단히 하세요. 근호 안이 같아진 항은 계수끼리 계산할 수 있어요.'],
+    ['MD83@4','괄호 밖의 수를 안의 각 항에 곱한 뒤 근호를 간단히 해요. 근호 안이 같아진 항끼리만 모으세요.'],
+    ['MD83@6','근호 안의 수를 이웃한 두 제곱수 사이에 놓으면 제곱근의 정수 부분을 찾을 수 있어요.']
+  ],
+  36:[
+    ['ML20@3','두 수를 같은 기준보다 각각 얼마만큼 큰 수와 작은 수로 나타내면 합차공식으로 곱할 수 있어요.'],
+    ['MD19@6','분모가 두 항의 합이나 차라면, 두 항 사이의 부호만 바꾼 식을 분자와 분모에 곱해요. 합차공식으로 분모의 근호를 없앨 수 있어요.'],
+    ['MD19@8','반복되는 식에 임시로 문자 하나를 붙여 보세요. 익숙한 곱셈공식으로 정리한 뒤 원래 식을 넣으면 돼요.'],
+    ['MD20@3','양 끝 항이 제곱이고, 가운데 항이 두 제곱근을 곱한 것의 두 배인지 부호까지 확인해요.'],
+    ['MD20@5','모든 항에 공통으로 들어 있는 인수를 먼저 묶어요. 남은 식이 더 인수분해되는지도 보세요.'],
+    ['MD66@2','x의 계수의 절반을 제곱한 수를 이용해 왼쪽을 완전제곱식으로 만들어요. 같은 수를 양변에 더해야 해요.'],
+    ['MD66@6','근의 값을 모두 계산하지 않아도 판별식의 부호로 실근의 개수를 알 수 있어요.'],
+    ['MD66@7','근이 r이면 x−r이 인수예요. 두 근에 해당하는 두 인수를 곱해 식을 만들어요.'],
+    ['MD20@6','이차항과 상수항의 인수 후보를 고른 뒤, 교차해 곱한 두 수의 합이 일차항의 계수인지 확인해요.']
+  ],
+  37:[
+    ['MD78@2','그래프 위의 점 하나를 식에 대입해 x²을 먼저 계산하면 a만 남아요.'],
+    ['MD78@4','이차함수 y=ax²에서는 x의 부호만 다른 두 점의 y값이 같아요. 대응표의 절반을 대칭으로 채울 수 있어요.'],
+    ['MD79@4','괄호 안의 x 계산을 먼저 하면 좌우로 옮긴 만큼이 반영돼요. 제곱한 뒤 위아래 이동 값을 더해요.'],
+    ['MD67@3','x²과 x가 들어 있는 부분에서 x²의 계수를 먼저 묶은 뒤 완전제곱식으로 고치면 꼭짓점이 보여요.'],
+    ['MD80@1','제곱 부분이 0이 되는 꼭짓점부터 보세요. 아래로 열리면 꼭짓점에서 최댓값, 위로 열리면 최솟값을 가져요.'],
+    ['MD80@2','x축 위의 점은 y가 0이에요. 식을 인수분해할 수 있으면 각 인수가 0이 되는 x를 찾으세요.'],
+    ['MD81@2','x축과의 두 교점에서 인수 두 개를 먼저 만들어요. 다른 점 하나를 넣어 앞의 계수를 정하세요.'],
+    ['MD85@2','편차를 모두 더하면 0이에요. 빠진 편차는 나머지 편차를 더한 값의 부호를 바꾸면 구할 수 있어요.'],
+    ['MD86@2','자료를 크기순으로 놓은 뒤, 전체의 중앙값과 아래쪽·위쪽 절반의 중앙값을 차례로 찾으세요.'],
+    ['MD86@5','상자의 왼쪽 끝은 제1사분위수, 오른쪽 끝은 제3사분위수예요. 오른쪽 끝의 값에서 왼쪽 끝의 값을 빼면 사분위수 범위예요.'],
+    ['MD87@2','점마다 좌표를 읽기 전에, 조건에 해당하는 범위를 먼저 정하고 그 안의 점만 세어요.'],
+    ['MD87@3','x가 커질 때 y가 함께 커지는지 작아지는지 보세요. 산점도에서는 점들이 오른쪽 위 또는 오른쪽 아래를 향해 퍼져요.']
+  ]
+};
+
+// Strategy levels are keyed by source session so the same ID can be replayed from print and QR.
+const MIDDLE_STRATEGY_TITLES = {
+  29:['','','제곱이 되는 데 필요한 소인수','공통인 소인수만 고르기','최대공약수로 최소공배수 구하기','약분해서 정수 알아보기','부호와 절댓값으로 수 찾기','음수 중 가장 큰 수 찾기','합이 0인 두 수 묶기','분자끼리 먼저 계산하기','오른쪽 수에서 왼쪽 수 빼기','서로 없어지는 항 짝짓기','부호를 정한 뒤 두 수 계산하기'],
+  30:['먼저 곱할 두 수 고르기','','100에서 조금 빼서 곱하기','곱셈과 나눗셈을 한 쌍으로 묶기','곱해서 1이 되는 수 찾기','나누기 전에 약분할 수 찾기','괄호 안에서 약분할 수 찾기'],
+  31:['같은 분모로 문자식 쓰기','괄호로 제곱할 수 구별하기','분배하고 같은 문자 항끼리 묶기','양변의 같은 항 없애기','양변에 같은 수 곱해 분모 없애기','두 부호로 사분면 찾기','움직이는 좌표 하나만 바꾸기','좌표를 곱해 반비례의 일정한 값 찾기','바깥쪽부터 짝지어 중앙값 찾기','가운데 두 수만 더해 중앙값 찾기','가장 많이 나온 값 찾기'],
+  32:['약분해서 분모 확인하기','반복 부분을 맞춰 빼기','나머지로 순환소수의 자리 찾기','각 인수에 지수 적용하기','밑이 같은 문자의 지수만 정리하기','반대 연산으로 빈칸 찾기','안쪽 괄호부터 풀기','분배할 항 하나씩 확인하기','항마다 같은 단항식으로 나누기'],
+  33:['양수로 나눌 때 부등호 읽기','대입해서 한 문자 없애기','한 문자 없애고 남는 식 찾기','문자 항을 한쪽으로 먼저 모으기','더할지 뺄지 판단하기','나누는 수의 부호로 부등호 결정하기'],
+  34:['두 점 사이의 변화량으로 기울기 구하기','y만 남겨 y절편 읽기','두 식을 같게 놓아 교점 찾기','두 함숫값을 빼서 변화량 구하기','평행한 두 직선의 기울기 맞추기','변화량만 보고 기울기 읽기','겹치지 않는 경우를 나누어 세기','고정된 자리를 빼고 세기'],
+  35:['절댓값에서 음수 찾기','제곱해서 크기 비교하기','제곱인 인수를 근호 밖으로 꺼내기','꺼낼 수 있는 인수를 먼저 찾기','근호 안의 수부터 같게 만들기','근호가 같은 수끼리 먼저 곱하기','이웃한 두 제곱수 사이에서 찾기'],
+  36:['','합차공식으로 분모의 근호 없애기','긴 식에서 합차공식 찾기','가운데 항으로 완전제곱식 찾기','공통인수부터 묶기','더할 수의 제곱 찾기','판별식에 필요한 값만 계산하기','두 근에서 일차항의 계수 구하기','일차항을 만드는 두 곱 찾기'],
+  37:['좌표 한 점으로 제곱한 수 구하기','좌우 대칭으로 함숫값 읽기','이동한 만큼 먼저 빼기','계수를 먼저 묶어 완전제곱 만들기','꼭짓점에서 최댓값·최솟값 읽기','인수가 0이 되는 점 찾기','두 교점으로 식의 인수 찾기','편차의 합으로 빠진 편차 찾기','아래쪽 절반의 중앙값 찾기','상자의 양 끝으로 사분위수 범위 구하기','조건 안에 있는 점만 세기','변화 방향으로 상관관계 판단하기']
+};
+
+function connectMiddleStrategies(courses, threads, parsePin){
+  Object.entries(MIDDLE_STRATEGY).forEach(([id, pins]) => {
+    const sessions = courses['C'+id]?.sessions.filter(ss => !ss.test);
+    if(!sessions) return;
+    const titles = MIDDLE_STRATEGY_TITLES[id];
+    if(sessions.length !== pins.length || titles.length !== pins.length) throw Error('Missing middle-school strategy for C'+id);
+    const strategyId = 'MS'+id, levels = [];
+    sessions.forEach((ss, i) => {
+      const previous = ss.strategy.practice;
+      const [pin, tip] = pins[i];
+      const {t, pin:lv} = parsePin(pin);
+      const source = threads[t], level = source?.levels.find(entry => entry.id === lv);
+      if(previous.length !== 1 || !level){
+        throw Error('Invalid middle-school strategy for C'+id+' session '+(i+1));
+      }
+      const title = titles[i];
+      const connected = {...previous[0], t, lv, curriculumStrategy:!title && tip ? tip : true};
+      if(title){
+        const label = level.label||source.name, concept = level.concept||source.concept;
+        const idInThread = i+1;
+        levels.push({
+          id:idInThread, offLadder:true,
+          label:{...label,ko:title}, concept:{...concept,ko:tip,koMid:tip},
+          instr:{ko:'빈칸에 알맞은 수를 쓰시오.',en:'Fill in the missing number.',zh:'在空格中填入合适的数。'},
+          params:{course:Number(id),lesson:idInThread}
+        });
+        connected.t = strategyId;
+        connected.lv = idInThread;
+      }
+      ss.strategy = {...ss.strategy, practice:[connected], previousPractice:previous};
+      ss.creative = ss.creative.map(d => d === previous[0] ? connected : d);
+    });
+    threads[strategyId] = {
+      name:{ko:'독셈',en:'Mental strategies',zh:'巧算'},
+      gen:'middleStrategy', prereq:[], widgets:['numpad'], levels
+    };
+  });
+}
+/* The middle-3 source assignments also back previously printed sheets.
+   Change these slots after pacing is computed so bundle boundaries stay fixed. */
+function alignMiddleCurriculum(courses, threads){
+  const c32 = courses.C32, c36 = courses.C36;
+  if(!c32?.sessions.length || !c36?.sessions.length || !threads.MD66?.levels.some(l=>l.id===8))return;
+  const level = (course, id, label, concept) => ({
+    id,offLadder:true,label,concept:{...concept,koMid:concept.ko},
+    instr:{ko:'빈칸에 알맞은 수를 쓰시오.',en:'Fill in the missing number.',zh:'在空格中填入合适的数。'},
+    params:{course,lesson:id}
+  });
+  threads.MS32.levels.push(
+    level(32,10,{ko:'분모를 100으로 맞추기',en:'Rewriting a fraction with denominator 100',zh:'把分数化为分母为100的形式'},
+      {ko:'분모의 소인수가 2와 5뿐이면 분모를 10의 거듭제곱으로 바꿀 수 있어요. 분모를 100으로 맞출 때 분자에도 같은 수를 곱하세요.',
+        en:'If the only prime factors of the denominator are 2 and 5, it can be rewritten with a power of 10 below. To use 100, multiply top and bottom by the same number.',
+        zh:'分母的质因数只有2和5时，可以把分母化成10的幂。化成分母100时，分子、分母乘同一个数。'}),
+    level(32,11,{ko:'분배법칙으로 직사각형의 넓이 나타내기',en:'Using distribution to express the area of a rectangle',zh:'用分配律表示矩形面积'},
+      {ko:'직사각형을 두 부분으로 나누면 전체 넓이는 두 부분의 넓이의 합과 같아요. 두 부분에 공통인 변을 각각 곱하세요.',
+        en:'Split the rectangle into two parts. Their areas add up to the total. Multiply each width by the common side.',
+        zh:'把矩形分成两部分，面积之和就是总面积。用公共边分别乘两段宽。'})
+  );
+  const decimalAndAlgebra = [
+    ['MS32',10], ['MD9',1], ['MD9',3], ['MD10',2], ['MD10',5],
+    null, ['MD12',2], ['MS32',11], ['MD13',2]
+  ];
+  const replace = (session, changes) => {
+    const update = d => changes.get(d) || d;
+    return {...session, school:session.school.map(update), drills:session.drills.map(update),
+      application:session.application.map(update), creative:session.creative.map(update),
+      strategy:{...session.strategy, practice:session.strategy.practice.map(update)}};
+  };
+  c32.previousMiddle = c32.sessions;
+  c32.sessions = c32.sessions.map((ss,i)=>{
+    const tag = decimalAndAlgebra[i];
+    if(!tag)return ss;
+    const [t,lv] = tag, old = ss.application[0];
+    return replace(ss,new Map([[old,{...old,t,lv}]]));
+  });
+
+  threads.MS36.levels.push(
+    level(36,1,{ko:'합차공식으로 곱 구하기',en:'Multiplying with a difference of squares',zh:'用平方差公式求积'},
+      {ko:'두 수를 같은 수보다 각각 얼마만큼 작고 큰 수로 쓰세요. 합차공식으로 두 제곱의 차를 계산합니다. 예를 들어 97×103은 100²−3²입니다.',
+        en:'Write the factors as the same distance below and above a shared number. Use the difference of two squares. For example, 97×103 is 100²−3².',
+        zh:'把两因数写成同一个数加减相同数值的形式，再用平方差公式。例如97×103等于100²−3²。'}),
+    level(36,10,{ko:'제곱근으로 두 근 구하기',en:'Finding both roots using square roots',zh:'用平方根求两个根'},
+      {ko:'제곱해서 같은 양수가 되는 수는 부호가 반대인 두 개입니다. (x−3)²=16이면 x−3은 −4 또는 4이므로 x는 −1 또는 7입니다.',
+        en:'Two opposite numbers square to the same positive number. If (x−3)²=16, then x−3 is −4 or 4, so x is −1 or 7.',
+        zh:'两个互为相反数的数平方后相等。若(x−3)²=16，则x−3为−4或4，所以x为−1或7。'}),
+    level(36,11,{ko:'합차공식으로 두 정사각형의 넓이 차 구하기',en:'Finding an area difference using a difference of squares',zh:'用平方差求两个正方形的面积差'},
+      {ko:'정사각형의 넓이는 한 변 길이의 제곱이에요. 두 넓이의 차는 두 변 길이의 합과 차를 곱하면 구할 수 있어요.',
+        en:'A square’s area is its side length squared. Multiply the sum of two side lengths by their difference to find the area difference.',
+        zh:'正方形的面积等于边长的平方。两边长的和乘以它们的差，就得到面积差。'})
+  );
+  c36.previousMiddle = c36.sessions;
+  c36.sessions = c36.sessions.map((ss,i)=>{
+    if(ss.test)return ss;
+    const changes = new Map();
+    for(const d of ss.school){
+      if(d.t==='MD66' && d.lv===4)changes.set(d,{...d,lv:8});
+      if(d.t==='MD66' && d.lv===6)changes.set(d,{...d,lv:2});
+    }
+    if(i===0 || i===6){
+      const old = ss.strategy.practice[0];
+      changes.set(old,{...old,t:'MS36',lv:i===0?1:10,curriculumStrategy:true});
+    }
+    if(i===0){
+      const old = ss.application[0];
+      changes.set(old,{...old,t:'MS36',lv:11,review:false});
+    }
+    return changes.size?replace(ss,changes):ss;
+  });
+}
+
+/* Explicit source-session overrides audit C1–C28. Unlisted slots already use a
+   strategy from the day's operations. Stable source indices stay the same. */
+const ELEMENTARY_STRATEGY = {
+  1:{1:'EP1@1'}, 2:{4:'AD8@1',5:'EP1@2'}, 5:{5:'AD15@1'},
+  6:{2:'SB12@3',7:'SB14@3'}, 7:{3:'EP1@9'},
+  4:{1:'EP1@3',2:'EP1@4',3:'EP1@5',4:'EP1@6',5:'EP1@7',6:'EP1@8',7:'EP1@9',8:'EP1@10'},
+  8:{8:'ML1@4'}, 9:{1:'EP1@11',2:'EP1@12',3:'EP1@11',4:'EP1@13',5:'EP1@14'},
+  10:{2:'EP1@15',3:'EP1@13',4:'EP1@15',5:'EP1@13'},
+  11:{1:'EP1@15',2:'DV9@1',4:'EP1@15',5:'EP1@16',6:'ML18@1'},
+  13:{2:'SB14@3'},14:{1:'EP1@17'},15:{3:'EP1@16'},16:{4:'EP1@18'},
+  17:{1:'EP1@19',2:'EP1@20',3:'EP1@21',4:'EP1@21',5:'EP1@22',6:'EP1@22',7:'EP1@23',8:'EP1@24'},
+  18:{1:'EP1@25',2:'EP1@26',4:'EP1@27'},
+  19:{1:'EP1@28',2:'EP1@29',3:'EP1@30'},
+  20:{4:'DC4@1',6:'EP1@31'},21:{1:'CH7@1',3:'EP1@32',4:'CH7@1',5:'EP1@33'},
+  22:{1:'EP1@34'},23:{2:'EP1@35',5:'DC5@2'},
+  24:{1:'EP1@36',2:'EP1@37',3:'EP1@38',4:'EP1@39',5:'EP1@40',6:'EP1@41'},
+  25:{3:'EP1@42'},
+  27:{1:'EP1@22',2:'EP1@43',3:'EP1@44',4:'EP1@45',6:'CH5@1',7:'EP1@46',10:'CH5@3',11:'CH3@4'}
+};
+/* Keep the library's units available. Move or omit a note on the common
+   worksheet when it introduces an operation unrelated to the current lesson. */
+const ELEMENTARY_WORKSHEET_NOTES = {
+  2:{5:[]}, 4:{1:['B-01'],3:['B-05','B-06','B-02'],6:[]}, 5:{5:[]}, 6:{2:[],7:[]}, 7:{3:[]},
+  8:{4:['B-22','B-23','C-02'],8:[]}, 10:{3:[]}, 11:{1:[],5:[],6:['C-12']}, 13:{2:[]},
+  17:{4:[],6:[],8:[]}, 21:{5:[]}, 24:{3:[]}, 27:{1:[],2:[],3:['H-03','H-04'],4:['H-05','H-06']}
+};
+
+/* Review topics sometimes occupied an unmarked school slot. A distinctly
+   different skill in a later course gets an in-course practice task instead. */
+const HIGH_STRATEGY = {
+  40:'MD94',43:'MD100',45:'MD106',46:'MD109',48:'MD113',49:'MD30',
+  53:'MD88',58:'MD133',62:'MD54',65:'MD144',66:'MD145',70:'MD153',
+  71:['MD149','MD150'],72:'MD153'
+};
+
+function connectOuterStrategies(courses, threads){
+  if(!threads.EP1 || !threads.HP1)return;
+  Object.entries(ELEMENTARY_STRATEGY).forEach(([id, pins])=>{
+    const course = courses['C'+id];
+    const previous = course.sessions;
+    course.sessions = previous.map((ss, i)=>{
+      const pin = pins[i+1];
+      const notes = ELEMENTARY_WORKSHEET_NOTES[id]?.[i+1];
+      if(notes)ss={...ss,worksheetNotes:notes};
+      if(!pin)return ss;
+      const [t, lvText] = pin.split('@'), lv = Number(lvText);
+      const old = ss.strategy?.practice[0];
+      const known = threads[t]?.levels.some(level=>level.id===lv);
+      if(!old || !known || [...ss.school,...ss.application].some(d=>d.t===t&&d.lv===lv))
+        throw Error('Invalid primary strategy C'+id+' session '+(i+1)+' '+pin);
+      if(old.t===t && old.lv===lv)return ss;
+      const link = {...old,t,lv,...(t==='EP1'?{curriculumStrategy:true}:{})};
+      return {...ss,strategy:{...ss.strategy,practice:[link]},creative:ss.creative.map(d=>d===old?link:d)};
+    });
+    course.previousOuter = previous;
+  });
+  Object.entries(HIGH_STRATEGY).forEach(([id, foreign])=>{
+    const course = courses['C'+id], previous=course.sessions;
+    const level = Number(id), replaces = d => [].concat(foreign).includes(d.t);
+    if(!threads.HP1.levels.some(item=>item.id===level))throw Error('Missing high strategy C'+id);
+    const replace=d=>replaces(d)?{...d,t:'HP1',lv:level,highStrategy:true,review:false}:d;
+    let replaced=0;
+    course.sessions=previous.map(ss=>{
+      if(ss.test)return {...ss,pool:ss.pool.map(replace)};
+      if(!ss.school.some(replaces))return ss;
+      const replacements=new Map(ss.school.filter(replaces).map(d=>[d,replace(d)]));
+      replaced+=replacements.size;
+      return {...ss,school:ss.school.map(d=>replacements.get(d)||d),drills:ss.drills.map(d=>replacements.get(d)||d)};
+    });
+    if(!replaced)throw Error('Missing foreign practice for C'+id+' '+foreign);
+    course.previousOuter=previous;
+  });
+}
+
 /* 중등 적용 — 과정마다 교과 적용 문제(활용 스레드·자료·그래프 직접 그리기). 드릴에 이미 있는 활용
    스레드는 드릴 출신으로 쓰고, 여기 적힌 것은 드릴이 활용이 아닌 회차를 채운다. */
 const COURSE_APPLY = {
@@ -689,15 +993,15 @@ const COUNT_CAP = {
   'ML25@2':24,   // 서로 다른 문항 32
   'ML25@3':24,   // 서로 다른 문항 32
   'ML25@4':24,   // 서로 다른 문항 32
-  'ML2@1':30,   // 서로 다른 문항 34
-  'ML2@2':30,   // 서로 다른 문항 34
-  'ML2@4':30,   // 서로 다른 문항 34
-  'ML3@1':30,   // 서로 다른 문항 34
-  'ML3@2':30,   // 서로 다른 문항 34
-  'ML3@4':30,   // 서로 다른 문항 34
+  'ML2@1':24,   // 서로 다른 문항 34
+  'ML2@2':24,   // 서로 다른 문항 34
+  'ML2@4':24,   // 서로 다른 문항 34
+  'ML3@1':18,   // 서로 다른 문항 34 — 곱셈구구 단이 ML2·ML3 레벨끼리 겹쳐, 한 회차에 함께 실리면 1.25·1.5배에서 모자랐다(2026-11-25, 하루 20문항 뒤 C4-S4·S8)
+  'ML3@2':24,   // 서로 다른 문항 34
+  'ML3@4':18,   // 서로 다른 문항 34 — 곱셈구구 단이 ML2·ML3 레벨끼리 겹쳐, 한 회차에 함께 실리면 1.25·1.5배에서 모자랐다(2026-11-25, 하루 20문항 뒤 C4-S4·S8)
   'ML3@5':18,   // 서로 다른 문항 32 중 8개가 ML3@4(4·8단)와 같다(7×8·9×8 …). 과정 4 8회차는 두 레벨이 한 장에 실려 ML3@4 가 24문항을 쓰므로
                 //  ML3@5 에 남는 새 문항은 24개 — 예시·따라 풀기 4를 빼고 18(2026-10-18, check-amount-sheets C4 · main 에서도 실패하던 것)
-  'ML2@5':30,   // 3·6단 — 1.5배(36)에서 서로 다른 문항이 모자랐다(2026-10-18, check-amount-sheets C4)
+  'ML2@5':24,   // 3·6단 — 1.5배(36)에서 서로 다른 문항이 모자랐다(2026-10-18, check-amount-sheets C4)
   'ML6@1':30,   // 서로 다른 문항 34
   'ML6@4':30,   // 서로 다른 문항 34
   'NL11@1':18,   // 서로 다른 문항 24
@@ -713,6 +1017,20 @@ const COUNT_CAP = {
   'NL6@1':12,   // 서로 다른 문항 16
   'NL7@1':18,   // 서로 다른 문항 24
   'SB1@1':30,   // 서로 다른 문항 36
+  /* 2026-11-25 하루 20문항으로 교과 칸이 늘면서 다시 잰 값(scripts/report-count-cap.js, 생성 20000회) */
+  'DV20@2':18,
+  'DV8@1':30,
+  'FR4@3':18,
+  'ML11@6':30,
+  'NL30@1':18,
+  'NL34@1':24,
+  'NL36@1':24,
+  'NL36@6':24,
+  'NL37@8':30,
+  'NL54@3':24,
+  /* 두 자리 수 가르기(2026-11-26) — 교과 두 갈래 옆에 붙는 셋째 드릴이라 12문항까지(회차가 3일을 넘지 않게) */
+  'NL54@9':12, 'NL54@10':12, 'NL54@11':12, 'NL54@12':12,
+  'MD77@3':12,   // 적용(모형) 칸에서만 쓰인다 — 중고등 하루 20문항으로 18까지 늘리자 1배에서도 같은 문제가 났다(2026-11-25, check-amount-sheets C37-S4)
 };
 const SESSION_SEC = 1800;
 /* 유아(5~7세)는 20분 — 시간을 재지 않는 단계이고 한 번에 앉아 있는 시간이 짧다(원장 확인 필요, GPT 보고에 적음) */
@@ -772,7 +1090,161 @@ function planCounts(ss, tier, maxLevel){
     const c = more.slice().sort((a, b) => a.count - b.count).find(d => d.count + 6 <= Math.min(cap(d), 18));
     if(!c) break; c.count += 6;
   }
+  /* 하루 20문항(2026-11-25, 원장 「하루에 20문항씩은 공부해야지 · 구몬이나 시중 교재와 너무 차이가 나잖아」).
+     초등은 회차 시간(30분)으로 공부하는 날 수를 먼저 정하고(예전처럼 10분에 하루), 그 날 수 × 20문항이 될 때까지
+     교과부터 6씩 더한다(유형 상한 COUNT_CAP·36 안에서) — 날 수와 과정 진도는 그대로, 하루 분량만 늘어난다.
+     교과가 상한에 막히면 문장제·독셈 칸을 늘린다. 유아(과정 0)는 이미 60문항·3일이라 이 길을 타지 않는다. */
+  if(DAILY_MIN_TIERS[tier]){
+    const days = Math.max(1, Math.ceil(total() / 600));
+    for(let guard = 0; guard < 60 && sessionCount(ss) < DAILY_MIN * days; guard++) if(!growSession(ss)) break;
+    ss.studyDays = days;
+  }
   ss.minutes = Math.round(total() / 60);
+}
+const DAILY_MIN = 20;
+const DAILY_MIN_TIERS = { level1:1, level2:1, level3:1, challenge:1 };
+const sessionCount = ss => [...ss.school, ...ss.strategy.practice, ...ss.application].reduce((a, d) => a + d.count, 0);
+/* 하루 20문항 채우기 한 걸음 — 한 칸을 6 늘리면 true(초등 회차 · 중고등 학습 묶음이 같이 쓴다).
+   차례: 교과(적은 것부터, 같으면 어려운 것) → 적용·독셈(그리기 제외) → 복습(18까지). */
+function growSession(ss, moreMax, wide){
+  const cap = d => (wide && LESSON_WIDE_CAP[d.t + '@' + d.lv]) || COUNT_CAP[d.t + '@' + d.lv] || 36;
+  const threadMax = wide ? 84 : 42;
+  const all = [...ss.school, ...ss.strategy.practice, ...ss.application];
+  const own = ss.school.filter(d => !d.review);
+  const more = [...ss.application.filter(d => d.kind !== 'drawing'), ...ss.strategy.practice];
+  /* 같은 스레드의 여러 레벨(ML3 L4·L5 — 곱셈구구 같은 단)은 서로 같은 문제를 낼 수 있어, 한 회차 안 그 스레드의 합도 42까지만(문장제 6 포함) */
+  const threadSum = t => all.filter(x => x.t === t).reduce((a, x) => a + x.count, 0);
+  /* 쉬운 유형은 어려운 유형보다 많아지지 않게(check-session-roles 「어려운 유형이 쉬운 유형보다 적게」) */
+  const hard = own.filter(d => d.difficulty === 'hard'), hardMin = hard.length ? Math.min(...hard.map(d => d.count)) : Infinity;
+  const room = d => d.count + 6 <= cap(d) && threadSum(d.t) + 6 <= threadMax && !(d.difficulty === 'easy' && d.count + 6 > hardMin);
+  /* 그래도 모자라면 복습 칸을 18까지 늘린다 — 교과·적용·독셈이 모두 상한에 막힌 회차(과정 26~28 등) */
+  const reviews = ss.school.filter(d => d.review);
+  const c = own.slice().sort((a, b) => a.count - b.count || (b.difficulty === 'hard') - (a.difficulty === 'hard')).find(room)
+    || more.slice().sort((a, b) => a.count - b.count).find(d => room(d) && !(d.count + 6 > (moreMax || Infinity)))
+    || reviews.slice().sort((a, b) => a.count - b.count).find(d => d.count + 6 <= Math.min(wide ? 30 : 18, cap(d)) && threadSum(d.t) + 6 <= threadMax);
+  if(!c) return false;
+  c.count += 6; return true;
+}
+function sessionSeconds(ss, tier){
+  const sec = SEC_BY_TIER[tier] || 45;
+  const cost = d => d.kind === 'drawing' ? 90 : d.kind === 'word' ? sec * 1.6 : sec;
+  return [...ss.school, ...ss.strategy.practice].reduce((a, d) => a + d.count * sec * (ss.strategy.practice.indexOf(d) >= 0 ? 1.2 : 1), 0)
+    + ss.application.reduce((a, d) => a + d.count * cost(d), 0);
+}
+/* 중·고등 하루 20문항(2026-11-25, 원장 「만들어」 — 초등 하루 20문항의 다음 걸음).
+   중고등 학습지는 회차가 아니라 학습 묶음(studyPlan lesson, 1~4회차) 하나가 한 장이고, 주 1회면 한 묶음을 5일에 푼다.
+   그래서 묶음마다 5일 × 20 = 100문항이 될 때까지, 그 묶음 회차 중 가장 적은 회차부터 한 칸씩 6 늘린다(초등과 같은 growSession).
+   묶음 나누기(high-pacing.js)는 채우기 전 시간(baseMinutes)으로 하므로 몇 번 불러도 같은 묶음이다. */
+const LESSON_DAILY_DAYS = 5;
+/* 중고등 묶음 채우기 두 번째 단계의 칸 상한 = (서로 다른 문항 수 − 예시·따라 풀기 4)를 6의 배수로 내림, 72까지.
+   생성 6000회로 잰 값(2026-11-26, 같은 방법 scripts/report-count-cap.js) — 100문항에 못 닿던 묶음의 교과 칸만. */
+const LESSON_WIDE_CAP = {
+  'MD113@3':72,
+  'MD119@3':72,
+  'MD32@3':72,   // C51-4 복습 칸(두 번째 단계 30까지)
+  'MD124@3':72,
+  'MD127@3':72,
+  'MD129@3':72,
+  'MD13@4':72,
+  'MD13@5':72,
+  'MD13@6':72,
+  'MD143@3':72,
+  'MD144@3':72,
+  'MD151@3':72,
+  'MD153@2':72,
+  'MD153@3':72,
+  'MD154@1':72,
+  'MD154@2':72,
+  'MD154@3':72,
+  'MD155@1':72,
+  'MD156@2':72,
+  'MD157@1':72,
+  'MD157@2':72,
+  'MD158@1':72,
+  'MD158@2':72,
+  'MD15@1':72,
+  'MD15@2':72,
+  'MD15@3':72,
+  'MD15@4':72,
+  'MD15@5':72,
+  'MD15@6':72,
+  'MD16@1':72,
+  'MD16@2':72,
+  'MD16@3':72,
+  'MD17@1':72,
+  'MD17@2':72,
+  'MD17@3':72,
+  'MD19@1':72,
+  'MD19@2':72,
+  'MD19@3':66,
+  'MD20@1':72,
+  'MD20@2':72,
+  'MD20@3':36,
+  'MD24@3':72,
+  'MD30@3':72,
+  'MD43@1':72,
+  'MD43@2':72,
+  'MD43@3':72,
+  'MD44@1':72,
+  'MD44@2':72,
+  'MD44@3':72,
+  'MD44@4':72,
+  'MD44@5':72,
+  'MD45@1':72,
+  'MD45@2':72,
+  'MD46@1':72,
+  'MD46@2':72,
+  'MD46@3':72,
+  'MD58@1':72,
+  'MD58@2':72,
+  'MD59@1':72,
+  'MD59@2':72,
+  'MD60@2':72,
+  'MD63@3':72,
+  'MD64@4':72,
+  'MD67@1':72,
+  'MD67@2':72,
+  'MD67@3':72,
+  'MD79@2':42,
+  'MD79@3':72,
+  'MD79@4':42,
+  'MD84@2':72,
+  'MD84@3':72,
+  'MD84@4':72,
+  'MD84@5':72,
+  'MD84@6':72,
+  'MD88@3':72,
+  'MD88@4':54,
+  'MD88@5':72,
+  'MD92@3':72,
+  'MD9@2':72,
+  'MD9@3':72,
+  'MD9@4':72,
+};
+function fillLessonDaily(course, sourceIndices){
+  const tier = course && course.tier;
+  const list = (sourceIndices || []).map(i => course.sessions[i]).filter(ss => ss && !ss.test && ss.school && ss.strategy && ss.application);
+  if(!list.length) return 0;
+  const target = DAILY_MIN * LESSON_DAILY_DAYS;
+  const lessonCount = () => list.reduce((a, ss) => a + sessionCount(ss), 0);
+  for(let guard = 0; guard < 400 && lessonCount() < target; guard++){
+    /* 중고등 적용·독셈 칸은 18까지만 — 적용 칸은 서로 다른 문항이 교과보다 적어 30이면 1배에서도 같은 문제가 났다(C33 MD71 L3 · C37 MD77 L3) */
+    const grew = list.slice().sort((a, b) => sessionCount(a) - sessionCount(b)).some(ss => growSession(ss, 18));
+    if(!grew) break;
+  }
+  /* 그래도 모자라면(한 회차가 한 스레드의 여러 레벨로만 짜였거나, 칸이 36에 막힘) 서로 다른 문항을 잰 상한
+     LESSON_WIDE_CAP 까지 칸을 늘리고 같은 스레드 합은 84까지 — 레벨끼리 겹치는 문항이 거의 없음을 잰 뒤다(2026-11-26).
+     첫 단계로 이미 100에 닿은 묶음은 이 단계를 타지 않아 예전 그대로다. */
+  for(let guard = 0; guard < 400 && lessonCount() < target; guard++){
+    const grew = list.slice().sort((a, b) => sessionCount(a) - sessionCount(b)).some(ss => growSession(ss, 18, true));
+    if(!grew) break;
+  }
+  list.forEach(ss => {
+    if(ss.baseMinutes == null) ss.baseMinutes = ss.minutes;
+    ss.minutes = Math.round(sessionSeconds(ss, tier) / 60);
+    ss.lessonDaily = { target, lessonDays:LESSON_DAILY_DAYS, group:sourceIndices.slice() };
+  });
+  return lessonCount();
 }
 
 function composeSession(ss, i, spec, lists, maxLevel){
@@ -1186,11 +1658,67 @@ function buildCourses(NM_THREADS){
       ownDrills.forEach(d => { if(!seenPool[d.t]){ seenPool[d.t]=true; priorPool.push(d.t); poolBand[d.t]=BAND_OF[spec.tier]; } });
   });
 
+  fillDailyLessons(OUT);
+  connectMiddleStrategies(OUT, NM_THREADS, parsePin);
+  alignMiddleCurriculum(OUT, NM_THREADS);
+  connectOuterStrategies(OUT, NM_THREADS);
   return OUT;
+}
+
+/* 중·고등 학습 묶음 나누기 — data/high-pacing.js attach 와 **같은 나누기**(묶음 수 6·8 / 2·4, 시간 고르게 나누는 DP)를
+   채우기 전 시간으로 계산해, 그 묶음마다 하루 20문항을 채운다. high-pacing.js 는 원본 회차를 바꾸지 않는 보기라
+   채우기는 여기(원본을 만드는 곳)에서 한다. 두 나누기가 같은지는 check-session-roles H 가 본다. */
+const PACE_TEST_SECONDS = {middle1:40, middle2:45, middle3:50, highmath1:60, highmath2:60, algebra:65, calculus1:70};
+function paceWeight(course, ss){
+  if(!ss.test || ss.minutes != null) return Number(ss.minutes) > 0 ? Number(ss.minutes) : 0;
+  const sec = PACE_TEST_SECONDS[course.tier];
+  return sec ? (ss.pool || []).reduce((n, d) => n + (Number(d.n) > 0 ? Number(d.n) : 8), 0) * sec / 60 : 0;
+}
+function paceGroups(course, count){
+  const n = course.sessions.length; if(!n) return [];
+  count = Math.min(count, n);
+  const weights = course.sessions.map(ss => paceWeight(course, ss));
+  if(!weights.some(Boolean)) weights.fill(1);
+  const prefix = [0]; weights.forEach(x => prefix.push(prefix[prefix.length - 1] + x));
+  const target = prefix[n] / count;
+  const dp = Array.from({length:count + 1}, () => Array(n + 1).fill(null));
+  dp[0][0] = {max:0, sq:0, cuts:[]};
+  for(let g = 1; g <= count; g++) for(let end = g; end <= n; end++) for(let from = g - 1; from < end; from++){
+    const prev = dp[g - 1][from]; if(!prev) continue;
+    const load = prefix[end] - prefix[from];
+    const cand = {max:Math.max(prev.max, load), sq:prev.sq + (load - target) ** 2, cuts:prev.cuts.concat(end)};
+    const best = dp[g][end];
+    if(!best || cand.max < best.max - 1e-9 || Math.abs(cand.max - best.max) < 1e-9 && cand.sq < best.sq - 1e-9) dp[g][end] = cand;
+  }
+  const out = []; let from = 0;
+  dp[count][n].cuts.forEach(to => { out.push(Array.from({length:to - from}, (_, i) => from + i)); from = to; });
+  return out;
+}
+function fillDailyLessons(OUT){
+  const list = Object.values(OUT).filter(c => c && !c.comingSoon && Array.isArray(c.sessions) && c.sessions.length);
+  const total = c => c.sessions.reduce((n, ss) => n + (Number(ss.minutes) > 0 ? Number(ss.minutes) : 0), 0);
+  const size = c => c.sessions.reduce((n, ss) => n + (ss.magic || []).length + (ss.drills || []).length + (ss.creative || []).length + (ss.pool || []).length, 0);
+  const groups = [];
+  ['highmath1', 'highmath2', 'algebra'].forEach(tier => {
+    const band = list.filter(c => c.tier === tier).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    if(!band.length) return;
+    const extraPairs = Math.max(0, Math.min(band.length, (24 - band.length * 2) / 2));
+    const larger = band.slice().sort((a, b) => b.sessions.length - a.sessions.length || total(b) - total(a) || size(b) - size(a)
+      || (Number(a.order) || 0) - (Number(b.order) || 0));
+    const four = new Set(larger.slice(0, Math.floor(extraPairs)));
+    band.forEach(c => paceGroups(c, four.has(c) ? 4 : 2).forEach(g => groups.push([c, g])));
+  });
+  ['middle1', 'middle2', 'middle3'].forEach(tier => {
+    list.filter(c => c.tier === tier).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+      .forEach((c, i) => paceGroups(c, i === 2 ? 8 : 6).forEach(g => groups.push([c, g])));
+  });
+  list.filter(c => c.tier === 'calculus1').forEach(c => c.sessions.forEach((_, i) => groups.push([c, [i]])));
+  groups.forEach(([c, g]) => fillLessonDaily(c, g));
 }
 
 window.NM_COURSE_SPEC = COURSE_SPEC;   // 검증 하네스·향후 편집용 원본 노출
 window.NM_COUNT_CAP = COUNT_CAP;       // 학습량 배수(exam.js)도 같은 상한을 지킨다
+window.NM_FILL_LESSON_DAILY = fillLessonDaily;   // 중고등 학습 묶음 하루 20문항(high-pacing.js attach)
 window.NM_COURSES = buildCourses(window.NM_THREADS);
 
 if(typeof module!=='undefined'&&module.exports)module.exports={COURSE_SPEC,buildCourses,NM_COURSES:window.NM_COURSES};

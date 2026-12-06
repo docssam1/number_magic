@@ -7,7 +7,7 @@ window.NM_UNITS['H-06'] = {
   id:'H-06', tier:'advanced', level:'27', order:4,
   lineage:['place-magic'],
   generator:'adv_divNear',
-  title:{ ko:'100에 가까운 수의 나눗셈', en:'Division Near 100', zh:'接近100的除法' },
+  title:{ ko:'10·100·1000에 가까운 수로 나누기', en:'Division Near 100', zh:'接近100的除法' },
   subtitle:{ ko:'98로 나눌 땐 100으로 나눈 척 어림하고 보정해요!', en:'Dividing by 98? Pretend it\'s 100, then correct!', zh:'除以98？先假装除以100，再修正！' },
   icon:'🎯',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['H-06'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 100으로 나눈 척 먼저',en:'1) Pretend to divide by 100',zh:'① 先假装除以100'},
         head:{ko:'6165÷98을 100으로 어림해요',en:'Estimate 6165÷98 as if dividing by 100',zh:'把6165÷98先按除以100来估'},

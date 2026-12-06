@@ -22,7 +22,7 @@ window.NM_UNITS['M-64'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'3 < 5는 누가 봐도 맞습니다. 그런데 양변에 −1을 곱하면 −3과 −5가 되는데, 이번엔 −3이 더 큽니다. 수직선에서 두 수를 원점 반대쪽으로 옮기면 왼쪽·오른쪽이 통째로 뒤바뀌기 때문입니다. 부등식에서 조심할 건 이 한 가지뿐입니다.',
         en:'Everyone agrees 3 < 5. But multiply both sides by minus one and you get −3 and −5, where now −3 is the bigger one. Flipping both numbers to the other side of zero swaps left and right entirely. That one fact is the only thing to watch in inequalities.',

@@ -18,7 +18,7 @@ window.NM_UNITS['M-77'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'넓이가 40cm²이고 가로가 세로보다 3cm 긴 직사각형이 있습니다. 세로를 x로 놓으면 가로는 x+3이고, 넓이는 x(x+3)=40입니다. 이렇게 <b>두 양을 곱하는</b> 순간 x²이 생깁니다. 풀면 x=5와 x=−8이 나오는데, 길이가 음수일 수는 없으니 답은 5cm 하나입니다.', en:'A rectangle has an area of 40 cm² and is 3 cm wider than it is tall. Call the height x and the width is x+3, so the area is x(x+3) = 40. The moment <b>two quantities multiply</b>, an x² appears. Solving gives x = 5 and x = -8, and since a length cannot be negative, only 5 cm survives.', zh:'有一个面积40cm²、长比宽多3cm的长方形。设宽为x，长就是x+3，面积是x(x+3)=40。<b>两个量相乘</b>的瞬间就出现了x²。解得x=5和x=−8，长度不能为负，所以答案只有5cm。' },
       history:{ ko:'4000년 전 바빌로니아 점토판에도 이런 문제가 있습니다 — "넓이와 변의 차가 주어졌을 때 변을 구하라". 그때는 음수를 수로 치지 않아 답이 늘 하나뿐이었고, 문제도 양수가 나오도록 만들어져 있었습니다. 두 근을 모두 인정하게 된 것은 훨씬 나중이고, 우리가 "말이 되는 근만 고르는" 일은 그 옛 방식이 남긴 습관인 셈입니다.', en:'Clay tablets from four thousand years ago pose the same kind of question: given the area and the difference of the sides, find a side. Negatives were not counted as numbers then, so every problem had a single answer and was built to come out positive. Accepting both roots came much later, and our habit of keeping only the sensible root is what remains of that older way.', zh:'4000年前的巴比伦泥板上就有这类题："已知面积和边的差，求边长"。那时负数不算数，所以每题只有一个答案，题目也设计成得正数。承认两个根是很久以后的事，而我们"只取说得通的根"这个习惯，正是那种老办法留下的。' }
@@ -26,7 +26,7 @@ window.NM_UNITS['M-77'] = {
     stages:[
       { tag:{ ko:'① 넓이 — 한 변을 x로', en:'1) Area - call one side x', zh:'① 面积——把一边设为x' },
         head:{ ko:'x(x + 3) = 40 \\quad\\Rightarrow\\quad x = 5', en:'x(x + 3) = 40 \\quad\\Rightarrow\\quad x = 5', zh:'x(x + 3) = 40 \\quad\\Rightarrow\\quad x = 5' },
-        desc:{ ko:'세로를 x로 놓으면 가로는 x+3입니다. 전개해 x²+3x−40=0, 인수분해하면 (x−5)(x+8)=0이라 x=5 또는 −8인데 <b>길이는 음수가 될 수 없으니</b> 5cm입니다.', en:'With the height as x the width is x+3. Expanding gives x2+3x-40 = 0, which factors to (x-5)(x+8) = 0, so x is 5 or -8 - and since <b>a length cannot be negative</b>, it is 5 cm.', zh:'设宽为x，长就是x+3。展开得x²+3x−40=0，因式分解为(x−5)(x+8)=0，x=5或−8——<b>长度不能为负</b>，所以是5cm。' },
+        desc:{ ko:'세로를 x로 놓으면 가로는 x+3입니다. 전개해 x²+3x−40=0, 인수분해하면 (x−5)(x+8)=0이라 x=5 또는 −8인데 <b>길이는 음수가 될 수 없으니</b> 5cm입니다.', en:'With the height as x the width is x+3. Expanding gives x²+3x-40 = 0, which factors to (x-5)(x+8) = 0, so x is 5 or -8 - and since <b>a length cannot be negative</b>, it is 5 cm.', zh:'设宽为x，长就是x+3。展开得x²+3x−40=0，因式分解为(x−5)(x+8)=0，x=5或−8——<b>长度不能为负</b>，所以是5cm。' },
         mathSteps:['x^2 + 3x - 40 = 0', '(x - 5)(x + 8) = 0', 'x = 5'],
         result:{ ko:'근이 둘 나와도 답이 둘은 아닙니다!', en:'Two roots do not always mean two answers!', zh:'得出两个根，不代表有两个答案！' },
         book:{ ko:'일차방정식과 달라지는 자리가 바로 여기입니다. 이차방정식은 근이 둘이므로 <b>어느 쪽이 상황에 맞는지</b> 반드시 따져야 합니다 — 길이·개수·시간은 음수가 될 수 없습니다.', en:'This is where quadratics differ from linear equations: two roots come out, so you must ask <b>which one fits the situation</b>. Lengths, counts and times cannot be negative.', zh:'这正是和一次方程不同的地方：二次方程有两个根，必须判断<b>哪一个符合情境</b>——长度、个数、时间都不能为负。' } },

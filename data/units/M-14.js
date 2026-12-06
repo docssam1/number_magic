@@ -21,7 +21,7 @@ window.NM_UNITS['M-14'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'양팔저울이 평형을 이루고 있습니다. 한쪽 접시에서 추 5개를 덜어내면, 평형을 유지하려면 반대쪽은 어떻게 해야 할까요?',
         en:'A two-pan balance is level. If you take 5 weights off one pan, what must happen on the other side to keep it balanced?',

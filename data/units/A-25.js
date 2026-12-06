@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-25'] = {
   id:'A-25', tier:'beginner', level:'A', order:25,
   generator:'addSubGroup2',
-  title:{ ko:'덧셈 뺄셈 끼리끼리 2', en:'Group Additions & Subtractions 2', zh:'加减法分组2' },
+  title:{ ko:'덧셈과 뺄셈의 계산 순서의 활용', en:'Group Additions & Subtractions 2', zh:'加减法分组2' },
   subtitle:{ ko:'긴 혼합식에서 덧셈끼리, 뺄셈끼리 묶어서 계산해요', en:'In long mixed expressions, group the additions and subtractions separately', zh:'在长混合算式中，加法归加法，减法归减法' },
   icon:'🔗',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-25'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 덧셈끼리, 뺄셈끼리 모아요', en:'1) Group the additions together, subtractions together', zh:'① 加法归组，减法归组' },
         head:{ ko:'부호를 바꾸지 않고 순서만 바꿔요', en:'Rearrange the order without changing signs', zh:'只换顺序，不改变符号' },

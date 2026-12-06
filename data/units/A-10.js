@@ -12,7 +12,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-10'] = {
   id:'A-10', tier:'beginner', level:'A', order:10,
   generator:'subByPlace',
-  title:{ ko:'단위별 따로따로 빼기', en:'Subtract Place by Place', zh:'按位分别相减' },
+  title:{ ko:'자릿값에 따라 나누어 빼기', en:'Subtract Place by Place', zh:'按位分别相减' },
   subtitle:{ ko:'십의 자리 먼저, 일의 자리는 나중에', en:'Tens first, then ones', zh:'先十位，再个位' },
   icon:'✂️',
 
@@ -34,7 +34,7 @@ window.NM_UNITS['A-10'] = {
         en:'Scribes once shortened the Latin minus, meaning less, to −m. The story goes that even the m was dropped, leaving just the stroke we use today; it first appears in a German book in 1489. The minus sign was itself made by subtracting.',
         zh:'拉丁语minus意思是不足，从前被简写成−m。据说后来连m也去掉了，只剩下一道横杠，就是今天的−；它最早出现在1489年的一本德文书里。减号本身就是减出来的。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 수를 둘로 나눠요', en:'1) Split the number in two', zh:'① 把数字分成两半' },
         head:{ ko:'두 자리 수는 십의 자리와 일의 자리로 나눌 수 있어요', en:'A two-digit number splits into tens and ones', zh:'两位数可以分成十位和个位' },

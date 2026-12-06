@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-33'] = {
   id:'C-33', tier:'intermediate', level:'C', order:33,
   generator:'ml_decimal_div',
-  title:{ ko:'소수를 나누기', en:'Decimal Division', zh:'小数除法' },
+  title:{ ko:'소수의 나눗셈', en:'Decimal Division', zh:'小数除法' },
   subtitle:{ ko:'나누는 수를 자연수로 만들면 나눗셈이 쉬워져요', en:'Turn the divisor into a whole number and division gets easy', zh:'把除数变成整数，除法就简单了' },
   icon:'🎢',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['C-33'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 나누는 수를 자연수로',en:'1) Make the divisor whole',zh:'① 把除数变成整数'},
         head:{ko:'48.96÷0.8: 489.6÷8 = 61.2!',en:'48.96÷0.8: 489.6÷8 = 61.2!',zh:'48.96÷0.8：489.6÷8=61.2！'},

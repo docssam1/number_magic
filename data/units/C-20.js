@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['C-20'] = {
   id:'C-20', tier:'intermediate', level:'C', order:20,
   generator:'ml_div_expand',
-  title:{ ko:'부풀려 나눗셈', en:'Inflate-and-Divide', zh:'扩大除法' },
+  title:{ ko:'나누는 수와 나누어지는 수에 같은 수를 곱하기', en:'Inflate-and-Divide', zh:'扩大除法' },
   subtitle:{ ko:'÷5가 어려우면 양쪽을 부풀려 ÷10으로 바꿔요!', en:'÷5 feels hard? Inflate both sides and divide by 10 instead!', zh:'÷5难？两边同时扩大，变成÷10！' },
   icon:'🎈',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['C-20'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 부풀려도 몫은 그대로',en:'1) Inflating keeps the quotient too',zh:'① 扩大商也不变'},
         head:{ko:'85÷5 = 170÷10 = 17',en:'85÷5 = 170÷10 = 17',zh:'85÷5 = 170÷10 = 17'},

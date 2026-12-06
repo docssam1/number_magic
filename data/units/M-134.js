@@ -22,7 +22,7 @@ window.NM_UNITS['M-134'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2ˣ 와 2⁻ˣ 는 곱하면 언제나 1 입니다. x 가 얼마인지 몰라도 두 수의 합 하나만 알면 제곱·세제곱으로 만든 식의 값이 모두 정해집니다.',
         en:'2ˣ times 2⁻ˣ is always 1. Even without knowing x, the single value of their sum fixes every expression built by squaring or cubing.',

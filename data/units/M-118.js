@@ -22,7 +22,7 @@ window.NM_UNITS['M-118'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'바퀴 옆으로 막대를 대 보면, 막대가 바퀴를 가로지르거나, 살짝 스치거나, 닿지 않습니다. 이 세 경우는 바퀴의 중심에서 막대까지의 거리와 반지름을 비교하면 바로 갈립니다.',
         en:'Hold a stick next to a wheel: it cuts across, just grazes, or misses. The three cases split at once when you compare the distance from the center to the stick with the radius.',

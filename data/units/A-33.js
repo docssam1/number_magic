@@ -23,7 +23,7 @@ window.NM_UNITS['A-33'] = {
         en:'Nobody knows. Goldbach asked it three hundred years ago and no one has proved it since. Computers have checked every even number up to 4,000,000,000,000,000,000 and all of them worked — but checking is not proving. A question a young child can understand, and the cleverest people alive cannot answer.',
         zh:'没人知道。三百年前哥德巴赫提出这个问题，至今无人证明。计算机已经把4,000,000,000,000,000,000以内的偶数全查过了，个个成立——但查过不等于证明。一个小学生就能听懂的问题，最聪明的人也还没解开。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 합과 차로 큰 수를 구해요', en:'1) Find the larger number from sum and difference', zh:'① 用和与差求较大数' },
         head:{ ko:'큰 수 = (합 + 차) ÷ 2', en:'Larger number = (Sum + Difference) ÷ 2', zh:'较大数 = (和 + 差) ÷ 2' },

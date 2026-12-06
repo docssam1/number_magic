@@ -22,7 +22,7 @@ window.NM_UNITS['M-130'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'1/2+1/3 을 계산할 때 분모를 6 으로 맞추듯, 1/(x−1)+1/(x+2) 도 분모를 (x−1)(x+2) 로 맞춥니다. 유리식은 문자가 들어간 분수입니다.',
         en:'Just as 1/2+1/3 needs the common denominator 6, 1/(x−1)+1/(x+2) needs (x−1)(x+2). Rational expressions are fractions with letters.',

@@ -21,7 +21,7 @@ window.NM_UNITS['M-04'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 부호를 먼저 정합니다',en:'1) Decide the sign first',zh:'① 先确定符号'},
         head:{ko:'(−4) × (−6) = +24',en:'(−4) × (−6) = +24',zh:'(−4) × (−6) = +24'},

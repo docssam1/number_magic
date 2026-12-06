@@ -22,7 +22,7 @@ window.NM_UNITS['M-107'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'"키는 140 이상이고 150 미만" 처럼 조건이 둘이면 두 조건을 모두 만족해야 합니다. 부등식 두 개를 함께 풀면 두 해의 겹치는 부분이 답입니다.',
         en:'With two conditions such as "at least 140 and under 150", both must hold. Solving two inequalities together, the answer is where their solutions overlap.',

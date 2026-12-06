@@ -7,7 +7,7 @@ window.NM_UNITS['B-01'] = {
   id:'B-01', tier:'intermediate', level:'B', order:1,
   lineage:['halves-doubles'],
   generator:'ml1_double',
-  title:{ ko:'두 배 마법', en:'The Doubling Magic', zh:'翻倍魔法' },
+  title:{ ko:'두 배 알아보기', en:'The Doubling Magic', zh:'翻倍魔法' },
   subtitle:{ ko:'두 배는 같은 수를 두 번 더한 수예요', en:'Double any number! n × 2 = n + n', zh:'任意数翻倍！n × 2 = n + n' },
   icon:'×2️⃣',
 
@@ -30,7 +30,7 @@ window.NM_UNITS['B-01'] = {
         en:'536,870,912 won. Add up all 30 days and it passes one billion. Doubling only a few dozen times grows past anything you can carry — the old version told it with grains of wheat on a chessboard, the modern one says folding paper 42 times reaches the Moon.',
         zh:'5亿3687万元。把30天全部加起来超过10亿。翻倍只重复几十次就大到无法承受——古时候用棋盘上的麦粒讲这个故事，现在则说把纸对折42次就能够到月亮。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 두 배란?', en:'1) What is doubling?', zh:'① 什么是翻倍？'},
         head:{ko:'같은 수를 두 번 더해요', en:'Add the same number twice', zh:'把同一个数加两次'},

@@ -22,7 +22,7 @@ window.NM_UNITS['H-10'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 제곱수를 다 더하는 공식',en:'1) One formula for all the squares',zh:'① 一个公式加完所有平方数'},
         head:{ko:'1²+2²+3²+4²+5² = 5×6×11÷6 = 55',en:'1²+2²+3²+4²+5² = 5×6×11÷6 = 55',zh:'1²+2²+3²+4²+5² = 5×6×11÷6 = 55'},

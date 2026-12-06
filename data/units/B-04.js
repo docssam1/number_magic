@@ -29,7 +29,7 @@ window.NM_UNITS['B-04'] = {
         en:'William Oughtred first used it in 1631 — and to this day nobody knows why he chose that shape. Even mathematics has corners where the reason was simply lost. The 2 times table is where we first meet that mysterious little cross.',
         zh:'1631年英国人奥特雷德第一次使用它——可直到今天也没人知道他为什么选这个形状。数学里也有这样说不清来由的角落。2的乘法口诀，就是我们第一次遇见这个神秘小叉的地方。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 2단 = 두 배!', en:'1) ×2 = double!', zh:'① 乘2=加倍！' },
         head:{ ko:'2를 곱하면 항상 두 배가 돼요', en:'Multiplying by 2 always doubles the number', zh:'乘以2就是把数翻倍' },

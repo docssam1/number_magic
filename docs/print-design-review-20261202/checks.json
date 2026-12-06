@@ -1,0 +1,34 @@
+{
+  "baseline": "e2eff830cc8cbfb0cc698b6d31b7e2c5e8d6ec95",
+  "coverCases": 222,
+  "representativePairedSheets": 7,
+  "unchangedQuestionHTML": 636,
+  "unchangedAnswerHTML": 636,
+  "paperTools": {
+    "languages": 3,
+    "cases": 45,
+    "pages": 30,
+    "blankBacks": 15,
+    "nupGuard": true
+  },
+  "series": {
+    "modelChecks": 444,
+    "browserCases": 12,
+    "errors": 0
+  },
+  "weekly": {
+    "passed": 12,
+    "tested": 12
+  },
+  "c0": {
+    "sessions": 19,
+    "questions": 1140,
+    "generatedSamples": 4224,
+    "writingSpaceAtLeastMm": 19
+  },
+  "texLevels": 1033,
+  "pen": "passed C16/C1/C60; digits 400/400",
+  "runtime": "CURRENT",
+  "externalWrites": 0,
+  "physicalPrinterTest": false
+}

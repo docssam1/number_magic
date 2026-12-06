@@ -21,7 +21,7 @@ window.NM_UNITS['M-54'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'2ˣ은 x가 커질수록 값도 커집니다(2¹=2, 2²=4, 2³=8…) — 이런 함수를 "증가함수"라고 합니다. 그래서 2ˣ>2³이면, x도 3보다 커야 해요: x>3.',
         en:'2ˣ grows as x grows (2¹=2, 2²=4, 2³=8…) — such a function is called "increasing". So if 2ˣ>2³, then x must be greater than 3 too: x>3.',

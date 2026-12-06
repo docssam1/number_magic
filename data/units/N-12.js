@@ -19,7 +19,7 @@ window.NM_UNITS['N-12'] = {
       zh:'把瓢虫背上的点分到三个格子里！有一个格子已经给出。在另外两个格子里写数，合起来正好就对了' } },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 가르는 방법은 여러 가지예요!',en:'1) There are many ways to split!',zh:'① 分法有很多种！'},
         head:{ko:'점 6개는 세 수로도 갈라져요',en:'Six spots can be split into three numbers too',zh:'6个点也能分成三个数'},

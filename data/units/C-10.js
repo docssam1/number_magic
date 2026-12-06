@@ -21,7 +21,7 @@ window.NM_UNITS['C-10'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 네 조각으로 풀기',en:'1) Expanding into four pieces',zh:'① 展开成四块'},
         head:{ko:'23×45 = (20+3)×(40+5) → 조각 4개!',en:'23×45 = (20+3)×(40+5) → four pieces!',zh:'23×45 = (20+3)×(40+5)→四块！'},

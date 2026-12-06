@@ -22,7 +22,7 @@ window.NM_UNITS['M-97'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'i를 계속 곱해 봅니다. i, −1, −i, 1, 그리고 다시 i, −1, −i, 1…. 네 개가 끝없이 되풀이됩니다. i¹⁰⁰도 이 순환 안 어딘가에 있습니다.',
         en:'Keep multiplying by i: i, −1, −i, 1, then i, −1, −i, 1 again… The same four values repeat forever, and even i¹⁰⁰ sits somewhere in this cycle.',

@@ -29,7 +29,7 @@ window.NM_UNITS['C-30'] = {
         en:'It was a person. Al-Khwarizmi, a mathematician working in Baghdad about 1,200 years ago, had his name rendered into Latin as Algoritmi. One word from the title of his book, al-jabr, became algebra. Among the methods he learned from India and passed on was multiplying inside a grid — the very grid we draw today.',
         zh:'它原本是一个人。大约1200年前在巴格达工作的数学家花拉子米，名字译成拉丁语就成了Algoritmi。他书名里的一个词al-jabr，变成了代数（algebra）。他从印度学来并传下去的算法里，就有在格子里做乘法的方法——正是我们今天画的那种格子。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 격자 그리기',en:'1) Drawing the grid',zh:'① 画格子'},
         head:{ko:'234×56: 가로 3칸 × 세로 2칸 격자!',en:'234×56: a 3-wide, 2-tall grid!',zh:'234×56：3列×2行的格子！'},

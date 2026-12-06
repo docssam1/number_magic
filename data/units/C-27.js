@@ -7,7 +7,7 @@ window.NM_UNITS['C-27'] = {
   id:'C-27', tier:'intermediate', level:'C', order:27,
   lineage:['nine-next-door'],
   generator:'ml_end9',
-  title:{ ko:'9로 끝나는 수의 곱', en:'Ending-in-9 Products', zh:'尾数为9的乘法' },
+  title:{ ko:'일의 자리 숫자가 9인 두 수의 곱셈', en:'Ending-in-9 Products', zh:'尾数为9的乘法' },
   subtitle:{ ko:'1 크게 만들어 곱하고, 더 곱한 만큼 한 번 빼요', en:'Round up by 1, multiply, then subtract the extra once', zh:'凑成大1的数再乘，最后减掉多乘的部分' },
   icon:'🎯',
 
@@ -22,7 +22,7 @@ window.NM_UNITS['C-27'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 1을 더해 깔끔한 수로',en:'1) Add 1 to make it neat',zh:'① 加1变成整齐的数'},
         head:{ko:'49×34: 50×34에서 34 한 번 빼기!',en:'49×34: from 50×34, subtract 34 once!',zh:'49×34：用50×34再减一次34！'},

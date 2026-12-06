@@ -22,7 +22,7 @@ window.NM_UNITS['M-106'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'x 는 1 과 3 사이, y 는 2 와 5 사이 어딘가에 있습니다. 정확한 값은 몰라도 x+y 가 어디부터 어디까지인지는 확실히 말할 수 있습니다.',
         en:'x lies somewhere between 1 and 3, and y between 2 and 5. Without knowing the exact values we can still say exactly where x+y can range.',

@@ -18,7 +18,7 @@ window.NM_UNITS['M-71'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'7000원으로 800원짜리 공책을 몇 권 살 수 있을까요? 7000÷800=8.75. 그런데 공책 0.75권은 없으니 답은 8권입니다. 부등식 문제가 방정식 문제와 다른 점이 바로 여기입니다 — 계산이 끝나도 <b>한 걸음이 더</b> 남아 있습니다.', en:'With 7000 won, how many 800-won notebooks can you buy? 7000 / 800 = 8.75 - but there is no such thing as three quarters of a notebook, so the answer is 8. That is what makes these different from equation problems: <b>one more step</b> remains after the arithmetic.', zh:'用7000元能买几本800元的笔记本？7000÷800=8.75。可是没有0.75本笔记本，所以答案是8本。不等式的题和方程的题不同就在这里——算完之后<b>还有一步</b>。' },
       history:{ ko:'부등호 <와 >는 1631년 영국의 토머스 해리엇의 유고에서 처음 인쇄됐습니다. 그런데 "이상·이하"를 뜻하는 ≤와 ≥가 널리 쓰이게 된 건 그로부터 100년도 더 지나서입니다. 경계를 포함하느냐 마느냐가 생각보다 늦게 정리된 셈인데, 지금도 학생들이 가장 자주 놓치는 자리가 바로 그 경계입니다.', en:'The signs < and > were first printed in 1631, from the papers of Thomas Harriot. But <= and >=, which include the boundary, only came into wide use more than a century later. Whether the boundary counts took a surprisingly long time to settle - and it is still the thing students most often miss.', zh:'不等号<和>最早印在1631年托马斯·哈里奥特的遗稿中。而表示"不小于、不大于"的≤和≥被广泛使用，是100多年以后的事。边界算不算在内，整理得比想象中晚——而这至今仍是学生最常忽略的地方。' }

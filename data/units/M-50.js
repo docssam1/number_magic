@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['M-50'] = {
   id:'M-50', tier:'middle1', level:'30', order:11,
   generator:'md50_linearEquation',
-  title:{ ko:'일차방정식 풀이', en:'Solving Linear Equations', zh:'一元一次方程的解法' },
+  title:{ ko:'일차방정식', en:'Solving Linear Equations', zh:'一元一次方程的解法' },
   subtitle:{ ko:'저울처럼 양변에 같은 조작을 해서 x를 찾습니다', en:'Like a balance scale, do the same thing to both sides to find x', zh:'像天平一样对两边做相同的操作来找出x' },
   icon:'⚖️',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['M-50'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'양팔저울에 왼쪽엔 상자 하나와 추 3개, 오른쪽엔 추 9개가 있고 저울이 평형입니다. 상자 안에는 무게가 얼마인 물건이 들었을까요? 이게 바로 방정식이 하는 일입니다 — 모르는 값(x)을 찾는 거입니다.',
         en:'On a balance scale, the left pan has one box and 3 weights, the right pan has 9 weights, and it\'s balanced. How heavy is what\'s inside the box? That\'s exactly what an equation does — find the unknown value (x).',

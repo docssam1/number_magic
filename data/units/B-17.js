@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-17'] = {
   id:'B-17', tier:'intermediate', level:'B', order:17,
   generator:'ml4_ttMix',
-  title:{ ko:'역구구 — □ 채우기 마법', en:'Reverse Tables — Fill the □', zh:'逆向口诀 — 填□魔法' },
+  title:{ ko:'곱셈구구를 이용한 나눗셈', en:'Reverse Tables — Fill the □', zh:'逆向口诀 — 填□魔法' },
   subtitle:{ ko:'□ × 3 = 21이면 □ = 7! 거꾸로 푸는 구구', en:'□ × 3 = 21 means □ = 7! Solving backwards', zh:'□ × 3 = 21，则□ = 7！反向求口诀' },
   icon:'🔍',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['B-17'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 역구구란?',en:'1) What is reverse tables?',zh:'① 什么是逆向口诀？'},
         head:{ko:'□×3=21: 3단에서 21을 찾아요!',en:'□×3=21: find 21 in the 3 times table!',zh:'□×3=21：在3的口诀里找21！'},

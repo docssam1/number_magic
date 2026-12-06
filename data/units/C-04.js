@@ -22,7 +22,7 @@ window.NM_UNITS['C-04'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 4×25=100 황금 쌍',en:'1) The golden pair: 4×25=100',zh:'① 黄金对：4×25=100'},
         head:{ko:'4×25=100: 이 쌍을 먼저 곱해요!',en:'4×25=100: multiply this pair first!',zh:'4×25=100：先乘这个对！'},

@@ -21,7 +21,7 @@ window.NM_UNITS['M-53'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'log₂(2x+1)=3이라는 식은 얼핏 복잡해 보이지만, log의 정의를 떠올리면 간단합니다. "2를 3번 곱하면 (2x+1)이 된다"는 뜻이니, 2x+1=2³=8이 됩니다.',
         en:'The equation log₂(2x+1)=3 looks complicated at first, but remembering the definition of log makes it simple. It means "2 multiplied 3 times gives (2x+1)", so 2x+1=2³=8.',

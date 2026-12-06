@@ -6,7 +6,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['B-19'] = {
   id:'B-19', tier:'intermediate', level:'B', order:19,
   generator:'ml5_tensMul',
-  title:{ ko:'몇백 × 한 자리 마법', en:'Hundreds × 1-Digit Magic', zh:'几百 × 一位数魔法' },
+  title:{ ko:'몇백과 한 자리 수의 곱셈', en:'Hundreds × 1-Digit Magic', zh:'几百 × 一位数魔法' },
   subtitle:{ ko:'200×3=600: 2×3=6에 00을 붙여요!', en:'200×3=600: put two 0s after 2×3=6!', zh:'200×3=600：2×3=6后面加两个0！' },
   icon:'💯',
 
@@ -21,7 +21,7 @@ window.NM_UNITS['B-19'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 몇백 × 1자리 = 구구 + 00',en:'1) Hundreds × 1-digit = times table + two zeros',zh:'① 几百 × 一位数 = 口诀 + 两个0'},
         head:{ko:'200×3: 2×3=6, 뒤에 00 → 600!',en:'200×3: do 2×3=6, then add two zeros → 600!',zh:'200×3：先算2×3=6，再加两个0→600！'},

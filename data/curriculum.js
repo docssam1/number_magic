@@ -26,7 +26,7 @@ window.NM_CURRICULUM = {
         { id:'NL-2', title:{ko:'순서와 뛰어세기',en:'Order & Skip-Counting',zh:'顺序与跳数'}, units:['N-02','N-09','N-11'], available:true },
         { id:'NL-3', title:{ko:'순서수와 크기 비교',en:'Ordinals & Comparing Size',zh:'序数与大小比较'}, units:['N-03','N-05','N-12'], available:true },
         { id:'NL-4', title:{ko:'짝수·홀수와 논리',en:'Odd, Even & Logic',zh:'奇偶数与逻辑'}, units:['N-08','N-13','N-15'], available:true },
-        { id:'NL-5', title:{ko:'양의 수·순서수 활용',en:'Using Cardinals & Ordinals',zh:'基数与序数的运用'}, units:['N-04','N-10','N-14'], available:true }
+        { id:'NL-5', title:{ko:'수의 개수와 순서 활용',en:'Using Cardinals & Ordinals',zh:'基数与序数的运用'}, units:['N-04','N-10','N-14'], available:true }
       ]
     },
 
@@ -91,12 +91,12 @@ window.NM_CURRICULUM = {
     /* ===== ADVANCE · 창의수연 중급 (창의 전략 8단계 + 선택 구구 복습) ===== */
     {
       id:'intermediate', name:'ADVANCE', grade:'ADVANCE', order:2,
-      title:'ADVANCE', subtitle:{ko:'창의 전략의 마을 · 창의수연 중급',en:'Village of Creative Strategies · Intermediate',zh:'创意策略之村·中级'},
+      title:'ADVANCE', subtitle:{ko:'독셈',en:'Doc-T Math',zh:'巧算'},
       ageFrom:7, ageLabel:'7세+',
       color:'#5a4a8a', accent:'#EAC996',
-      desc:{ko:'창의수연 중급의 분해·조합·패턴 전략을 배워요. 구구가 필요하면 아래 준비 학습에서 복습할 수 있어요.',
-        en:'Learn intermediate strategies for splitting, combining, and spotting patterns. Review times tables in the optional preparation section.',
-        zh:'学习中级的拆分、组合与规律策略。需要复习乘法口诀时，可使用下方准备学习。'},
+      desc:{ko:'수를 나누고 묶어 보며 계산하기 쉬운 방법을 찾아요. 곱셈구구는 아래에서 따로 복습할 수 있어요.',
+        en:'Split and group numbers to find an easier way to calculate. Review times tables in the optional preparation section.',
+        zh:'试着拆分和组合数字，找出更简便的算法。需要复习乘法口诀时，可使用下方准备学习。'},
       levels:[
         /* ── 구구 기초 (B-01~B-24) — 필요할 때 선택하는 준비 학습 ── */
         { id:'구구A', available:true,

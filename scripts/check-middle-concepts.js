@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{
         const s=document.querySelector('.nm-print-sheet');
         const bad=[];
         const tip=s.querySelector('.nm-mid-tip');
-        if(['MD51','MD69'].includes(cfg.thread)){
+        if(['MD51','MD69'].includes(cfg.thread)&&cfg.level!==1){
           if(!tip||!tip.textContent.includes('한 점의 x좌표 × y좌표 = 비례상수 a')||!tip.textContent.includes('−2 × 3 = −6'))bad.push({reason:'missing inverse proportion tip'});
         }else if(tip)bad.push({reason:'inverse proportion tip in unrelated topic'});
         const problemPages=[...s.querySelectorAll('.nm-w2-page')].map(e=>e.querySelectorAll('.nm-w2-item').length).filter(Boolean);

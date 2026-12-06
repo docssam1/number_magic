@@ -7,7 +7,7 @@ window.NM_UNITS['H-12'] = {
   id:'H-12', tier:'advanced', level:'boost', order:2,
   lineage:['place-magic'],
   generator:'adv_estimate',
-  title:{ ko:'어림하기 곱셈법', en:'Estimate-and-Adjust Multiplication', zh:'估算调整乘法' },
+  title:{ ko:'어림을 이용한 곱셈', en:'Estimate-and-Adjust Multiplication', zh:'估算调整乘法' },
   subtitle:{ ko:'52×48: 50에 가까우니 50×48로 어림하고 보정해요!', en:'52×48: estimate 50×48, then adjust!', zh:'52×48：先按50×48估算，再修正！' },
   icon:'📏',
 
@@ -30,7 +30,7 @@ window.NM_UNITS['H-12'] = {
         en:'Eratosthenes noticed the sun stood 7.2 degrees apart at the same hour in two cities. And 7.2 degrees is exactly one fiftieth of a full 360. The cities were about 800 km apart, so 800 × 50 = 40,000 km. Today we measure about 40,075 km. No precise instrument at all — just an estimate and one multiplication.',
         zh:'埃拉托色尼发现，同一时刻两座城市的太阳角度差7.2度。而7.2度正好是一整圈360度的五十分之一。两城相距约800公里，于是800 × 50 = 40,000公里。今天测得约40,075公里。没有任何精密仪器——只靠一次估算和一次乘法。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 가까운 수 찾고, 부호 판단',en:'1) Find a close number, judge the sign',zh:'① 找邻近数，判断正负'},
         head:{ko:'52×48 = 50×48 + 2×48',en:'52×48 = 50×48 + 2×48',zh:'52×48 = 50×48 + 2×48'},

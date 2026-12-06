@@ -5,7 +5,7 @@ window.NM_UNITS = window.NM_UNITS || {};
 window.NM_UNITS['A-18'] = {
   id:'A-18', tier:'beginner', level:'A', order:18,
   generator:'addFromFront',
-  title:{ ko:'앞부터 더하기', en:'Add from the Front', zh:'从前往后相加' },
+  title:{ ko:'높은 자리부터 더하기', en:'Add from the Front', zh:'从前往后相加' },
   subtitle:{ ko:'백의 자리부터 차례로 더해 나가요', en:'Add hundreds first, then tens, then ones', zh:'先加百位，再加十位，最后加个位' },
   icon:'⬅️',
 
@@ -15,7 +15,7 @@ window.NM_UNITS['A-18'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ ko:'① 백의 자리부터 더해요', en:'1) Start with the hundreds', zh:'① 先加百位' },
         head:{ ko:'제일 큰 자리부터 차례로 누적해요', en:'Accumulate from the biggest place down', zh:'从最大数位开始依次累加' },

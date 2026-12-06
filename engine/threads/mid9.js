@@ -469,13 +469,17 @@ NM_TGEN['md66_quadEquation'] = function (params, rng) {
     if (D <= 0 || Number.isInteger(Math.sqrt(D))) { a = 1; b = 3; c = -1; D = 13; }  /* 마지막 안전망 */
     const den = 2 * a;
     return {
-      prompt: { ko: `인수분해가 안 되면 근의 공식입니다 — 판별식 D=b²−4ac 와 분모 2a를 차례로 입력합니다`,
+      prompt: params.curriculum ? {
+        ko:'근의 공식에 대입하여 근호 안의 수와 분모를 차례로 구하시오.',
+        en:'Use the quadratic formula. Find the number under the square root, then the denominator.',
+        zh:'使用求根公式，依次求出根号内的数和分母。'
+      } : { ko: `인수분해가 안 되면 근의 공식입니다 — 판별식 D=b²−4ac 와 분모 2a를 차례로 입력합니다`,
         en: `When it will not factor, use the quadratic formula — enter the discriminant D=b²−4ac, then the denominator 2a`,
         zh: `不能因式分解时就用求根公式——依次填入判别式D=b²−4ac和分母2a` },
       tex: `${coefLead(a)}x^2 ${wrapPlusCoef(b)}x ${wrapPlus(c)} = 0 \\quad\\Rightarrow\\quad x = \\dfrac{${-b} \\pm \\sqrt{\\square}}{\\square}`,
       answer: [D, den], answerType: 'number', widget: 'numpad', negative: false,
       solution: [
-        { tex: `D = ${par(b)}^2 - 4(${a})(${c}) = ${b * b} - ${par(4 * a * c)} = ${D}` },
+        { tex: `${params.curriculum ? "b^2-4ac" : "D"} = ${par(b)}^2 - 4(${a})(${c}) = ${b * b} - ${par(4 * a * c)} = ${D}` },
         { tex: `x = \\dfrac{-${par(b)} \\pm \\sqrt{${D}}}{2(${a})}` },
         { tex: `x = \\dfrac{${-b} \\pm \\sqrt{\\square}}{\\square}`, blank: [D, den] }
       ]
@@ -538,7 +542,7 @@ NM_TGEN['md66_quadEquation'] = function (params, rng) {
       answer: [D, count], answerType: 'number', widget: 'numpad', negative: D < 0,
       solution: [
         { tex: `D = ${par(b)}^2 - 4(${a})(${c}) = ${b * b} - ${par(4 * a * c)} = ${D}` },
-        { tex: `x = \\square, \\quad \\text{근의 개수} = \\square`, blank: [D, count] }
+        { tex: `D = \\square, \\quad \\text{근의 개수} = \\square`, blank: [D, count] }
       ]
     };
   }
@@ -603,7 +607,7 @@ NM_TGEN['md67_quadVertex'] = function (params, rng) {
     const ga = pick(rng, [1, -1]);
     const gp = R(rng, -3, 3), gq = R(rng, -4, 4);
     return {
-      prompt: { ko: `포물선이 꺾이는 한 점이 꼭짓점입니다 — 그래프에서 좌표를 읽습니다`,
+      prompt: { ko: `포물선에서 가장 낮거나 가장 높은 점이 꼭짓점입니다. x좌표, y좌표 순서로 쓰세요.`,
         en: `The single point where the parabola turns is the vertex — read its coordinates off the graph`,
         zh: `抛物线转折的那一点就是顶点——从图象上读出它的坐标` },
       tex: `\\text{꼭짓점} \\left(\\square,\\, \\square\\right)`,

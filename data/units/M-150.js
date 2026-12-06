@@ -22,7 +22,7 @@ window.NM_UNITS['M-150'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'1, 1, 2, 1, 2, 3, 1, 2, 3, 4, … 는 규칙이 잘 안 보입니다. (1), (1, 2), (1, 2, 3), … 처럼 괄호로 묶으면 군마다 1 부터 다시 세는 수열이 됩니다. 묶음의 크기로 멀리 있는 항도 찾아갑니다.',
         en:'1, 1, 2, 1, 2, 3, 1, 2, 3, 4, … hides its rule. Bracketed as (1), (1, 2), (1, 2, 3), …, each group simply counts from 1 again. Using the group sizes, we can reach terms far along.',

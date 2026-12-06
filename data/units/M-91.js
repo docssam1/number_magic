@@ -22,7 +22,7 @@ window.NM_UNITS['M-91'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     story:{
       hook:{ ko:'a+b=5, ab=3입니다. a와 b를 하나씩 구하려면 근의 공식이 필요하고 무리수가 나옵니다. 그런데 a²+b²는 a, b를 몰라도 구할 수 있습니다 — 곱셈공식을 거꾸로 읽으면 됩니다.',
         en:'Suppose a+b=5 and ab=3. Finding a and b one by one needs the quadratic formula and gives irrational numbers. Yet a²+b² can be found without them — just read a multiplication formula backwards.',

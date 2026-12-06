@@ -21,7 +21,7 @@ window.NM_UNITS['M-06'] = {
   },
 
   discover:{
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 곱셈·나눗셈이 항상 먼저',en:'1) × and ÷ always come first',zh:'① 乘除永远优先'},
         head:{ko:'−5 + 3 × (−4) = −17',en:'−5 + 3 × (−4) = −17',zh:'−5 + 3 × (−4) = −17'},

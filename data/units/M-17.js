@@ -29,7 +29,7 @@ window.NM_UNITS['M-17'] = {
         en:'The Pythagoreans believed every length could be written as a fraction. But the diagonal of a unit square squares to 2, and no fraction gives that length. Legend says Hippasus was thrown into the sea for revealing the secret — no one knows whether it really happened.',
         zh:'毕达哥拉斯学派相信一切长度都能写成分数。可是边长为1的正方形，其对角线的平方是2，而这个长度写不成任何分数。传说希帕索斯因泄露这个秘密被投入大海——真假无人知晓。' }
     },
-    title:{ ko:'누미의 마법 노트', en:"Numi's Magic Note", zh:'努米的魔法笔记' },
+    title:{ ko:'개념 익히기', en:"Learn the Concept", zh:'概念学习' },
     stages:[
       { tag:{ko:'① 곱셈은 안의 수끼리 먼저',en:'1) Multiply what\'s inside first',zh:'① 相乘先合并根号内的数'},
         head:{ko:'\\sqrt{3}\\times\\sqrt{12}=\\sqrt{36}=6',en:'\\sqrt{3}\\times\\sqrt{12}=\\sqrt{36}=6',zh:'\\sqrt{3}\\times\\sqrt{12}=\\sqrt{36}=6'},
