@@ -70,6 +70,7 @@ for(let course=29;course<=37;course++){
       generated++;
     }
     assert(unique.size>=strategy.count+4,`${strategy.t}@${strategy.lv}: practice plus example and three guided questions`);
+    assert(new Set(unique.values()).size>1,`${strategy.t}@${strategy.lv}: the answer should vary`);
   }
 }
 console.log(`PASS middle strategy: ${generated.toLocaleString('en-US')} samples across 9 courses.`);

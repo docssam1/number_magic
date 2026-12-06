@@ -110,7 +110,7 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
       switch(lesson){
         case 1:{
           const parts=roll(2,45);
-          return exercise('x\\div '+parts+'+x\\div '+parts+'='+frac(square+'x',parts),2);
+          return exercise(n+'x\\div '+parts+'+'+b+'x\\div '+parts+'='+frac(square+'x',parts),n+b);
         }
         case 2:{
           const x=-n;
