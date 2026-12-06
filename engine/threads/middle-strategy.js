@@ -110,14 +110,14 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
       switch(lesson){
         case 1:{
           const parts=roll(2,45);
-          return exercise(n+'x\\div '+parts+'+'+b+'x\\div '+parts+'='+frac(square+'x',parts),n+b);
+          return exercise(n+'x\\div '+parts+'+'+b+'x\\div '+parts+'='+frac(square+' x',parts),n+b);
         }
         case 2:{
           const x=-n;
           return exercise('x='+x+',\\quad '+b+'x^2='+b+'\\times'+square,n*n,'('+x+')^2='+n*n);
         }
         case 3:
-          return exercise(signed(a)+'(x+'+b+')+'+c+'x='+square+'x+'+signed(a*b),a+c);
+          return exercise(signed(a)+'(x+'+b+')+'+c+'x='+square+' x+'+signed(a*b),a+c);
         case 4:{
           const d=a+b*n;
           return exercise((c+b)+'x'+(a<0?String(a):'+'+a)+'='+c+'x'+(d<0?String(d):'+'+d)+
@@ -176,20 +176,20 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
         case 5:
           return exercise(frac('('+b+'x^{'+(n+b)+'})\\times'+c+'x^'+n,b*c+'x^{'+n+'}')+'=x^{'+square+'}',n+b);
         case 6:
-          return exercise(square+'x^'+n+'\\times '+signed(a)+'x='+signed(a*b)+'x^{'+(n+1)+'}',b);
+          return exercise(square+' x^'+n+'\\times '+signed(a)+'x='+signed(a*b)+'x^{'+(n+1)+'}',b);
         case 7:
-          return exercise(n+'x-\\bigl['+b+'x-('+c+'x+'+n+')\\bigr]='+square+'x+'+n,n-b+c);
+          return exercise(n+'x-\\bigl['+b+'x-('+c+'x+'+n+')\\bigr]='+square+' x+'+n,n-b+c);
         case 8:
-          return exercise(signed(a)+'x(x^2+'+b+'x-'+c+')='+a+'x^3+'+signed(a*b)+'x^2+'+square+'x',-a*c);
+          return exercise(signed(a)+'x(x^2+'+b+'x-'+c+')='+a+'x^3+'+signed(a*b)+'x^2+'+square+' x',-a*c);
         case 9:
-          return exercise(frac(n*b+'x^3+'+b*c+'x^2-'+b+'x',b+'x')+'='+n+'x^2+'+square+'x-1',c);
+          return exercise(frac(n*b+'x^3+'+b*c+'x^2-'+b+'x',b+'x')+'='+n+'x^2+'+square+' x-1',c);
         case 10:{
           const den=pick([2,4,5,10,20,25,50]), factor=100/den;
           return exercise(frac(n,den)+'='+frac(square,100),n*factor,
             frac(n+'\\times'+factor,den+'\\times'+factor)+'='+frac(n*factor,100));
         }
         case 11:
-          return show(n+'x('+b+'x+'+c+')='+n*b+'x^2+'+square+'x',n*c,
+          return show(n+'x('+b+'x+'+c+')='+n*b+'x^2+'+square+' x',n*c,
             prompt('직사각형의 넓이를 나타낸 식입니다. 괄호를 풀어 빈칸을 채우시오.','Expand the expression for the rectangle’s area.','展开矩形面积表达式并填空。'),
             n+'x\\times'+b+'x+'+n+'x\\times'+c+'='+n*b+'x^2+'+n*c+'x');
       }
@@ -322,10 +322,10 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
         }
         case 8:{
           const x=a, y=b*sign();
-          return exercise('('+plus('x',-x)+')('+plus('x',-y)+')=x^2+'+square+'x+'+signed(x*y),-(x+y));
+          return exercise('('+plus('x',-x)+')('+plus('x',-y)+')=x^2+'+square+' x+'+signed(x*y),-(x+y));
         }
         case 9:
-          return exercise('( '+n+'x+'+b+' )( x-'+c+' )='+n+'x^2+'+square+'x-'+b*c,b-n*c);
+          return exercise('( '+n+'x+'+b+' )( x-'+c+' )='+n+'x^2+'+square+' x-'+b*c,b-n*c);
         case 10:
           return exercise('('+plus('x',a)+')^2='+b*b+'\\quad\\Rightarrow\\quad x='+(-a-b) +',\\;'+square,b-a,
             plus('x',a)+'=\\pm '+b+'\\quad\\Rightarrow\\quad x='+(-a-b)+',\\;'+(b-a));
