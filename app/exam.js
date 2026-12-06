@@ -8234,7 +8234,11 @@ function renderMixedSheetBody(items, envelopeCode, opts){
 
   if(opts.collectPictureBase)return new Set(rounds.flatMap(r=>[...(r.uniqueKeys||[]),...r.problems.map(problemKey)]));
   const sheet = document.createElement('div');
-  sheet.className = 'nm-print-sheet nm-print-age-' + printAgeBand(items[0], allProblems) + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '') + (items.some(it => it && it.writeBig) ? ' nm-print-write-big' : '');
+  // Small numbers in statistics exercises do not make this a primary worksheet.
+  // Older printed editions still replay with the typography they were graded on.
+  const middleStandard = opts.middlePaper && opts.middlePaper === window.NM_MIDDLE_PAPER?.VERSION && opts.cover?.compactMiddle;
+  const ageBand = middleStandard ? 'senior' : printAgeBand(items[0], allProblems);
+  sheet.className = 'nm-print-sheet nm-print-age-' + ageBand + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '') + (items.some(it => it && it.writeBig) ? ' nm-print-write-big' : '');
   if(opts.middlePaper)sheet.classList.add('nm-middle-paper');
   if(opts.middlePaper && opts.middlePaper !== 'middle-1')sheet.classList.add('nm-middle-type');
   sheet.setAttribute('aria-hidden', 'true');

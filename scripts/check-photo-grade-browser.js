@@ -300,6 +300,16 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
       [...pg.querySelectorAll('.nm-draw-item')].map(e => e.scrollHeight-e.clientHeight)));
     assert.deepEqual(drawingPages.map(pg=>pg.length),[4,2],'large print keeps space for drawing');
     assert.ok(drawingPages.flat().every(over=>over<=3),'the last grid line is visible');
+    await open(p,'w=2026-W49&c=C37&r=7');
+    const scatter = await p.evaluate(()=>{
+      const diagrams = [...document.querySelectorAll('.nm-middle-paper .nm-w2-item-scatter')];
+      return {
+        diagrams:diagrams.length,
+        clipped:diagrams.filter(el=>el.scrollWidth>el.clientWidth+4||el.scrollHeight>el.clientHeight+4).length
+      };
+    });
+    assert.ok(scatter.diagrams>12);
+    assert.equal(scatter.clipped,0,'middle-school statistics keep their text inside the card');
     assert.deepEqual(errors, [], 'no page errors');
     console.log('check-photo-grade-browser OK', JSON.stringify(report));
   } finally { await browser.close(); server.close(); }
