@@ -5206,7 +5206,7 @@ function printLevelName(threadId,level){
   const label=pickL(lv&&(lv.title||lv.label));
   return label&&!/^(?:기본|연습|실전|심화|basic|practice|main|基本|练习|实战)$/i.test(label.trim())?label:(pickL(th.name)||threadId);
 }
-function sessionRoleItems(course, session, seed){
+function sessionRoleItems(course, session, seed, legacyMiddleStrategy){
   if(session.c0?.incomplete)throw Error('C0 activity metadata is incomplete; load all numberland thread files.');
   /* 2026-09-25 정본: 각 칸의 문항 수는 courses.js planCounts 가 정한 count(30분 분량·난이도별)를 그대로 쓴다.
      적용 칸의 그래프 직접 그리기(kind 'drawing')는 renderDrawingRound 로 간다. */
@@ -5224,10 +5224,23 @@ function sessionRoleItems(course, session, seed){
   }
   const appTag = lk('적용 · ', 'Applying · ', '应用 · ');
   const reviewTag = lk('복습 · ', 'Review · ', '复习 · ');
+  const strategy = session.strategy;
+  const practice = (legacyMiddleStrategy ? strategy?.previousPractice || strategy?.practice : strategy?.practice) || [];
   return finish({
     school: session.school.map(d => { const it = drillItem(d, d.review ? reviewTag : null);
       if(!d.review && it.count) it.count = scaleCount(d, it.count); return it; }),
-    strategy: ((session.strategy && session.strategy.practice) || []).map(d => Object.assign(creItem(d, lk('독셈 · ', 'Doc-T Math · ', '巧算 · ')), { role:'strategy' })),
+    strategy: practice.map(d => {
+      const item = Object.assign(creItem(d, lk('독셈 · ', 'Doc-T Math · ', '巧算 · ')), {role:'strategy'});
+      if(d.curriculumStrategy){
+        item.levelOnly = true;
+        if(typeof d.curriculumStrategy === 'string'){
+          const thread = window.NM_THREADS[d.t];
+          const level = thread.levels.find(l => l.id === d.lv);
+          item.levelConcept = {...(level.concept || thread.concept),ko:d.curriculumStrategy,koMid:d.curriculumStrategy};
+        }
+      }
+      return item;
+    }),
     application: (session.application || []).filter(a => a.from !== 'school').map((a, ai) => {
       if(a.kind === 'drawing') return { kind:'drawing', mode:a.mode, thread:a.t, level:a.lv, count:a.count || 6, n:a.count || 6,
         topicName:(a.title && (a.title.ko || a.title)) || thNm(a.t,a.lv), seed:seed('dr', ai) };
@@ -6733,7 +6746,7 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
     const p = drawUnique(threadId, lv, rng, exclude, 12, exact);
     if(exclude) exclude.add(problemKey(p));
     problems.push(p);
-    const stepSrc = (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
+    const stepSrc = p.independentGuide ? null : (Array.isArray(p.steps) && p.steps.length) ? p.steps : (Array.isArray(p.solution) ? p.solution : null);
     const raw = String(p.tex || '');
     const c0Beads=W2_C0&&window.NM_C0_CONCRETE&&NM_C0_CONCRETE.html(p,false,threadId,examLang());
     const qTex = c0Beads?'':raw;   /* 그림의 답칸과 같은 식을 반복하지 않는다. */
@@ -6747,7 +6760,7 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
   <div class="nm-w2-guide-chain">${oneLine.map(s => `<span class="nm-w2-tex" data-tex="${esc(texDisplay(String(s.tex || ''), true, {answer:s.blank}))}"></span>`).join('<span class="nm-w2-guide-arrow">→</span>')}</div>
 </div>` : '';
     const teachingSteps=w2DropHeadRepeat((stepSrc||[]).filter(s=>!W2_C0||!['AD1','SB1'].includes(threadId)||String(s.tex||'').trim()!==raw.trim()), raw);
-    const chainHtml = c0Beads?'':(teachingSteps.length)
+    const chainHtml = c0Beads || p.independentGuide && /\\square/.test(raw) ? '' : (teachingSteps.length)
       ? teachingSteps.map((s, j) => {
           const math = texChainHtml(texDisplay(String(s.tex || ''), false, {answer:s.blank}));
           const arrow = j ? '<span class="nm-w2-guide-arrow">→</span>' : '';
@@ -7697,7 +7710,8 @@ function renderRoundPagesBody(item, opts){
   /* 풀이형에서는 참고 학습지처럼 맨 위에 한 줄짜리 공부 전략 띠를 올린다.
      그 띠가 개념 문장을 쓰면 개념 패널에서는 그 문장을 뺀다(중복 방지). */
   const middleLesson = examLang() === 'ko' && !!(window.NM_MIDDLE_CONCEPTS || {})[item.thread];
-  const strategyHtml = !noTeach && !middleLesson && getSolveMode() ? w2StrategyBandHtml(item.thread, item.level) : '';
+  const strategyHtml = !noTeach && !middleLesson && !(item.role==='strategy'&&item.levelOnly) && getSolveMode()
+    ? w2StrategyBandHtml(item.thread, item.level) : '';
   const conceptHtml = (wordOnly || noTeach || item.skipConcept || ancientLesson) ? ''
     : w2ConceptPanelHtml(item.thread, item.level, {c0:item.c0,rampN:/^NL\d+$/.test(item.thread)?0:rampN, skipSentence: !!strategyHtml,levelOnly:item.levelOnly,levelConcept:item.levelConcept,levelTitle:item.levelTitle});
   const exampleMeta={};
@@ -8222,7 +8236,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
   const sheet = document.createElement('div');
   sheet.className = 'nm-print-sheet nm-print-age-' + printAgeBand(items[0], allProblems) + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '') + (items.some(it => it && it.writeBig) ? ' nm-print-write-big' : '');
   if(opts.middlePaper)sheet.classList.add('nm-middle-paper');
-  if(opts.middlePaper && opts.middlePaper === window.NM_MIDDLE_PAPER?.VERSION)sheet.classList.add('nm-middle-type');
+  if(opts.middlePaper && opts.middlePaper !== 'middle-1')sheet.classList.add('nm-middle-type');
   sheet.setAttribute('aria-hidden', 'true');
   sheet.setAttribute('lang', examLang());
   /* 문장제 회차가 빠졌다는 사실은 운영자에게만(2026-09-07) — 표지에 적지 않는다.
@@ -8788,7 +8802,7 @@ function compactHighEnvelope(course, courseKey, weekKey, opts){
   });
   const concepts=new Set();
   items.forEach(it=>{
-    if(!it.thread||it.noTeach)return;
+    if(!it.thread||it.noTeach||(it.role==='strategy'&&it.levelOnly))return;
     const key=it.thread+'@'+it.level;
     if(concepts.has(key))it.skipConcept=true;
     else concepts.add(key);
@@ -10360,7 +10374,7 @@ ${round.html}
        시드는 예전처럼 drills·creative 배열의 원래 자리 번호로 만든다 — 층을 나눠도 같은 주의
        같은 칸은 같은 문항이 나온다(이미 받은 학습지 링크와 PDF 가 달라지지 않게). */
     const R = session.test ? {school:testPool(course,session).map((d,i)=>({thread:d.t,level:d.lv,n:d.n,count:d.n,threadMix:[{t:d.t,lv:d.lv}],noTeach:true,seed:seedOf(seedWeek,i),topicName:lk('과정 점검 · ','Course check · ','课程检查 · ')+thName(d.t,d.lv)})),strategy:[],application:[],stretch:[]}
-      : withAmount(amount, () => sessionRoleItems(course, session, (p, i) => seedOf(seedWeek + p, i)));
+      : withAmount(amount, () => sessionRoleItems(course, session, (p, i) => seedOf(seedWeek + p, i), opts.legacyMiddleStrategy));
     /* 마법 노트(2026-09-18, 원장 "교과 연산 사이에 매직 오브 넘버스 개념 넣었어?") — 그 세션의 마법 유닛
        (개념 익히기 단계·규칙·핵심 체크)을 교과 회차 다음, 창의 회차(Training Course) 앞에 한 장씩.
        전엔 드릴 스레드에 unit 이 걸린 회차(DV12→B-24 등)만 개념 카드에 실려 대부분의 세션에서

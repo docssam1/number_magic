@@ -607,6 +607,23 @@ NM_TGEN['md4_intMulDiv'] = function (params, rng) {
     };
   }
 
+  if (mode === 'factorDivisor') {
+    const [first, second] = pick(rng, [[2, 6], [3, 4], [3, 5], [4, 5], [5, 6], [4, 6], [5, 8], [5, 9], [10, 6]]);
+    const divisor = first * second;
+    const size = R(rng, 3, 18), a = signOf(rng) * divisor * size, b = signOf(rng) * divisor;
+    const answer = a / b, middle = Math.abs(a) / first;
+    const steps = [
+      {tex:`${divisor} = ${first} \\times \\square`, blank:second},
+      {tex:`${Math.abs(a)} \\div ${first} = \\square`, blank:middle},
+      {tex:`${middle} \\div ${second} = \\square`, blank:size},
+      {tex:`${sT(a)} \\div ${sT(b)} = \\square`, blank:answer}
+    ];
+    return {prompt:L3m('몫의 부호를 정하고, 나누는 수의 절댓값을 두 수의 곱으로 나타내 차례로 나누세요.',
+      'Decide the sign of the quotient. Factor the divisor’s absolute value and divide by each factor in turn.',
+      '先确定商的符号。再把除数的绝对值写成两个因数的积，依次相除。'),
+      tex:`${sT(a)} \\div ${sT(b)} = \\square`, answer, answerType:'steps', widget:'steps', negative:answer<0, steps, solution:steps};
+  }
+
   if (mode === 'mulChain') {
     const n = lv === 'practice' ? 3 : R(rng, 3, 4);
     const factors = [];

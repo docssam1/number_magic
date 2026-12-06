@@ -249,7 +249,7 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     report.middleFraction = {read:fractions.length,automatic:accepted};
     const middleLink = new URL(await p.locator('body>.nm-print-sheet .nm-w2-page').nth(fractionPage)
       .locator('.nm-ph-qr').getAttribute('href'));
-    assert.equal(middleLink.searchParams.get('layout'),'middle-2');
+    assert.equal(middleLink.searchParams.get('layout'),'middle-3');
     await open(p,middleLink.searchParams.toString());
     assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),
       new RegExp('^' + middleLink.searchParams.get('pg') + '쪽'));
@@ -262,7 +262,17 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     assert.ok(await p.locator('.nm-ph-row[aria-current=page]').isVisible());
     assert.equal(await p.locator('.nm-middle-type').count(),0,'old photo links preserve printed geometry');
 
+    await open(p,'w=2026-W49&c=C30&r=2&layout=middle-2');
+    assert.ok(await p.locator('.nm-middle-type [data-ws-topic="SB12"]').count(),'original questions on an earlier edition');
+    assert.equal(await p.locator('[data-ws-topic="MS30"],[data-level-only="MD4@8"]').count(),0);
+    const previousV2 = new URL(await p.locator('.nm-middle-paper .nm-ph-qr').first().getAttribute('href'));
+    assert.equal(previousV2.searchParams.get('layout'),'middle-2');
+
     await open(p,'w=2026-W49&c=C30&r=2');
+    assert.equal(await p.locator('[data-ws-topic="SB12"]').count(),0,'C30 no longer adds elementary subtraction');
+    const divisionStrategy = p.locator('[data-level-only="MD4@8"]');
+    assert.match(await divisionStrategy.innerText(),/두 번에 나누기/);
+
     assert.ok(await p.evaluate(() => {
       const cells = [...document.querySelectorAll('.nm-middle-type .nm-w2-grid-short .nm-w2-item[data-nm-work="short"]')];
       const item = cells.find(e => getComputedStyle(e).display === 'grid');

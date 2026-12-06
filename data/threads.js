@@ -2042,7 +2042,12 @@ MD4:{ name:{ko:'정수의 곱셈과 나눗셈',en:'Multiplying & Dividing Intege
            concept:{ko:'곱하는 순서를 바꾸거나 묶는 순서를 바꾸어도 곱은 같아요. 곱이 10·100이 되는 두 수를 먼저 곱하면 쉬워요 — (−4)×7×(−25)=(−4)×(−25)×7=700.',en:"Changing the order or the grouping does not change a product. Multiply a pair that makes 10 or 100 first: (−4)×7×(−25) = (−4)×(−25)×7 = 700.",zh:"交换因数位置或改变结合顺序积不变。先算积为10、100的两个数更方便：(−4)×7×(−25)=(−4)×(−25)×7=700。"}},
           {id:7,offLadder:true,label:{ko:'분배법칙',en:"Distributive law",zh:"分配律"},params:{mode:'distributive'},
            instr:{ko:'□ 안에 알맞은 수를 쓰시오.',en:"Fill in each box.",zh:"在□里填上合适的数。"},
-           concept:{ko:'a×(b+c)=a×b+a×c 예요. (−5)×98=(−5)×(100−2)=−500+10=−490처럼 계산을 쉽게 할 수 있어요.',en:"a×(b+c) = a×b + a×c. For example (−5)×98 = (−5)×(100−2) = −500 + 10 = −490.",zh:"a×(b+c)=a×b+a×c。例如(−5)×98=(−5)×(100−2)=−500+10=−490。"}}] },
+           concept:{ko:'a×(b+c)=a×b+a×c 예요. (−5)×98=(−5)×(100−2)=−500+10=−490처럼 계산을 쉽게 할 수 있어요.',en:"a×(b+c) = a×b + a×c. For example (−5)×98 = (−5)×(100−2) = −500 + 10 = −490.",zh:"a×(b+c)=a×b+a×c。例如(−5)×98=(−5)×(100−2)=−500+10=−490。"}},
+          {id:8,offLadder:true,label:{ko:'두 번에 나누기',en:'Divide in two steps',zh:'分两步相除'},params:{mode:'factorDivisor'},
+           instr:{ko:'몫의 부호를 정하고, 빈칸에 알맞은 수를 쓰시오.',en:'Decide the sign and fill in each box.',zh:'先确定商的符号，再填空。'},
+           concept:{ko:'두 수의 부호가 같으면 몫은 양수예요. 12는 3×4이므로 (−144)÷(−12)는 144를 3으로, 그 몫을 다시 4로 나눈 12예요. 나누는 두 수의 부호가 다르면 마지막 몫에 −를 붙여요.',
+             en:'Like signs give a positive quotient. Since 12 = 3×4, (−144)÷(−12) = (144÷3)÷4 = 12. With unlike signs, make the final quotient negative.',
+             zh:'同号相除得正。因为12＝3×4，所以(−144)÷(−12)＝(144÷3)÷4＝12。异号相除时，给最后的商添上负号。'}}] },
 
 MD5:{ name:{ko:'거듭제곱과 부호',en:'Powers & Signs',zh:'乘方与符号'}, gen:'md5_signedPower', prereq:['MD4'],
   unit:'M-05',
