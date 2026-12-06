@@ -52,17 +52,37 @@ const PLANS={
     [L('세제곱 공식과 인수분해 종합','Cube identities and mixed factoring','立方公式与因式分解综合'),['MD91@3','MD94@3','MD93@3']]
   ]
 };
+// One challenge replaces a repeated practice block within an existing bundle.
+const CHALLENGE = {
+  1:{10:{slot:2,tag:'CH3@1',kind:'competition',label:L('5진법의 자릿값','Base-five place value','五进制数位值')}},
+  2:{9:{slot:2,tag:'MX6@4',kind:'competition',label:L('연속하는 세 자리 수의 합','Sums of consecutive three-digit numbers','连续三位数求和'),
+    concept:L('a부터 b까지 연속한 자연수는 b−a+1개입니다. 양 끝에서 짝을 지으면 합은 (a+b)(b−a+1)÷2입니다. 전개하면 (b²−a²+a+b)÷2가 됩니다.',
+      'There are b−a+1 consecutive integers from a to b. Pair the ends to get (a+b)(b−a+1)÷2. Expanding gives (b²−a²+a+b)÷2.',
+      '从a到b共有b−a+1个连续自然数。首尾配对得(a+b)(b−a+1)÷2，展开得(b²−a²+a+b)÷2。')}},
+  3:{
+    2:{slot:2,tag:'CH10@2',kind:'competition',label:L('연속한 제곱수의 합','Sums of consecutive squares','连续平方数之和'),
+      concept:L('1²부터 n²까지의 합은 n(n+1)(2n+1)÷6입니다. 4²부터 6²까지만 더할 때는 1²~6²의 합 91에서 1²~3²의 합 14를 빼면 77입니다.',
+        'The sum from 1² to n² is n(n+1)(2n+1)÷6. For 4² through 6², subtract the sum through 3² from the sum through 6²: 91−14=77.',
+        '从1²到n²的和为n(n+1)(2n+1)÷6。求4²到6²的和，用前6项之和91减去前3项之和14，得到77。')},
+    10:{slot:1,tag:'MD66@6',kind:'preview',label:L('판별식과 근의 개수','Discriminant and number of roots','判别式和根的个数'),
+      title:L('중근과 근의 개수','Repeated roots and number of roots','重根和根的个数')}
+  }
+};
 const CONNECTION=new Set(['MD12','MD13','MD14','MD21','MD22','MD23','MD24','MD25','MD26','MD91','MD93','MD94']);
 const WORD=new Set(['MD70','MD71','MD72','MD77']);
 function validGrade(grade){return [1,2,3].includes(Number(grade))?Number(grade):null;}
-function session(grade,index){
-  const row=PLANS[grade][index],drills=row[1].map((tag,i)=>{
-    const [t,lv]=tag.split('@');return {t,lv:Number(lv),n:i===0?12:6,count:i===0?12:6};
+function session(grade,index,legacy){
+  const row=PLANS[grade][index], challenge=legacy?null:CHALLENGE[grade][index];
+  const drills=row[1].map((original,i)=>{
+    const optional=i===challenge?.slot;
+    const [t,lv]=(optional?challenge.tag:original).split('@');
+    return {t,lv:Number(lv),n:i===0?12:6,count:i===0?12:6,
+      ...(optional?{optionalChallenge:challenge}:{})};
   });
   // Estimated independent-work time, plus eight minutes for the connections.
   // Time is an estimate, not a speed requirement or an extra core source.
   const estimatedMinutes=Math.round(8+drills.reduce((n,d)=>n+d.count*(WORD.has(d.t)?1.5:1),0));
-  return {id:`M${grade}E-${String(index+1).padStart(2,'0')}`,title:{...row[0]},minutes:estimatedMinutes,estimatedMinutes,
+  return {id:`M${grade}E-${String(index+1).padStart(2,'0')}`,title:{...(challenge?.title||row[0])},...(challenge?{challenge}:{}),minutes:estimatedMinutes,estimatedMinutes,
     kind:'middle-extension',extensionGrade:grade,extensionIndex:index,test:false,magic:[],
     drills,school:drills.slice(0,2).map(d=>({...d})),creative:[],strategy:{practice:[]},
     application:[{...drills[2],kind:'practice',from:'extension'}],stretch:[],
@@ -79,12 +99,12 @@ function reference(grade,index){
   return {kind:'middle-extension',grade:g,extensionIndex:i,extensionId:s.id,lessonIndex:i,
     courseKey:ANCHOR[g],scheduleUnits:1,sourceIndices:[],estimatedMinutes:s.estimatedMinutes};
 }
-function course(grade){
+function course(grade,legacy){
   const g=validGrade(grade);if(!g)return null;
   return {id:`M${g}E`,order:Number(ANCHOR[g].slice(1)),tier:'middle'+g,extensionGrade:g,
     extensionVersion:VERSION,title:L(`중${g} 선택 심화 · 종합·적용`,
       `Grade ${g+6} optional extension · Mixed applications`,`初${g}选学进阶·综合应用`),
-    sessions:PLANS[g].map((_,i)=>session(g,i))};
+    sessions:PLANS[g].map((_,i)=>session(g,i,legacy))};
 }
 const api={version:VERSION,length,reference,course};
 w.NM_MIDDLE_EXTENSION=api;

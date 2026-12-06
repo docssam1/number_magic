@@ -590,17 +590,7 @@ const BAND_OF = { level0:'pre', level1:'elem', level2:'elem', level3:'elem', cha
   middle1:'middle', middle2:'middle', middle3:'middle',
   highmath1:'high', highmath2:'high', algebra:'high', calculus1:'high' };
 const RECENT_REVIEW = 8;       /* 복습은 같은 구간에서 가장 최근에 배운 8유형 안에서만 */
-/* 중등 독셈 — 창의수연 고급 전략 가운데 **그 단원 계산과 같은 구조**인 것만 붙인다.
-   (원본의 초급·중급·고급 배열이 아니라 넘버스 매직 과정 순서로 다시 놓는다.)
-     29 정수·유리수      CH5 순환소수 나눗셈 — 유리수를 소수로, 되풀이 마디 찾기
-     30 부호의 규칙·방정식 CH1 한쪽으로 모으기 — 같은 수를 묶어 분배법칙으로(일차식 정리와 같은 손)
-     31 유리수·좌표·대표값 MX6 곱을 이용한 가우스 덧셈 — 합 = 평균 × 개수(대표값의 평균)
-     32 지수와 식의 계산   CH3 진법 — 자릿값이 거듭제곱 · CH8 제곱·세제곱 계산법
-     33 부등식과 연립      CH12 어림하기 곱셈법 — 범위를 먼저 잡는 부등식 감각
-     34 일차함수·경우의 수 MX6 가우스 덧셈(등차 = 일차함수 값의 합)
-     35 제곱근            CH8 제곱·세제곱 계산법 · CH10 제곱수의 합
-     36 곱셈공식·인수분해  CH7 50·100 근처 수의 제곱 · CH9 분리 제곱법 · ML20 차가 2인 두 수의 곱
-     37 이차함수·자료      CH9 분리 제곱법(완전제곱식 = 꼭짓점) · CH7 */
+/* 초기 인쇄본의 독셈을 재현하기 위한 선택표. 현재 중등은 아래의 회차별 교과 독셈을 쓴다. */
 const COURSE_STRATEGY = {
   /* 초등 2·6·7 의 옛 항목(ML1@1 · ML25@3·@4 · AD8@3)은 지웠다(2026-09-26) — 구구단 드릴이 창의 칸을 차지했다.
      과정 1~10 의 창의 목록은 COURSE_SPEC 의 creative 가 정본이다(설계 §4-2 표). */
@@ -774,6 +764,78 @@ function connectMiddleStrategies(courses, threads, parsePin){
     };
   });
 }
+/* The middle-3 source assignments also back previously printed sheets.
+   Change these slots after pacing is computed so bundle boundaries stay fixed. */
+function alignMiddleCurriculum(courses, threads){
+  const c32 = courses.C32, c36 = courses.C36;
+  if(!c32?.sessions.length || !c36?.sessions.length || !threads.MD66?.levels.some(l=>l.id===8))return;
+  const level = (course, id, label, concept) => ({
+    id,offLadder:true,label,concept:{...concept,koMid:concept.ko},
+    instr:{ko:'빈칸에 알맞은 수를 쓰시오.',en:'Fill in the missing number.',zh:'在空格中填入合适的数。'},
+    params:{course,lesson:id}
+  });
+  threads.MS32.levels.push(
+    level(32,10,{ko:'분모를 100으로 맞춰 소수로 나타내기',en:'Rewriting a fraction with denominator 100',zh:'把分数化为分母为100的形式'},
+      {ko:'분모의 소인수가 2와 5뿐이면 분모를 10의 거듭제곱으로 바꿀 수 있어요. 분모를 100으로 맞출 때 분자에도 같은 수를 곱하세요.',
+        en:'If the only prime factors of the denominator are 2 and 5, it can be rewritten with a power of 10 below. To use 100, multiply top and bottom by the same number.',
+        zh:'分母的质因数只有2和5时，可以把分母化成10的幂。化成分母100时，分子、分母乘同一个数。'}),
+    level(32,11,{ko:'분배법칙으로 직사각형의 넓이 나타내기',en:'Using distribution to express the area of a rectangle',zh:'用分配律表示矩形面积'},
+      {ko:'직사각형을 두 부분으로 나누면 전체 넓이는 두 부분의 넓이의 합과 같아요. 두 부분에 공통인 변을 각각 곱하세요.',
+        en:'Split the rectangle into two parts. Their areas add up to the total. Multiply each width by the common side.',
+        zh:'把矩形分成两部分，面积之和就是总面积。用公共边分别乘两段宽。'})
+  );
+  const decimalAndAlgebra = [
+    ['MS32',10], ['MD9',1], ['MD9',3], ['MD10',2], ['MD10',5],
+    null, ['MD12',2], ['MS32',11], ['MD13',2]
+  ];
+  const replace = (session, changes) => {
+    const update = d => changes.get(d) || d;
+    return {...session, school:session.school.map(update), drills:session.drills.map(update),
+      application:session.application.map(update), creative:session.creative.map(update),
+      strategy:{...session.strategy, practice:session.strategy.practice.map(update)}};
+  };
+  c32.previousMiddle = c32.sessions;
+  c32.sessions = c32.sessions.map((ss,i)=>{
+    const tag = decimalAndAlgebra[i];
+    if(!tag)return ss;
+    const [t,lv] = tag, old = ss.application[0];
+    return replace(ss,new Map([[old,{...old,t,lv}]]));
+  });
+
+  threads.MS36.levels.push(
+    level(36,1,{ko:'합차공식으로 곱 구하기',en:'Multiplying with a difference of squares',zh:'用平方差公式求积'},
+      {ko:'두 수를 같은 수보다 각각 얼마만큼 작고 큰 수로 쓰세요. 합차공식으로 두 제곱의 차를 계산합니다. 예를 들어 97×103은 100²−3²입니다.',
+        en:'Write the factors as the same distance below and above a shared number. Use the difference of two squares. For example, 97×103 is 100²−3².',
+        zh:'把两因数写成同一个数加减相同数值的形式，再用平方差公式。例如97×103等于100²−3²。'}),
+    level(36,10,{ko:'제곱근으로 두 근 구하기',en:'Finding both roots using square roots',zh:'用平方根求两个根'},
+      {ko:'제곱해서 같은 양수가 되는 수는 부호가 반대인 두 개입니다. (x−3)²=16이면 x−3은 −4 또는 4이므로 x는 −1 또는 7입니다.',
+        en:'Two opposite numbers square to the same positive number. If (x−3)²=16, then x−3 is −4 or 4, so x is −1 or 7.',
+        zh:'两个互为相反数的数平方后相等。若(x−3)²=16，则x−3为−4或4，所以x为−1或7。'}),
+    level(36,11,{ko:'합차공식으로 두 정사각형의 넓이 차 구하기',en:'Finding an area difference using a difference of squares',zh:'用平方差求两个正方形的面积差'},
+      {ko:'정사각형의 넓이는 한 변 길이의 제곱이에요. 두 넓이의 차는 두 변 길이의 합과 차를 곱하면 구할 수 있어요.',
+        en:'A square’s area is its side length squared. Multiply the sum of two side lengths by their difference to find the area difference.',
+        zh:'正方形的面积等于边长的平方。两边长的和乘以它们的差，就得到面积差。'})
+  );
+  c36.previousMiddle = c36.sessions;
+  c36.sessions = c36.sessions.map((ss,i)=>{
+    if(ss.test)return ss;
+    const changes = new Map();
+    for(const d of ss.school){
+      if(d.t==='MD66' && d.lv===4)changes.set(d,{...d,lv:8});
+      if(d.t==='MD66' && d.lv===6)changes.set(d,{...d,lv:2});
+    }
+    if(i===0 || i===6){
+      const old = ss.strategy.practice[0];
+      changes.set(old,{...old,t:'MS36',lv:i===0?1:10,curriculumStrategy:true});
+    }
+    if(i===0){
+      const old = ss.application[0];
+      changes.set(old,{...old,t:'MS36',lv:11,review:false});
+    }
+    return changes.size?replace(ss,changes):ss;
+  });
+}
+
 /* Explicit source-session overrides audit C1–C28. Unlisted slots already use a
    strategy from the day's operations. Stable source indices stay the same. */
 const ELEMENTARY_STRATEGY = {
@@ -1598,6 +1660,7 @@ function buildCourses(NM_THREADS){
 
   fillDailyLessons(OUT);
   connectMiddleStrategies(OUT, NM_THREADS, parsePin);
+  alignMiddleCurriculum(OUT, NM_THREADS);
   connectOuterStrategies(OUT, NM_THREADS);
   return OUT;
 }

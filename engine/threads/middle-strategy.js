@@ -183,6 +183,15 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
           return exercise(signed(a)+'x(x^2+'+b+'x-'+c+')='+a+'x^3+'+signed(a*b)+'x^2+'+square+'x',-a*c);
         case 9:
           return exercise(frac(n*b+'x^3+'+b*c+'x^2-'+b+'x',b+'x')+'='+n+'x^2+'+square+'x-1',c);
+        case 10:{
+          const den=pick([2,4,5,10,20,25,50]), factor=100/den;
+          return exercise(frac(n,den)+'='+frac(square,100),n*factor,
+            frac(n+'\\times'+factor,den+'\\times'+factor)+'='+frac(n*factor,100));
+        }
+        case 11:
+          return show(n+'x('+b+'x+'+c+')='+n*b+'x^2+'+square+'x',n*c,
+            prompt('직사각형의 넓이를 나타낸 식입니다. 괄호를 풀어 빈칸을 채우시오.','Expand the expression for the rectangle’s area.','展开矩形面积表达式并填空。'),
+            n+'x\\times'+b+'x+'+n+'x\\times'+c+'='+n*b+'x^2+'+n*c+'x');
       }
       break;
     case 33:
@@ -286,6 +295,11 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
       break;
     case 36:
       switch(lesson){
+        case 1:{
+          const base=pick([20,30,50,100]), d=roll(2,18), product=base*base-d*d;
+          return exercise((base-d)+'\\times'+(base+d)+'='+base+'^2-'+d+'^2='+square, product,
+            '('+base+'-'+d+')('+base+'+'+d+')='+base+'^2-'+d+'^2='+product);
+        }
         case 2:{
           const p=pick([2,3,5,7]), q=roll(3,12);
           return exercise(frac(1,q+'+\\sqrt{'+p+'}')+'='+frac(q+'-\\sqrt{'+p+'}',square),q*q-p,
@@ -312,6 +326,14 @@ NM_TGEN.middleStrategy = function({course, lesson}, rng){
         }
         case 9:
           return exercise('( '+n+'x+'+b+' )( x-'+c+' )='+n+'x^2+'+square+'x-'+b*c,b-n*c);
+        case 10:
+          return exercise('('+plus('x',a)+')^2='+b*b+'\\quad\\Rightarrow\\quad x='+(-a-b) +',\\;'+square,b-a,
+            plus('x',a)+'=\\pm '+b+'\\quad\\Rightarrow\\quad x='+(-a-b)+',\\;'+(b-a));
+        case 11:
+          return show((n+b)+'^2-'+n+'^2='+square,(n+b)**2-n*n,
+            prompt('두 정사각형의 넓이 차를 구하시오. 식에 두 정사각형의 넓이가 차례로 나와 있습니다.',
+              'Find the difference between the areas of the two squares shown.','求式中两个正方形面积的差。'),
+            '('+(n+b)+'+'+n+')('+ (n+b)+'-'+n+')='+(2*n+b)+'\\times'+b+'='+((n+b)**2-n*n));
       }
       break;
     case 37:

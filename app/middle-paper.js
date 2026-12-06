@@ -1,8 +1,8 @@
 /* Presentation rules for the middle-school edition of linked worksheets. */
 (function(){
   'use strict';
-  const VERSION = 'middle-3';
-  const ARCHIVED = ['middle-2','middle-1'];
+  const VERSION = 'middle-4';
+  const ARCHIVED = ['middle-3','middle-2','middle-1'];
   const OUTER_VERSION = 'course-1';
 
   function outerEligible(q){

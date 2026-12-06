@@ -5215,9 +5215,12 @@ function sessionRoleItems(course, session, seed, legacyMiddleStrategy){
   const finish=R=>{if(session.c0)Object.values(R).flat().forEach(it=>{it.c0=session.c0;const copy=window.NM_C0?.copy(it.thread,it.level);if(copy){it.topicName=pickL(copy.title);it.levelOnly=true;it.levelTitle=copy.title;it.levelConcept=copy.concept;}});return R;};
   const at = (arr, d) => arr.indexOf(d) >= 0 ? arr.indexOf(d) : arr.findIndex(x => x.t === d.t && x.lv === d.lv);
   const drillItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n, count:d.count || undefined, seed:seed('', at(drills, d)),
-    topicName:d.highStrategy ? lk('풀이 전략 · ', 'Strategy · ', '解题策略 · ')+thNm(d.t,d.lv)
+    topicName:d.optionalChallenge ? (d.optionalChallenge.kind==='competition'
+      ?lk('경시 도전 · ','Contest challenge · ','竞赛挑战 · '):lk('선택 심화 · ','Optional extension · ','选学进阶 · '))+pickL(d.optionalChallenge.label)
+      :d.highStrategy ? lk('풀이 전략 · ', 'Strategy · ', '解题策略 · ')+thNm(d.t,d.lv)
       : tag ? tag + thNm(d.t,d.lv) : undefined,
-    ...(d.highStrategy ? {levelOnly:true} : {}) });
+    ...(d.optionalChallenge ? {levelOnly:true,levelTitle:d.optionalChallenge.label,levelConcept:d.optionalChallenge.concept}
+      :d.highStrategy ? {levelOnly:true} : {}) });
   const creItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n || 4, count:d.count || d.n || 4, creative:true,
     topicName:tag + thNm(d.t,d.lv), seed:seed('cr', Math.max(0, at(cre, d))) });
   if(!session.school){
@@ -6795,7 +6798,7 @@ function w2GuidedHtml(threadId, level, code, guideSeedOverride, exclude, levels,
     /* MD30@3(행렬 곱셈) — 문제 행렬 + 성분 네 줄 + 답 행렬이라 세 문제가 한 쪽을 471px 넘쳤다(2026-09-29, C48 둘째 장). */
     /* 2026-10-05 — 2+1 로 나눠도 첫 쪽(두 문제 987px)이 52px 넘쳤다(C49·C51 둘째 장 복습). 행렬 곱셈은 한 쪽에 하나. */
     pages: c0Beads?(leadConcrete?[wrap(itemHtmls.slice(1))]:[wrap(itemHtmls.slice(0,2)),wrap(itemHtmls.slice(2))]):leadConcrete?[wrap(itemHtmls.slice(1))]:((threadId==='MD30' && level===3)||(['MD83','MD65'].includes(threadId)&&level===5&&getFontSize()==='xl')) ? itemHtmls.map(h => wrap([h]))
-      : (problems.some(p=>p.graph||p.base10||p.numline)||BOND_THREADS[threadId] || (threadId==='MD66' && level===4) || (threadId==='MD58' && level===2) || (threadId==='MD83' && level===5) || (['CH6','MD21'].includes(threadId)&&['l','xl'].includes(getFontSize()))) ? [wrap(itemHtmls.slice(0,2)),wrap(itemHtmls.slice(2))] : [wrap(itemHtmls)],
+      : (problems.some(p=>p.graph||p.base10||p.numline)||BOND_THREADS[threadId] || (threadId==='MD66' && (level===4 || level===8)) || (threadId==='MD58' && level===2) || (threadId==='MD83' && level===5) || (['CH6','MD21'].includes(threadId)&&['l','xl'].includes(getFontSize()))) ? [wrap(itemHtmls.slice(0,2)),wrap(itemHtmls.slice(2))] : [wrap(itemHtmls)],
     problems,
     skips:problems.map(p=>p.__uniqueSkip||0)
   };
@@ -7585,6 +7588,9 @@ function renderRoundPagesBody(item, opts){
     Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:3,pitch:74});
     if(problems.some(p=>p.graph?.kind==='numberline'))Object.assign(layout,{cols:1,rows:6,perPage:6,pitch:37});
   }
+  if(opts.middlePaper==='middle-4' && item.thread==='MD75' && item.level===2 && layout.type==='visual' && getFontSize()==='xl'){
+    Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:1,pitch:100});
+  }
   // 간격만 넓힌다. 기존 판정 type은 정렬/부분 빈칸/그림 표시의 계약이므로 바꾸지 않는다.
   if(((window.NM_MIDDLE_CONCEPTS || {})[item.thread] || item.pacing) && !['solve','train','visual'].includes(layout.type)){
     Object.assign(layout,layout.type==='word'
@@ -7627,7 +7633,8 @@ function renderRoundPagesBody(item, opts){
   /* 장마다 줄 수를 **잰 높이**로 줄인다(2026-09-25, data/print-head.js — scripts/build-print-head.js).
      판정별 고정표의 줄 수가 그 레벨 문항의 실제 높이보다 많으면 1fr 로 나눈 줄이 내용보다 낮아져
      문항이 겹쳐 찍혔다(가득 찬 장: ML2·ML8·MD25 등). 한 줄 높이는 글자 크기만큼 커진다고 본다. */
-  const headRow = (window.NM_PRINT_HEAD || {})[item.thread + '@' + item.level];
+  const measuredLevel = item.thread==='MD66' && item.level===8 ? 4 : item.level;
+  const headRow = (window.NM_PRINT_HEAD || {})[item.thread + '@' + measuredLevel];
   /* 여러 회차를 묶는 학습지(주간 봉투·편집기)는 글씨 크기 밴드를 장 전체(첫 항목 + 모든 문항)로 정한다 —
      회차 하나로 고른 밴드와 다를 수 있어(C4: 회차는 mid, 장은 young 큰 글씨) 세 밴드 중 가장 좁은 값을 쓴다. */
   const worstBand = row => { const v = (row || []).filter(Boolean); if(!v.length) return null;
@@ -8246,7 +8253,7 @@ function renderMixedSheetBody(items, envelopeCode, opts){
   const sheet = document.createElement('div');
   // Small numbers in statistics exercises do not make this a primary worksheet.
   // Older printed editions still replay with the typography they were graded on.
-  const middleStandard = opts.middlePaper && opts.middlePaper === window.NM_MIDDLE_PAPER?.VERSION && opts.cover?.compactMiddle;
+  const middleStandard = opts.middlePaper && [window.NM_MIDDLE_PAPER?.VERSION,'middle-3'].includes(opts.middlePaper) && opts.cover?.compactMiddle;
   const ageBand = middleStandard ? 'senior' : printAgeBand(items[0], allProblems);
   sheet.className = 'nm-print-sheet nm-print-age-' + ageBand + sheetOptClass() + schoolTierClass(items[0]) + (editorialC4 ? ' nm-w2-course-c4' : '') + (items.some(it => it && it.writeBig) ? ' nm-print-write-big' : '');
   if(opts.middlePaper)sheet.classList.add('nm-middle-paper');
@@ -8913,7 +8920,7 @@ function plannedEnvelope(refs, weekKey, opts){
     const canonical=extension?.reference(ref.grade,ref.extensionIndex);
     if(ref?.kind==='middle-extension'&&(!canonical||ref.extensionId!==canonical.extensionId||ref.courseKey!==canonical.courseKey
       ||ref.lessonIndex!==canonical.lessonIndex||!Array.isArray(ref.sourceIndices)||ref.sourceIndices.length))return null;
-    const course=canonical?extension.course(canonical.grade):ref&&courses[ref.courseKey];
+    const course=canonical?extension.course(canonical.grade,opts.legacyMiddleCurriculum):ref&&courses[ref.courseKey];
     if(!course||!Array.isArray(course.sessions))return null;
     const high=!!highLessons(course);
     let start=canonical?canonical.extensionIndex+1:ref.startSession!=null?Number(ref.startSession):ref.sessionIndex!=null?Number(ref.sessionIndex):null;
@@ -10356,6 +10363,7 @@ ${round.html}
   weeklyEnvelope(course, courseKey, weekKey, opts){
     opts = opts || {};
     if(!course || !course.sessions) return null;
+    if(opts.legacyMiddleCurriculum && course.previousMiddle)course={...course,sessions:course.previousMiddle};
     const oldOuter = opts.legacyOuterCurriculum ?? !!opts.legacySession;
     if(oldOuter && course.previousOuter)course={...course,sessions:course.previousOuter};
     if(opts.compactHigh && !opts.legacySession && highLessons(course))return opts.highStartDate

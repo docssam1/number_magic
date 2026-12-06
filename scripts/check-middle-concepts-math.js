@@ -52,7 +52,14 @@ console.log('PASS C30 factor the divisor: 1,000 generated questions, both quotie
 
 let generated=0;
 for(let course=29;course<=37;course++){
-  for(const session of w.NM_COURSES['C'+course].sessions.filter(s=>!s.test)){
+  for(const session of w.NM_COURSES['C'+course].sessions){
+    const core=[...(session.school||[]),...(session.strategy?.practice||[]),...(session.application||[]),...(session.pool||[])];
+    for(const d of core){
+      assert(w.NM_THREADS[d.t]?.levels.some(level=>level.id===d.lv),'missing core level '+d.t+'@'+d.lv);
+      assert(!/^(CH|MX)/.test(d.t||''),'contest type in middle core: '+d.t);
+      assert(d.t!=='ML20' && !(d.t==='MD66'&&d.lv===6),'advanced strategy in middle core');
+    }
+    if(session.test)continue;
     const strategy=session.strategy.practice[0], source=session.strategy.previousPractice[0];
     assert.equal(strategy.count,source.count,'strategy count stays constant');
     assert(!session.school.some(d=>d.t===strategy.t&&d.lv===strategy.lv),'strategy is distinct from the school block');
@@ -74,3 +81,16 @@ for(let course=29;course<=37;course++){
   }
 }
 console.log(`PASS middle strategy: ${generated.toLocaleString('en-US')} samples across 9 courses.`);
+
+for(let seed=0;seed<1024;seed++){
+  const gen=lesson=>w.NM_TGEN.middleStrategy({course:36,lesson},w.NM_RNG.mulberry32(seed));
+  const product=gen(1),[a,b,base,,offset]=product.tex.match(/\d+/g).map(Number);
+  assert.equal((a+b)/2,base);
+  assert.equal(b-base,offset);
+  assert.equal(a*b,product.answer);
+  const equation=gen(10),[shift,square,small]=equation.tex.match(/[-+]?\d+/g).map(Number).filter((_,i)=>i!==1);
+  assert.equal((small+shift)**2,square);
+  assert.equal((equation.answer+shift)**2,square);
+  assert(small<equation.answer,'show the smaller root first');
+}
+console.log('PASS middle factoring: 1,024 products and 1,024 quadratic equations independently verified.');

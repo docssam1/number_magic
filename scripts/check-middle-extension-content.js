@@ -24,6 +24,7 @@ for(const grade of [1,2,3]){
  const course=E.course(grade),titles=new Set(),shapes=new Set();assert.equal(E.length(grade),12);assert.equal(course.sessions.length,12);assert.equal(course.studyPlan,undefined);
  const source=JSON.stringify(course),coreThreads=new Set(Object.values(C).filter(c=>c.tier==='middle'+grade).flatMap(c=>c.sessions.flatMap(s=>(s.drills||[]).concat(s.creative||[],s.pool||[]).map(d=>d.t+'@'+d.lv))));
  const selected=new Set(),connections=new Set();
+ const archived=E.course(grade,true),challenges=[];
  for(const [index,session]of course.sessions.entries()){
   assert.equal(session.id,`M${grade}E-${String(index+1).padStart(2,'0')}`);assert.equal(session.test,false);assert(session.estimatedMinutes>0);
   for(const lang of ['ko','en','zh'])assert(typeof session.title[lang]==='string'&&session.title[lang].length>0);
@@ -36,7 +37,19 @@ for(const grade of [1,2,3]){
   assert(single?.cover.middleExtension);assert.deepEqual(plain(single.sourceSessions),[]);assert.deepEqual(plain(single.assignedExtensionIds),[session.id]);assert(single.cover.courseTitle.includes('선택 심화'));
   assert(single.items.every(it=>it.middleExtension&&it.extensionId===session.id&&it.sourceSession===session.id&&it.legacySession===undefined&&it.sessionLabel.includes('심화')));
   assert.equal(single.items.length,session.drills.length);assert.equal(single.items.reduce((n,it)=>n+it.count,0),24);report.bundles++;
+  assert.equal(session.estimatedMinutes,archived.sessions[index].estimatedMinutes);
+  if(session.challenge){
+    const {tag,kind}=session.challenge;
+    const [t,lv]=tag.split('@');
+    const item=single.items.find(it=>it.thread===t&&it.level===Number(lv));
+    assert(item?.levelOnly && item.topicName.startsWith(kind==='competition'?'경시 도전 · ':'선택 심화 · '));
+    const previous=api.plannedEnvelope([ref],'2026-W43',{amount:1,legacyMiddleCurriculum:true});
+    assert(!previous.items.some(it=>it.thread===t&&it.level===Number(lv)));
+    assert.equal(previous.wsId,single.wsId);
+    challenges.push(tag);
+  }
  }
+ assert.deepEqual(challenges,[['CH3@1'],['MX6@4'],['CH10@2','MD66@6']][grade-1]);
  assert.equal(titles.size,12);assert.equal(shapes.size,12,'new combinations, not a repeated core bundle');assert.equal(JSON.stringify(course),source);
  // Two actual bundles per week, all five supported practice amounts. Reserve
  // questions across the whole envelope so the same visible question cannot fill

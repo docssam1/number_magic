@@ -39,6 +39,7 @@ function inspect(rootSelector){
   // Use the app's actual current print/editor styles, including the standalone
   // print font fallback stack. No layout or font metrics are replaced by a QA theme.
   const targets=[1,2,3].flatMap(grade=>[{grade,index:0,name:'first'},{grade,index:10,name:'last'}]);
+  targets.push({grade:2,index:8,name:'contest'},{grade:3,index:2,name:'squares'});
   await page.emulateMedia({media:'print'});
   const widthStyle=await page.addStyleTag({content:'html,body{width:190mm!important}.nm-print-sheet{width:190mm!important}'});
   for(const target of targets){

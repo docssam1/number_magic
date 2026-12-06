@@ -3550,7 +3550,11 @@ MD66:{ name:{ko:'이차방정식',en:'Solving Quadratic Equations',zh:'一元二
           {id:7,label:{ko:'이차방정식 구하기',en:'building the equation from its roots',zh:'求作一元二次方程'},params:{mode:'fromRoots',wide:true},
            concept:{ko:'두 근이 p, q이고 x²의 계수가 a인 이차방정식은 a(x−p)(x−q)=0을 펼쳐서 구합니다 — 두 근이 1, 2이면 (x−1)(x−2)=0이니 x²−3x+2=0입니다.',
              en:'For two roots p, q with leading coefficient a, the equation is found by expanding a(x−p)(x−q)=0 — roots 1 and 2 give (x−1)(x−2)=0, that is x²−3x+2=0.',
-             zh:'已知两根p、q和x²系数a，展开a(x−p)(x−q)=0就能求出方程——两根为1、2时是(x−1)(x−2)=0，即x²−3x+2=0。'}}] },
+             zh:'已知两根p、q和x²系数a，展开a(x−p)(x−q)=0就能求出方程——两根为1、2时是(x−1)(x−2)=0，即x²−3x+2=0。'}},
+          {id:8,offLadder:true,label:{ko:'근의 공식에 대입하기',en:'Substituting into the quadratic formula',zh:'代入求根公式'},params:{mode:'formula',wide:true,curriculum:true},
+           concept:{ko:'ax²+bx+c=0에서 a, b, c를 부호까지 읽으세요. 근호 안의 b²−4ac와 분모 2a를 차례로 계산합니다.',
+             en:'Read a, b and c with their signs from ax²+bx+c=0. Then calculate b²−4ac under the square root and 2a in the denominator.',
+             zh:'从ax²+bx+c=0中读出带符号的a、b、c，再依次算出根号内的b²−4ac和分母2a。'}}] },
 
 MD67:{ name:{ko:'이차함수의 꼭짓점',en:'The Vertex of a Quadratic',zh:'二次函数的顶点'}, gen:'md67_quadVertex', prereq:['MD79'],
   unit:'M-67',
