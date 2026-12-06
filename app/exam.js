@@ -6135,7 +6135,7 @@ function mathTipHtml(threadId, mode, level){
   if(!hook && !why && !mistake) return '';
   const brief = mode === 'brief';
   return `<div class="nm-w2-concept-tip${brief ? ' nm-w2-tip-brief' : ''}">
-    ${hook ? `<p><b>💡 ${esc(lk('기억 고리','Remember it','记忆钩'))}</b> ${esc(hook)}</p>` : ''}
+    ${hook ? `<p><b>💡 ${esc(lk('기억해요','Remember','记住'))}</b> ${esc(hook)}</p>` : ''}
     ${(!brief && why) ? `<p><b>${esc(lk('왜','Why','为什么'))}</b> ${esc(why)}</p>` : ''}
     ${mistake ? `<p><b>${esc(lk('조심','Watch out','小心'))}</b> ${esc(mistake)}</p>` : ''}
   </div>`;
