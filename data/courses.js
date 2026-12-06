@@ -775,7 +775,7 @@ function alignMiddleCurriculum(courses, threads){
     params:{course,lesson:id}
   });
   threads.MS32.levels.push(
-    level(32,10,{ko:'분모를 100으로 맞춰 소수로 나타내기',en:'Rewriting a fraction with denominator 100',zh:'把分数化为分母为100的形式'},
+    level(32,10,{ko:'분모를 100으로 맞추기',en:'Rewriting a fraction with denominator 100',zh:'把分数化为分母为100的形式'},
       {ko:'분모의 소인수가 2와 5뿐이면 분모를 10의 거듭제곱으로 바꿀 수 있어요. 분모를 100으로 맞출 때 분자에도 같은 수를 곱하세요.',
         en:'If the only prime factors of the denominator are 2 and 5, it can be rewritten with a power of 10 below. To use 100, multiply top and bottom by the same number.',
         zh:'分母的质因数只有2和5时，可以把分母化成10的幂。化成分母100时，分子、分母乘同一个数。'}),
