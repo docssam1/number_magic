@@ -1,19 +1,53 @@
 /* Screen, A4 and the photo coordinate pass use the same worksheet geometry. */
 .nm-print-sheet.nm-middle-paper {
-  --w2-accent:#164943;
-  --w2-strong:#164943;
-  --w2-soft:#eaf3ef;
-  --w2-gold:#bccdc6;
-  --middle-rule:#b7c7c2;
+  --w2-accent:#315f86;
+  --w2-strong:#315f86;
+  --w2-soft:#edf3f8;
+  --w2-gold:#d6c276;
+  --middle-rule:#bdcbd7;
 }
 .nm-middle-paper .nm-w2-head-mid b {font-weight:700}
-.nm-middle-paper .nm-mid-concept:has(.nm-mid-worked) .nm-mid-rule {background:#eaf3ef}
-.nm-middle-paper .nm-mid-worked .nm-line-no {color:#164943;border-color:#a3bdb2}
-.nm-middle-paper .nm-mid-worked .nm-line-math {color:#164943}
-.nm-middle-paper .nm-mid-worked li:last-child .nm-line-math {background:#faebad}
-.nm-middle-paper .nm-middle-final .nm-w2-head {border-bottom-color:#799f8c}
+.nm-middle-paper .nm-mid-concept {
+  padding:3mm 3.5mm 2.5mm;margin:0 0 3mm;border:0;border-top:1.4mm solid #315f86;
+  background:#edf3f8;color:#202d39;font-size:calc(15px * var(--ws-fs,1));line-height:1.58;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.nm-middle-paper .nm-mid-concept h3 {
+  margin:0 0 2mm;color:#234d70;font-size:calc(19px * var(--ws-fs,1));line-height:1.28;font-weight:800;
+}
+.nm-middle-paper .nm-mid-concept > p {margin:1.4mm 0}
+.nm-middle-paper .nm-mid-concept > p:first-of-type b {color:#234d70}
+.nm-middle-paper .nm-mid-rule {
+  margin:2mm 0;padding:2.4mm 3mm;border:0;border-left:1.2mm solid #c6a63b;
+  background:#fbf2c7;color:#29333a;font-size:calc(16px * var(--ws-fs,1));font-weight:750;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.nm-middle-paper .nm-mid-concept:has(.nm-mid-worked) .nm-mid-rule {background:#faedb1}
+.nm-middle-paper .nm-mid-worked {margin:2mm 0}
+.nm-middle-paper .nm-mid-worked li {padding:1.2mm 0;border-bottom:.25mm solid #cbd6df}
+.nm-middle-paper .nm-mid-worked .nm-line-no {color:#315f86;border-color:#91abc1;font-size:.92em}
+.nm-middle-paper .nm-mid-worked .nm-line-math {color:#244f75}
+.nm-middle-paper .nm-mid-worked .nm-line-reason {border-left:1mm solid #cbd6df}
+.nm-middle-paper .nm-mid-worked li:last-child .nm-line-math {
+  padding:.4mm 1.2mm;border-radius:.8mm;background:#faedb1;color:#29333a;
+}
+.nm-middle-paper .nm-mid-tip {
+  padding:1.5mm 2.5mm;background:#e9f2eb;border-left:1mm solid #5d8c68;color:#315b39;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.nm-middle-paper .nm-mid-caution {
+  padding:1.5mm 2.5mm;background:#f8eceb;border-left:1mm solid #b76b62;color:#633f3b;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.nm-middle-paper .nm-mid-focus {padding-top:1.5mm;border-top:.3mm solid #bdcbd7;color:#315f86}
+.nm-middle-paper .nm-w2-example {padding:2.4mm 3mm;background:#fffbea;border-block:.3mm solid #d6c276}
+.nm-middle-paper .nm-w2-ex-badge {color:#315f86;letter-spacing:0;font-weight:800}
+.nm-middle-paper .nm-w2-strategy {background:#fbf2c7;border-left-color:#c6a63b}
+.nm-middle-paper .nm-w2-study-day {border-color:#9db4c8;color:#315f86;background:#edf3f8}
+.nm-middle-paper .nm-w2-day-heading {border-color:#d6c276;background:#fbf2c7;color:#315f86}
+.nm-middle-paper .nm-middle-final .nm-w2-head {border-bottom-color:#315f86}
 .nm-middle-paper .nm-middle-final-badge {
-  flex:none;padding:1mm 2.2mm;border-radius:1mm;color:#fff;background:#164943;
+  flex:none;padding:1mm 2.2mm;border-radius:1mm;color:#fff;background:#315f86;
   font:700 10pt/1.2 Pretendard,sans-serif;white-space:nowrap;
   print-color-adjust:exact;-webkit-print-color-adjust:exact;
 }

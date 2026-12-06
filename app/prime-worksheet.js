@@ -65,7 +65,7 @@
       </div>
       ${content}
       <footer class="nm-w2-foot pf-footer"><span>수의 마법 · 소인수분해</span>
-        <span class="nm-w2-foot-code" hidden>C29-PF02-${n}</span>
+        <span class="nm-w2-foot-code" hidden>C29-PF03-${n}</span>
         <span class="nm-w2-pg">${n} / 8</span>
       </footer>
     </section>`;
@@ -145,7 +145,7 @@
         <article class="pf-card nm-w2-item" ${attrs('d2-'+(i+1),a)}><div class="pf-problem">${number(i+1)}${math(v)}</div>${lines(3)}
           <div class="pf-answer">답 <span class="pf-math">${factors(a,true)}</span></div></article>`).join('')}</div>
       <p class="pf-tip"><strong>마지막 확인</strong> 소인수에 합성수가 남아 있지 않은지 보고, 곱하면 처음 수가 되는지 확인하세요.</p>`) +
-      page(5,3,'문장제와 풀이 비교','소인수분해의 활용','두 방법의 결과를 비교하고, 소인수분해를 이용해 묶음 수를 구해요.',`
+      page(5,3,'풀이 점검과 교과 활용','소인수분해의 활용','소인수분해를 이용해 약수와 최대공약수·최소공배수를 구해요.',`
       <article class="pf-card pf-apply nm-w2-item" ${attrs(15)}>
         <h2>${number(15)} 곱으로 쪼개는 두 방법</h2>
         <p>72를 ${math('8 × 9')}와 ${math('6 × 12')}에서 각각 출발해 소인수분해하세요. 두 식에 나오는 소인수와 지수가 같은지 확인하세요.</p>
@@ -156,10 +156,11 @@
         <p>민서는 ${math('108 = 2<sup>2</sup> × 27')}에서 멈췄어요. 어느 수를 더 쪼개야 하는지 쓰고, 소인수분해를 완성하세요.</p>
         ${lines(3)}
       </article>
-      <article class="pf-card pf-apply nm-w2-item" ${attrs(17,[14])}>
-        <h2>${number(17)} 문장제 · 스티커를 묶어요</h2>
-        <p>스티커 84장을 한 봉지에 6장씩 넣어요. ${math('84 = 2<sup>2</sup> × 3 × 7')}에서 ${math('6 = 2 × 3')}으로 묶이는 부분을 찾아, 필요한 봉지 수를 구하세요.</p>
-        ${lines(2)}<div class="pf-answer">답 ${blank('pf-two-digit')} 개</div>
+      <article class="pf-card pf-apply nm-w2-item" ${attrs(17,[42])}>
+        <h2>${number(17)} 가장 큰 정사각형 타일</h2>
+        <p>가로 84 cm, 세로 126 cm인 직사각형 판을 빈틈이나 겹침 없이 같은 크기의 가장 큰 정사각형 타일로 덮으려고 해요. 한 타일의 한 변은 몇 cm인가요?</p>
+        <p class="pf-desc">84와 126을 소인수분해해 공통인수의 가장 큰 곱을 구하세요.</p>
+        ${lines(2)}<div class="pf-answer">답 ${blank('pf-two-digit')} cm</div>
       </article>
       <article class="pf-exit nm-w2-item" ${attrs(18,last.concat(126))}>
         <h2>${number(18)} 파이널 체크</h2>
@@ -211,8 +212,9 @@
         <article><h3>${number(16)} 27을 더 쪼개요</h3>
           <p>${math('27 = 3 × 3 × 3')}이므로 ${math('108 = 2<sup>2</sup> × 3<sup>3</sup>')}이에요.</p>
         </article>
-        <article><h3>${number(17)} 봉지 14개</h3>
-          <p>${math('84 = (2 × 3) × (2 × 7) = 6 × 14')}이므로 ${math('84 ÷ 6 = 14')}예요.</p>
+        <article><h3>${number(17)} 타일 한 변은 42 cm</h3>
+          <p>${math('84 = 2<sup>2</sup> × 3 × 7')}, ${math('126 = 2 × 3<sup>2</sup> × 7')}이에요.</p>
+          <p>공통인수의 작은 지수를 골라 ${math('최대공약수 = 2 × 3 × 7 = 42')}예요. 따라서 가장 큰 타일의 한 변은 42 cm예요.</p>
         </article>
         <article><h3>${number(18)} 파이널 체크</h3>
           <p>${math('126 = ' + factors(last,false))}이에요. ${math('2 × 9 × 7 = 126')}임을 확인할 수 있어요.</p>
