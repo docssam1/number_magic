@@ -55,18 +55,18 @@
     return pairs.join(' × ');
   }
 
-  function page(n, topic, title, intro, content){
-    return `<section class="nm-w2-page pf-page${n === 4 ? ' nm-print-answer-key' : ''}" id="nm-study-page-${n}">
+  function page(n, day, topic, title, intro, content){
+    return `<section class="nm-w2-page pf-page${n >= 7 ? ' nm-print-answer-key' : ''}" id="nm-study-page-${n}">
       <header class="nm-w2-head pf-mast"><b>수의 마법</b><span>중1 · 수와 연산 · 1회차</span></header>
       <div class="pf-title">
-        ${n < 4 ? '<div class="pf-topic">' + n + '일차 · ' + topic + '</div>' : ''}
+        ${day ? '<div class="pf-topic">' + day + '일차 · ' + topic + '</div>' : ''}
         <h1>${title}</h1>
         ${intro ? '<p>' + intro + '</p>' : ''}
       </div>
       ${content}
       <footer class="nm-w2-foot pf-footer"><span>수의 마법 · 소인수분해</span>
-        <span class="nm-w2-foot-code" hidden>C29-PF01-v1-${n}</span>
-        <span class="nm-w2-pg">${n} / 4</span>
+        <span class="nm-w2-foot-code" hidden>C29-PF02-${n}</span>
+        <span class="nm-w2-pg">${n} / 8</span>
       </footer>
     </section>`;
   }
@@ -75,7 +75,7 @@
     const root = document.createElement('div');
     root.className = 'nm-print-sheet nm-prime-paper';
     root.innerHTML =
-      page(1,'개념과 예제','소인수분해','합성수를 소수의 곱으로 나타내고, 같은 소인수는 거듭제곱으로 묶어요.',`
+      page(1,1,'개념과 예제','소인수분해','합성수를 소수의 곱으로 나타내고, 같은 소인수는 거듭제곱으로 묶어요.',`
       <div class="pf-rule">
         <h3>소수와 합성수</h3>
         <p>소수는 약수가 <b>1과 자기 자신뿐인 1보다 큰 자연수</b>예요. 2, 3, 5, 7이 그 예예요.</p>
@@ -111,7 +111,18 @@
           <p>쓴 거듭제곱을 곱하면 다시 36이 되는지 확인하세요.</p>${lines(1)}
         </div>
       </section>`) +
-      page(2,'필산과 개념 확인','소인수 확인과 연습','',`
+      page(2,1,'혼자 풀어 보기','소인수분해 연습','예제를 덮고 작은 소수부터 나누어 보세요. 마지막에 곱해서 처음 수가 되는지 확인해요.',`
+      <div class="pf-rule"><h3>풀 때 기억할 순서</h3><p>① 작은 소수부터 나눠요. ② 몫이 1이 될 때까지 계속 나눠요. ③ 같은 소수를 거듭제곱으로 묶어요.</p></div>
+      <div class="pf-practice pf-two">
+        ${[[42,[2,1,3,1,7,1]],[56,[2,3,7,1]],[75,[3,1,5,2]],[98,[2,1,7,2]]].map(([v,a],i)=>`
+          <article class="pf-card nm-w2-item" ${attrs('d1-'+(i+1),a)}><div class="pf-problem">${number(i+1)}${math(v)}</div>${lines(3)}
+            <div class="pf-answer">답 <span class="pf-math">${factors(a,true)}</span></div></article>`).join('')}
+      </div>
+      <section class="pf-section">${label('확','끝까지 쪼갰는지 확인해요')}
+        <div class="pf-two"><article class="pf-card nm-w2-item" ${attrs('d1-check-72',[2,3,3,2])}><h3>72</h3><p>소인수분해하고, 소인수의 곱으로 72가 되는지 확인하세요.</p>${lines(3)}</article>
+          <article class="pf-card nm-w2-item" ${attrs('d1-check-108',[2,2,3,3])}><h3>108</h3><p>소인수분해하고, 소인수의 곱으로 108이 되는지 확인하세요.</p>${lines(3)}</article></div>
+      </section>`) +
+      page(3,2,'필산과 개념 확인','소인수 확인과 연습','',`
       ${label('A','짧게 확인 · 8문항')}
       <p class="pf-desc">1~2번은 소수면 1, 합성수면 2를 쓰세요. 7~8번은 예면 1, 아니요면 2를 쓰세요.</p>
       <p class="pf-desc">소인수를 여러 개 쓸 때는 작은 수부터 한 칸에 하나씩 쓰세요.</p>
@@ -128,7 +139,13 @@
             ${lines(2)}<div class="pf-answer">답 <span class="pf-math">${factors(values,true)}</span></div>
           </article>`).join('')}</div>
       </section>`) +
-      page(3,'창의연산과 문장제','소인수분해의 활용','두 방법의 결과를 비교하고, 소인수분해를 이용해 묶음 수를 구해요.',`
+      page(4,2,'직접 소인수분해','곱으로 나타내고 확인하기','소인수분해한 뒤 거듭제곱으로 간단히 써요.',`
+      ${label('연','직접 소인수분해 · 6문항')}<p class="pf-desc">소수로 나누거나 곱으로 쪼개세요. ${smallFirst}</p>
+      <div class="pf-practice pf-two">${[[64,[2,6]],[72,[2,3,3,2]],[84,[2,2,3,1,7,1]],[120,[2,3,3,1,5,1]],[150,[2,1,3,1,5,2]],[180,[2,2,3,2,5,1]]].map(([v,a],i)=>`
+        <article class="pf-card nm-w2-item" ${attrs('d2-'+(i+1),a)}><div class="pf-problem">${number(i+1)}${math(v)}</div>${lines(3)}
+          <div class="pf-answer">답 <span class="pf-math">${factors(a,true)}</span></div></article>`).join('')}</div>
+      <p class="pf-tip"><strong>마지막 확인</strong> 소인수에 합성수가 남아 있지 않은지 보고, 곱하면 처음 수가 되는지 확인하세요.</p>`) +
+      page(5,3,'문장제와 풀이 비교','소인수분해의 활용','두 방법의 결과를 비교하고, 소인수분해를 이용해 묶음 수를 구해요.',`
       <article class="pf-card pf-apply nm-w2-item" ${attrs(15)}>
         <h2>${number(15)} 곱으로 쪼개는 두 방법</h2>
         <p>72를 ${math('8 × 9')}와 ${math('6 × 12')}에서 각각 출발해 소인수분해하세요. 두 식에 나오는 소인수와 지수가 같은지 확인하세요.</p>
@@ -153,7 +170,20 @@
           <span class="pf-verify">곱을 계산한 값 ${blank('pf-three-digit')}</span>
         </div>
       </article>`) +
-      page(4,'정답과 풀이','정답과 풀이','소인수분해에서 각 소인수가 나오는 횟수를 비교하세요.',`
+      page(6,3,'약수와 배수에 활용','최대공약수와 최소공배수','소인수분해에서 공통인수의 작은 지수와 모든 인수의 큰 지수를 찾아요.',`
+      <div class="pf-rule"><h3>두 수의 최대공약수와 최소공배수</h3>
+        <p>${math('24 = 2<sup>3</sup> × 3')}, ${math('36 = 2<sup>2</sup> × 3<sup>2</sup>')}예요.</p>
+        <p>공통 소인수의 작은 지수를 골라 ${math('최대공약수 = 2<sup>2</sup> × 3 = 12')}예요.</p>
+        <p>모든 소인수의 큰 지수를 골라 ${math('최소공배수 = 2<sup>3</sup> × 3<sup>2</sup> = 72')}예요.</p></div>
+      ${label('연','소인수분해로 구해요')}
+      <div class="pf-practice pf-two">${[[18,30,6,90],[28,42,14,84],[48,60,12,240]].map(([a,b,g,l],i)=>`
+        <article class="pf-card nm-w2-item" ${attrs('d3-gcd-'+(i+1),[g,l])}><div class="pf-problem">${number(i+1)} ${math(a+' 과 '+b)}</div>
+          <p>두 수를 소인수분해한 뒤 최대공약수와 최소공배수를 구하세요.</p>${lines(2)}
+          <div class="pf-answer">최대공약수 ${blank('pf-two-digit')}　최소공배수 ${blank('pf-three-digit')}</div></article>`).join('')}</div>
+      <article class="pf-exit nm-w2-item" ${attrs('d3-final',[2,4,3,1,5,1,12,240])}><h2>${number(4)} 파이널 체크</h2>
+        <p>48과 60을 소인수분해하고, 최대공약수와 최소공배수를 구하세요.</p>${lines(3)}
+        <div class="pf-answer">최대공약수 ${blank('pf-two-digit')}　최소공배수 ${blank('pf-three-digit')}</div></article>`) +
+      page(7,0,'정답과 풀이','정답','소인수분해한 수를 곱해 처음 수가 되는지도 확인하세요.',`
       <p class="pf-tip"><strong>따라 풀기</strong> ${math('36 = (2 × 2) × (3 × 3) = 2<sup>2</sup> × 3<sup>2</sup>')}</p>
       <section class="pf-section">${label('A','짧게 확인')}
         <div class="pf-key pf-two">${short.map(([,values,answer],i) => `
@@ -163,8 +193,18 @@
         <div class="pf-key pf-two">${practice.map(([,values],i) => `
           <div>${number(i+9)} ${math(factors(values,false))}</div>`).join('')}</div>
       </section>
+      </section>`) +
+      page(8,0,'풀이','적용 문제 풀이','',`
       <section class="pf-section pf-explanations">
-        <h2>창의연산과 문장제</h2>
+        <h2>적용 문제</h2>
+        <section class="pf-section">${label('C','1·2일차 연습 정답')}
+          <div class="pf-key pf-two"><div>1일차 01　42 = 2 × 3 × 7</div><div>1일차 02　56 = 2<sup>3</sup> × 7</div>
+            <div>1일차 03　75 = 3 × 5<sup>2</sup></div><div>1일차 04　98 = 2 × 7<sup>2</sup></div>
+            <div>72 = 2<sup>3</sup> × 3<sup>2</sup></div><div>108 = 2<sup>2</sup> × 3<sup>3</sup></div>
+            <div>2일차 01　64 = 2<sup>6</sup></div><div>2일차 02　72 = 2<sup>3</sup> × 3<sup>2</sup></div>
+            <div>2일차 03　84 = 2<sup>2</sup> × 3 × 7</div><div>2일차 04　120 = 2<sup>3</sup> × 3 × 5</div>
+            <div>2일차 05　150 = 2 × 3 × 5<sup>2</sup></div><div>2일차 06　180 = 2<sup>2</sup> × 3<sup>2</sup> × 5</div></div>
+        </section>
         <article><h3>${number(15)} 두 방법의 결과는 같아요</h3>
           <p>${math('8 × 9 = 2<sup>3</sup> × 3<sup>2</sup>')}이에요. ${math('6 × 12 = (2 × 3) × (2<sup>2</sup> × 3) = 2<sup>3</sup> × 3<sup>2</sup>')}로 나타낼 수도 있어요.</p>
         </article>
@@ -176,6 +216,11 @@
         </article>
         <article><h3>${number(18)} 파이널 체크</h3>
           <p>${math('126 = ' + factors(last,false))}이에요. ${math('2 × 9 × 7 = 126')}임을 확인할 수 있어요.</p>
+        </article>
+        <article><h3>3일차 · 최대공약수와 최소공배수</h3>
+          <p>18과 30은 ${math('2 × 3<sup>2</sup>')}, ${math('2 × 3 × 5')}예요. 최대공약수는 6, 최소공배수는 90이에요.</p>
+          <p>28과 42는 ${math('2<sup>2</sup> × 7')}, ${math('2 × 3 × 7')}이므로 최대공약수 14, 최소공배수 84예요.</p>
+          <p>48과 60은 ${math('2<sup>4</sup> × 3')}, ${math('2<sup>2</sup> × 3 × 5')}이므로 최대공약수 12, 최소공배수 240이에요.</p>
         </article>
       </section>`);
     const nameLabel = document.createElement('div');
