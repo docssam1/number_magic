@@ -793,12 +793,18 @@ function buildTopics(threads){
       owners[id]=cat;
     });
   });
+  // The middle courses register their strategy levels before the drill menu loads.
+  [['MS29','MS30','MS31'],['MS32','MS33','MS34'],['MS35','MS36','MS37']].forEach(function(ids, grade){
+    ids.forEach(function(id){ if(threads[id])owners[id]='middle'+(grade+1); });
+  });
   Object.keys(threads).forEach(function(id){
     var th=threads[id],cat=topics.find(function(c){return c.id===owners[id];});
     if(!cat) throw new Error('drill-topics: choose a category for '+id);
     (th.levels||[]).forEach(function(lv){
       if(cat.subs.some(function(s){return s.thread===id && s.level===lv.id;})) return;
-      var sub={thread:id,level:lv.id,label:th.name.ko,desc:lv.label.ko};
+      var sub=th.gen==='middleStrategy'
+        ? {thread:id,level:lv.id,label:lv.label.ko,desc:th.name.ko}
+        : {thread:id,level:lv.id,label:th.name.ko,desc:lv.label.ko};
       var before=cat.subs.findIndex(function(s){return s.thread===id && s.level>lv.id;});
       if(before>=0){cat.subs.splice(before,0,sub);return;}
       var last=-1;

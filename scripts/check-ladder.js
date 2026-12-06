@@ -54,13 +54,14 @@ for (const s of SPEC) {
     if (firstCourse[t] === undefined) firstCourse[t] = s.id;
   }
 }
-/* 과정별 적용 문장제는 COURSE_SPEC의 드릴·창의 칸과 별도로 편성된다.
-   생성된 수업의 application 칸도 실제 배치로 센다. */
+/* 수업에서 지정한 적용·독셈은 COURSE_SPEC 밖에서 편성될 수 있다. */
 for (const [key, course] of Object.entries(global.window.NM_COURSES || {})) {
   const courseNo = Number(key.replace(/^C/, ''));
-  for (const session of course.sessions || []) for (const item of session.application || []) {
-    const t = item.t;
-    if (TH[t] && firstCourse[t] === undefined) firstCourse[t] = courseNo;
+  for (const session of course.sessions || []) {
+    for (const item of [...session.application||[],...session.strategy?.practice||[]]) {
+      const t = item.t;
+      if (TH[t] && firstCourse[t] === undefined) firstCourse[t] = courseNo;
+    }
   }
 }
 
