@@ -1582,6 +1582,8 @@
         /* 두 수는 문제에 이미 표시되어 있어 답 줄에서 반복하지 않는다. 세 칸이 한 줄에 안정적으로 놓이도록 짧게 쓴다. */
         tex: `\\text{공배수} = ${cm.map(function(){ return '\\square'; }).join(',\\,')}`,
         answer: cm, answerType: 'number', widget: 'numpad',
+        /* 화면에 보이는 두 수의 순서를 바꿔도 같은 공배수 문제이므로 정렬한 쌍으로 중복을 판별한다. */
+        __uniqueKey: `dv20-commonMul:${Math.min(a,b)}:${Math.max(a,b)}`,
         solution: [{ tex: `\\text{최소공배수} = ${l}` },
                    { tex: `\\text{공배수} = ${cm.map(function(){ return '\\square'; }).join(',\\,')}`, blank: cm }]
       };
