@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numbers of Magic — 소개 · 철학</title>
+<script>
+/* 카카오톡 인앱브라우저 → 기본 브라우저로 열기 + 인앱 창 닫기 */
+(function(){
+  var ua = navigator.userAgent;
+  if(!/KAKAOTALK/i.test(ua)) return;
+  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  setTimeout(function(){
+    location.href = /iPhone|iPad|iPod/i.test(ua)
+      ? 'kakaoweb://closeBrowser'
+      : 'kakaotalk://inappbrowser/close';
+  }, 500);
+})();
+</script>
+<link rel="preload" href="assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* 글꼴: 저장소 Pretendard 가변 글꼴 한 파일(2026-11-18, CDN 대신 — 오프라인에서도 같은 글꼴) */@font-face{font-family:'Pretendard';font-style:normal;font-weight:45 920;font-display:swap;src:local('Pretendard Variable'),url('assets/fonts/pretendard-var.woff2') format('woff2-variations'),url('assets/fonts/pretendard-var.woff2') format('woff2')}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<style>
+/* ============================================================
+   토큰 — 앱 본체(크림 종이 + 잉크 네이비 + 금박)와 통일.
+   1막도 랜딩과 같은 하늘·종이 바탕과 먹·남색·금색을 쓴다.
+   ============================================================ */
+:root{
+  --paper:#FBFAF7; --paper-warm:#F7F5F0; --mist:#F1F0EC; --line:#E4E2DC;
+  --ink:#1A2233; --sub:#4a5468;
+  --blue:#16417C; --blue-deep:#0E2C57; --blue-ink:#0A1C38;
+  --gold:#C9A063; --gold-soft:#EAC996; --gold-bright:#F5D98B;
+  --ok:#2E9E6B; --no:#a5673e;
+  --shadow-1:0 1px 2px rgba(26,34,51,.05), 0 4px 14px rgba(26,34,51,.06);
+  --shadow-2:0 2px 4px rgba(26,34,51,.06), 0 10px 30px rgba(26,34,51,.09);
+  --serif:'Gowun Batang','Noto Serif SC',ui-serif,Georgia,serif;
+  --mono:ui-monospace,'SF Mono',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;
+  overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+.katex{font-size:1.05em}
+
+/* ── 스크롤 리빌 — 섹션당 1회, 250ms, translateY 12px + opacity만 ── */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.reveal *{transition:none!important;opacity:1!important;transform:none!important}
+  .hero h1 .w{transition:none!important;opacity:1!important;transform:none!important}
+  .mathbox .step{transition:none!important;opacity:1!important;transform:none!important}
+  .eq-line{display:none!important}
+  .eq-static{display:block!important}
+  .hero .scroll svg{animation:none!important}
+  .gold-btn:hover::before{animation:none!important}
+}
+
+/* ============================================================
+   1막 — 하늘색 히어로. 판면 헤어라인 밖, 화면 전체를 쓴다.
+   ============================================================ */
+.hero{position:relative;min-height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:96px 24px 56px;text-align:center;
+  background:linear-gradient(180deg,var(--sky,#BFE0F2) 0%,#E7F2F9 56%,var(--paper) 100%)}
+.star-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.hero-brand{position:absolute;z-index:3;top:17px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;
+  color:var(--blue-deep);font:700 15px/1.2 var(--serif);text-decoration:none}
+.hero-brand img{width:30px;height:36px;object-fit:contain}
+
+.hero-eq{position:relative;z-index:2;width:100%;max-width:640px;
+  height:clamp(84px,15vh,150px);margin:0 0 4px;pointer-events:none}
+.eq-line{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.22em;
+  font-family:var(--serif);font-weight:700;color:#9A7430;white-space:nowrap;
+  font-size:clamp(42px,10vw,88px);letter-spacing:-.01em;opacity:0;will-change:opacity,transform;
+  text-shadow:0 0 18px rgba(201,160,99,.28),0 0 52px rgba(201,160,99,.16)}
+.eq-op{color:rgba(154,116,48,.7);font-weight:400;font-size:.7em}
+.eq-static{display:none;position:relative;z-index:2;font-family:var(--serif);font-weight:700;
+  color:#9A7430;font-size:clamp(26px,6vw,50px);letter-spacing:-.01em;margin-bottom:4px;
+  text-shadow:0 0 18px rgba(201,160,99,.24)}
+
+.hero .inner{position:relative;z-index:2;max-width:760px;margin-top:6px}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,7vw,74px);font-weight:700;letter-spacing:-.01em;
+  line-height:1.22;color:var(--blue-deep)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.hero.in h1 .w{opacity:1;transform:none}
+.hero h1 .w.accent{color:var(--blue)}
+.hero.in h1 .w:nth-child(1){transition-delay:0s}
+.hero.in h1 .w:nth-child(2){transition-delay:.12s}
+.hero.in h1 .w:nth-child(3){transition-delay:.24s}
+.hero .tag{font-size:clamp(14px,3vw,17px);font-weight:500;color:var(--sub);margin-top:22px}
+.hero .scroll{margin-top:48px;color:rgba(22,65,124,.56);position:relative;z-index:2}
+.hero .scroll svg{display:block;margin:0 auto;animation:scrollBounce 1.8s ease-in-out infinite}
+@keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(max-width:480px){.hero{padding:70px 18px 40px}}
+
+/* ── 2막 전환 — 새벽 그라데이션 띠, 밤하늘에서 종이로 ── */
+.dawn{height:clamp(84px,13vh,140px);position:relative;
+  background:linear-gradient(180deg,var(--paper) 0%,#F6F6F2 100%)}
+.dawn::after{content:"";position:absolute;left:50%;bottom:-14%;width:280px;height:130px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(245,217,139,.5),transparent 72%);filter:blur(4px)}
+
+/* ── 판면 — 좌우 헤어라인이 페이지 끝까지 이어진다(책의 판면) ── */
+.page-frame{max-width:1160px;margin:0 auto;position:relative}
+.page-frame::before,.page-frame::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line);z-index:5}
+.page-frame::before{left:0}
+.page-frame::after{right:0}
+
+section{padding:0}
+.chapter{padding:104px 40px}
+.chapter.dark{background:linear-gradient(180deg,var(--blue-deep) 0%,var(--blue-ink) 100%);color:#fff}
+.chapter-inner{max-width:1080px;margin:0 auto}
+
+/* ── 챕터 폴리오 — 로마자 대신 타뷸러 숫자 ── */
+.folio{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.folio-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;
+  color:var(--gold);letter-spacing:.03em}
+.chapter.dark .folio-num{color:var(--gold-bright)}
+.folio-label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.chapter.dark .folio-label{color:rgba(255,255,255,.55)}
+
+/* ── 챕터 테제 — 한 문장 선언 ── */
+.chapter-thesis{font-family:var(--serif);font-size:clamp(21px,3.2vw,28px);font-weight:700;
+  color:var(--blue-deep);margin:0 0 30px;line-height:1.4}
+.chapter-thesis .accent{color:var(--gold)}
+
+/* ── 인트로 2단(좌 40 제목 / 우 60 본문) ── */
+.intro-grid{display:grid;grid-template-columns:2fr 3fr;gap:44px;align-items:start}
+@media(max-width:820px){.intro-grid{grid-template-columns:1fr;gap:18px}}
+h2{font-family:var(--serif);font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.01em;
+  color:var(--blue-deep);line-height:1.28;margin:0}
+.chapter.dark h2{color:#fff}
+h2 .accent{color:var(--gold)}
+p.lead{font-size:17px;color:var(--sub);max-width:56ch;margin:0}
+
+/* ── 안 챕터 소구획 — 괘선으로 구분, 카드 없이 ── */
+.divider{border-top:1px solid var(--line);margin:56px 0 0}
+.chapter.dark .divider{border-color:rgba(255,255,255,.14)}
+.subhead-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sub);margin:52px 0 10px}
+.chapter.dark .subhead-label{color:rgba(255,255,255,.55)}
+.subhead{font-family:var(--serif);font-size:clamp(21px,3.2vw,27px);font-weight:700;
+  color:var(--blue-deep);line-height:1.32;margin-bottom:12px}
+.chapter.dark .subhead{color:#fff}
+
+/* ── 비교(카드 금지 — 괘선과 여백으로만) ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;margin-top:44px}
+.compare-col{padding:0 32px}
+.compare-col:first-child{border-right:1px solid var(--line);padding-left:0}
+.compare-col:last-child{padding-right:0}
+@media(max-width:640px){
+  .compare{grid-template-columns:1fr}
+  .compare-col:first-child{border-right:none;border-bottom:1px solid var(--line);padding:0 0 26px;margin-bottom:26px}
+  .compare-col:last-child{padding:0}
+}
+.compare-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.compare-label.bad{color:var(--no)}
+.compare-label.good{color:var(--blue)}
+.compare-big{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.5}
+.compare-p{font-size:14.5px;color:var(--sub)}
+
+/* ── 풀어쓰기 예시(mathbox) — 잉크 패널 + 얇은 골드 상단 규, 살아있는 데모 ── */
+.mathbox{background:var(--blue-deep);color:#fff;border-radius:12px;padding:32px 30px;margin-top:38px;
+  border-top:3px solid var(--gold);position:relative}
+.mathbox .step{font-size:19px;margin:11px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
+.mathbox.in .step{opacity:1;transform:none}
+.mathbox.in .step:nth-child(2){transition-delay:.08s}.mathbox.in .step:nth-child(3){transition-delay:.16s}.mathbox.in .step:nth-child(4){transition-delay:.24s}
+.mathbox .lbl{font-size:11px;font-weight:800;color:var(--gold-bright);letter-spacing:.06em;min-width:64px;
+  padding:4px 10px;background:rgba(245,217,139,.12);border-radius:6px;text-align:center}
+.mathbox .katex{color:#fff}
+.mathbox .note{font-size:13.5px;color:rgba(255,255,255,.62);margin-top:18px;border-top:1px solid rgba(255,255,255,.14);
+  padding-top:16px}
+
+/* ── 여러 방법으로 풀기 — 카드 대신 헤어라인 목록 ── */
+.waylist{margin-top:28px;border-top:1px solid var(--line)}
+.wayrow{display:flex;align-items:center;gap:22px;padding:19px 0;border-bottom:1px solid var(--line)}
+.wayidx{font-family:var(--mono);font-weight:700;color:var(--gold);font-size:13px;flex:none;width:22px}
+.waym{font-size:16px;overflow-x:auto}
+
+/* ── 사다리 — 계단 다이어그램, 네이비 원 + 골드 테두리 ── */
+.ladder{margin-top:36px;padding-left:4px}
+.rung{display:flex;gap:22px;align-items:flex-start;padding:22px 0;position:relative}
+.rung::before{content:"";position:absolute;left:31px;top:48px;bottom:-22px;width:1px;
+  background:linear-gradient(180deg,var(--gold),transparent)}
+.rung:last-child::before{display:none}
+.rung{transition-delay:calc((5 - var(--i,0)) * 90ms)}
+.rung .lv{flex:none;width:62px;height:62px;border-radius:50%;background:var(--blue-deep);
+  border:2px solid var(--gold);color:var(--gold-bright);font-size:12px;font-weight:800;
+  display:grid;place-items:center;position:relative;z-index:2;box-shadow:var(--shadow-1);text-align:center;padding:4px}
+.rung .body{flex:1;padding-top:8px}
+.rung .body b{font-family:var(--serif);display:block;font-size:16.5px;font-weight:700;color:var(--blue-deep);margin-bottom:5px}
+.rung .body .m{font-size:14px;color:var(--sub);overflow-x:auto}
+/* 학년대 한 줄(2026-09-08) — 일곱 단계로 바꾸며 추가, 2026-09-29 고등을 과목별로 나눠 열 단계. 앱·광고·학습지와 같은 말을 쓴다. */
+.rung .body .m2{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--gold,#C9A063)}
+
+/* ── 숫자 챕터 — 괘선 사이 여백만으로 무게를 준다 ── */
+.stat-row{display:flex;gap:52px;flex-wrap:wrap;margin-top:38px;padding:32px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(30px,5vw,46px);
+  font-weight:700;color:var(--blue-deep);line-height:1}
+.stat-cap{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-top:8px}
+
+/* ── 필름 스트립(캐릭터) ── */
+.filmstrip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:30px 0 0}
+.frame{flex:none;scroll-snap-align:start;width:132px;border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  padding:18px 10px 14px;text-align:center;background:rgba(255,255,255,.03)}
+.frame img{width:78px;height:auto;display:block;margin:0 auto 10px}
+.frame .cap{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.85)}
+.filmstrip.history{margin-top:18px}
+.filmstrip.history .frame{width:100px;padding:14px 8px 12px}
+.filmstrip.history .frame img{width:60px}
+.filmstrip.history .frame .cap{font-size:11.5px}
+
+.say-panel{display:flex;gap:18px;align-items:flex-start;border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;padding:24px;margin-top:16px}
+.say-panel img{width:60px;flex:none}
+.say-panel .say{font-size:15.5px;color:rgba(255,255,255,.9);line-height:1.75}
+.say-panel .say b{color:var(--gold-bright);font-weight:700}
+.say-panel .say .katex{color:#fff}
+
+/* ── 인용 — 좌측 골드 괘선 ── */
+.pullquote{border-left:2px solid var(--gold);padding-left:28px}
+.pullquote p{font-family:var(--serif);font-size:clamp(20px,3.6vw,28px);font-weight:700;line-height:1.55;
+  color:var(--blue-deep);margin:6px 0}
+.pullquote .accent{color:var(--gold)}
+
+/* ── CTA — 판면 그대로, 금박 버튼 ── */
+.cta-chapter .cta-body{margin-top:52px}
+.cta-chapter p{font-size:16px;color:var(--sub);max-width:52ch;margin:16px 0 30px}
+.gold-btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:16px 34px;
+  border-radius:9px;font-weight:700;font-size:15.5px;text-decoration:none;color:var(--gold-bright);
+  background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(135deg,var(--gold-soft),var(--gold),var(--gold-bright));
+  background-origin:border-box;background-clip:padding-box,border-box;border:1.5px solid transparent;
+  overflow:hidden;transition:transform .15s ease,box-shadow .2s ease}
+.gold-btn::before{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;
+  background:linear-gradient(115deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.gold-btn:hover{box-shadow:var(--shadow-2)}
+.gold-btn:hover::before{animation:sheen .9s ease forwards}
+@keyframes sheen{from{left:-60%}to{left:130%}}
+.gold-btn:active{transform:translateY(1px)}
+
+/* ── 푸터 ── */
+.site-foot{border-top:1px solid var(--line);padding:26px 40px}
+.site-foot-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:10px}
+.wordmark{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:14px}
+.wordmark b{color:var(--gold);font-weight:700}
+.foot-text{font-size:11.5px;color:var(--sub)}
+
+/* ── 언어 전환(고정) ── */
+.langsw{position:fixed;top:18px;right:20px;z-index:100;display:flex;gap:2px;
+  background:rgba(251,250,247,.9);backdrop-filter:blur(6px);border:1px solid var(--line);
+  border-radius:999px;padding:3px;box-shadow:var(--shadow-1)}
+.langbtn{padding:6px 12px;border-radius:999px;border:none;background:transparent;color:var(--sub);
+  font-weight:700;font-size:11.5px;cursor:pointer;transition:.15s;font-family:'Pretendard',sans-serif}
+.langbtn.active{background:var(--ink);color:var(--paper)}
+.langbtn:active{transform:scale(.94)}
+/* 상단 "넘어가기" — 인트로 영상 뒤 매번 이 페이지를 지나므로(원장 지시 2026-09-03) 바로 들어갈 길 */
+.skipbtn{position:fixed;top:18px;left:20px;z-index:100;display:inline-flex;align-items:center;gap:6px;
+  padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;
+  font-weight:800;font-size:13px;box-shadow:var(--shadow-1);font-family:'Pretendard',sans-serif;transition:.15s}
+.skipbtn:active{transform:scale(.95)}
+
+@media(max-width:800px){
+  .chapter{padding:72px 24px}
+  .site-foot{padding:22px 24px}
+}
+@media(max-width:480px){.hero-brand{top:62px;font-size:12px}.hero-brand img{width:24px;height:30px}}
+</style>
+<link rel="stylesheet" href="promo/sample-shelf.css?v=20261203">
+</head>
+<body>
+
+<a class="skipbtn" href="access.html" data-i18n="skipBtn">체험 · 로그인 →</a>
+<div class="langsw"><button class="langbtn" data-lang="ko">한</button><button class="langbtn" data-lang="en">EN</button><button class="langbtn" data-lang="zh">中</button></div>
+
+<!-- ============ 1막 — 하늘색 히어로 (판면 밖, 전체화면) ============ -->
+<div class="hero" id="hero">
+  <a class="hero-brand" href="landing.html"><img src="assets/characters/numi-0.png" alt=""><span>Numbers of Magic</span></a>
+  <canvas class="star-canvas" id="starCanvas" aria-hidden="true"></canvas>
+
+  <div class="hero-eq" id="heroEq" aria-hidden="true">
+    <div class="eq-line eq-a" id="eqA"><span class="eq-d" id="eqDig8">8</span><span class="eq-op">+</span><span class="eq-d" id="eqDig7">7</span></div>
+    <div class="eq-line eq-b" id="eqB">10<span class="eq-op">+</span>5</div>
+    <div class="eq-line eq-c" id="eqC">15</div>
+  </div>
+  <div class="eq-static" id="eqStatic" aria-hidden="true">8 + 7 = 10 + 5 = 15</div>
+
+  <div class="inner">
+    <h1 data-i18n="heroH1"><span class="w">수는,</span> <span class="w">펼치면</span> <span class="w accent">쉬워진다</span></h1>
+    <p class="tag" data-i18n="heroTag">7을 2와 5로 가르면 8에 2를 더해 먼저 10을 만들 수 있어요.</p>
+    <a href="#workbooks" class="sample-jump" data-i18n="sampleJump">학습지 미리 보기 ↓</a>
+  </div>
+  <div class="scroll" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+
+<!-- ============ 2막 전환 — 새벽 그라데이션 띠 ============ -->
+<section id="workbooks" aria-labelledby="sample-title"></section>
+<script src="promo/sample-shelf.js?v=20261203"></script>
+
+
+<div class="page-frame">
+
+  <!-- 01 · 철학 -->
+  <section class="chapter">
+    <div class="chapter-inner">
+      <div class="folio"><span class="folio-num">01</span><span class="folio-label" data-i18n="pKicker">For Parents · 무엇이 다른가</span></div>
+      <p class="chapter-thesis reveal" data-i18n="ch1Thesis">수는, <span class="accent">마법</span>입니다.</p>
+
+      <div class="intro-grid">
+        <h2 data-i18n="pH2">답을 <span class="accent">빨리</span> 구하는<br>계산 학습이 아닙니다</h2>
+        <p class="lead" data-i18n="pLead">수를 가지고 놀며 사고하는 과정을 배우는, 수를 정복하기 위한 <b>DOCSSAM</b>의 철학입니다. 유형을 외워 답을 맞히는 공부는 문제 모양이 조금만 바뀌어도 막힙니다. Numbers of Magic은 다릅니다 — 어려운 수를 <b>내가 다루기 쉬운 수로 펼쳐서</b> 나에게 맞추어 계산하는 힘을 키웁니다.</p>
+      </div>
+
+      <div class="compare reveal">
+        <div class="compare-col">
+          <div class="compare-label bad" data-i18n="vsBadH3">유형 암기식</div>
+          <div class="compare-big" data-i18n="vsBadBig">"이렇게 나오면<br>이렇게 푼다"</div>
+          <p class="compare-p" data-i18n="vsBadP">세로셈으로 받아내림하다 실수. 답은 구해도 원리는 모름. 유형이 바뀌면 무너집니다.</p>
+        </div>
+        <div class="compare-col">
+          <div class="compare-label good" data-i18n="vsGoodH3">Numbers of Magic식</div>
+          <div class="compare-big" data-i18n="vsGoodBig">"수를 펼쳐<br>쉽게 만든다"</div>
+          <p class="compare-p" data-i18n="vsGoodP">수의 규칙을 이용해 재구성. 실수가 줄고, 수에 대한 <b>창의성과 자신감</b>이 자랍니다.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="subhead-label" data-i18n="phKicker">Philosophy · 핵심 철학</div>
+      <h3 class="subhead" data-i18n="phH2">수학은 <span class="accent">언어</span>입니다</h3>
+      <p class="lead" data-i18n="phLead">단어와 문법(공식)을 외우기만 해서는 언어를 자유자재로 구사할 수 없습니다. 숫자라는 언어도 마찬가지예요. 수를 <b>내 마음대로 활용</b>할 수 있어야 진짜 수학입니다. 그래서 우리는 <b>한 문제를 여러 방법으로</b> 풀어봅니다 — 답은 하나지만 길은 여러 개.</p>
+
+      <div class="waylist reveal">
+        <div class="wayrow"><span class="wayidx">Ⅰ</span><span class="waym" data-tex="128 \times 250 = 32 \times 4 \times 250 = 32000"></span></div>
+        <div class="wayrow"><span class="wayidx">Ⅱ</span><span class="waym" data-tex="(100{\times}250)+(20{\times}250)+(8{\times}250) = 32000"></span></div>
+        <div class="wayrow"><span class="wayidx">Ⅲ</span><span class="waym" data-tex="(128 \times 200)+(128 \times 50) = 32000"></span></div>
+        <div class="wayrow"><span class="wayidx">Ⅳ</span><span class="waym" data-tex="(120 \times 250)+(8 \times 250) = 32000"></span></div>
+      </div>
+
+      <div class="mathbox reveal">
+        <div class="step"><span class="lbl" data-i18n="mbLbl1">문제</span><span data-tex="1275 - 788"></span></div>
+        <div class="step"><span class="lbl" data-i18n="mbLbl2">펼치기</span><span data-tex="1275 = 999 + 1 + 275"></span></div>
+        <div class="step"><span class="lbl" data-i18n="mbLbl3">계산</span><span data-tex="(999 - 788) + 276 = 211 + 276 = 487"></span></div>
+        <div class="note" data-i18n="mbNote">받아내림이 사라졌습니다. 1275를 999와 276으로 나누는 순간, 문제는 이미 풀린 것입니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · 사다리 -->
+  <section class="chapter">
+    <div class="chapter-inner">
+      <div class="folio"><span class="folio-num">02</span><span class="folio-label" data-i18n="ldKicker">The Ladder · 이어지는 사다리</span></div>
+      <div class="intro-grid">
+        <h2 data-i18n="ldH2">덧셈에서 <span class="accent">미적분Ⅰ</span>까지</h2>
+        <p class="lead" data-i18n="ldLead">47을 40과 7로 나누어 생각해 보세요. 47에 6을 곱하려면 40과 7에 각각 6을 곱한 뒤 두 결과를 더해도 됩니다. 이것이 <b>분배법칙</b>입니다.</p>
+      </div>
+
+      <div class="ladder">
+        <div class="rung reveal" style="--i:0"><span class="lv">1</span><div class="body"><b data-i18n="stage1Title">-</b><span class="m" data-tex="5 = 2 + 3"></span><span class="m2" data-i18n="stage1Band">-</span></div></div>
+        <div class="rung reveal" style="--i:1"><span class="lv">2</span><div class="body"><b data-i18n="stage2Title">-</b><span class="m" data-tex="8 + 7 = 8 + 2 + 5 = 15"></span><span class="m2" data-i18n="stage2Band">-</span></div></div>
+        <div class="rung reveal" style="--i:2"><span class="lv">3</span><div class="body"><b data-i18n="stage3Title">-</b><span class="m" data-tex="47 \times 6 = 40 \times 6 + 7 \times 6 = 282"></span><span class="m2" data-i18n="stage3Band">-</span></div></div>
+        <div class="rung reveal" style="--i:3"><span class="lv">4</span><div class="body"><b data-i18n="stage4Title">-</b><span class="m" data-tex="1 + 2 + \cdots + 100 = (1+100) \times 50 = 5050"></span><span class="m2" data-i18n="stage4Band">-</span></div></div>
+        <div class="rung reveal" style="--i:4"><span class="lv">5</span><div class="body"><b data-i18n="stage5Title">-</b><span class="m" data-tex="19 \times 21 = 20^2 - 1 = 399"></span><span class="m2" data-i18n="stage5Band">-</span></div></div>
+        <div class="rung reveal" style="--i:5"><span class="lv">6</span><div class="body"><b data-i18n="stage6Title">-</b><span class="m" data-tex="(a+b)^2 = a^2 + 2ab + b^2"></span><span class="m2" data-i18n="stage6Band">-</span></div></div>
+        <div class="rung reveal" style="--i:6"><span class="lv">7</span><div class="body"><b data-i18n="stage7Title">-</b><span class="m" data-tex="f(x) = (x-1)Q(x) + R \;\Rightarrow\; R = f(1)"></span><span class="m2" data-i18n="stage7Band">-</span></div></div>
+        <div class="rung reveal" style="--i:7"><span class="lv">8</span><div class="body"><b data-i18n="stage8Title">-</b><span class="m" data-tex="\sqrt{3^2 + 4^2} = 5"></span><span class="m2" data-i18n="stage8Band">-</span></div></div>
+        <div class="rung reveal" style="--i:8"><span class="lv">9</span><div class="body"><b data-i18n="stage9Title">-</b><span class="m" data-tex="\sum_{k=1}^{n} k = \dfrac{n(n+1)}{2}"></span><span class="m2" data-i18n="stage9Band">-</span></div></div>
+        <div class="rung reveal" style="--i:9"><span class="lv">10</span><div class="body"><b data-i18n="stage10Title">-</b><span class="m" data-tex="f'(x)=\lim_{h\to 0}\dfrac{f(x+h)-f(x)}{h}"></span><span class="m2" data-i18n="stage10Band">-</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · 숫자 -->
+  <section class="chapter">
+    <div class="chapter-inner">
+      <div class="folio"><span class="folio-num">03</span><span class="folio-label" data-i18n="numKicker">By the Numbers · 숫자로 보는 규모</span></div>
+      <div class="intro-grid">
+        <h2 data-i18n="numH2">작은 원리가 <span class="accent">거대한 체계</span>로</h2>
+        <p class="lead" data-i18n="numLead">유아부터 고등까지, 하나의 로드맵 위에 촘촘히 놓인 콘텐츠의 규모입니다.</p>
+      </div>
+
+      <div class="stat-row reveal">
+        <div class="stat"><span class="stat-num">295</span><span class="stat-cap" data-i18n="statUnits">유닛</span></div>
+        <div class="stat"><span class="stat-num">363</span><span class="stat-cap" data-i18n="statThreads">유형</span></div>
+        <div class="stat"><span class="stat-num">1497</span><span class="stat-cap" data-i18n="statLevels">레벨</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · 친구들 -->
+  <section class="chapter dark">
+    <div class="chapter-inner">
+      <div class="folio"><span class="folio-num">04</span><span class="folio-label" data-i18n="kKicker">For Kids · 친구들에게</span></div>
+      <h2 data-i18n="kH2">누미와 친구들</h2>
+
+      <div class="filmstrip reveal">
+        <div class="frame"><img src="assets/characters/numi-0.png" alt="Numi"><span class="cap" data-i18n="capNumi">누미</span></div>
+        <div class="frame"><img src="assets/characters/poco-3.png" alt="Poco"><span class="cap" data-i18n="capPoco">포코</span></div>
+        <div class="frame"><img src="assets/characters/momo-8.png" alt="Momo"><span class="cap" data-i18n="capMomo">모모</span></div>
+      </div>
+
+      <div class="say-panel reveal">
+        <img src="assets/characters/numi-0.png" alt="Numi">
+        <div class="say" data-i18n="numiSay1">안녕! 난 수의 마법사 <b>누미</b>야.<br>어려워 보이는 수도, 살짝 <b>펼치면</b> 아주 쉬워져. <span data-tex="8+7"></span>? 7에서 2를 빌려와 <span data-tex="8+2=10"></span>, 그리고 5! 그래서 <b>15</b> ✨</div>
+      </div>
+      <div class="say-panel reveal">
+        <img src="assets/characters/numi-0.png" alt="Numi">
+        <div class="say" data-i18n="numiSay2">마을에서 <b>포코·모모</b>랑 같이 놀면서 수를 마법처럼 다루는 법을 배울 거야. 정답보다 <b>어떻게 생각했는지</b>가 더 멋진 거란다!</div>
+      </div>
+
+      <div class="reveal" style="margin-top:22px">
+        <a class="gold-btn" style="padding:12px 24px;font-size:13.5px" href="characters.html" data-i18n="charLinkBtn">기호 마법단과 숫자 친구들, 전부 만나러 가기 →</a>
+      </div>
+
+      <div class="divider"></div>
+      <div class="subhead-label" data-i18n="histKicker">Math History · 역사 속 수학자들</div>
+      <p class="lead" data-i18n="histLead" style="color:rgba(255,255,255,.72)">역사 속 수학자들과 함께, <b>95편의 수학사 만화</b>에서 다시 만나요.</p>
+
+      <div class="filmstrip history reveal">
+        <div class="frame"><img src="assets/images/characters/king.png" alt="King"><span class="cap" data-i18n="charKing">왕</span></div>
+        <div class="frame"><img src="assets/images/characters/sage.png" alt="Sage"><span class="cap" data-i18n="charSage">현자</span></div>
+        <div class="frame"><img src="assets/images/characters/greek.png" alt="Greek mathematician"><span class="cap" data-i18n="charGreek">그리스 수학자</span></div>
+        <div class="frame"><img src="assets/images/characters/scholar.png" alt="Scholar"><span class="cap" data-i18n="charScholar">학자</span></div>
+        <div class="frame"><img src="assets/images/characters/wig.png" alt="Early modern mathematician"><span class="cap" data-i18n="charWig">근세 수학자</span></div>
+        <div class="frame"><img src="assets/images/characters/boy.png" alt="유준"><span class="cap" data-i18n="charBoy">유준</span></div>
+        <div class="frame"><img src="assets/images/characters/girl.png" alt="유빈"><span class="cap" data-i18n="charGirl">유빈</span></div>
+        <div class="frame"><img src="assets/images/characters/shepherd.png" alt="Shepherd"><span class="cap" data-i18n="charShepherd">양치기</span></div>
+        <div class="frame"><img src="assets/images/characters/scribe.png" alt="Scribe"><span class="cap" data-i18n="charScribe">필경사</span></div>
+        <div class="frame"><img src="assets/images/characters/merchant.png" alt="Merchant"><span class="cap" data-i18n="charMerchant">상인</span></div>
+        <div class="frame"><img src="assets/images/characters/astronomer.png" alt="Astronomer"><span class="cap" data-i18n="charAstronomer">천문학자</span></div>
+        <div class="frame"><img src="assets/images/characters/numi.png" alt="Numi"><span class="cap" data-i18n="charNumi">누미</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · 입장 -->
+  <section class="chapter cta-chapter">
+    <div class="chapter-inner">
+      <div class="folio"><span class="folio-num">05</span><span class="folio-label" data-i18n="ctaKicker">Welcome · 입장</span></div>
+
+      <blockquote class="pullquote reveal">
+        <p data-i18n="qLine1">DOCSSAM은 연산을 빨리하는 방법이 아닙니다.</p>
+        <p data-i18n="qLine2">숫자의 규칙을 익혀 <span class="accent">사고력</span>을 키우는 것.</p>
+      </blockquote>
+
+      <div class="cta-body reveal">
+        <h2 data-i18n="ctaH2">수의 <span class="accent">마법</span>을 시작해볼까요?</h2>
+        <p data-i18n="ctaP">만 5세부터 시작합니다. 아이가 수와 친구가 되는 첫걸음입니다.</p>
+        <a class="gold-btn" href="access.html" data-i18n="ctaBtn">체험 · 로그인 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span class="wordmark">Numbers <b>of</b> Magic</span>
+      <span class="foot-text" data-i18n="footText">GFIELD · Numbers of Magic</span>
+    </div>
+  </footer>
+
+</div><!-- /.page-frame -->
+
+<script>
+/* ---------- i18n (ko/en/zh, nm_state_v1의 lang과 공유) ---------- */
+const ABOUT_TR={
+  ko:{ sampleJump:'학습지 미리 보기 ↓', langName:'한국어',
+    heroH1:'<span class="w">수는,</span> <span class="w">펼치면</span> <span class="w accent">쉬워진다</span>',
+    heroTag:'7을 2와 5로 가르면 8에 2를 더해 먼저 10을 만들 수 있어요.',
+    pKicker:'For Parents · 무엇이 다른가',
+    ch1Thesis:'수는, <span class="accent">마법</span>입니다.',
+    pH2:'답을 <span class="accent">빨리</span> 구하는<br>계산 학습이 아닙니다',
+    pLead:'수를 가지고 놀며 사고하는 과정을 배우는, 수를 정복하기 위한 <b>DOCSSAM</b>의 철학입니다. 유형을 외워 답을 맞히는 공부는 문제 모양이 조금만 바뀌어도 막힙니다. Numbers of Magic은 다릅니다 — 어려운 수를 <b>내가 다루기 쉬운 수로 펼쳐서</b> 나에게 맞추어 계산하는 힘을 키웁니다.',
+    vsBadH3:'유형 암기식', vsBadBig:'"이렇게 나오면<br>이렇게 푼다"',
+    vsBadP:'세로셈으로 받아내림하다 실수. 답은 구해도 원리는 모름. 유형이 바뀌면 무너집니다.',
+    vsGoodH3:'Numbers of Magic식', vsGoodBig:'"수를 펼쳐<br>쉽게 만든다"',
+    vsGoodP:'수의 규칙을 이용해 재구성. 실수가 줄고, 수에 대한 <b>창의성과 자신감</b>이 자랍니다.',
+    mbLbl1:'문제', mbLbl2:'펼치기', mbLbl3:'계산',
+    mbNote:'받아내림이 사라졌습니다. 1275를 999와 276으로 나누는 순간, 문제는 이미 풀린 것입니다.',
+    phKicker:'Philosophy · 핵심 철학', phH2:'수학은 <span class="accent">언어</span>입니다',
+    phLead:'단어와 문법(공식)을 외우기만 해서는 언어를 자유자재로 구사할 수 없습니다. 숫자라는 언어도 마찬가지예요. 수를 <b>내 마음대로 활용</b>할 수 있어야 진짜 수학입니다. 그래서 우리는 <b>한 문제를 여러 방법으로</b> 풀어봅니다 — 답은 하나지만 길은 여러 개.',
+    ldKicker:"The Roadmap · 열 단계", ldH2:"덧셈에서 <span class=\"accent\">미적분Ⅰ</span>까지",
+    ldLead:"47을 40과 7로 나누어 생각해 보세요. 47에 6을 곱하려면 40과 7에 각각 6을 곱한 뒤 두 결과를 더해도 됩니다. 이것이 <b>분배법칙</b>입니다.",
+    stage1Title:"수의 나라", stage1Band:"유아 5~7세 · 수와 친해지기",
+    stage2Title:"계산의 새싹", stage2Band:"6~7세 · 초등 1학년 · 보수로 10 만들기",
+    stage3Title:"계산의 도약", stage3Band:"초1 말 ~ 초2 · 분배법칙을 수로 먼저",
+    stage4Title:"계산의 정복", stage4Band:"초2 말 ~ 초3 · 관계로 계산을 줄이기",
+    stage5Title:"경시의 탑", stage5Band:"초등 심화 · 중등 준비",
+    stage6Title:"중학교 — 기호가 바뀌는 자리", stage6Band:"중학교 1~3학년",
+    stage7Title:"공통수학1 — 다항식의 탑", stage7Band:"고등 · 공통수학1",
+    stage8Title:"공통수학2 — 도형의 방정식 나라", stage8Band:"고등 · 공통수학2",
+    stage9Title:"대수 — 기호의 탑", stage9Band:"고등 · 대수",
+    stage10Title:"미적분Ⅰ — 변화의 정상", stage10Band:"고등 · 미적분Ⅰ",
+    numKicker:'By the Numbers · 숫자로 보는 규모', numH2:'작은 원리가 <span class="accent">거대한 체계</span>로',
+    numLead:'유아부터 고등까지, 하나의 로드맵 위에 촘촘히 놓인 콘텐츠의 규모입니다.',
+    statUnits:'유닛', statThreads:'유형', statLevels:'레벨',
+    kKicker:'For Kids · 친구들에게', kH2:'누미와 친구들',
+    capNumi:'누미', capPoco:'포코', capMomo:'모모',
+    numiSay1:'안녕! 난 수의 마법사 <b>누미</b>야.<br>어려워 보이는 수도, 살짝 <b>펼치면</b> 아주 쉬워져. <span data-tex="8+7"></span>? 7에서 2를 빌려와 <span data-tex="8+2=10"></span>, 그리고 5! 그래서 <b>15</b> ✨',
+    numiSay2:'마을에서 <b>포코·모모</b>랑 같이 놀면서 수를 마법처럼 다루는 법을 배울 거야. 정답보다 <b>어떻게 생각했는지</b>가 더 멋진 거란다!',
+    charLinkBtn:'기호 마법단과 숫자 친구들, 전부 만나러 가기 →',
+    histKicker:'Math History · 역사 속 수학자들', histLead:'역사 속 수학자들과 함께, <b>95편의 수학사 만화</b>에서 다시 만나요.',
+    charKing:'왕', charSage:'현자', charGreek:'그리스 수학자', charScholar:'학자', charWig:'근세 수학자',
+    charBoy:'유준', charGirl:'유빈', charShepherd:'양치기', charScribe:'필경사', charMerchant:'상인',
+    charAstronomer:'천문학자', charNumi:'누미',
+    qLine1:'DOCSSAM은 연산을 빨리하는 방법이 아닙니다.', qLine2:'숫자의 규칙을 익혀 <span class="accent">사고력</span>을 키우는 것.',
+    ctaKicker:'Welcome · 입장',
+    ctaH2:'수의 <span class="accent">마법</span>을 시작해볼까요?',
+    ctaP:'만 5세부터 시작합니다. 아이가 수와 친구가 되는 첫걸음입니다.',
+    ctaBtn:'체험 · 로그인 →',
+    skipBtn:'체험 · 로그인 →',
+    footText:'GFIELD · Numbers of Magic' },
+  en:{ sampleJump:'Browse sample books ↓', langName:'English',
+    heroH1:'<span class="w">Numbers,</span> <span class="w">unfolded,</span> <span class="w accent">grow easy.</span>',
+    heroTag:'Split 7 into 2 and 5. Add 2 to 8 to make 10 first.',
+    pKicker:"For Parents · What's Different",
+    ch1Thesis:'Numbers <span class="accent">are magic</span>.',
+    pH2:'Not <span class="accent">Fast</span>-Answer<br>Calculation Drills',
+    pLead:"This is <b>Doc-T</b>'s philosophy for conquering numbers — learning to think by playing with them. Memorizing problem types stalls as soon as a problem changes shape. Numbers of Magic is different — we build the power to <b>unfold hard numbers into ones you can easily handle</b>, calculating in the way that fits you.",
+    vsBadH3:'Memorize the Type', vsBadBig:'"See this pattern,<br>do this trick"',
+    vsBadP:'Mistakes creep into column subtraction and borrowing. You get the answer without understanding why — and it falls apart when the type changes.',
+    vsGoodH3:'The Numbers of Magic Way', vsGoodBig:'"Unfold the number,<br>make it easy"',
+    vsGoodP:'Restructure using number patterns. Fewer mistakes, and real <b>creativity and confidence</b> with numbers.',
+    mbLbl1:'Problem', mbLbl2:'Unfold', mbLbl3:'Compute',
+    mbNote:'The borrowing is gone. The moment you split 1275 into 999 and 276, the problem is already solved.',
+    phKicker:'Philosophy · Core Idea', phH2:'Math Is a <span class="accent">Language</span>',
+    phLead:"Memorizing words and grammar (formulas) alone won't make you fluent in a language — and it's the same for the language of numbers. Real math means being able to <b>use numbers on your own terms</b>. That's why we <b>solve one problem many ways</b> — one answer, many paths.",
+    ldKicker:"The Roadmap · Ten Stages", ldH2:"From Addition<br>to <span class=\"accent\">Calculus I</span>",
+    ldLead:"To multiply 47 by 6, split 47 into 40 and 7. Multiply each part by 6 and add the results. This is the <b>distributive law</b>.",
+    stage1Title:"Number Land", stage1Band:"Ages 5–7 · befriending numbers",
+    stage2Title:"Sprout", stage2Band:"Ages 6–7 · Grade 1 · making ten with complements",
+    stage3Title:"Leap", stage3Band:"End of Grade 1 – Grade 2 · the distributive law in numbers first",
+    stage4Title:"Mastery", stage4Band:"End of Grade 2 – Grade 3 · relations that remove calculation",
+    stage5Title:"The Tower", stage5Band:"Elementary deep-dive · bridge to middle school",
+    stage6Title:"Middle School — where the symbols change", stage6Band:"Grades 7–9",
+    stage7Title:"Common Math 1 — Tower of Polynomials", stage7Band:"High school · Common Math 1",
+    stage8Title:"Common Math 2 — Land of Coordinate Geometry", stage8Band:"High school · Common Math 2",
+    stage9Title:"Algebra — Tower of Symbols", stage9Band:"High school · Algebra",
+    stage10Title:"Calculus I — Summit of Change", stage10Band:"High school · Calculus I",
+    numKicker:'By the Numbers · Scale at a Glance', numH2:'Small Ideas, <span class="accent">One Vast System</span>',
+    numLead:'From early childhood to high school, this is the scale of content packed onto a single roadmap.',
+    statUnits:'Units', statThreads:'Threads', statLevels:'Levels',
+    kKicker:'For Kids · A Message for You', kH2:'Numi and Friends',
+    capNumi:'Numi', capPoco:'Poco', capMomo:'Momo',
+    numiSay1:"Hi! I'm <b>Numi</b>, the Number Wizard.<br>Even scary-looking numbers get easy once you <b>unfold</b> them a little. <span data-tex=\"8+7\"></span>? Borrow 2 from the 7 — <span data-tex=\"8+2=10\"></span>, then 5 left. So <b>15</b> ✨",
+    numiSay2:"You'll play with <b>Poco &amp; Momo</b> in the town and learn to handle numbers like magic. <b>How you think</b> matters more than just the answer!",
+    charLinkBtn:'Meet the whole Symbol Wizard team and Number Friends →',
+    histKicker:'Math History · Mathematicians of the Past', histLead:'Meet them again across <b>95 comics of math history</b>, alongside mathematicians from the past.',
+    charKing:'King', charSage:'Sage', charGreek:'Greek Mathematician', charScholar:'Scholar', charWig:'Early Modern Mathematician',
+    charBoy:'Yujun', charGirl:'Yubin', charShepherd:'Shepherd', charScribe:'Scribe', charMerchant:'Merchant',
+    charAstronomer:'Astronomer', charNumi:'Numi',
+    qLine1:"Doc-T isn't about calculating fast.", qLine2:'It\'s about mastering number patterns to grow real <span class="accent">thinking skills</span>.',
+    ctaKicker:'Welcome · Step Inside',
+    ctaH2:'Ready to Start the <span class="accent">Magic</span>?',
+    ctaP:"Starting from age 5 — your child's first step toward becoming friends with numbers.",
+    ctaBtn:'Try it or sign in →',
+    skipBtn:'Try / Sign in →',
+    footText:'GFIELD · Numbers of Magic' },
+  zh:{ sampleJump:'预览学习单 ↓', langName:'中文',
+    heroH1:'<span class="w">数字，</span><span class="w">展开后</span><span class="w accent">就变简单</span>',
+    heroTag:'把7分成2和5，先用8加2凑成10。',
+    pKicker:'致家长 · 有何不同',
+    ch1Thesis:'数字，就是<span class="accent">魔法</span>。',
+    pH2:'不是追求<span class="accent">速度</span>的<br>计算训练',
+    pLead:'这是 <b>独先生</b> 为了让孩子征服数字而提出的理念——在玩数字的过程中学会思考。靠背题型答题的学习，题目稍一变化就会卡住。Numbers of Magic 不一样——我们培养的是<b>把难数字拆解成好处理的数字</b>，用适合自己的方式计算的能力。',
+    vsBadH3:'死记题型', vsBadBig:'"看到这样<br>就这样解"',
+    vsBadP:'竖式借位容易出错，会算却不懂原理，题型一变就不会了。',
+    vsGoodH3:'Numbers of Magic式', vsGoodBig:'"把数字展开，<br>变简单"',
+    vsGoodP:'运用数字规律重新组合。失误减少，对数字的<b>创造力和自信心</b>也随之增长。',
+    mbLbl1:'问题', mbLbl2:'展开', mbLbl3:'计算',
+    mbNote:'借位消失了。把1275拆成999和276的那一刻，问题其实已经解决了。',
+    phKicker:'理念 · 核心哲学', phH2:'数学是一门<span class="accent">语言</span>',
+    phLead:'只靠背单词和语法(公式)无法真正掌握一门语言，数字这门语言也是一样。能够<b>随心所欲地运用数字</b>，才是真正的数学。所以我们会<b>用多种方法解同一道题</b>——答案只有一个，路径却有很多条。',
+    ldKicker:"路线图 · 十个阶段", ldH2:"从加法<br>通向<span class=\"accent\">微积分I</span>",
+    ldLead:"计算47乘6时，先把47分成40和7。把两部分分别乘6，再把结果相加。这就是<b>分配律</b>。",
+    stage1Title:"数字之国", stage1Band:"幼儿5~7岁 · 与数亲近",
+    stage2Title:"计算的新芽", stage2Band:"6~7岁 · 小学一年级 · 用补数凑十",
+    stage3Title:"计算的跃进", stage3Band:"小一末~二年级 · 分配律先用数学会",
+    stage4Title:"计算的征服", stage4Band:"小二末~三年级 · 用关系省掉计算",
+    stage5Title:"竞赛之塔", stage5Band:"小学进阶 · 初中衔接",
+    stage6Title:"初中——符号改变的地方", stage6Band:"初中一~三年级",
+    stage7Title:"共同数学1——多项式之塔", stage7Band:"高中 · 共同数学1",
+    stage8Title:"共同数学2——图形方程之国", stage8Band:"高中 · 共同数学2",
+    stage9Title:"代数——符号之塔", stage9Band:"高中 · 代数",
+    stage10Title:"微积分I——变化之巅", stage10Band:"高中 · 微积分I",
+    numKicker:'数字见证 · 规模一览', numH2:'小小原理，<span class="accent">庞大体系</span>',
+    numLead:'从学前到高中，这是建在同一条路线图上的内容规模。',
+    statUnits:'单元', statThreads:'题型', statLevels:'级别',
+    kKicker:'致小朋友 · 悄悄话', kH2:'努米和朋友们',
+    capNumi:'努米', capPoco:'波可', capMomo:'莫莫',
+    numiSay1:'你好！我是数字魔法师<b>努米</b>。<br>看起来难的数字，只要轻轻<b>展开</b>就变简单啦。<span data-tex="8+7"></span>？从7里借2给8，<span data-tex="8+2=10"></span>，剩下5！所以是<b>15</b> ✨',
+    numiSay2:'你会在小镇里和<b>波可、莫莫</b>一起玩耍，学会像变魔法一样运用数字。比起答案，<b>怎么想出来的</b>更重要哦！',
+    charLinkBtn:'认识全部符号魔法团和数字朋友们 →',
+    histKicker:'数学史 · 历史中的数学家们', histLead:'与历史中的数学家们相遇，在<b>95篇数学史漫画</b>里再次登场。',
+    charKing:'国王', charSage:'贤者', charGreek:'希腊数学家', charScholar:'学者', charWig:'近代数学家',
+    charBoy:'宥俊', charGirl:'宥彬', charShepherd:'牧羊人', charScribe:'抄写员', charMerchant:'商人',
+    charAstronomer:'天文学家', charNumi:'努米',
+    qLine1:'独先生不是让你算得更快的方法。', qLine2:'而是通过掌握数字规律来培养<span class="accent">思维能力</span>。',
+    ctaKicker:'欢迎 · 进入',
+    ctaH2:'准备好开始数字<span class="accent">魔法</span>了吗？',
+    ctaP:'从满5岁开始。这是孩子与数字成为朋友的第一步。',
+    ctaBtn:'体验 · 登录 →',
+    skipBtn:'体验 · 登录 →',
+    footText:'GFIELD · Numbers of Magic' }
+};
+function aboutLang(){
+  const q=new URLSearchParams(location.search).get('lang');if(['ko','en','zh'].includes(q))return q;
+  try{const r=JSON.parse(localStorage.getItem('nm_state_v1'));if(r&&r.lang)return r.lang;}catch(e){}
+  return 'ko';
+}
+function setAboutLang(lang){
+  let r;try{r=JSON.parse(localStorage.getItem('nm_state_v1'))||{};}catch(e){r={};}
+  r.lang=lang;
+  try{localStorage.setItem('nm_state_v1',JSON.stringify(r));}catch(e){}
+}
+function applyAboutLang(lang){
+  const dict=ABOUT_TR[lang]||ABOUT_TR.ko;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(dict[key]!=null)el.innerHTML=dict[key];
+  });
+  document.querySelectorAll('.filmstrip.history .frame').forEach(frame=>{const caption=frame.querySelector('[data-i18n]'),img=frame.querySelector('img');if(caption&&img)img.alt=caption.textContent;});
+  document.querySelectorAll('.langbtn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.lang===lang);
+  });
+  if(window.renderSampleShelf)renderSampleShelf(lang);
+  renderMathIn(document);
+  /* 히어로 어절 리빌 재트리거 — 언어를 바꿔도 같은 연출이 다시 보이도록 */
+  const hero=document.getElementById('hero');
+  hero.classList.remove('in');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('in')));
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll('.langbtn').forEach(b=>{
+    b.onclick=()=>{setAboutLang(b.dataset.lang);applyAboutLang(b.dataset.lang);};
+  });
+  applyAboutLang(aboutLang());
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.18});
+  document.querySelectorAll(".reveal,.mathbox").forEach(el=>io.observe(el));
+
+  initHeroShow();
+});
+/* KaTeX 로딩 실패(네트워크 차단 등) 대비 평문 폴백 — 빈 칸으로 남지 않도록. */
+function plainTex(tex){
+  return String(tex||'')
+    .replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\quad/g,'   ')
+    .replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g,'$1/$2')
+    .replace(/[{}]/g,'').replace(/\\/g,'');
+}
+function renderMathIn(root){
+  const run=()=>root.querySelectorAll("[data-tex]").forEach(el=>{
+    try{katex.render(el.getAttribute("data-tex"),el,{throwOnError:false,displayMode:false});}catch(e){el.textContent=plainTex(el.getAttribute("data-tex"));}
+  });
+  if(window.katex){run();return;}
+  const t=setInterval(()=>{if(window.katex){run();clearInterval(t);clearTimeout(fb);}},80);
+  const fb=setTimeout(()=>{clearInterval(t);
+    root.querySelectorAll("[data-tex]").forEach(el=>{ if(!el.textContent) el.textContent=plainTex(el.getAttribute('data-tex')); });
+  },2500);
+}
+
+/* ============================================================
+   히어로 — 별밭 canvas + "8+7 → 10+5 → 15" 연출.
+   별·파티클만 canvas로 그리고, 수식 글자는 DOM 텍스트(가독성 우선).
+   prefers-reduced-motion이면 애니메이션 없이 정적 성좌 + "8+7=10+5=15" 한 줄만.
+   ============================================================ */
+function initHeroShow(){
+  const canvas=document.getElementById('starCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const eqA=document.getElementById('eqA'), eqB=document.getElementById('eqB'), eqC=document.getElementById('eqC');
+  const eqStatic=document.getElementById('eqStatic');
+  const dig7=document.getElementById('eqDig7'), dig8=document.getElementById('eqDig8');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const LOOP=7400;                 // 6~8초 자동 루프
+  const TRAVEL_START=2100, TRAVEL_END=2950;   // 7 → 8 로 별 2개가 흘러가는 구간
+  const BURST_START=4700, BURST_END=6300;     // "15" 완성 → 금빛 파티클 폭발
+
+  let W=0,H=0; const DPR=Math.min(window.devicePixelRatio||1,2);
+  const STAR_N=140;
+  const stars=[];
+  function seedStars(){
+    stars.length=0;
+    for(let i=0;i<STAR_N;i++){
+      stars.push({
+        x:Math.random(), y:Math.random()*0.9,
+        r:Math.random()*1.3+0.4,
+        sp:Math.random()*0.8+0.3,
+        ph:Math.random()*Math.PI*2,
+        baseA:Math.random()*0.22+0.12,
+        gold:Math.random()<0.6
+      });
+    }
+  }
+  seedStars();
+
+  function resize(){
+    const rect=canvas.getBoundingClientRect();
+    W=rect.width; H=rect.height;
+    canvas.width=Math.max(1,Math.round(W*DPR));
+    canvas.height=Math.max(1,Math.round(H*DPR));
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  function smooth01(t,a,b){ if(t<=a)return 0; if(t>=b)return 1; const x=(t-a)/(b-a); return x*x*(3-2*x); }
+  function fadeWin(t,inA,inB,outA,outB){ return Math.min(smooth01(t,inA,inB), 1-smooth01(t,outA,outB)); }
+
+  const NBURST=44;
+  const burstParticles=[];
+  for(let i=0;i<NBURST;i++){
+    burstParticles.push({a:Math.random()*Math.PI*2, sp:36+Math.random()*88, r:Math.random()*2+1, drop:16+Math.random()*36});
+  }
+
+  function centerOf(el){
+    if(!el) return {x:W/2,y:H*0.4};
+    const r=el.getBoundingClientRect(), c=canvas.getBoundingClientRect();
+    return {x:r.left+r.width/2-c.left, y:r.top+r.height/2-c.top};
+  }
+
+  function drawStars(t,animate){
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+      const tw = animate ? 0.35+0.65*(0.5+0.5*Math.sin(t*0.0011*s.sp+s.ph)) : (0.55+0.45*s.baseA);
+      ctx.globalAlpha = tw*s.baseA;
+      ctx.fillStyle = s.gold? '#9A7430':'#16417C';
+      ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function drawGlowDot(x,y,r,alpha){
+    const g=ctx.createRadialGradient(x,y,0,x,y,r*4.2);
+    g.addColorStop(0, 'rgba(154,116,48,'+(0.7*alpha)+')');
+    g.addColorStop(1, 'rgba(154,116,48,0)');
+    ctx.fillStyle=g;
+    ctx.beginPath(); ctx.arc(x,y,r*4.2,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(154,116,48,'+alpha+')';
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  }
+
+  function drawTravel(t){
+    if(t<TRAVEL_START||t>TRAVEL_END) return;
+    const p=(t-TRAVEL_START)/(TRAVEL_END-TRAVEL_START);
+    const e = p<0.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+    const from=centerOf(dig7), to=centerOf(dig8);
+    const arc=-Math.sin(p*Math.PI)*44;
+    const edge=smooth01(p,0,.12)*(1-smooth01(p,.88,1));
+    [-7,7].forEach(off=>{
+      const x=from.x+(to.x-from.x)*e + off*(1-Math.abs(p-0.5)*0.7);
+      const y=from.y+(to.y-from.y)*e + arc;
+      drawGlowDot(x,y,2.1, 0.4+0.6*edge+0.4*(1-edge));
+    });
+  }
+
+  function drawBurst(t){
+    if(t<BURST_START||t>BURST_END) return;
+    const p=(t-BURST_START)/(BURST_END-BURST_START);
+    const fade=Math.max(0,1-p);
+    const c=centerOf(eqC);
+    for(const b of burstParticles){
+      const dist=b.sp*p;
+      const x=c.x+Math.cos(b.a)*dist;
+      const y=c.y+Math.sin(b.a)*dist + b.drop*p*p;
+      ctx.globalAlpha=fade;
+      ctx.fillStyle='#F5D98B';
+      ctx.beginPath(); ctx.arc(x,y,b.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function setEq(t){
+    const opA=fadeWin(t,0,600,2500,3000);
+    const opB=fadeWin(t,2700,3200,4000,4400);
+    const opC=fadeWin(t,4300,4700,6100,6400);
+    eqA.style.opacity=opA; eqA.style.transform='scale('+(0.94+0.06*opA)+')';
+    eqB.style.opacity=opB; eqB.style.transform='scale('+(0.94+0.06*opB)+')';
+    eqC.style.opacity=opC; eqC.style.transform='scale('+(0.94+0.06*opC)+')';
+  }
+
+  let raf=null, start=null;
+  function tick(ts){
+    if(start==null) start=ts;
+    const t=(ts-start)%LOOP;
+    drawStars(t,true);
+    drawTravel(t);
+    drawBurst(t);
+    setEq(t);
+    raf=requestAnimationFrame(tick);
+  }
+  function play(){ if(raf==null){ start=null; raf=requestAnimationFrame(tick); } }
+  function pause(){ if(raf!=null){ cancelAnimationFrame(raf); raf=null; } }
+
+  if(reduced){
+    /* 정적 폴백 — 완성된 성좌 한 장 + "8+7=10+5=15" 한 줄만, 애니메이션 없음 */
+    eqA.style.display='none'; eqB.style.display='none'; eqC.style.display='none';
+    eqStatic.style.display='block';
+    drawStars(0,false);
+  }else{
+    eqStatic.style.display='none';
+    const io=new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting? play(): pause()),{threshold:.05});
+    io.observe(canvas);
+    play();
+  }
+}
+</script>
+</body>
+</html>

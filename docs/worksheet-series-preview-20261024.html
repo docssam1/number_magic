@@ -1,0 +1,77 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>수의 마법 · 과정별 시리즈</title><style>
+@font-face{font-family:Series;src:url('../assets/fonts/pretendard-var.woff2');font-weight:100 700}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#f1ece1;color:#2a241c;font-family:Series,sans-serif}
+header{flex:none;background:#fdfbf5;border-bottom:1px solid #c9bda2}.menu-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 16px;min-height:52px}h1{font-size:18px;font-weight:600;margin:0;letter-spacing:-.03em;white-space:nowrap}.menu-tools{display:flex;align-items:center;gap:10px}.height-control{display:flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;font-size:12px}#menu-height{width:90px;height:44px;min-height:44px;padding:0;accent-color:#2f6b4a}
+.menu-content{height:var(--menu-height,120px);overflow:auto;overscroll-behavior:contain}.menu-content[hidden]{display:none}.menu-inner{padding:6px 16px 12px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{font-size:12px;display:flex;flex-direction:column;gap:4px;min-width:0}select,input,a,button{font:inherit}select,input{padding:10px;border:1px solid #c9bda2;border-radius:3px;min-height:44px;background:#fff;color:inherit}select{max-width:min(100%,460px)}#name{max-width:150px}a{color:#2f6b4a;padding:12px 0;font-size:14px;min-height:44px}button{font-size:14px;min-height:44px;padding:10px 12px;border:1px solid #c9bda2;border-radius:3px;background:#fdfbf5;color:#2a241c;cursor:pointer;white-space:nowrap}button:disabled{opacity:.45;cursor:default}.browse{display:flex;gap:8px}#status{margin:10px 0 0;font-size:12px;line-height:1.5;color:#7a6f5c}details{font-size:12px;color:#7a6f5c;margin-top:4px}summary{cursor:pointer;min-height:30px;line-height:30px}details p{margin:0;line-height:1.6}
+.menu-resizer{height:24px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:ns-resize;touch-action:none;user-select:none;color:#7a6f5c;font-size:11px}.menu-resizer::before{content:'';width:42px;height:4px;border-radius:4px;background:#a99a7c}.menu-resizer:hover{background:#e9f0e7}:focus-visible{outline:3px solid #2f6b4a;outline-offset:-3px}.resizing{user-select:none}.resizing iframe{pointer-events:none}
+iframe{display:block;border:0;width:min(100%,1000px);height:0;min-height:0;flex:1 1 0;margin:0 auto;background:#fff}
+@media(max-width:600px){.menu-bar{padding-inline:10px}h1{font-size:16px}.menu-tools{gap:6px}.menu-inner{padding-inline:12px}.controls{gap:8px}.controls>label:first-child{width:100%}select{max-width:100%;font-size:16px}input{font-size:16px}#round{max-width:calc(100vw - 24px)}.menu-resizer{height:44px}#menu-height{width:76px}.height-control span{display:none}}
+</style></head><body><header><div class="menu-bar"><h1>공통 학습지</h1><div class="menu-tools"><label class="height-control"><span>메뉴 높이</span><input id="menu-height" type="range" min="0" max="400" step="1" value="120" aria-label="위 메뉴 높이"></label><button id="menu-toggle" type="button" aria-expanded="true" aria-controls="menu-content">메뉴 접기</button></div></div><div id="menu-content" class="menu-content"><div class="menu-inner"><div class="controls">
+<label>과정<select id="course" disabled><option value="C0">과정 목록 불러오는 중…</option></select></label>
+<label>학습 회차<select id="round" disabled><option value="0">1회차</option></select></label>
+<label>표지 이름<input id="name" maxlength="24" value="예시 학습자"></label>
+<div class="browse"><button id="prev" type="button" disabled>이전 회차</button><button id="next" type="button" disabled>다음 회차</button></div>
+<a id="open" target="_blank" rel="noopener">학습지 크게 보기</a></div>
+<p id="status" role="status" aria-live="polite">전체 과정 목록을 불러오고 있습니다.</p>
+<details><summary>열람 안내</summary><p>전체 공통 학습지입니다. 개인별 속도·학습량·선택 심화는 실제 배정 시 적용됩니다. 학생 기록 저장·문자 발송은 하지 않습니다.</p></details>
+</div></div><div id="menu-resizer" class="menu-resizer" role="separator" tabindex="0" aria-label="위 메뉴 높이 조절" aria-orientation="horizontal" aria-controls="menu-content" aria-valuemin="0" aria-valuemax="400" aria-valuenow="120">위아래로 끌어 크기 조절</div></header><iframe id="book" title="공통 학습지"></iframe><script src="../app/delivery-plan.js?v=20261024-personal1"></script><script>
+const $=id=>document.getElementById(id);
+const menu=$('menu-content'),slider=$('menu-height'),toggle=$('menu-toggle'),grip=$('menu-resizer');
+const defaultHeight=()=>innerWidth<=600?176:120;
+let menuHeight=defaultHeight(),lastExpanded=menuHeight,drag=null;
+const menuMax=()=>Math.max(0,Math.min(480,innerHeight-document.querySelector('.menu-bar').offsetHeight-grip.offsetHeight-160));
+function setMenuHeight(value){const max=menuMax(),h=Math.min(max,Math.max(0,Math.round(value)));menuHeight=h;if(h>0)lastExpanded=h;menu.hidden=h===0;menu.style.setProperty('--menu-height',h+'px');slider.max=String(max);slider.value=String(h);slider.setAttribute('aria-valuetext',h?h+'픽셀':'접힘');toggle.textContent=h?'메뉴 접기':'메뉴 펼치기';toggle.setAttribute('aria-expanded',String(h>0));grip.setAttribute('aria-valuemax',String(max));grip.setAttribute('aria-valuenow',String(h));grip.setAttribute('aria-valuetext',h?h+'픽셀':'접힘');if(!h&&menu.contains(document.activeElement))toggle.focus();}
+toggle.addEventListener('click',()=>setMenuHeight(menuHeight?0:lastExpanded||defaultHeight()));slider.addEventListener('input',()=>setMenuHeight(Number(slider.value)));
+grip.addEventListener('keydown',e=>{const n={ArrowUp:menuHeight-24,ArrowDown:menuHeight+24,Home:0,End:menuMax()}[e.key];if(n!=null){e.preventDefault();setMenuHeight(n);}});
+grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,y:e.clientY,h:menuHeight};grip.setPointerCapture(e.pointerId);document.body.classList.add('resizing');e.preventDefault();});
+grip.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)setMenuHeight(drag.h+e.clientY-drag.y);});
+function stopResize(e){if(drag&&e.pointerId===drag.id){drag=null;document.body.classList.remove('resizing');}}
+grip.addEventListener('pointerup',stopResize);grip.addEventListener('pointercancel',stopResize);grip.addEventListener('lostpointercapture',stopResize);addEventListener('resize',()=>setMenuHeight(menuHeight));setMenuHeight(menuHeight);
+const params=new URLSearchParams(location.search),week='2026-W43',start='2026-10-19';
+let catalog=null,courses=[],generation=0,releaseScroll=()=>{},focusNext=false;
+const label=v=>typeof v==='string'?v:v?.ko||'';
+function rows(course){return course.studyPlan?.lessons||course.sessions;}
+function updateNavigation(){const ci=courses.findIndex(c=>c.id===$('course').value),ri=Number($('round').value);$('prev').disabled=ci<=0&&ri===0;$('next').disabled=ci===courses.length-1&&ri===rows(courses[ci]).length-1;}
+function fillRounds(index=0){const c=courses.find(c=>c.id===$('course').value);$('round').replaceChildren(...rows(c).map((row,i)=>new Option((i+1)+'회차'+(row.test?' · 과정 점검':c.studyPlan?'':label(row.title)?' · '+label(row.title):''),String(i))));$('round').value=String(Math.min(Math.max(0,index),rows(c).length-1));updateNavigation();}
+function show(){
+ const c=catalog?courses.find(c=>c.id===$('course').value):null,ri=c?Number($('round').value):0,url=new URL('../ws.html',location.href);
+ url.search=new URLSearchParams({c:c?.extensionGrade?c.anchor:c?.id||'C0',w:week,n:$('name').value,auto:'0',v:'20261025-elementary-review1',p:'1',s:String(c?.studyPlan?rows(c)[ri].startSession:ri+1)});
+ if(c?.extensionGrade){const g=c.extensionGrade,p={courseKey:c.anchor,sessionIndex:catalog[c.anchor].sessions.length,startDate:start,speed:1,amount:1,cadence:'w1',pace:'p2',middleExtensions:{[g]:'20261024-middle-extension1'},extensionAnchor:{grade:g,index:ri}};for(const [k,v]of Object.entries({dv:NM_DELIVERY_PLAN.VERSION,dp:NM_DELIVERY_PLAN.encode(p),k:1,cad:'w1',amt:1}))url.searchParams.set(k,v);}
+ else if(c?.studyPlan)url.searchParams.set('hp','1');
+ $('status').textContent=c?label(c.title)+' · '+(ri+1)+'회차를 불러오고 있습니다.':'전체 과정 목록을 불러오고 있습니다.';
+ releaseScroll();releaseScroll=()=>{};generation++;$('book').src=url.href;$('open').href=url.href;
+ if(c){updateNavigation();history.replaceState(null,'','?'+new URLSearchParams({c:c.id,r:ri+1}));}
+}
+function initialize(w){
+ catalog=w.NM_COURSES;const stage=w.NM_STAGES||[],groups=new Map();
+ courses=Object.values(catalog).sort((a,b)=>a.order-b.order);
+ for(const c of courses){c.id='C'+c.order;const name=label(stage.find(s=>c.order>=s.courses.from&&c.order<=s.courses.to)?.name)||'기타 과정';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(c);}
+ const extensions=[1,2,3].map(g=>({...w.NM_MIDDLE_EXTENSION.course(g),anchor:{1:'C31',2:'C34',3:'C37'}[g]}));groups.set('중등 선택 심화',extensions);courses.push(...extensions);
+ $('course').replaceChildren(...[...groups].map(([name,list])=>{const group=document.createElement('optgroup');group.label=name;for(const c of list)group.append(new Option(c.extensionGrade?label(c.title):'과정 '+c.order+' · '+label(c.title),c.id));return group;}));
+ $('course').disabled=false;$('round').disabled=false;
+ $('course').value=courses.some(c=>c.id===params.get('c'))?params.get('c'):'C0';fillRounds(Math.max(0,(Number(params.get('r'))||1)-1));
+ // The bootstrap book is already C0 / first session; retain it unless a deep link selects another book.
+ if($('course').value!=='C0'||Number($('round').value)!==0)show();
+}
+$('book').addEventListener('load',()=>{const current=generation,w=$('book').contentWindow;let tries=0;const wait=()=>{if(current!==generation)return;if(w.NM_WS_READY===true){if(!catalog)initialize(w);if(current===generation){wireScroll(w,current);if(focusNext){w.scrollTo(0,0);w.focus();focusNext=false;}const c=courses.find(c=>c.id===$('course').value);$('status').textContent='정규 74과정 · 선택 심화 3과정 · 총 '+courses.reduce((n,c)=>n+rows(c).length,0)+'회차 / '+label(c.title)+' · '+(Number($('round').value)+1)+'회차';}return;}if(w.NM_WS_READY==='error'||++tries>120){$('status').textContent='학습지를 불러오지 못했습니다. 과정을 다시 선택하거나 새로고침해 주세요.';return;}setTimeout(wait,250);};wait();});
+$('course').addEventListener('change',()=>{fillRounds();show();});$('round').addEventListener('change',show);$('name').addEventListener('change',show);
+function nextTarget(){if(!catalog)return null;const ci=courses.findIndex(c=>c.id===$('course').value),ri=Number($('round').value);if(ri+1<rows(courses[ci]).length)return {course:courses[ci],round:ri+1};if(ci+1<courses.length)return {course:courses[ci+1],round:0};return null;}
+function move(delta){let ci=courses.findIndex(c=>c.id===$('course').value),ri=Number($('round').value)+delta;if(ri<0){if(ci===0)return false;ci--;ri=rows(courses[ci]).length-1;}else if(ri>=rows(courses[ci]).length){if(ci===courses.length-1)return false;ci++;ri=0;}$('course').value=courses[ci].id;fillRounds(ri);show();return true;}
+function wireScroll(w,current){
+ const d=w.document,next=nextTarget(),footer=d.createElement('footer'),style=d.createElement('style');let locked=false,wheel=0,touch=null;const wheelUntil=focusNext?Date.now()+250:0;
+ footer.id='nm-series-scroll-next';style.textContent='body.nm-pen-on #nm-series-scroll-next{display:none}#nm-series-scroll-next{max-width:1000px;margin:0 auto;padding:24px 16px 32px;text-align:center;border-top:1px solid #c9bda2;background:#fdfbf5;color:#2a241c;font:14px/1.6 Pretendard,sans-serif}#nm-series-scroll-next p{margin:8px 0 0;color:#7a6f5c;font-size:12px}#nm-series-scroll-next button{font:inherit;min-height:44px;padding:10px 20px;border:1px solid #2f6b4a;border-radius:4px;background:#fff;color:#2f6b4a;cursor:pointer}#nm-series-scroll-next button:focus-visible{outline:3px solid #2f6b4a;outline-offset:3px}@media print{#nm-series-scroll-next{display:none!important}}';d.head.append(style);
+ const go=()=>{if(locked||current!==generation||!next)return;locked=true;focusNext=true;move(1);};
+ if(next){const button=d.createElement('button');button.type='button';button.textContent='다음 학습지 · '+(next.course.extensionGrade?'중'+next.course.extensionGrade+' 선택 심화':'과정 '+next.course.order)+' · '+(next.round+1)+'회차';button.addEventListener('click',go);footer.append(button);const hint=d.createElement('p');hint.textContent='계속 아래로 스크롤하면 다음 학습지가 열립니다.';footer.append(hint);}
+ else footer.textContent='마지막 학습지입니다.';d.body.append(footer);
+ const atEnd=()=>{if(w.NM_PEN_SHEET?.isOn?.()||d.querySelector('.nm-ph-panel,.nm-nup-back'))return false;const e=d.scrollingElement;return e&&e.scrollTop+e.clientHeight>=e.scrollHeight-3;};
+ const editable=e=>e.target?.closest?.('input,textarea,select,button,a,[contenteditable="true"]');
+ const onWheel=e=>{if(e.ctrlKey||e.metaKey||!next)return;if(Date.now()<wheelUntil){e.preventDefault();return;}if(e.deltaY<=0||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!atEnd()){wheel=0;return;}wheel+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?w.innerHeight:1);if(wheel>=48){e.preventDefault();go();}};
+ const onKey=e=>{if(!next||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||editable(e)||!atEnd())return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go();}};
+ const onStart=e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,dy:0,end:atEnd()}:null;};
+ const onTouch=e=>{if(!touch)return;if(e.touches.length!==1){touch=null;return;}touch.dx=e.touches[0].clientX-touch.x;touch.dy=touch.y-e.touches[0].clientY;};
+ const onEnd=()=>{const t=touch;touch=null;if(t?.end&&atEnd()&&t.dy>=48&&t.dy>Math.abs(t.dx)*1.3)go();};const cancel=()=>{touch=null;};
+ d.addEventListener('wheel',onWheel,{passive:false});d.addEventListener('keydown',onKey);d.addEventListener('touchstart',onStart,{passive:true});d.addEventListener('touchmove',onTouch,{passive:true});d.addEventListener('touchend',onEnd,{passive:true});d.addEventListener('touchcancel',cancel,{passive:true});
+ releaseScroll=()=>{d.removeEventListener('wheel',onWheel);d.removeEventListener('keydown',onKey);d.removeEventListener('touchstart',onStart);d.removeEventListener('touchmove',onTouch);d.removeEventListener('touchend',onEnd);d.removeEventListener('touchcancel',cancel);footer.remove();style.remove();};
+}
+$('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));show();
+</script></body></html>

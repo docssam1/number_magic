@@ -1,0 +1,641 @@
+/* Screen-only learning typography. The open unit, not the last saved course,
+   determines its reading band. Worksheet pagination and question amounts are
+   deliberately outside this file. */
+@font-face {
+  font-family: 'NM Lesson Sans';
+  src: url('../assets/fonts/pretendard-var.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* One interactive question, not a scaled-up scrolling worksheet. Group the
+   guide and the work explicitly: legacy dense-grid auto-placement put the
+   guide beneath a zoomed board. Stories and printable pages keep their scroll. */
+@media screen {
+  .nm-unit-view .nm-dialog.nm-widget-dialog {
+    display: flex; flex-direction: column; align-items: stretch;
+    justify-content: flex-start; gap: 10px;
+  }
+  .nm-widget-guide {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center; gap: 12px;
+  }
+  .nm-widget-guide .nm-numi { width: 56px; margin: 0; }
+  .nm-widget-guide .nm-bubble {
+    max-width: none; width: 100%; min-height: 0;
+    margin: 0; padding: 10px 14px; text-align: left;
+    display: block;
+  }
+  .nm-widget-guide .nm-bubble::before,
+  .nm-widget-guide .nm-bubble::after { display: none; }
+  .nm-widget-work { min-width: 0; display: flex; flex-direction: column; }
+  .nm-unit-view .nm-widget-dialog .nm-lab-widget {
+    zoom: 1; margin: 0; width: 100%;
+  }
+  .nm-widget-dialog .nm-memo-wrap { margin: 0 auto; }
+  @media (orientation: landscape) and (min-width: 700px) {
+    .nm-unit-view .nm-dialog.nm-widget-dialog {
+      display: grid; grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      grid-template-areas: 'progress progress' 'guide work' '. memo';
+      gap: 12px 24px; align-items: start;
+    }
+    .nm-unit-view .nm-widget-dialog > .nm-prog { grid-area: progress; margin: 0; }
+    /* Override the legacy :not(...) column selector (six class specificity). */
+    .nm-unit-view .nm-widget-dialog > .nm-widget-guide { grid-area: guide !important; }
+    .nm-unit-view .nm-widget-dialog > .nm-widget-work { grid-area: work !important; }
+    .nm-unit-view .nm-widget-dialog > .nm-memo-wrap { grid-area: memo !important; }
+    .nm-widget-guide { grid-template-columns: 1fr; justify-items: center; }
+    .nm-widget-guide .nm-numi { width: 80px; }
+    .nm-widget-guide .nm-bubble { text-align: center; padding: 16px; }
+  }
+  /* Bounded 3–5 column grids use the actual available stage height. A short
+     landscape phone/zoomed window keeps a readable scroll fallback instead of
+     hiding content or reducing a child’s target/text below its minimum. */
+  @media (min-height: 600px) {
+    .nm-unit-view:has(.nm-grid-dialog) { flex: 1 1 0; }
+    .nm-unit-view:has(.nm-grid-dialog) .nm-unit-inner { flex: 1 1 0; }
+    .nm-unit-view:has(.nm-grid-dialog) .nm-flow { padding: 4px 0 8px; }
+    .nm-unit-view:has(.nm-grid-dialog) .nm-step-body { overflow: visible; }
+    .nm-unit-view .nm-dialog.nm-grid-dialog {
+      flex: 1; min-height: 0;
+    }
+    .nm-grid-dialog .nm-widget-work { flex: 1; min-height: 0; }
+    .nm-grid-dialog .nm-lab-widget {
+      container-type: size; min-height: calc(var(--rows) * 44px + 100px); flex: 1;
+      padding: 12px !important;
+    }
+    .nm-grid-dialog .nm-g13-grid {
+      height: 100%; padding: 0; display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(0, 1fr) 56px;
+      gap: 12px 16px; align-items: center;
+    }
+    .nm-grid-dialog .nm-g13-gframe {
+      --cell: clamp(44px, min(84px, calc((100cqh - 80px) / var(--rows)), calc((100cqw - 8px) / var(--cols))), 84px) !important;
+      grid-column: 1 / -1; justify-self: center;
+    }
+    .nm-grid-dialog .nm-tm-counter { justify-self: end; }
+    .nm-grid-dialog .nm-tm-done { justify-self: start; }
+    .nm-grid-dialog .nm-g13-choices { grid-column: 1 / -1; justify-self: center; }
+    @media (orientation: landscape) and (min-width: 700px) {
+      .nm-unit-view .nm-dialog.nm-grid-dialog {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        align-items: stretch;
+      }
+      .nm-grid-dialog .nm-widget-guide { align-self: center; }
+    }
+  }
+}
+/* Other bounded manipulatives share the guide/work layout, not the grid's
+   container sizing. Preserve the representation and every required row. */
+@media screen {
+  .nm-manipulative-dialog .nm-lab-widget { padding: 12px !important; }
+  .nm-manipulative-dialog .nm-widget-work { justify-content: center; }
+  .nm-manipulative-dialog .nm-g46-split { gap: 6px; max-width: 100%; }
+  .nm-manipulative-dialog .nm-g46-replay { position: absolute; top: 0; right: 0; }
+  .nm-manipulative-dialog .nm-g46-left { align-self: center; padding: 0 44px; }
+  .nm-manipulative-dialog .nm-g46-srows { gap: 6px; }
+  .nm-manipulative-dialog .nm-g46-srow { padding: 4px; }
+  .nm-manipulative-dialog .nm-g46-plate { width: 104px; height: 68px; }
+  .nm-manipulative-dialog .nm-g46-pbase .nm-art-obj { width: 68px; height: 68px; }
+  .nm-manipulative-dialog .nm-g46-sk-cake .nm-g46-plate { width: 128px; height: 106px; }
+  .nm-manipulative-dialog .nm-g46-sk-cake .nm-g46-pbase { align-items: flex-end; }
+  .nm-manipulative-dialog .nm-g46-sk-cake .nm-g46-pbase .nm-art-obj { width: 96px; height: 80px; }
+  .nm-manipulative-dialog .nm-g46-ptk { inset: 4px 8px; }
+  .nm-manipulative-dialog .nm-g46-sk-cake .nm-g46-ptk { inset: 0 8px 46px; }
+  .nm-manipulative-dialog .nm-g46-ptk .nm-g46-tk { width: 20px; height: 20px; font-size: 17px; display: inline-flex; }
+  .nm-manipulative-dialog .nm-g46-ptk .nm-art-obj,
+  .nm-manipulative-dialog .nm-g46-ptk .nm-art-animal { width: 100%; height: 100%; }
+  /* The approved square PNG has wide transparent margins around one thin
+     candle. Crop only that empty display margin; do not alter the source PNG. */
+  .nm-manipulative-dialog .nm-g46-sk-cake .nm-g46-ptk .nm-g46-tk {
+    width: 12px; height: 60px; position: relative; overflow: hidden;
+  }
+  .nm-manipulative-dialog .nm-g46-sk-cake .nm-g46-ptk .nm-art-obj {
+    width: 60px; height: 60px; position: absolute; left: 50%; transform: translateX(-50%);
+  }
+  .nm-manipulative-dialog .nm-g46-pcolor { width: 44px; height: 44px; }
+  .nm-manipulative-dialog .nm-g46-sk-paint .nm-g46-srow { gap: 2px; }
+  /* A nine-token row cannot have nine 44px targets on a narrow phone.
+     Keep its original single-row topology and allow an explicit inner pan. */
+  .nm-manipulative-dialog .nm-g46-sk-paint .nm-g46-srow {
+    overflow-x: auto; justify-content: flex-start; padding-block: 6px;
+  }
+  .nm-manipulative-dialog .nm-g46-sk-paint .nm-g46-pt { width: 44px; height: 44px; flex: 0 0 44px; }
+  .nm-manipulative-dialog button:focus-visible,
+  .nm-manipulative-dialog [role="button"]:focus-visible { outline: 3px solid #16417c; outline-offset: 2px; }
+  .nm-manipulative-dialog .nm-g46-srow.bar { overflow-x: auto; justify-content: flex-start; }
+  .nm-manipulative-dialog .nm-g46-sk-bar .nm-g46-bc { max-width: none; min-width: 44px; flex: 0 0 44px; }
+  .nm-manipulative-dialog .nm-g79-hopstage { width: min(340px, 100%); }
+  .nm-manipulative-dialog .nm-g79-wrap { gap: 8px; padding: 0; }
+  .nm-manipulative-dialog .nm-nb-wrap { gap: 8px; padding: 0; }
+  .nm-manipulative-dialog .nm-ml-arena { padding: 4px; }
+  .nm-unit-view:has(.nm-manipulative-dialog) .nm-unit-bar { padding-block: 4px; }
+  .nm-unit-view:has(.nm-manipulative-dialog) .nm-flow { padding-block: 4px; }
+  /* Blank feedback keeps its eventual space; mistakes must not move the
+     confirm control off-screen. Reserve one concise feedback line. */
+  .nm-manipulative-dialog .nm-g46-msg { min-height: 24px; margin: 0; }
+  .nm-manipulative-dialog .nm-g46-msg:empty { display: block; }
+  .nm-manipulative-dialog .nm-g46-split { padding-bottom: 0; }
+  @media (max-width: 699px) {
+    .nm-unit-view:has(.nm-manipulative-dialog) { --numi-dialogue-size: 26px; }
+    .nm-manipulative-dialog .nm-widget-guide { gap: 6px; }
+    .nm-manipulative-dialog .nm-widget-guide .nm-bubble { padding: 8px; }
+    .nm-manipulative-dialog .nm-g46-srow { padding: 2px; }
+    .nm-manipulative-dialog .nm-g46-circle { width: 100px; height: 100px; }
+  }
+  @media (orientation: landscape) and (min-width: 700px) {
+    .nm-manipulative-dialog .nm-g46-split:is(.nm-g46-sk-plate, .nm-g46-sk-cake, .nm-g46-sk-paint) .nm-g46-srows {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nm-manipulative-dialog .nm-g46-srow { min-width: 0; }
+    .nm-manipulative-dialog .nm-widget-guide { align-self: center; }
+  }
+  @media (min-height: 600px) {
+    .nm-unit-view:has(.nm-manipulative-dialog),
+    .nm-unit-view:has(.nm-manipulative-dialog) .nm-unit-inner { flex: 1 1 0; }
+    .nm-unit-view:has(.nm-manipulative-dialog) .nm-step-body { overflow: visible; }
+    .nm-unit-view .nm-dialog.nm-manipulative-dialog { flex: 1; min-height: 0; }
+    .nm-manipulative-dialog .nm-widget-work { flex: 1; min-height: 0; }
+    .nm-manipulative-dialog .nm-lab-widget { flex: 1; min-height: 0; }
+    .nm-manipulative-dialog .nm-g46-split { flex: 1; min-height: 0; max-height: 100%; }
+    .nm-manipulative-dialog .nm-g46-split > :not(.nm-g46-srows) { flex: none; }
+    .nm-manipulative-dialog .nm-g46-srows {
+      flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      align-content: start; scrollbar-gutter: stable; padding: 4px;
+    }
+    .nm-manipulative-dialog .nm-g46-srow { flex-shrink: 0; }
+    @media (orientation: landscape) and (min-width: 700px) {
+      .nm-unit-view .nm-dialog.nm-manipulative-dialog {
+        grid-template-rows: auto minmax(0, 1fr) auto; align-items: stretch;
+      }
+    }
+  }
+}
+@font-face {
+  font-family: 'NM Lesson Hand';
+  src: url('../assets/fonts/nm-lesson-hand.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@media screen {
+  .nm-unit-view {
+    --lesson-font: 'NM Lesson Sans', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --lesson-body: 17px;
+    --lesson-leading: 1.75;
+    --lesson-title: clamp(25px, 4.6vw, 34px);
+    --lesson-target: 48px;
+    --lesson-ink: #182c40;
+    --lesson-muted: #45596b;
+    font-family: var(--lesson-font);
+  }
+  .nm-unit-view[data-learning-band="preschool"] {
+    --lesson-body: 20px;
+    --lesson-leading: 1.8;
+    --lesson-title: clamp(27px, 6vw, 36px);
+    --lesson-target: 52px;
+  }
+  html[data-nm-band="young"] .nm-unit-view[data-learning-band="elementary"] {
+    --lesson-body: 19px;
+    --lesson-target: 52px;
+  }
+  .nm-unit-view[data-learning-band="secondary"] {
+    --lesson-body: 17px;
+    --lesson-leading: 1.75;
+    --lesson-title: clamp(24px, 4.5vw, 32px);
+    --lesson-target: 46px;
+  }
+  .nm-unit-view .nm-unit-inner { min-width: 0; }
+  .nm-unit-view .nm-unit-bar { gap: 12px; padding: 10px 8px; }
+  .nm-unit-view .nm-unit-bar .nm-unit-title {
+    min-width: 0;
+    font-family: var(--lesson-font);
+    font-size: clamp(20px, 4.8vw, 26px);
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .nm-unit-view .nm-unit-bar .nm-unit-title small {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .nm-unit-view .nm-unit-bar .nm-back {
+    width: auto;
+    height: auto;
+    min-height: var(--lesson-target);
+    max-width: 100%;
+    padding: 8px 14px;
+    font-size: 16px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+  .nm-unit-view .nm-flow {
+    gap: 5px;
+    padding: 10px 0 14px;
+    scroll-padding-inline: 8px;
+  }
+  .nm-unit-view .nm-flow-step {
+    min-width: 72px;
+    min-height: var(--lesson-target);
+    padding: 7px 9px;
+    gap: 4px;
+    font-family: var(--lesson-font);
+  }
+  .nm-unit-view .nm-flow-step small { font-size: 12px; line-height: 1.35; }
+  .nm-unit-view .nm-flow-ic { font-size: 19px; }
+  .nm-unit-view .nm-flow-arrow { flex: none; }
+  .nm-unit-view :is(button, a, input):focus-visible {
+    outline: 3px solid #376fc0;
+    outline-offset: 3px;
+  }
+  .nm-unit-view .nm-card,
+  .nm-unit-view .nm-card.kid-note {
+    min-width: 0;
+    padding: clamp(16px, 3vw, 30px);
+    border: 1px solid rgba(160, 175, 183, .42);
+    border-radius: 14px;
+    background: rgba(255, 254, 250, .97);
+    box-shadow: 0 16px 36px -26px rgba(13, 33, 48, .42);
+  }
+  html .nm-unit-view[data-learning-band] :is(.nm-cdesc, .nm-cbook, .nm-story-bubble, .nm-story-hist,
+      .nm-comic-cap, .nm-mzu-sub, .nm-mzu-story-txt p, .nm-mzu-strip figcaption,
+      .nm-bubble, .nm-host-bubble, .nm-host.doc .nm-host-bubble span,
+      .nm-live-question, .nm-live-feedback, .nm-live-evidence, .nm-live-history p) {
+    font-family: var(--lesson-font);
+    font-size: var(--lesson-body);
+    line-height: var(--lesson-leading);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--lesson-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .nm-unit-view :is(.nm-btn, .nm-range-card, .nm-live-lesson button) {
+    min-height: var(--lesson-target);
+    font-family: var(--lesson-font);
+    font-size: max(16px, calc(var(--lesson-body) - 1px));
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .nm-unit-view :is(.nm-card-h, .nm-mzu-title) {
+    font-family: var(--lesson-font);
+    font-size: var(--lesson-title);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -.025em;
+    color: var(--lesson-ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .nm-unit-view .nm-card-h { margin-bottom: 18px; }
+  .nm-unit-view .nm-mzu { gap: 20px; }
+  .nm-unit-view .nm-mzu-sub { margin-top: 10px; }
+  .nm-unit-view .nm-mzu-top { align-items: center; }
+  .nm-unit-view :is(.nm-mzu-kick, .nm-mzu-mini, .nm-comic-h, .nm-lab-lead) {
+    font-family: var(--lesson-font);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--lesson-muted);
+  }
+  .nm-unit-view .nm-comic-h { margin-block: 24px 12px; }
+  .nm-unit-view .nm-story { gap: 14px; align-items: center; margin-block: 16px 24px; }
+  .nm-unit-view .nm-story-bubble { flex: 1; min-width: 0; padding: 16px; }
+  .nm-unit-view :is(.nm-story-numi, .nm-story-char) {
+    flex: none;
+    width: 76px;
+    height: 96px;
+    object-fit: contain;
+  }
+  .nm-unit-view .nm-story-hist { padding: 18px; }
+  .nm-unit-view :is(.nm-comic, .nm-mzu-strip) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin: 0 0 28px;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .nm-unit-view :is(.nm-comic-panel, .nm-mzu-strip figure) {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .nm-unit-view .nm-comic-art {
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f5f4ef;
+  }
+  .nm-unit-view .nm-comic-cap { padding: 12px 2px 0; }
+  .nm-unit-view .nm-comic-no {
+    top: 10px;
+    left: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .nm-unit-view .nm-mzu-strip-art { padding: 0; overflow: hidden; }
+  .nm-unit-view .nm-mzu-strip figcaption { padding: 6px 2px 0; }
+  .nm-unit-view .nm-mzu-strip figcaption i {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    font-size: 14px;
+  }
+  .nm-unit-view .nm-mzu-story {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 0;
+    border: 0;
+    border-block: 1px solid #d6ddd9;
+    border-radius: 0;
+    background: none;
+  }
+  .nm-unit-view .nm-mzu-story-art { gap: 12px; }
+  .nm-unit-view .nm-cstage {
+    margin-block: 24px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid #d7dedb;
+  }
+  .nm-unit-view .nm-ch {
+    font-family: var(--lesson-font);
+    font-size: calc(var(--lesson-body) + 2px);
+    line-height: 1.5;
+    margin-block: 8px 10px;
+    word-break: keep-all;
+  }
+  .nm-unit-view .nm-cdesc { margin-bottom: 20px; }
+  .nm-unit-view .nm-cbook { padding: 16px; margin-top: 20px; }
+  .nm-unit-view .nm-cresult { font-size: var(--lesson-body); line-height: 1.65; }
+  .nm-unit-view .nm-ctag { font-size: 14px; line-height: 1.4; padding: 5px 12px; }
+  .nm-unit-view .nm-rule { margin-top: 22px; padding: 20px; }
+  .nm-unit-view .nm-rule p {
+    font-family: var(--lesson-font);
+    font-size: var(--lesson-body);
+    line-height: var(--lesson-leading);
+    letter-spacing: 0;
+  }
+  .nm-unit-view .nm-kid-hero { animation: none; }
+  .nm-unit-view .nm-live-lesson {
+    min-width: 0;
+    font-family: var(--lesson-font);
+    font-size: var(--lesson-body);
+    line-height: var(--lesson-leading);
+  }
+  .nm-unit-view .nm-live-lesson canvas { display: block; max-width: 100%; }
+  .nm-unit-view[data-learning-band] .nm-live-actions button {
+    min-height: var(--lesson-target);
+    font-family: var(--lesson-font);
+    font-size: max(16px, calc(var(--lesson-body) - 1px));
+  }
+  .nm-unit-view[data-learning-band="secondary"] :is(.nm-key, .nm-numpad-screen, .nm-ans-box) {
+    font-family: var(--lesson-font);
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media screen and (min-width: 680px) {
+  .nm-unit-view :is(.nm-comic, .nm-mzu-strip) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nm-unit-view .nm-mzu-story:not(.solo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media screen and (max-width: 479px) {
+  .nm-unit-view .nm-unit-inner { padding-inline: 12px; }
+  .nm-unit-view :is(.nm-card, .nm-card.kid-note) { padding: 16px 14px; }
+  .nm-unit-view .nm-mzu-char { width: 58px; }
+  .nm-unit-view .nm-story { gap: 10px; }
+  .nm-unit-view :is(.nm-story-numi, .nm-story-char) { width: 56px; height: 76px; }
+  .nm-unit-view .nm-story-bubble { padding: 13px; }
+  .nm-unit-view .nm-mzu-story-art { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .nm-unit-view .nm-live-lesson *, .nm-unit-view .nm-flow-step {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Authored lesson lettering: screen titles, not the maths or navigation.
+   The unit's own lang is authoritative; unsupported Chinese stays readable.
+   Preschool/elementary pen letters are larger to retain their open strokes. */
+@media screen {
+  .nm-unit-view[data-learning-band] :is(.nm-card-h, .nm-mzu-title, .nm-live-head h2) {
+    position: relative;
+    padding-bottom: 12px;
+    letter-spacing: -.015em;
+  }
+  .nm-unit-view[data-learning-band] :is(.nm-card-h, .nm-mzu-title, .nm-live-head h2)::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 10px;
+    background: #376b64;
+    border-radius: 3px;
+  }
+  .nm-unit-view[data-learning-band="secondary"] :is(.nm-card-h, .nm-mzu-title, .nm-live-head h2) {
+    font-family: var(--lesson-font);
+    font-weight: 750;
+  }
+  .nm-unit-view:is([data-learning-band="preschool"], [data-learning-band="elementary"]):is(:lang(ko), :lang(en))
+      :is(.nm-unit-bar .nm-unit-title, .nm-card-h, .nm-mzu-title, .nm-live-head h2) {
+    font-family: 'NM Lesson Hand', var(--lesson-font);
+    font-weight: 400;
+    font-synthesis: none;
+    font-size: clamp(34px, 6vw, 42px);
+    line-height: 1.2;
+    letter-spacing: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .nm-unit-view .nm-unit-bar .nm-unit-title small {
+    font-family: var(--lesson-font);
+    font-synthesis: weight;
+  }
+  html .nm-unit-view[data-learning-band][lang]:is([data-learning-band="preschool"], [data-learning-band="elementary"]):is(:lang(ko), :lang(en)) .nm-story-bubble {
+    font-family: 'NM Lesson Hand', var(--lesson-font);
+    font-size: 30px;
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .nm-unit-view:is([data-learning-band="preschool"], [data-learning-band="elementary"]) .nm-live-head {
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .nm-unit-view .nm-comic-cap {
+    border-left: 2px solid #d0d9d1;
+    padding-left: 12px;
+    margin-top: 10px;
+  }
+}
+
+/* Numi's short spoken dialogue, distinct from a worksheet question/formula.
+   Unsupported Chinese, secondary courses and long dialogue stay in sans. */
+@media screen {
+  html .nm-unit-view[data-learning-band][lang]:is([data-learning-band="preschool"], [data-learning-band="elementary"]):is(:lang(ko), :lang(en)) .nm-numi-dialogue {
+    font-family: 'NM Lesson Hand', var(--lesson-font);
+    font-size: var(--numi-dialogue-size, 28px);
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+  html .nm-unit-view[data-learning-band][lang]:is([data-learning-band="preschool"], [data-learning-band="elementary"]):is(:lang(ko), :lang(en)) .nm-numi-dialogue .nm-dialog-figure {
+    font-family: var(--lesson-font);
+    font-size: 22px;
+    font-weight: 650;
+    font-synthesis: weight;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Explanation and response are separate tasks; the answer controls stay visible. */
+@media screen {
+  .nm-practice-intro{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;padding:16px 4px}
+  .nm-practice-explanation{flex:1;min-height:0;overflow:auto;padding:20px;background:#fff;border:1px solid #d8dee8;border-radius:12px;font:500 22px/1.65 var(--lesson-font)}
+  .nm-practice-intro-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;flex:none}
+  .nm-unit-view:has(.nm-practice-intro){flex:1 1 0}
+  .nm-unit-view:has(.nm-answer-dialog){flex:1 1 0}
+  .nm-unit-view .nm-dialog.nm-answer-dialog{display:flex;flex-direction:column;gap:6px;padding:0 0 4px;align-items:stretch;min-height:0;flex:1}
+  .nm-answer-dialog>.nm-prog{flex:none;margin:0}
+  .nm-answer-guide{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;flex:none}
+  .nm-answer-guide .nm-numi{width:44px;margin:0}
+  html .nm-unit-view[data-learning-band][lang] .nm-answer-guide .nm-bubble{min-height:0;width:100%;max-width:none;padding:8px 12px;margin:0;font-size:20px;line-height:1.4;display:block}
+  .nm-answer-work{display:flex;flex-direction:column;gap:6px;min-height:0;align-items:center}
+  .nm-answer-work .nm-board{padding:8px 10px;margin:0;gap:4px}
+  .nm-answer-work .nm-numpad{gap:6px;max-width:320px}
+  html .nm-unit-view .nm-answer-work .nm-key{height:48px;min-height:48px;font-size:26px}
+  html .nm-unit-view .nm-answer-work .nm-numpad-screen{margin:0 auto;min-height:40px;font-size:30px;line-height:1.1;height:40px}
+  .nm-answer-work .nm-hint{margin:0}
+  .nm-answer-work .nm-lab-expr{margin:0}
+  @media(min-width:760px) and (orientation:landscape){
+    .nm-unit-view .nm-dialog.nm-answer-dialog{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 24px;align-items:center}
+    .nm-answer-dialog>.nm-prog{grid-column:1/-1!important;grid-row:1}
+    .nm-unit-view .nm-answer-dialog>.nm-answer-guide{grid-column:1!important;grid-row:2;display:flex;flex-direction:column}
+    .nm-answer-guide .nm-numi{width:64px}
+    .nm-unit-view .nm-answer-dialog>.nm-answer-work{grid-column:2!important;grid-row:2}
+  }
+  @media(max-height:740px) and (min-height:600px){
+    .nm-unit-view .nm-unit-bar{padding:4px 6px}
+    html .nm-unit-view[data-learning-band][lang] .nm-unit-bar .nm-unit-title{font-size:26px;line-height:1.2}
+    .nm-unit-view .nm-unit-title small{font-size:13px;margin-top:2px}
+    .nm-unit-view .nm-flow{padding:4px 0 6px;gap:4px}
+    .nm-unit-view .nm-flow-step{min-height:44px;padding:5px 8px;min-width:64px}
+    .nm-unit-view .nm-flow-ic{display:none}
+  }
+  .nm-unit-view .nm-manipulative-dialog:has(:is(.nm-tc-wrap,.nm-g13-count)){flex:1;min-height:0}
+  .nm-manipulative-dialog .nm-widget-work:has(:is(.nm-tc-wrap,.nm-g13-count)){flex:1;min-height:0}
+  .nm-manipulative-dialog .nm-lab-widget:has(:is(.nm-tc-wrap,.nm-g13-count)){flex:1;min-height:0;padding:8px!important}
+  .nm-manipulative-dialog :is(.nm-tc-wrap,.nm-g13-count){display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;min-height:0}
+  .nm-manipulative-dialog .nm-tc-scene.nm-tc-scatter{width:100%;max-width:340px;aspect-ratio:auto;min-height:170px;flex:1}
+  .nm-manipulative-dialog .nm-tc-counter{flex:none;font-size:22px;line-height:1.2;margin:0}
+  .nm-manipulative-dialog .nm-tc-choices{flex:none;margin:0}
+}
+@media screen and (min-height:600px){
+  .nm-unit-view:has(.nm-g13-count){flex:1 1 0}
+  .nm-unit-view .nm-dialog.nm-manipulative-dialog:has(.nm-g13-count){flex:1 1 0;min-height:0}
+  .nm-manipulative-dialog .nm-g13-count>.nm-tm-counter{flex:none;font-size:22px;line-height:1.2;margin:0}
+  .nm-manipulative-dialog .nm-g13-count>.nm-g13-choices{flex:none;margin:0}
+}
+@media screen and (min-height:600px){
+  .nm-unit-view:has(.nm-widget-dialog){flex:1 1 0}
+  .nm-unit-view .nm-dialog.nm-widget-dialog{flex:1;min-height:0}
+  .nm-unit-view .nm-widget-work{min-height:0}
+}
+@media screen and (max-height:740px) and (min-height:600px){
+  #app:has(.nm-unit-view)>.nm-top{padding:4px 14px;min-height:52px}
+  .nm-answer-guide .nm-numi>*{max-width:44px;max-height:54px}
+  .nm-answer-work .nm-board{padding:4px 10px}
+  .nm-answer-work .nm-lab-expr{line-height:1.1}
+}
+@media screen and (max-width:759px) and (max-height:740px){
+  .nm-unit-view .nm-answer-work .nm-board .nm-lab-expr .katex{font-size:34px!important}
+}
+/* In a short board, scattering large rotated targets clips their edges. Keep
+   every counting object and its identity in readable rows with 48px targets. */
+@media screen {
+  .nm-manipulative-dialog .nm-tc-scene.nm-tc-scatter{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));grid-auto-rows:minmax(48px,1fr);gap:4px;align-items:center;justify-items:center;overflow:auto;padding:4px}
+  .nm-manipulative-dialog .nm-tc-item.sc{position:relative;left:auto!important;top:auto!important;width:48px;height:48px;margin:0;transform:none}
+  .nm-manipulative-dialog .nm-tc-item.sc.on{transform:none}
+  .nm-manipulative-dialog .nm-tc-item.sc .nm-tc-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:36px}
+}
+
+/* Young learners: connect the same given numbers across speech text and the
+   equation. The typed answer occupies the missing-number position itself. */
+@media screen {
+  .nm-split-question{--split-whole:var(--blue);--split-part:#16734B;--split-unknown:var(--purple);--split-digit-size:42px;--split-formula-size:52px}
+  .nm-split-question [data-number-role="whole"]{color:var(--split-whole)}
+  .nm-split-question [data-number-role="part"]{color:var(--split-part)}
+  .nm-split-question [data-number-role="unknown"]{color:var(--split-unknown)}
+  html .nm-unit-view[data-learning-band][lang] .nm-answer-dialog.nm-split-question .nm-bubble .nm-numi-dialogue{font:600 28px/1.5 var(--lesson-font);letter-spacing:0}
+  html .nm-unit-view[data-learning-band][lang] .nm-answer-dialog.nm-split-question .nm-bubble .nm-numi-dialogue .nm-dialog-figure{font:750 var(--split-digit-size)/1.15 var(--lesson-font);white-space:nowrap;vertical-align:baseline}
+  .nm-split-equation{display:flex;align-items:center;justify-content:center;gap:12px;font:700 var(--split-formula-size)/1.2 var(--lesson-font);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nm-split-equation .nm-split-sign{font-size:.65em;color:var(--ink)}
+  html .nm-unit-view .nm-answer-work .nm-split-equation .nm-numpad-screen{font:inherit;color:var(--split-unknown);margin:0;width:1.2em;max-width:none;min-width:1.2em;min-height:1.2em;height:auto;flex:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-shadow:none}
+  .nm-split-question .nm-answer-guide .nm-bubble{padding:8px 10px}
+  @media(min-width:760px){.nm-split-question{--split-digit-size:48px;--split-formula-size:60px}}
+  @media(max-width:550px){.nm-split-question{--split-digit-size:40px;--split-formula-size:48px}.nm-split-equation{gap:10px}}
+}
+
+/* Young activities share readable numerals across counting, quantities,
+   bonds, sequences, ten-frames and number lines; never color answer keys. */
+@media screen {
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-number-cue{color:var(--number-cue);fill:var(--number-cue)}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-number-unknown,.nm-number-word){color:var(--purple);fill:var(--purple)}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-numi-dialogue{font-size:24px;line-height:1.3}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-numi-dialogue .nm-dialog-figure{font-family:var(--lesson-font);font-size:36px;font-weight:700;line-height:1.2}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-split-dialogue .nm-dialog-figure{font-size:40px}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-tm-goal-n,.nm-nb-num,.nm-w-tf-goal strong,.nm-w-pile-count,.nm-w-cubes-target-badge,.nm-gp-goal-n,.nm-tb-goal-n,.nm-sf-chip,.nm-tc-cnt,.nm-tm-cnt,.nm-gp-cnt){font-family:var(--lesson-font);font-size:36px;font-weight:700;line-height:1.2}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-tc-choice,.nm-tm-choice){font-family:var(--lesson-font);font-size:34px;min-width:48px;min-height:48px}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-nl-lbl,.nm-g13-nlt,.nm-g13-nlbt){font-family:var(--lesson-font);font-size:22px;font-weight:700}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-numpad-screen{color:var(--purple)}
+@media(min-width:1000px){html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-numi-dialogue .nm-dialog-figure{font-size:40px}html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-split-dialogue .nm-dialog-figure{font-size:48px}}
+
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-cdesc,.nm-cresult,.nm-rule p,.nm-mstep-line.kid){font-size:24px;line-height:1.6}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-cdesc,.nm-cresult,.nm-rule p,.nm-mstep-line.kid) .nm-dialog-figure{font-family:var(--lesson-font);font-size:36px;font-weight:700}
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner .nm-dialog.nm-widget-dialog{gap:6px}
+}
+
+@media screen and (max-height:740px) and (min-height:600px){
+html .nm-unit-view[data-young-numbers=true] .nm-unit-bar{padding:4px 10px;min-height:52px}
+}
+
+@media screen and (max-width:699px) and (min-height:600px) and (max-height:740px){
+/* Keep the return control and wrapping lesson title on one row; a second
+   header row pushed the split question's confirm key below a 667px screen. */
+html .nm-unit-view[data-young-numbers=true]:has(.nm-split-question) .nm-unit-bar{flex-wrap:nowrap}
+html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-unit-bar .nm-unit-title small{display:none}
+html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-unit-bar{min-height:48px;padding:2px 8px}
+html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-flow{padding:4px 0;gap:4px}
+html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-flow-step{min-height:44px;padding:4px 8px}
+html .nm-unit-view[data-young-numbers=true] .nm-widget-work>.nm-lab-widget{padding:8px!important}
+}
+
+@media screen {
+html .nm-unit-view[data-young-numbers=true][data-learning-band][lang] .nm-unit-inner :is(.nm-g46-numcard,.nm-g46-goal b,.nm-g46-left b,.nm-g46-bignum,.nm-g46-mc b,.nm-g79-cap b,.nm-g79-roof b,.nm-g79-rc,.nm-g1012-pf-given,.nm-g1315-num,.nm-g1315-badge .nm-dialog-figure){font-family:var(--lesson-font);font-size:36px;font-weight:700}
+}
+
+@media screen and (max-width:699px) and (min-height:600px) and (max-height:900px){
+ html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-unit-bar{min-height:48px;padding:2px 8px}
+ html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-unit-title{min-width:0;font-size:18px;line-height:1.2}
+ html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-unit-title small{display:none}
+ html .nm-unit-view[data-young-numbers=true]:is([data-learning-step=practice],[data-learning-step=lab]) .nm-flowbtn{min-height:44px;font-size:12px;padding:4px}
+ #app:has(.nm-unit-view[data-young-numbers=true])>.nm-top{flex-wrap:nowrap;gap:6px;padding:4px 8px;min-height:52px}
+ #app:has(.nm-unit-view[data-young-numbers=true])>.nm-top .nm-top-right{flex-wrap:nowrap;gap:6px}
+ #app:has(.nm-unit-view[data-young-numbers=true])>.nm-top :is(.nm-lang,.nm-attendance-open){font-size:14px;padding:6px 10px}
+}

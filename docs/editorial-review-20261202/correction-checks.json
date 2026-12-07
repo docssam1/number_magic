@@ -1,0 +1,1184 @@
+{
+  "baseline": "b63b1de955587e656b15c9c6ba20a6558c466bbf",
+  "pairedCases": {
+    "cases": [
+      {
+        "c": "C14",
+        "r": 1,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 28,
+        "models": 3,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C15",
+        "r": 1,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 27,
+        "models": 0,
+        "paths": 0,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C16",
+        "r": 1,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 22,
+        "models": 0,
+        "paths": 0,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C17",
+        "r": 7,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 30,
+        "models": 0,
+        "paths": 0,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C17",
+        "r": 9,
+        "lang": "ko",
+        "questions": 64,
+        "answers": 64,
+        "pages": 15,
+        "models": 0,
+        "paths": 0,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C20",
+        "r": 1,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 32,
+        "models": 3,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C26",
+        "r": 1,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 24,
+        "models": 2,
+        "paths": 2,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C60",
+        "r": 1,
+        "lang": "ko",
+        "questions": 150,
+        "answers": 150,
+        "pages": 68,
+        "models": 0,
+        "paths": 0,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C62",
+        "r": 1,
+        "lang": "ko",
+        "questions": 120,
+        "answers": 120,
+        "pages": 58,
+        "models": 0,
+        "paths": 0,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C14",
+        "r": 1,
+        "lang": "en",
+        "questions": 84,
+        "answers": 84,
+        "pages": 28,
+        "models": 3,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C20",
+        "r": 1,
+        "lang": "zh",
+        "questions": 84,
+        "answers": 84,
+        "pages": 32,
+        "models": 3,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C18",
+        "r": 3,
+        "lang": "ko",
+        "questions": 84,
+        "answers": 84,
+        "pages": 45,
+        "models": 2,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C18",
+        "r": 3,
+        "lang": "en",
+        "questions": 84,
+        "answers": 84,
+        "pages": 45,
+        "models": 2,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      },
+      {
+        "c": "C18",
+        "r": 3,
+        "lang": "zh",
+        "questions": 84,
+        "answers": 84,
+        "pages": 45,
+        "models": 2,
+        "paths": 3,
+        "bad": [],
+        "errors": []
+      }
+    ],
+    "writes": []
+  },
+  "conceptNotes": {
+    "notes": [
+      {
+        "id": "A-36",
+        "lang": "ko",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 0,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "C-21",
+        "lang": "ko",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 3,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 0,
+            "den": 7,
+            "n": 2,
+            "cells": 7,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 2,
+            "cells": 7,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 3,
+            "cells": 7,
+            "shaded": 3,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 5,
+            "cells": 7,
+            "shaded": 5,
+            "width": 525.375
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 5,
+            "cells": 8,
+            "shaded": 5,
+            "width": 531.28125
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 2,
+            "cells": 8,
+            "shaded": 2,
+            "width": 531.28125
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 3,
+            "cells": 8,
+            "shaded": 3,
+            "width": 531.28125
+          }
+        ],
+        "area": []
+      },
+      {
+        "id": "C-22",
+        "lang": "ko",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 2,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 0,
+            "den": 2,
+            "n": 1,
+            "cells": 2,
+            "shaded": 1,
+            "width": 525.375
+          },
+          {
+            "figure": 0,
+            "den": 3,
+            "n": 1,
+            "cells": 3,
+            "shaded": 1,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 3,
+            "cells": 6,
+            "shaded": 3,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 2,
+            "cells": 6,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 5,
+            "cells": 6,
+            "shaded": 5,
+            "width": 525.375
+          }
+        ],
+        "area": []
+      },
+      {
+        "id": "C-31",
+        "lang": "ko",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 3,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 1,
+            "den": 12,
+            "n": 8,
+            "cells": 12,
+            "shaded": 8,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 12,
+            "n": 9,
+            "cells": 12,
+            "shaded": 9,
+            "width": 525.375
+          },
+          {
+            "figure": 2,
+            "den": 2,
+            "n": 2,
+            "cells": 2,
+            "shaded": 2,
+            "width": 525.375
+          }
+        ],
+        "area": [
+          {
+            "cells": 15,
+            "overlap": 8
+          }
+        ]
+      },
+      {
+        "id": "H-01",
+        "lang": "ko",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 2,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "M-39",
+        "lang": "ko",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 0,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "A-36",
+        "lang": "en",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 0,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "C-21",
+        "lang": "en",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 3,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 0,
+            "den": 7,
+            "n": 2,
+            "cells": 7,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 2,
+            "cells": 7,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 3,
+            "cells": 7,
+            "shaded": 3,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 5,
+            "cells": 7,
+            "shaded": 5,
+            "width": 525.375
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 5,
+            "cells": 8,
+            "shaded": 5,
+            "width": 531.28125
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 2,
+            "cells": 8,
+            "shaded": 2,
+            "width": 531.28125
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 3,
+            "cells": 8,
+            "shaded": 3,
+            "width": 531.28125
+          }
+        ],
+        "area": []
+      },
+      {
+        "id": "C-22",
+        "lang": "en",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 2,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 0,
+            "den": 2,
+            "n": 1,
+            "cells": 2,
+            "shaded": 1,
+            "width": 525.375
+          },
+          {
+            "figure": 0,
+            "den": 3,
+            "n": 1,
+            "cells": 3,
+            "shaded": 1,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 3,
+            "cells": 6,
+            "shaded": 3,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 2,
+            "cells": 6,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 5,
+            "cells": 6,
+            "shaded": 5,
+            "width": 525.375
+          }
+        ],
+        "area": []
+      },
+      {
+        "id": "C-31",
+        "lang": "en",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 3,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 1,
+            "den": 12,
+            "n": 8,
+            "cells": 12,
+            "shaded": 8,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 12,
+            "n": 9,
+            "cells": 12,
+            "shaded": 9,
+            "width": 525.375
+          },
+          {
+            "figure": 2,
+            "den": 2,
+            "n": 2,
+            "cells": 2,
+            "shaded": 2,
+            "width": 525.375
+          }
+        ],
+        "area": [
+          {
+            "cells": 15,
+            "overlap": 8
+          }
+        ]
+      },
+      {
+        "id": "H-01",
+        "lang": "en",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 2,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "M-39",
+        "lang": "en",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 0,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "A-36",
+        "lang": "zh",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 0,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "C-21",
+        "lang": "zh",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 3,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 0,
+            "den": 7,
+            "n": 2,
+            "cells": 7,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 2,
+            "cells": 7,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 3,
+            "cells": 7,
+            "shaded": 3,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 7,
+            "n": 5,
+            "cells": 7,
+            "shaded": 5,
+            "width": 525.375
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 5,
+            "cells": 8,
+            "shaded": 5,
+            "width": 531.28125
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 2,
+            "cells": 8,
+            "shaded": 2,
+            "width": 531.28125
+          },
+          {
+            "figure": 2,
+            "den": 8,
+            "n": 3,
+            "cells": 8,
+            "shaded": 3,
+            "width": 531.28125
+          }
+        ],
+        "area": []
+      },
+      {
+        "id": "C-22",
+        "lang": "zh",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 2,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 0,
+            "den": 2,
+            "n": 1,
+            "cells": 2,
+            "shaded": 1,
+            "width": 525.375
+          },
+          {
+            "figure": 0,
+            "den": 3,
+            "n": 1,
+            "cells": 3,
+            "shaded": 1,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 3,
+            "cells": 6,
+            "shaded": 3,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 2,
+            "cells": 6,
+            "shaded": 2,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 6,
+            "n": 5,
+            "cells": 6,
+            "shaded": 5,
+            "width": 525.375
+          }
+        ],
+        "area": []
+      },
+      {
+        "id": "C-31",
+        "lang": "zh",
+        "pages": 3,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 3,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [
+          {
+            "figure": 1,
+            "den": 12,
+            "n": 8,
+            "cells": 12,
+            "shaded": 8,
+            "width": 525.375
+          },
+          {
+            "figure": 1,
+            "den": 12,
+            "n": 9,
+            "cells": 12,
+            "shaded": 9,
+            "width": 525.375
+          },
+          {
+            "figure": 2,
+            "den": 2,
+            "n": 2,
+            "cells": 2,
+            "shaded": 2,
+            "width": 525.375
+          }
+        ],
+        "area": [
+          {
+            "cells": 15,
+            "overlap": 8
+          }
+        ]
+      },
+      {
+        "id": "H-01",
+        "lang": "zh",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 2,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      },
+      {
+        "id": "M-39",
+        "lang": "zh",
+        "pages": 2,
+        "checks": [
+          0,
+          1
+        ],
+        "models": 0,
+        "texErrors": 0,
+        "rawHeadFraction": false,
+        "overflow": [],
+        "bars": [],
+        "area": []
+      }
+    ],
+    "screen": [
+      {
+        "width": 390,
+        "overflow": 0
+      },
+      {
+        "width": 1100,
+        "overflow": 0
+      }
+    ],
+    "errors": [],
+    "writes": []
+  },
+  "pdf": [
+    {
+      "course": "C14",
+      "pages": 28,
+      "selected": 17,
+      "A4": true,
+      "png": "output/content-corrections-20261202/after/C14-pdf-p17.png"
+    },
+    {
+      "course": "C20",
+      "pages": 32,
+      "selected": 17,
+      "A4": true,
+      "png": "output/content-corrections-20261202/after/C20-pdf-p17.png"
+    },
+    {
+      "course": "C26",
+      "pages": 24,
+      "selected": 15,
+      "A4": true,
+      "png": "output/content-corrections-20261202/after/C26-pdf-p15.png"
+    }
+  ],
+  "series": {
+    "modelChecks": 444,
+    "cases": [
+      {
+        "c": "C0",
+        "lang": "ko",
+        "week": "43",
+        "q": 60,
+        "a": 60,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC수의 나라과정0수와 문장제와 친해지기12345이름Series fixture나의 수학 노트수의 마법보호자가 안내를 읽어 주세요.",
+        "level": "수의 나라",
+        "frontPg": 0,
+        "first": "3 / 26",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C4",
+        "lang": "ko",
+        "week": "43",
+        "q": 60,
+        "a": 60,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC계산의 새싹과정4곱셈구구3 × 4 = 12이름Series fixture나의 수학 노트수의 마법",
+        "level": "계산의 새싹",
+        "frontPg": 0,
+        "first": "3 / 31",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C4",
+        "lang": "ko",
+        "week": "45",
+        "q": 60,
+        "a": 60,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC계산의 새싹과정4곱셈구구3 × 4 = 12이름Series fixture나의 수학 노트수의 마법",
+        "level": "계산의 새싹",
+        "frontPg": 0,
+        "first": "3 / 31",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C4",
+        "lang": "en",
+        "week": "43",
+        "q": 60,
+        "a": 60,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGICSproutCourse4Times Tables3 × 4 = 12NameSeries fixtureMy mathematics notebookNumbers of Magic",
+        "level": "Sprout",
+        "frontPg": 0,
+        "first": "3 / 31",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C4",
+        "lang": "zh",
+        "week": "43",
+        "q": 60,
+        "a": 60,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC计算的新芽课程4乘法口诀3 × 4 = 12姓名Series fixture我的数学笔记Numbers of Magic",
+        "level": "计算的新芽",
+        "frontPg": 0,
+        "first": "3 / 31",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C13",
+        "lang": "ko",
+        "week": "43",
+        "q": 84,
+        "a": 84,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC계산의 도약과정13큰 수와 나눗셈 심화1215613156 ÷ 12 = 13이름Series fixture나의 수학 노트수의 마법",
+        "level": "계산의 도약",
+        "frontPg": 0,
+        "first": "3 / 28",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C29",
+        "lang": "ko",
+        "week": "43",
+        "q": 102,
+        "a": 102,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC중학교 — 기호가 바뀌는 자리과정29소인수분해와 정수·유리수의 덧뺄셈123422이름Series fixture나의 수학 노트수의 마법",
+        "level": "중학교 — 기호가 바뀌는 자리",
+        "frontPg": 0,
+        "first": "3 / 38",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C35",
+        "lang": "ko",
+        "week": "43",
+        "q": 102,
+        "a": 102,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC중학교 — 기호가 바뀌는 자리과정35제곱근의 세계√2(√2)2 = 2이름Series fixture나의 수학 노트수의 마법",
+        "level": "중학교 — 기호가 바뀌는 자리",
+        "frontPg": 0,
+        "first": "3 / 35",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C38",
+        "lang": "ko",
+        "week": "43",
+        "q": 114,
+        "a": 114,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC공통수학1 — 다항식의 탑과정38다항식의 연산과 곱셈공식의 변형a2 ababb2 (a + b)2이름Series fixture나의 수학 노트수의 마법",
+        "level": "공통수학1 — 다항식의 탑",
+        "frontPg": 0,
+        "first": "3 / 46",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C38",
+        "lang": "en",
+        "week": "43",
+        "q": 114,
+        "a": 114,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGICCommon Math 1 — Tower of PolynomialsCourse38Polynomial Operations & Rearranged Product Formulasa2 ababb2 (a + b)2NameSeries fixtureMy mathematics notebookNumbers of Magic",
+        "level": "Common Math 1 — Tower of Polynomials",
+        "frontPg": 0,
+        "first": "3 / 47",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C54",
+        "lang": "ko",
+        "week": "43",
+        "q": 102,
+        "a": 102,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC공통수학2 — 도형의 방정식 나라과정54명제와 절대부등식x2 ≥ 0이름Series fixture나의 수학 노트수의 마법",
+        "level": "공통수학2 — 도형의 방정식 나라",
+        "frontPg": 0,
+        "first": "3 / 43",
+        "images": true,
+        "bad": [],
+        "font": true
+      },
+      {
+        "c": "C70",
+        "lang": "zh",
+        "week": "43",
+        "q": 102,
+        "a": 102,
+        "fronts": 1,
+        "toc": 1,
+        "frontText": "NUMBERS OF MAGIC微积分Ⅰ——变化之巅课程70函数的极限与连续aLlimx→af(x) = L姓名Series fixture我的数学笔记Numbers of Magic",
+        "level": "微积分Ⅰ——变化之巅",
+        "frontPg": 0,
+        "first": "3 / 18",
+        "images": true,
+        "bad": [],
+        "font": true
+      }
+    ],
+    "parity": [
+      {
+        "c": "C0",
+        "q": 60,
+        "a": 60
+      },
+      {
+        "c": "C4",
+        "q": 60,
+        "a": 60
+      },
+      {
+        "c": "C38",
+        "q": 114,
+        "a": 114
+      }
+    ],
+    "errors": [],
+    "externalWrites": [],
+    "pdfs": 0
+  },
+  "actualAppScreen": [
+    {
+      "width": 390,
+      "id": "C-21",
+      "overflow": 0,
+      "models": 3,
+      "math": 3,
+      "emptyMath": 0
+    },
+    {
+      "width": 390,
+      "id": "C-22",
+      "overflow": 0,
+      "models": 2,
+      "math": 2,
+      "emptyMath": 0
+    },
+    {
+      "width": 390,
+      "id": "C-31",
+      "overflow": 0,
+      "models": 3,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 390,
+      "id": "H-01",
+      "overflow": 0,
+      "models": 2,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 390,
+      "id": "A-36",
+      "overflow": 0,
+      "models": 0,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 390,
+      "id": "M-39",
+      "overflow": 0,
+      "models": 0,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 1100,
+      "id": "C-21",
+      "overflow": 0,
+      "models": 3,
+      "math": 3,
+      "emptyMath": 0
+    },
+    {
+      "width": 1100,
+      "id": "C-22",
+      "overflow": 0,
+      "models": 2,
+      "math": 2,
+      "emptyMath": 0
+    },
+    {
+      "width": 1100,
+      "id": "C-31",
+      "overflow": 0,
+      "models": 3,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 1100,
+      "id": "H-01",
+      "overflow": 0,
+      "models": 2,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 1100,
+      "id": "A-36",
+      "overflow": 0,
+      "models": 0,
+      "math": 0,
+      "emptyMath": 0
+    },
+    {
+      "width": 1100,
+      "id": "M-39",
+      "overflow": 0,
+      "models": 0,
+      "math": 0,
+      "emptyMath": 0
+    }
+  ]
+}

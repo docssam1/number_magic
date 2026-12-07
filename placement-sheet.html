@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Numbers of Magic — 학습 시작점 확인 시험지</title>
+<!-- 학습 시작점 확인 시험지 (2026-10-04) — 온라인 고정 20문항 진단(data/placement-plan.js)과 같은 문항을 종이용으로 그린다.
+     쿼리: ?b=<시작 범위 id>&l=ko|en|zh&seed=<문자열>&n=<이름>&route=book&books=<완료 교재 JSON 배열>
+     구형 링크의 series/step/bookCourseNumber도 받는다. route=school은 grade/semester만 표시한다.
+     유아/초등/중등은 글씨 크기·쪽당 문항 수가 다르다(주간 학습지와 같은 매거진형 틀).
+     화면 아래 채점 입력은 인쇄에 나오지 않는다. 문항·정답은 전부 생성기 산출물(라이선스 원문 없음). -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="app/styles.css?v=20261116-trialsave">
+<style>
+  /* 글꼴: Pretendard(CDN) → Noto Sans KR/CJK(Actions 러너에 apt로 설치) → 시스템 한글 순. 표지 이름은 Gowun Batang. */
+  /* app/styles.css 는 앱 셸용이라 html,body{height:100%} + body{overflow:hidden} 을 건다.
+     그 시트를 여기서도 불러오기 때문에 학습지 페이지가 통째로 스크롤되지 않았다
+     (2026-09-07, 원장 "학습지 html까지는 나오는데 스크롤이 안 된다"). 여기서 되돌린다. */
+  html,body{height:auto;min-height:100%;overflow:visible}
+  body,.nm-print-sheet{margin:0;background:#f4efe6;font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+  .ws-bar{position:relative;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    padding:10px 14px;background:#fffaf0;border-bottom:1px solid #e6dcc8}
+  .ws-bar b{font-size:15px}
+  .ws-bar .ws-sub{color:#6b6257;font-size:13px}
+  .ws-bar button{margin-left:auto;padding:10px 16px;border:0;border-radius:10px;background:#2f6f4e;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+  .ws-err{margin:40px auto;max-width:520px;padding:20px;background:#fff;border-radius:12px;color:#7a2e2e;line-height:1.6}
+  .ws-bar .ws-ghost{margin-left:0;background:#fffaf0;color:#2f6f4e;border:1px solid #cfe0d5}
+  /* 화면에서도 학습지를 그대로 보여 준다(2026-09-07, 원장 "먼저 html이 나오고 저장 또는 인쇄가
+     되어야 하는데 인쇄 페이지가 먼저 뜨고 html은 스크롤이 안 돼"). 예전엔 인쇄 대화상자가 뜬 뒤
+     A4 폭(210mm=794px) 시트가 폰 화면(390px) 밖으로 넘쳐 내용을 확인할 수 없었다.
+     zoom 은 레이아웃에 반영되는 축소라 아래로 스크롤이 정상 동작한다(transform:scale 은 빈 공간이 남는다). */
+  body>.nm-print-sheet{display:block!important;margin:12px auto;width:210mm;max-width:210mm;background:#fff;
+    box-shadow:0 2px 12px rgba(0,0,0,.08);zoom:var(--ws-zoom,1)}
+  /* 화면에서도 인쇄 여백(@page 10mm)만큼 안쪽 여백 — 글이 종이 왼쪽 끝에 붙어 보이던 것(2026-11-02). 폭은 그대로 210mm라 인쇄 미리보기와 같다 */
+  body>.nm-print-sheet{box-sizing:border-box;padding:10mm}
+  /* 쪽 경계 — 화면에서 몇 쪽짜리인지 보이게 */
+  body>.nm-print-sheet .nm-w2-page,
+  body>.nm-print-sheet .nm-print-cover,
+  body>.nm-print-sheet .nm-print-answer-key{border-bottom:1px dashed #d8cdb5}
+  @media print{ .ws-bar,.ws-err,#wsBody{display:none!important} body{background:#fff}
+    body>.nm-print-sheet{margin:0;box-shadow:none;max-width:none;width:auto;zoom:1;padding:0}
+    body>.nm-print-sheet .nm-w2-page,body>.nm-print-sheet .nm-print-cover,
+    body>.nm-print-sheet .nm-print-answer-key{border-bottom:0} }
+</style>
+<script src="vendor/katex/katex.min.js"></script>
+<style id="plStyle">
+  /* 학습 시작점 확인 시험지 — 주간 학습지(매거진형)와 같은 띠·금 줄·명조 제목. 유아·초등·중등은 글씨 크기와 쪽당 문항 수가 다르다 */
+  .ws-bar .pl-tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ws-bar .pl-tools select,.ws-bar .pl-tools input{padding:7px 8px;border:1px solid #cfe0d5;border-radius:8px;font:inherit;font-size:13px;background:#fff;max-width:230px}
+  /* 채점 칸 — 화면 맨 위, 접어 둔 상자. 칸 하나에 번호·정답·○X (2026-10-27) */
+  #plScore{box-sizing:border-box;width:calc(100% - 24px);max-width:210mm;margin:12px auto;padding:0 16px;background:#fff;border:1px solid #e6dcc8;border-radius:10px}
+  #plScore>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:800;font-size:15px;color:#245b60}
+  /* 진단하기는 위 도구줄의 주 단추(진한 초록), 인쇄는 테두리 단추(2026-11-02 원장 「진단하기 버튼 색 구분」 「노란 배너 제대로 디자인」).
+     채점 상자는 진단하기를 눌렀을 때만 펼쳐 보인다 — 닫혀 있을 때 띠를 따로 그리지 않는다. */
+  #plScore:not([open]){display:none}
+  .ws-bar #plDiagBtn{margin-left:auto}.ws-bar #wsPrint{margin-left:0}
+  .ws-bar #plDiagBtn:focus-visible,.ws-bar #wsPrint:focus-visible{outline:3px solid #27665b;outline-offset:2px}
+  #plScore>summary:focus-visible{outline:3px solid #245b60;outline-offset:2px;border-radius:6px}
+  #plScore[open]{padding-bottom:16px}
+  .pl-sc-help{margin:0 0 8px;font-size:13px;line-height:1.6;color:#5c6b70;word-break:keep-all}
+  .pl-sc-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+  .pl-sc-tools button{min-height:44px;padding:6px 12px;border:1.5px solid #c9d6cf;border-radius:8px;background:#f4f8f5;font:600 13px/1.3 inherit;color:#245b60;cursor:pointer}
+  .pl-sc-tools a{font-size:13px;color:#245b60;margin-left:auto}
+  .pl-sc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .pl-sc-cell{position:relative;display:grid;grid-template-rows:auto auto;justify-items:center;gap:2px;min-height:64px;padding:6px 4px 8px;border:1.5px solid #c9d6cf;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:#182230;min-width:0}
+  .pl-sc-cell b{font-size:12px;color:#5c6b70;font-variant-numeric:tabular-nums}
+  .pl-sc-ans{font-size:13px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere;text-align:center}
+  .pl-sc-mark{position:absolute;top:4px;right:6px;font:800 17px/1 system-ui;font-style:normal;pointer-events:none}
+  .pl-sc-cell[data-state=o]{border-color:#245b60;background:#eef5f1}.pl-sc-cell[data-state=o] .pl-sc-mark{color:#245b60}
+  .pl-sc-cell[data-state=x]{border-color:#a8452c;background:#fbf0ec}.pl-sc-cell[data-state=x] .pl-sc-mark{color:#a8452c}
+  .pl-sc-cell:focus-visible{outline:3px solid #245b60;outline-offset:2px}
+  .pl-sc-count{margin:8px 0 0;font-size:13px;color:#5c6b70;font-variant-numeric:tabular-nums}
+  @media (max-width:360px){.pl-sc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .pl-ladder{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+  .pl-ladder li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;font-size:13px}
+  .pl-ladder li.is-pass{color:#5c6b70}.pl-ladder li.is-later{color:#8a9893}
+  .pl-ladder li.is-start{background:#eef5f1;font-weight:700;color:#182230}
+  .pl-ladder em{font-style:normal;font-size:11px;background:#245b60;color:#fff;border-radius:999px;padding:1px 8px}
+  #plGo{margin-top:10px;padding:9px 16px;min-height:48px;border:0;border-radius:10px;background:#245b60;color:#fff;font-weight:800;cursor:pointer}
+  #plOut{margin-top:10px;font-size:14px;line-height:1.6;scroll-margin-top:12px}.pl-reason{color:#5c6b70}
+  /* 추천 결과 머리: 시작 수준 · 학습 목표 (2026-10-27) */
+  .pl-verdict{margin:6px 0;padding:8px 10px;border-radius:8px;background:#eef4ef}.pl-verdict.is-weak{background:#fbeee6}.pl-verdict.is-few{background:#f3f1ea}
+  .pl-result-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:4px 0 12px}
+  .pl-result-head>h2{grid-column:1/-1;margin:0;font-size:17px}
+  .pl-card{border:1px solid #d9cfba;border-radius:10px;padding:12px 14px;background:#fbf8f1;min-width:0}
+  .pl-card>small{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#245b60}
+  .pl-card>strong{display:block;margin:4px 0 2px;font-size:18px;line-height:1.35;color:#182230;overflow-wrap:anywhere}
+  .pl-card p{margin:4px 0}.pl-card .pl-muted{color:#5c6b70;font-size:13px}
+  .pl-card.is-missing{background:#fff7e6;border-color:#d39a2c}
+  .pl-goal-pick{display:grid;gap:6px;margin-top:8px}
+  .pl-goal-pick button{min-height:44px;padding:8px 12px;text-align:left;border:1.5px solid #566274;border-radius:8px;background:#fff;font:600 14px/1.4 inherit;cursor:pointer}
+  .pl-goal-pick button:focus-visible,.pl-card select:focus-visible{outline:3px solid #2456c4;outline-offset:2px}
+  .pl-card label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:8px;font-size:13px}.pl-card select{min-height:44px;width:100%;min-width:0;max-width:100%}
+  .pl-detail{border-top:1px solid #eee3cf;padding-top:8px}
+  #plRoadmap{margin-top:14px;padding-top:12px;border-top:2px solid #245b60;scroll-margin-top:12px}
+  #plRoadmap .pd-calendar-table{overflow-x:auto;max-width:100%}
+  #plRoadmap select{min-height:44px;min-width:0;max-width:100%}
+  @media print{#plScore{display:none!important}}
+
+  .pl-page .nm-mzs-title{margin-top:5mm}
+  .pl-sub{margin:0 0 2.5mm;font-size:12px;line-height:1.65;color:#5c6b70;word-break:keep-all}
+  .pl-source{margin:0 0 2mm;font-size:10.5px;line-height:1.45;color:#40545a;word-break:keep-all}
+  .pl-source b{color:#20343b}
+  .pl-source>div{margin-bottom:.7mm}
+  .pl-book-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4mm;margin:.5mm 0 0;padding-left:4mm}
+  .pl-book-list li{padding-right:1mm}
+  .pl-keypage .pl-source{font-size:9.5px;line-height:1.35}
+  .pl-keypage .pl-book-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pl-fields{display:flex;gap:6mm;margin:0 0 3mm;font-size:12.5px;color:#20343b}
+  .pl-fields u{display:inline-block;min-width:26mm;border-bottom:1.2px solid #20343b;text-decoration:none;height:1em;vertical-align:baseline}
+  .pl-list{margin:0;padding:0;list-style:none;flex:1 1 auto;display:grid;align-content:space-between;gap:2mm 8mm;min-height:0}
+  .pl-q{display:grid;grid-template-columns:8mm 1fr;gap:2.5mm;align-items:start;break-inside:avoid;padding-bottom:2mm;border-bottom:1px dotted #cfd9d9}
+  .pl-no{display:flex;align-items:center;justify-content:center;width:7.2mm;height:7.2mm;border-radius:50%;background:#245b60;color:#fff;font-weight:800;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pl-prompt{margin:0 0 1.6mm;font-size:13px;line-height:1.55;font-weight:700;color:#20343b;word-break:keep-all}
+  .pl-tex{font-size:1.15em}.pl-formula{font-size:17px;color:#20343b}.pl-steps{margin-top:1mm;font-size:14px;color:#20343b}
+  .pl-ansline{margin-top:1.5mm;font-size:13px;color:#20343b;display:flex;align-items:center;gap:2mm}
+  .pl-ansbox{display:inline-block;min-width:15mm;height:9mm;border:1.5px solid #245b60;border-radius:2mm;background:#fff;vertical-align:middle}
+  .pl-tokens{display:inline-flex;flex-wrap:wrap;gap:1.2mm;vertical-align:middle}
+  .pl-dot{display:inline-block;width:6mm;height:6mm;border-radius:50%;background:#245b60;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pl-obj{display:inline-flex;align-items:center;justify-content:center;min-width:7mm;font-size:22px;line-height:1}
+  .pl-art svg{width:9mm;height:9mm;display:block}.pl-target .pl-art svg{width:12mm;height:12mm}
+  .pl-row{display:flex;align-items:center;gap:6mm;flex-wrap:wrap}
+  .pl-board{display:inline-flex;flex-wrap:wrap;gap:3mm}.pl-tapme{padding:1mm}
+  .pl-target{display:inline-flex;padding:1.5mm 3mm;border:1.5px solid #C9A063;border-radius:3mm;font-size:24px;background:#fdf6e3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pl-bignum{font-size:34px;font-weight:800;color:#245b60;min-width:12mm;text-align:center}
+  .pl-drawbox{flex:1 1 60mm;min-height:22mm;border:1.5px dashed #245b60;border-radius:3mm}
+  .pl-choices{display:inline-flex;gap:5mm;flex-wrap:wrap}
+  .pl-choice{display:inline-flex;flex-direction:column;gap:1.5mm;align-items:flex-start;padding:2mm 3mm;border:1.4px solid #b9c6c6;border-radius:3mm;background:#fff}
+  .pl-choice i{font-style:normal;font-weight:800;font-size:13px;color:#245b60}
+  .pl-compare{gap:10mm}
+  .pl-seq{display:flex;gap:3mm;align-items:center;font-size:22px}.pl-seq b{display:inline-flex;min-width:11mm;height:11mm;align-items:center;justify-content:center;border:1.4px solid #b9c6c6;border-radius:2mm}
+  .pl-bond{display:flex;flex-direction:column;align-items:flex-start;gap:2mm}
+  .pl-whole{display:flex;gap:3mm;align-items:center}.pl-whole b,.pl-parts b{font-size:22px;color:#245b60;min-width:8mm}
+  .pl-parts{display:flex;gap:10mm;align-items:center}.pl-parts>div{display:flex;gap:2mm;align-items:center}
+  .pl-join{display:flex;gap:4mm;align-items:center;flex-wrap:wrap}.pl-join em{font-style:normal;font-size:24px;font-weight:800;color:#245b60}
+  .pl-tenframe{display:grid;grid-template-columns:repeat(5,11mm);gap:1.2mm}.pl-cell{display:flex;align-items:center;justify-content:center;width:11mm;height:11mm;border:1.5px solid #245b60;border-radius:1.5mm;background:#fff}
+  .pl-cell i{display:block;width:7mm;height:7mm;border-radius:50%;background:#245b60;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pl-pg{margin-left:auto;font-size:10px;color:#7a8590}
+  /* 유아 기초 — 쪽당 5문항, 큰 그림·큰 글씨(한 열) */
+  .pl-found .pl-list{grid-template-columns:1fr}.pl-found .pl-prompt{font-size:17px}.pl-found .pl-no{width:10mm;height:10mm;font-size:17px}.pl-found .pl-q{grid-template-columns:12mm 1fr}
+  .pl-found .pl-ansbox{min-width:20mm;height:13mm}.pl-found .pl-dot{width:8mm;height:8mm}.pl-found .pl-art svg{width:12mm;height:12mm}.pl-found .pl-seq{font-size:30px}
+  .pl-found .pl-tenframe{grid-template-columns:repeat(5,12mm)}.pl-found .pl-cell{width:12mm;height:12mm}.pl-found .pl-cell i{width:8mm;height:8mm}.pl-found .pl-bignum{font-size:44px}
+  /* 저학년 — 한 열 7문항 */
+  .pl-young .pl-list{grid-template-columns:1fr}.pl-young .pl-prompt{font-size:14.5px}.pl-young .pl-formula{font-size:21px}.pl-young .pl-steps{font-size:17px}
+  .pl-young .pl-ansbox{min-width:20mm;height:11mm}.pl-young .pl-no{width:8.5mm;height:8.5mm;font-size:15px}.pl-young .pl-q{grid-template-columns:10mm 1fr}
+  /* 중학년 — 두 열 10문항 */
+  .pl-mid .pl-list{grid-template-columns:1fr 1fr}.pl-mid .pl-prompt{font-size:12.5px}.pl-mid .pl-formula{font-size:16px}
+  /* 중등 이상 — 두 열 10문항, 촘촘하게 */
+  .pl-senior .pl-list{grid-template-columns:1fr 1fr}.pl-senior .pl-prompt{font-size:11.5px;line-height:1.5}.pl-senior .pl-formula{font-size:15px}.pl-senior .pl-steps{font-size:12.5px}
+  .pl-senior .pl-q,.pl-mid .pl-q{grid-template-columns:7.5mm 1fr}
+  /* 보호자·교사용 쪽 */
+  .pl-key{width:100%;border-collapse:collapse;font-size:11.5px;color:#20343b;margin:1mm 0 3mm}
+  .pl-key th,.pl-key td{border:1px solid #cfd9d9;padding:1.2mm 2mm;text-align:left}.pl-key th{background:#f3f6f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pl-key .pl-ak{font-weight:800;color:#245b60}.pl-key .pl-mark{white-space:nowrap;color:#7a8590;font-size:10.5px}
+  .pl-b-previous td:nth-child(2){color:#5c6b70}.pl-b-next td:nth-child(2){color:#a3521c}
+  .pl-tally{display:flex;gap:8mm;font-size:13px;margin:0 0 2mm}.pl-tally u{display:inline-block;min-width:12mm;border-bottom:1.2px solid #20343b;text-decoration:none}
+  .pl-keypage .pl-sub{margin-top:1mm}
+  /* ── 게임(앱 진단 화면)과 같은 그래픽(2026-11-02 원장 「게임과 같이 그래픽 맞춰」) ──
+     값은 app/placement-ui.css 의 .nm-placement 토큰 그대로: 잉크 #193b3c · 주 단추 #27665b · 보조 #e9eee7 · 종이 #fffdf8 · 칸 #f5f6ef/#ced8d0.
+     화면 전용 — 인쇄 쪽(.nm-print-sheet 안)과 @media print 는 건드리지 않는다. */
+  body{--pl-ink:#193b3c;--pl-accent:#27665b;--pl-accent-dark:#1d5047;--pl-paper:#fffdf8;--pl-soft:#e9eee7;--pl-line:#d9dfd9}
+  .ws-bar{padding:12px 16px;gap:10px;background:rgba(255,253,248,.94);border-bottom:1px solid var(--pl-line);box-shadow:0 2px 14px rgba(25,59,60,.08);color:var(--pl-ink);font-family:Pretendard,system-ui,sans-serif}
+  .ws-bar b{font-size:16px;font-weight:800;color:var(--pl-ink)}
+  .ws-bar .ws-sub{color:#60766e}
+  .ws-bar .pl-tools select,.ws-bar .pl-tools input{min-height:42px;padding:8px 12px;border:1px solid var(--pl-line);border-radius:12px;background:#fff;color:var(--pl-ink);font-size:14px}
+  .ws-bar .pl-tools select:focus-visible,.ws-bar .pl-tools input:focus-visible{outline:3px solid var(--pl-accent);outline-offset:1px}
+  .ws-bar button{min-height:48px;padding:12px 20px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.4}
+  .ws-bar #plDiagBtn{background:var(--pl-accent);border:0;color:#fff;box-shadow:0 3px 10px rgba(39,102,91,.25)}
+  .ws-bar #plDiagBtn:hover,.ws-bar #plDiagBtn[aria-expanded=true]{background:var(--pl-accent-dark)}
+  .ws-bar #wsPrint{background:var(--pl-soft);border:0;color:var(--pl-ink)}
+  .ws-bar #wsPrint:hover{background:#dde6dc}
+  #plScore{padding:4px 22px 0;background:var(--pl-paper);border:1px solid var(--pl-line);border-radius:18px;box-shadow:0 8px 28px rgba(25,59,60,.14);color:var(--pl-ink);font-family:Pretendard,system-ui,sans-serif}
+  #plScore[open]{padding-bottom:22px}
+  #plScore>summary{min-height:56px;font-size:18px;color:var(--pl-ink)}
+  .pl-sc-tools button{min-height:44px;border:0;border-radius:10px;background:var(--pl-soft);color:var(--pl-ink);font-weight:700}
+  .pl-sc-cell{border:1px solid #ced8d0;border-radius:8px;background:#f5f6ef}
+  .pl-sc-cell[data-state=o]{border:2px solid var(--pl-accent);background:#e8f2ec}
+  .pl-sc-cell[data-state=x]{border:2px solid #a8452c;background:#fbefe9}
+  #plGo{min-height:50px;padding:13px 26px;border-radius:10px;background:var(--pl-accent);font-weight:700;box-shadow:0 3px 10px rgba(39,102,91,.25)}
+  #plGo:hover{background:var(--pl-accent-dark)}
+  .pl-card{border-color:var(--pl-line);border-radius:14px;background:#fff}
+</style>
+</head>
+<body>
+<div class="ws-bar" id="wsBar">
+  <b id="wsTitle">Numbers of Magic · 시작점 확인 시험지</b>
+  <span class="ws-sub" id="wsSub">불러오는 중…</span>
+  <button id="plDiagBtn" type="button" aria-controls="plScore" aria-expanded="false" hidden>진단하기 · ○× 체크</button>
+  <button id="wsPrint" type="button">🖨 인쇄 · PDF로 저장</button>
+</div>
+<div id="wsBody"></div>
+
+<script src="engine/generators.js"></script>
+<script src="engine/rng.js?v=20261117-negkey"></script>
+<script src="engine/tex-tidy.js?v=20261120-opsp"></script>
+<script src="engine/tex-i18n.js?v=20261126-c37fit"></script>
+<script src="../geometry/worksheet/render.js"></script>
+<script>if(!window.GW_RENDER)document.write('<scr'+'ipt src="geometry/worksheet/render.js"></scr'+'ipt>');</script>
+<script src="engine/scene-model.js"></script>
+<script src="engine/threads/ns_ad.js?v=20261117-noneg"></script>
+<script src="engine/threads/sb.js"></script>
+<script src="engine/threads/ml.js?v=20261121-div"></script>
+<script src="engine/threads/dv.js?v=20261206-dv20-commonmul-unique"></script>
+<script src="engine/threads/fr.js?v=20261026-review2"></script>
+<script src="engine/threads/dc_mx.js?v=20261119-decform2"></script>
+<script src="engine/threads/el.js"></script>
+<script src="engine/threads/cre.js"></script>
+<script src="engine/threads/nl.js?v=20261025-elementary-review1"></script>
+<script src="engine/threads/g1-1-3.js?v=20261025-elementary-review1"></script>
+<script src="engine/threads/g1-4-6.js?v=20261115-dedupe"></script>
+<script src="engine/threads/g1-7-9.js"></script>
+<script src="engine/threads/g1-10-12.js"></script>
+<script src="engine/threads/g1-13-15.js"></script>
+<script src="engine/threads/wp.js?v=20261106-release-audit"></script>
+<script src="engine/threads/adv.js?v=20261125-daily20"></script>
+<script src="engine/threads/mid.js?v=20261206-middle-strategy"></script>
+<script src="engine/threads/middle-strategy.js?v=20261206-middle-curriculum"></script>
+<script src="engine/threads/lesson-strategy.js?v=20261206-lesson-connection"></script>
+<script src="engine/threads/mid2.js?v=20261026-review1"></script>
+<script src="engine/threads/mid3.js?v=20261026-review2"></script>
+<script src="engine/threads/mid4.js"></script>
+<script src="engine/threads/mid5.js"></script>
+<script src="engine/threads/mid6.js?v=20261116-fit"></script>
+<script src="engine/threads/mid7.js?v=20261026-review5"></script>
+<script src="engine/threads/mid8.js?v=20261026-review1"></script>
+<script src="engine/threads/mid9.js?v=20261206-middle-curriculum"></script>
+<script src="engine/threads/mid10.js?v=20261203-selfstudy"></script>
+<script src="engine/threads/mid11.js?v=20261026-review1"></script>
+<script src="engine/threads/mid12.js"></script>
+<script src="engine/threads/mid13.js?v=20261026-review1"></script>
+<script src="engine/threads/mid14.js"></script>
+<script src="engine/threads/mid15.js"></script>
+<script src="engine/threads/mid16.js"></script>
+<script src="engine/threads/mid17.js"></script>
+<script src="engine/threads/mid18.js"></script>
+<script src="engine/threads/mid19.js?v=20261026-review1"></script>
+<script src="engine/threads/mid20.js"></script>
+<script src="engine/threads/mid21.js"></script>
+<script src="engine/threads/mid22.js"></script>
+<script src="engine/threads/mid23.js"></script>
+<script src="data/threads.js?v=20261206-finalcopy"></script>
+<script src="data/g1/1-3-threads.js?v=20261203-names"></script>
+<script src="data/g1/4-6-threads.js?v=20261203-names"></script>
+<script src="data/g1/7-9-threads.js?v=20261203-names"></script>
+<script src="data/g1/10-12-threads.js?v=20261203-names"></script>
+<script src="data/g1/13-15-threads.js?v=20261203-names"></script>
+<script src="data/middle-concepts.js?v=20261203-reasons"></script>
+<script src="data/concept-visuals.js?v=20261203-selfstudy"></script>
+<script src="data/elementary-models.js?v=20261203-selfstudy"></script>
+<link rel="stylesheet" href="app/concept-visuals.css">
+<script src="data/middle-pacing.js"></script>
+<script src="data/graph-drawing.js?v=20261116-i18n"></script>
+<script src="data/math-tips.js?v=20261202-editorial"></script>
+<script src="data/wordable.js"></script>
+<script src="data/courses.js?v=20261206-middle-curriculum"></script>
+<script src="data/high-pacing.js?v=20261125-middaily20"></script>
+<script src="data/stages.js?v=20261106-release-audit"></script>
+<script src="data/story-comics.js?v=20261026-review1"></script>
+<script src="data/hero3d.js"></script>
+<script src="data/paper-tools.js?v=20261110-fracbar"></script>
+<script src="data/magazine.js"></script>
+<script src="data/lang-think.js?v=20261026-review1"></script>
+<script src="data/labs.js"></script>
+<script src="vendor/qrcode.js"></script>
+<!-- 분수·소수 문장제 프레임(2026-09-08) — exam.js 의 wordifyExtended 가 window.NM_WORD_FRAMES 를 본다. exam.js보다 먼저. -->
+<script src="app/word-frames-fraction.js"></script>
+<script src="app/word-frames-decimal.js?v=20261203-selfstudy"></script>
+<script src="app/word-frames-ratio.js"></script>
+<!-- 자릿값 색 힌트(2026-09-16) — 앱과 학습지가 같은 규칙을 쓰도록 공용. exam.js·main.js보다 먼저. -->
+<script src="app/place-color.js"></script>
+<!-- 독셈 과정 빈칸·색 힌트 표(2026-09-26) — exam.js applyProcessBlank 보다 먼저 -->
+<script src="data/creative-process.js"></script>
+<script src="data/high-foundations.js?v=20261203-high-order"></script>
+<script src="data/print-head.js?v=20261203-powers"></script>
+<script src="data/real-art.js?v=20261009-real4"></script>
+<script src="app/object-art.js?v=20261004-obj4"></script>
+<script src="app/g1/1-3.art.js"></script>
+<script src="app/g1/4-6.art.js"></script>
+<script src="app/g1/7-9.art.js"></script>
+<script src="app/g1/10-12.art.js"></script>
+<script src="app/g1/13-15.art.js"></script>
+<script src="app/g1/1-3.print.js?v=20261025-elementary-review1"></script>
+<script src="app/g1/4-6.print.js?v=20261025-elementary-review1"></script>
+<script src="app/g1/7-9.print.js?v=20261025-elementary-review1"></script>
+<script src="app/g1/10-12.print.js?v=20261126-nl54two"></script>
+<script src="app/g1/13-15.print.js"></script>
+<script src="app/paper-examples.js?v=20261112-draw-shapes"></script>
+<script src="engine/c0-cognitive.js?v=20261112-draw-shapes"></script>
+<script src="app/c0-paper.js?v=20261206-example-layout"></script>
+<script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
+<script src="data/middle-examples-b.js?v=20261206-c33-substitution-hint"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261206-tip-label"></script>
+<script src="app/animal-art.js"></script>
+<script src="data/placement-books.js?v=20261018-soma2019-dunoro1"></script>
+<script src="data/dunoro-courses.js?v=20261018-dunoro-arith1"></script>
+<script src="data/soma-p-2019.js?v=20261018-soma-p1"></script>
+<script src="data/book-volume-topics.js?v=20261018-volumes1"></script>
+<script src="data/placement-plan.js?v=20261027-ladder1"></script>
+<script src="data/placement-paths.js?v=20261106-release-audit"></script>
+<link rel="stylesheet" href="app/placement-ui.css?v=20261118-font1">
+<script src="data/study-projection.js?v=20261015-records1"></script>
+<script src="app/study-route.js?v=20261015-records1"></script>
+<!-- 추천 보기 아래 월별 진도 로드맵 — 온라인 진단 결과와 같은 모듈(2026-10-27) -->
+<script src="data/middle-extension.js?v=20261206-middle-curriculum"></script>
+<script src="app/learning-plan.js?v=20261102-carry1"></script>
+<script src="data/diagnostic-reference.js?v=20261022-intake1"></script>
+<script src="data/academy-arith-lines.js?v=20261117-cmp1"></script>
+<script src="app/academy-compare.js?v=20261117-cmp1"></script>
+<script src="app/diagnostic-roadmap.js?v=20261117-cmp1"></script>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var LANG = ['ko','en','zh'].indexOf(Q.get('l')) >= 0 ? Q.get('l') : 'ko';
+document.documentElement.lang = LANG;
+var NAME = (Q.get('n') || '').trim();
+var SEED = (Q.get('seed') || 'sheet1').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'sheet1';
+var PLAN = window.NM_PLACEMENT_PLAN, SPEC = window.NM_COURSE_SPEC || [];
+var T = function(ko, en, zh){ return LANG === 'en' ? en : LANG === 'zh' ? zh : ko; };
+document.getElementById('wsTitle').textContent = 'Numbers of Magic · ' + T('시작점 확인 시험지', 'Starting-point check sheet', '起点测评卷');
+document.getElementById('wsSub').textContent = T('불러오는 중…', 'Loading…', '正在加载…');
+document.getElementById('wsPrint').textContent = T('🖨 인쇄 · PDF로 저장', '🖨 Print · Save as PDF', '🖨 打印 · 另存为PDF');
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var L = function(o){ return o ? (o[LANG] || o.ko || '') : ''; };
+var CIRC = ['①','②','③','④','⑤','⑥'];
+/* 추천 결과의 목표·월별 계획 선택(2026-10-27). 목표는 URL(goal·target)로만 받고, 없으면 비워 둔다 —
+   기본값으로 채우지 않는다. 나이·학년은 이 탭에서만 기억한다(sessionStorage, 실패해도 화면은 그대로). */
+var SHEET_GOALS = ((window.NM_PLACEMENT_PATHS || {}).goals || []).map(function(g){ return g.id; });
+var SHEET_SEL = { goal: SHEET_GOALS.indexOf(Q.get('goal')) >= 0 ? Q.get('goal') : '', goalTarget: Q.get('goal') === 'competition' ? (Q.get('target') || '') : '',
+  cadence: ['w1','w2'].indexOf(Q.get('cadence')) >= 0 ? Q.get('cadence') : '' };
+try{ var savedProfile = JSON.parse(sessionStorage.getItem('nmSheetProfile') || 'null');
+  if(savedProfile && typeof savedProfile === 'object')['age','birthYear','profileGrade','entryYear','profileAt'].forEach(function(k){ if(savedProfile[k] != null)SHEET_SEL[k] = savedProfile[k]; });
+}catch(e){}
+function saveSheetProfile(){ try{ sessionStorage.setItem('nmSheetProfile', JSON.stringify({age:SHEET_SEL.age, birthYear:SHEET_SEL.birthYear, profileGrade:SHEET_SEL.profileGrade, entryYear:SHEET_SEL.entryYear, profileAt:SHEET_SEL.profileAt})); }catch(e){} }
+function syncGoalUrl(){
+  try{ var u = new URL(location.href);
+    if(SHEET_SEL.goal)u.searchParams.set('goal', SHEET_SEL.goal); else u.searchParams.delete('goal');
+    if(SHEET_SEL.goalTarget)u.searchParams.set('target', SHEET_SEL.goalTarget); else u.searchParams.delete('target');
+    history.replaceState(history.state, '', u.href); }catch(e){}
+}
+
+function fail(msg){ document.getElementById('wsBody').innerHTML = '<div class="ws-err">' + esc(msg) + '</div>'; document.getElementById('wsPrint').disabled = true; window.NM_WS_READY = 'error'; }
+if(!PLAN) return fail(T('진단 자료를 불러오지 못했어요.', 'Could not load the diagnostic data.', '无法加载测评数据。'));
+var STAGES = PLAN.stages();
+var BASE = Q.get('b') || 'f-split9';
+if(!STAGES.some(function(s){ return s.id === BASE; })) BASE = STAGES[0].id;
+/* 두뇌로 완료 과정(dunoro=1~25): 과정표의 연산으로 이전 6 · 과정 N 10 · 다음 4를 낸다. b보다 우선한다. */
+var DUNORO = /^(?:[1-9]|1\d|2[0-5])$/.test(Q.get('dunoro') || '') ? Number(Q.get('dunoro')) : 0;
+var SOMA_P = !DUNORO && /^[1-8]$/.test(Q.get('somaP') || '') ? Number(Q.get('somaP')) : 0;
+var BOOK_COUNTS = {'soma-k':8,'soma-a':8,'soma-b':8,'soma-c':8,'soma-d':6,'miracle-pre-2023':5,'miracle-elem-2021':12};
+var BOOK_SERIES = !DUNORO && !SOMA_P && Object.prototype.hasOwnProperty.call(BOOK_COUNTS,Q.get('bookSeries')) ? Q.get('bookSeries') : '';
+var BOOK_VOLUME = BOOK_SERIES && /^(?:[1-9]|1[0-2])$/.test(Q.get('bookVolume') || '') && Number(Q.get('bookVolume')) <= BOOK_COUNTS[BOOK_SERIES] ? Number(Q.get('bookVolume')) : 0;
+if(!BOOK_VOLUME) BOOK_SERIES = '';
+/* 연산을 안 배운 5·6·7세 사다리 진단(ladder=a5|a6|a7): 쉬운 단계부터 그 나이 교재 수준까지 20문항 (2026-10-27) */
+var LADDER = !DUNORO && !SOMA_P && !BOOK_SERIES && PLAN.ladderCodes && PLAN.ladderCodes().indexOf(Q.get('ladder')) >= 0 ? Q.get('ladder') : '';
+/* URL의 교재 정보는 등록된 선택지만 사용한다. 교재 번호는 앱 진단 기준 b와 별개다. */
+function validatedBook(raw, legacy){
+  var books = window.NM_PLACEMENT_BOOKS;
+  if(!books || !raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  if(!legacy && raw.bookStatus !== 'completed') return null;
+  var seriesId = raw.series, stepId = raw.step;
+  if(typeof seriesId !== 'string' || typeof stepId !== 'string') return null;
+  var series = books.series.find(function(row){ return row.id === seriesId; });
+  if(!series) return null;
+  var editionId = legacy ? '' : raw.editionId;
+  if(editionId == null) editionId = '';
+  if(typeof editionId !== 'string' || !['','2019','2013','other'].includes(editionId)) return null;
+  var editions = typeof books.getEditions === 'function' ? books.getEditions(seriesId) : [];
+  var edition = editionId && Array.isArray(editions) ? editions.find(function(row){ return row.id === editionId; }) : null;
+  if(editionId && !edition) return null;
+  var steps = books.getSteps(seriesId, editionId);
+  var step = Array.isArray(steps) && steps.find(function(row){ return row.id === stepId; });
+  if(!step) return null;
+  var courses = books.getBookCourses(seriesId, stepId);
+  if(!Array.isArray(courses)) return null;
+  var course = legacy && raw.bookCourseNumber != null && /^\d+$/.test(String(raw.bookCourseNumber)) ? Number(raw.bookCourseNumber) : raw.bookCourseNumber;
+  if(courses.length){
+    if(!Number.isInteger(course) || !courses.includes(course)) return null;
+  } else if(!legacy && course != null) return null;
+  var label = L(series.label) + ' · ' + (edition ? L(edition.label) + ' · ' : '') + L(step.label);
+  if(courses.length) label += ' · ' + T('교재 과정 ', 'book course ', '教材课程 ') + course;
+  return label;
+}
+function selectedBookLabels(){
+  var route = Q.get('route');
+  if(route && route !== 'book') return [];
+  var packed = Q.get('books');
+  if(packed !== null){
+    if(packed.length > 5000) return [];
+    var entries;
+    try{ entries = JSON.parse(packed); }catch(e){ return []; }
+    if(!Array.isArray(entries) || entries.length > 8) return [];
+    return entries.map(function(entry){ return validatedBook(entry, false); }).filter(Boolean);
+  }
+  var old = { series:Q.get('series'), step:Q.get('step'), bookCourseNumber:Q.get('bookCourseNumber') };
+  var label = validatedBook(old, true);
+  return label ? [label] : [];
+}
+function schoolScopeLabel(){
+  if(Q.get('route') !== 'school') return '';
+  var grade = Q.get('grade'), semester = Q.get('semester');
+  var match = /^(e([1-6])|m([1-3])|h([1-3]))$/.exec(grade || '');
+  if(!match || !['1','2'].includes(semester)) return '';
+  var group = match[2] ? T('초등','Elementary grade ','小学') : match[3] ? T('중등','Middle school grade ','初中') : T('고등','High school grade ','高中');
+  var year = match[2] || match[3] || match[4];
+  return LANG === 'ko' ? group + ' ' + year + '학년 · ' + semester + '학기' :
+    LANG === 'zh' ? group + year + '年级 · 第' + semester + '学期' : group + year + ' · semester ' + semester;
+}
+var COMPLETED_BOOKS = selectedBookLabels(), SCHOOL_SCOPE = schoolScopeLabel();
+function mixedBookSources(){
+  if(Q.get('route') !== 'book') return [];
+  var packed=Q.get('books'), entries;
+  if(!packed || packed.length>5000) return [];
+  try{entries=JSON.parse(packed);}catch(e){return [];}
+  if(!Array.isArray(entries)||entries.length<2||entries.length>8) return [];
+  var catalog=window.NM_PLACEMENT_BOOKS, sources=[], seen=new Set();
+  for(var entry of entries){
+    if(!validatedBook(entry,false)) return [];
+    var source=catalog.diagnosticSource(entry);
+    if(!source) return [];
+    var key=source.series+':'+source.course;
+    if(seen.has(key)) return [];
+    seen.add(key);sources.push(source);
+  }
+  return sources;
+}
+var AVAILABLE_MIX_SOURCES=mixedBookSources();
+var MIX_SOURCES=Q.get('mixBooks')==='1'&&!DUNORO&&!SOMA_P&&!BOOK_SERIES&&!LADDER?AVAILABLE_MIX_SOURCES:[];
+function sourceHtml(stage){
+  var bookPart = COMPLETED_BOOKS.length ? '<div class="pl-books"><b>' + esc(T('완료한 교재', 'Completed books', '已完成的教材')) + ' (' + COMPLETED_BOOKS.length + '):</b><ol class="pl-book-list">' +
+    COMPLETED_BOOKS.map(function(label){ return '<li>' + esc(label) + '</li>'; }).join('') + '</ol></div>' : '';
+  var schoolPart = SCHOOL_SCOPE ? '<div class="pl-school"><b>' + esc(T('선택한 교과 진도', 'Selected school progress', '所选学校进度')) + ':</b> ' + esc(SCHOOL_SCOPE) + '</div>' : '';
+  var book = PLAN_NOW && PLAN_NOW.book;
+  var otherBooksNote = book && book.series!=='mixed' && COMPLETED_BOOKS.length > 1 ? '<br>' + esc(T('함께 기록한 다른 교재는 이 문항의 출제 기준에 포함되지 않았어요.', 'Other recorded books did not determine these questions.', '同时记录的其他教材未用于本次出题。')) : '';
+  var scope = book ? '<div class="pl-app-scope"><b>' + esc(L(book.title)) + ':</b> ' +
+    esc(book.mix ? L(book.mix) : T('이전 6 · 과정 ' + book.course + ' 10 · 다음 4', 'Earlier 6 · Course ' + book.course + ' 10 · Next 4', '之前6 · 课程' + book.course + ' 10 · 之后4')) +
+    '<br>' + esc(L(book.notice)) + otherBooksNote + '</div>' :
+    '<div class="pl-app-scope"><b>' + esc(T('앱 진단 기준 주제', 'App diagnostic topic', '应用测评基准主题')) + ':</b> ' + esc(L(stage.label)) +
+    ' · ' + esc(T('이전 6 · 현재 10 · 다음 4', 'Earlier 6 · Current 10 · Next 4', '之前6 · 当前10 · 之后4')) + '</div>';
+  return '<div class="pl-source">' + bookPart + schoolPart + scope + '</div>';
+}
+
+/* ── 급 — 학습지와 같은 세 갈래(유아·저학년 / 초등 중고학년 / 중등 이상). 시작 범위의 과정 tier 로 정한다 ── */
+function bandOf(stage){
+  if(stage.kind === 'foundation') return 'young';
+  var id = +String(stage.course).slice(1), spec = SPEC.find(function(c){ return c.id === id; });
+  var tier = spec && spec.tier || '';
+  if(/^level[01]$/.test(tier)) return 'young';
+  if(/^level[23]$/.test(tier)) return 'mid';
+  return 'senior';
+}
+/* 쪽 용량 — 유아 기초는 그림이 커서 5, 저학년 7, 그 위 10. 문항마다 무게가 달라(큰 그림 문항·식 문항) 쪽을 무게로 채운다 */
+function layoutOf(stage){
+  var b = bandOf(stage);
+  if(stage.kind === 'foundation') return { band:b, cap:5, cls:'pl-found' };
+  if(b === 'young') return { band:b, cap:7, cls:'pl-young' };
+  return { band:b, cap:10, cls:'pl-' + b };
+}
+function weight(it, layout){
+  var picture = it.responseMode !== 'number';
+  if(layout.cls === 'pl-found') return picture ? 1 : 1.35;      /* 식 문항은 식 + 풀이 줄이 더 큼 */
+  if(layout.cls === 'pl-young') return picture ? 1.45 : 1;      /* 이전 구간이 유아 기초 그림인 경우 */
+  return 1;
+}
+function paginate(items, layout){
+  var pages = [], cur = [], w = 0;
+  items.forEach(function(it){
+    var x = weight(it, layout);
+    if(cur.length && w + x > layout.cap + 0.001){ pages.push(cur); cur = []; w = 0; }
+    cur.push(it); w += x;
+  });
+  if(cur.length) pages.push(cur);
+  return pages;
+}
+
+/* ── 그림 조각 ── */
+function art(symbol){
+  if(typeof symbol === 'string' && symbol.indexOf('animal:') === 0 && window.NM_ANIMALS && NM_ANIMALS.kinds.indexOf(symbol.slice(7)) >= 0)
+    return '<span class="pl-art">' + NM_ANIMALS.svg(symbol.slice(7)) + '</span>';
+  return esc(symbol);
+}
+function tokens(n, symbol){
+  symbol = symbol || '●'; var h = '';
+  for(var i = 0; i < n; i++) h += symbol === '●' ? '<span class="pl-dot"></span>' : '<span class="pl-obj">' + art(symbol) + '</span>';
+  return '<span class="pl-tokens">' + h + '</span>';
+}
+function ansBoxes(n){ var h = ''; for(var i = 0; i < n; i++) h += '<span class="pl-ansbox"></span>'; return h; }
+function tex(t){ return '<span class="pl-tex" data-tex="' + esc(t) + '"></span>'; }
+
+/* ── 문항 하나 — 온라인 진단(app/placement-ui.js)과 같은 문항·같은 표상, 종이에 맞게 쓰기·○ 로 답한다 ── */
+function itemBody(it){
+  var d = it.renderData, m = it.responseMode, p = esc(L(it.prompt)), scene = '', ans = '';
+  if(m === 'count-tap'){
+    scene = '<div class="pl-row"><span class="pl-target">' + art(d.targetSymbol) + '</span><span class="pl-board">' + d.items.map(function(x){ return '<span class="pl-obj pl-tapme">' + art(x.symbol) + '</span>'; }).join('') + '</span></div>';
+    p = esc(T('목표 그림과 같은 그림을 모두 ○ 해요.', 'Circle every object that matches the target picture.', '把与目标图形相同的物体全部圈出来。'));
+    ans = '<div class="pl-ansline">' + esc(T('○ 한 개수', 'How many circled', '圈出的个数')) + ' ' + ansBoxes(1) + '</div>';
+  } else if(m === 'make'){
+    scene = '<div class="pl-row"><span class="pl-bignum">' + esc(d.target) + '</span><span class="pl-drawbox"></span></div>';
+    p = esc(T('말한 수만큼 그려요.', 'Draw the requested quantity.', '画出指定的数量。'));
+  } else if(m === 'match-number'){
+    scene = '<div class="pl-row"><span class="pl-bignum">' + esc(d.target) + '</span><span class="pl-choices">' + d.dots.map(function(n,i){ return '<span class="pl-choice"><i>' + CIRC[i] + '</i>' + tokens(n) + '</span>'; }).join('') + '</span></div>';
+    p = esc(T('숫자와 같은 개수의 점 그림 하나에 ○ 해요.', 'Circle the dot picture matching the numeral.', '圈出与数字数量相同的点图。'));
+  } else if(m === 'compare'){
+    scene = '<div class="pl-row pl-compare"><span class="pl-choice"><i>' + esc(T('왼쪽','Left','左')) + '</i>' + tokens(d.left, d.symbol) + '</span><span class="pl-choice"><i>' + esc(T('오른쪽','Right','右')) + '</i>' + tokens(d.right, d.symbol) + '</span></div>';
+    p = esc(d.ask === 'more' ? T('더 많은 쪽에 ○ 해요.', 'Circle the side with more.', '圈出数量更多的一边。') : T('더 적은 쪽에 ○ 해요.', 'Circle the side with fewer.', '圈出数量更少的一边。'));
+  } else if(m === 'sequence'){
+    scene = '<div class="pl-seq">' + d.seq.map(function(n,i){ return i === d.blank ? '<span class="pl-ansbox"></span>' : '<b>' + esc(n) + '</b>'; }).join('') + '</div>';
+  } else if(m === 'split'){
+    scene = '<div class="pl-bond"><div class="pl-whole"><b>' + esc(d.whole) + '</b>' + tokens(d.whole, d.symbol) + '</div><div class="pl-parts"><div><b>' + esc(d.known) + '</b>' + tokens(d.known, d.symbol) + '</div><div><span class="pl-ansbox"></span></div></div></div>';
+  } else if(m === 'join'){
+    scene = '<div class="pl-join">' + tokens(d.left, d.symbol) + '<em>+</em>' + tokens(d.right, d.symbol) + '<em>=</em><span class="pl-ansbox"></span></div>';
+  } else if(m === 'ten-bond'){
+    var f = ''; for(var i = 0; i < 10; i++) f += '<span class="pl-cell">' + (i < d.filled ? '<i></i>' : '') + '</span>';
+    scene = '<div class="pl-row"><div class="pl-tenframe">' + f + '</div><div class="pl-ansline">' + esc(T('빈 칸', 'Empty', '空格')) + ' ' + ansBoxes(1) + '</div></div>';
+  } else if(m === 'number'){
+    scene = '<div class="pl-formula">' + tex(d.tex) + '</div>' + (d.steps && d.steps.length ? '<div class="pl-steps">' + d.steps.map(function(x){ return '<div>' + tex(x.tex) + '</div>'; }).join('') + '</div>' : '');
+  } else {
+    scene = '<div class="pl-unsupported">?</div>';
+  }
+  return '<p class="pl-prompt">' + p + '</p>' + scene + ans;
+}
+function itemHtml(it, n){
+  return '<li class="pl-q"><span class="pl-no">' + n + '</span><div class="pl-qbody">' + itemBody(it) + '</div></li>';
+}
+
+/* ── 쪽 틀 — 학습지(주간 매거진형)와 같은 띠·금 줄·명조 제목·푸터 ── */
+var CODE = '';
+function page(inner, pageNo, pageTotal, stage, cls){
+  return '<div class="nm-w2-page pl-page ' + cls + '">' +
+    '<div class="nm-mzs-band"><b>' + esc(T('넘버스 오브 매직 · 학습 시작점 확인', 'Numbers of Magic · Starting-point check', '数之魔法 · 学习起点测评')) + '</b><span>' + esc(L(stage.label)) + '</span></div>' +
+    '<div class="nm-mzs-dash"></div>' + inner +
+    '<div class="nm-w2-foot"><span class="nm-w2-foot-code">' + esc(CODE) + '</span><span class="pl-pg">' + pageNo + ' / ' + pageTotal + '</span></div></div>';
+}
+function firstHeader(stage, layout){
+  var t1 = T('지금 어디서 시작하면 좋을까요?', 'Where should we start?', '从哪里开始最合适？');
+  var sub = T('선택한 진단 범위와 그 앞뒤를 20문항으로 확인해요. 아직 배우지 않은 문제는 건너뛰어도 좋아요.',
+              'These 20 questions check the selected diagnostic scope and its adjacent topics. Skip topics not yet learned.',
+              '用20道题检查所选测评范围及相邻内容。尚未学过的题目可以跳过。');
+  if(PLAN_NOW && PLAN_NOW.ladder) sub = T('쉬운 문제부터 차례로 조금씩 어려워져요. 모르는 문제는 건너뛰어도 좋아요.',
+              'Questions start easy and get a little harder each step. Skip any you do not know.',
+              '题目从简单开始逐步变难，不会的题可以跳过。');
+  return '<h1 class="nm-mzs-title">' + esc(t1) + '</h1><p class="pl-sub">' + esc(sub) + '</p>' +
+    sourceHtml(stage) +
+    '<div class="pl-fields"><span>' + esc(T('이름','Name','姓名')) + ' <u>' + esc(NAME) + '</u></span><span>' + esc(T('날짜','Date','日期')) + ' <u></u></span><span>' + esc(T('맞힌 수','Score','得分')) + ' <u></u> / 20</span></div>';
+}
+
+/* ── 보호자·교사용 쪽 — 정답과 ○×, 영역별 칸 ── */
+function ansText(it){
+  var a = it.answer;
+  if(it.responseMode === 'match-number') return CIRC[a] || String(a + 1);
+  if(it.responseMode === 'compare') return a === 1 ? T('왼쪽','Left','左') : T('오른쪽','Right','右');
+  if(it.responseMode === 'count-tap') return a + T('개 (목표 그림만 ○)', ' (circle target only)', '个（只圈目标图形）');
+  if(Array.isArray(a)) return a.join(', ');
+  return String(a);
+}
+function keyPage(plan, stage){
+  var BL = { previous: T('이전','Earlier','之前'), current: T('현재','Current','现在'), next: T('다음','Next','之后') };
+  var rows = plan.items.map(function(it, i){
+    var bandText = plan.ladder ? T((it.ladderStep + 1) + '단계', 'Step ' + (it.ladderStep + 1), '第' + (it.ladderStep + 1) + '阶段') : BL[it.band];
+    return '<tr class="pl-b-' + it.band + '"><td>' + (i + 1) + '</td><td>' + esc(bandText) + '</td><td>' + esc(L(it.label)) + '</td><td class="pl-ak">' + esc(ansText(it)) + '</td><td class="pl-mark">○ × ' + esc(T('모름','?','不会')) + '</td></tr>';
+  }).join('');
+  return '<h1 class="nm-mzs-title">' + esc(T('보호자용 정답과 채점', 'Answers and marking for parents', '家长用答案与评分')) + '</h1>' +
+    '<p class="pl-sub">' + esc(T('아이에게 먼저 보여 주지 마세요. 모르는 문제는 틀린 문제와 다르게 ‘모름’에 표시해요. 결과는 20문항에 근거한 연습 제안이며, 숙달이나 입학을 판정하지 않아요.',
+      'Do not show this to the child first. Mark “?” for skipped items — it is different from wrong. The result is a practice suggestion from 20 questions, not a mastery or admission judgement.',
+      '请先不要给孩子看。不会的题标“不会”，与做错不同。结果只是基于20题的练习建议，不代表掌握程度或入学判断。')) + '</p>' + sourceHtml(stage) +
+    '<table class="pl-key"><thead><tr><th>#</th><th>' + esc(plan.ladder ? T('단계','Step','阶段') : T('구간','Band','区间')) + '</th><th>' + esc(T('영역','Topic','内容')) + '</th><th>' + esc(T('정답','Answer','答案')) + '</th><th>' + esc(T('채점','Mark','评分')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    (plan.ladder ? '<p class="pl-sub">' + esc(T('단계마다 2문항 이상(1문항 단계는 그 문항) 틀리거나 모르면 그 단계부터 시작해요. 화면 위 ‘진단하기’ 단추를 눌러 ○×를 넣으면 시작 단계를 바로 볼 수 있어요(인쇄에는 나오지 않아요).',
+      'Start at the first step with two or more wrong or unknown answers (or the single item in a one-question step). On screen, “Mark the printed sheet” at the top shows the starting step (it is not printed).',
+      '从第一个错或不会两题以上（单题阶段为该题）的阶段开始。在屏幕最上方“为打印的试卷评分”填入○×即可看到起始阶段（不会打印）。')) + '</p>' :
+    '<div class="pl-tally"><span>' + esc(T('이전','Earlier','之前')) + ' <u></u>/6</span><span>' + esc(T('현재','Current','现在')) + ' <u></u>/10</span><span>' + esc(T('다음','Next','之后')) + ' <u></u>/4</span><span>' + esc(T('모름','Skipped','跳过')) + ' <u></u></span></div>' +
+    '<p class="pl-sub">' + esc(T('다음 4문항은 아직 배우지 않았을 수 있는 범위예요. 다음 구간의 오답을 지금 약점으로 보지 않아요. 화면 위 ‘진단하기’ 단추를 눌러 ○×를 넣으면 추천 시작 회차를 바로 볼 수 있어요(인쇄에는 나오지 않아요).',
+      'The last 4 questions may cover content not yet taught; do not treat misses there as current weaknesses. On screen, “Mark the printed sheet” at the top shows the suggested starting session (it is not printed).',
+      '最后4题可能是尚未学到的内容，这里做错不算当前弱点。在屏幕最上方“为打印的试卷评分”填入○×即可看到建议的起始课次（不会打印）。')) + '</p>');
+}
+
+/* ── 조립 ── */
+var PLAN_NOW = null;
+function build(){
+  PLAN_NOW = LADDER ? PLAN.buildLadder(LADDER, SEED) : DUNORO ? PLAN.buildBook('dunoro', DUNORO, SEED) : SOMA_P ? PLAN.buildBook('soma-p', SOMA_P, SEED) : BOOK_SERIES ? PLAN.buildBook(BOOK_SERIES, BOOK_VOLUME, SEED) : MIX_SOURCES.length ? PLAN.buildBooks(MIX_SOURCES, SEED) : PLAN.build(BASE, SEED);
+  var stage = LADDER || DUNORO || SOMA_P || BOOK_SERIES || MIX_SOURCES.length ? PLAN_NOW.baseline : STAGES.find(function(s){ return s.id === BASE; });
+  var layout = LADDER ? { band:'young', cap:7, cls:'pl-young' } : layoutOf(stage);
+  CODE = 'PL-' + (LADDER ? 'ladder-' + LADDER : DUNORO ? 'dunoro' + DUNORO : SOMA_P ? 'somaP' + SOMA_P : BOOK_SERIES ? BOOK_SERIES + BOOK_VOLUME : MIX_SOURCES.length ? 'mixed' + MIX_SOURCES.length : BASE) + '-' + SEED + '-' + LANG;
+  var old = document.querySelector('.nm-print-sheet'); if(old) old.remove();
+  var sheet = document.createElement('div');
+  sheet.className = 'nm-print-sheet nm-print-age-' + layout.band + ' ' + layout.cls;
+  sheet.setAttribute('lang', LANG);
+  var groups = paginate(PLAN_NOW.items, layout), total = groups.length + 1, at = 0, html = '';
+  groups.forEach(function(slice, pi){
+    var inner = (pi === 0 ? firstHeader(stage, layout) : '') +
+      '<ol class="pl-list pl-n' + slice.length + '">' + slice.map(function(it, i){ return itemHtml(it, at + i + 1); }).join('') + '</ol>';
+    at += slice.length; html += page(inner, pi + 1, total, stage, layout.cls);
+  });
+  html += page(keyPage(PLAN_NOW, stage), total, total, stage, layout.cls + ' pl-keypage');
+  sheet.innerHTML = html;
+  document.body.appendChild(sheet);
+  sheet.querySelectorAll('[data-tex]').forEach(function(el){
+    try{ window.katex.render(el.getAttribute('data-tex'), el, { throwOnError:false, displayMode:false }); }catch(e){ el.textContent = el.getAttribute('data-tex'); }
+  });
+  document.title = 'Numbers of Magic — ' + CODE;
+  document.getElementById('wsSub').textContent = (PLAN_NOW.book ? L(PLAN_NOW.book.title) : L(stage.label)) + ' · ' + SEED;
+  renderScorer(stage);
+}
+
+/* ── 화면 전용: ○×를 눌러 추천 보기(인쇄에는 안 나온다). 온라인 진단과 같은 summarize 를 쓴다 ── */
+function renderScorer(stage){
+  /* 채점은 화면 맨 위(인쇄 쪽들보다 앞) — 인쇄한 뒤 아래로 끝까지 내리지 않게. 칸마다 정답을 같이 보여 답지 쪽도 안 찾게 한다.
+     칸을 누를 때마다 ○ → X → 비움. (2026-10-27 원장 「아래로 쭉 내리게 하지 말고 좀 간결하게」) */
+  var box = document.getElementById('plScore');
+  if(!box){ box = document.createElement('details'); box.id = 'plScore'; }
+  var sheetEl = document.querySelector('.nm-print-sheet');
+  if(box.parentNode !== document.body || box.nextElementSibling !== sheetEl) document.body.insertBefore(box, sheetEl);
+  var items = PLAN_NOW.items;
+  var marks = items.map(function(){return '';});
+  var key = document.querySelector('.pl-keypage'); if(key)key.id = 'plAnswerKey';
+  var MARK_NAME = { '': T('채점 안 함','not marked','未评分'), o: T('맞음','correct','正确'), x: T('틀림','wrong','错误') };
+  var shortAns = function(it){ return it.responseMode === 'count-tap' ? it.answer + T('개','','个') : ansText(it); };
+  box.innerHTML = '<summary>' + esc(T('푼 시험지 ○× 체크 · 접기', 'Mark the solved sheet ○× · close', '为做完的试卷打○× · 收起')) + '</summary>' +
+    '<p class="pl-sc-help">' + esc(T('칸을 한 번 누르면 ○, 두 번 누르면 X, 한 번 더 누르면 지워져요. 모르는 문제는 비워 두세요. 칸의 작은 글씨가 정답이에요.',
+      'Tap a cell once for ○, twice for X, again to clear. Leave unknown answers blank. The small text in each cell is the answer.',
+      '点一次为○，两次为X，再点一次清除。不会的题留空。格子里的小字是正确答案。')) + '</p>' +
+    '<div class="pl-sc-tools"><button type="button" data-mark-all="o">' + esc(T('모두 ○로 채우기','Mark all ○','全部标○')) + '</button><button type="button" data-mark-all="">' + esc(T('모두 지우기','Clear all','全部清除')) + '</button><a href="#plAnswerKey">' + esc(T('답지 쪽 보기', 'Answer-key page', '答案页')) + '</a></div>' +
+    '<div class="pl-sc-grid" role="group" aria-label="' + esc(T('문항별 채점','Marks by question','逐题评分')) + '">' + items.map(function(it, i){
+      return '<button type="button" class="pl-sc-cell" data-mark-cell="' + i + '" data-state="" aria-label="' + esc((i + 1) + T('번 · 정답 ',' · answer ',' · 答案 ') + shortAns(it) + ' · ' + MARK_NAME['']) + '"><b>' + (i + 1) + '</b><span class="pl-sc-ans">' + esc(shortAns(it)) + '</span><i class="pl-sc-mark" aria-hidden="true"></i></button>';
+    }).join('') + '</div><p class="pl-sc-count" aria-live="polite"></p><button type="button" id="plGo">' + esc(T('추천 보기', 'Show suggestion', '查看建议')) + '</button><div id="plOut" tabindex="-1"></div><section id="plRoadmap" class="pd-calendar" hidden></section><div id="plPlanner"></div>';
+  /* 도구줄의 「진단하기」가 이 상자를 연다·닫는다 */
+  var diagBtn = document.getElementById('plDiagBtn');
+  if(diagBtn){
+    diagBtn.hidden = false; diagBtn.textContent = T('진단하기 · ○× 체크', 'Diagnose · mark ○×', '开始诊断 · 打○×');
+    var syncDiag = function(){ diagBtn.setAttribute('aria-expanded', box.open ? 'true' : 'false'); };
+    diagBtn.onclick = function(){ box.open = !box.open; syncDiag(); if(box.open){ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; box.scrollIntoView({block:'start', behavior:reduce ? 'auto' : 'smooth'}); var first = box.querySelector('summary'); if(first)first.focus({preventScroll:true}); } };
+    box.ontoggle = syncDiag; syncDiag();
+  }
+  var out = box.querySelector('#plOut'), roadmap = box.querySelector('#plRoadmap'), planner = box.querySelector('#plPlanner');
+  var clearPlanner = function(){ if(planner.__studyRoutePanel)planner.__studyRoutePanel.dispose(); planner.replaceChildren(); };
+  var clearResult = function(){ out.textContent = ''; roadmap.replaceChildren(); roadmap.hidden = true; clearPlanner(); };
+  /* 추천 결과 — 맨 위에 「진단으로 확인한 시작 수준」과 「선택한 학습 목표」, 그 아래 세부 결과와
+     월별 진도 로드맵(온라인 진단과 같은 NM_DIAGNOSTIC_ROADMAP)과 보호자용 목표·속도 비교(NM_STUDY_ROUTE).
+     move: 'result' = 결과 머리로 이동(추천 보기), 'goal' = 목표만 바꿈(화면 위치 유지) (2026-10-27) */
+  var showResult = function(move){
+    clearResult();
+    try{
+      var analysis = window.NM_PLACEMENT_PATHS.paperAnalysis(PLAN_NOW, marks, {goal:SHEET_SEL.goal || undefined, goalTarget:SHEET_SEL.goalTarget, cadence:SHEET_SEL.cadence || undefined});
+      var r = analysis.result, rec = analysis.path.main, b = r.bands;
+      out.innerHTML = resultHead(analysis) + (rec.ladder ? '<div class="pl-detail"><p class="pl-reason">' + esc(L(analysis.limitation)) + '</p></div>' : '<div class="pl-detail"><p><b>' + esc(T('이전','Earlier','之前')) + '</b> ' + b.previous.correct + '/' + b.previous.asked + ' · <b>' + esc(T('현재','Current','现在')) + '</b> ' + b.current.correct + '/' + b.current.asked + ' · <b>' + esc(T('다음','Next','之后')) + '</b> ' + b.next.correct + '/' + b.next.asked + ' · ' + esc(T('모름','Unknown','不会')) + ' ' + (b.previous.skipped + b.current.skipped + b.next.skipped) + '</p>' +
+        '<p><b>' + esc(T('본진도 후보','Main-study candidate','主要进度候选')) + '</b> ' + esc((rec.course || '') + ' · ' + T('회차','session','课次') + ' ' + (rec.session || '')) + (rec.label ? ' · ' + esc(L(rec.label)) : '') + '</p><p class="pl-reason">' + esc(L(analysis.comment)) + '</p><p>'+esc(L(analysis.limitation))+'</p><h3>'+esc(T('지금은 유지 · 관찰','Maintain · observe for now','先保持并观察'))+'</h3><p>'+esc(L(analysis.workload.reasons[0]))+'</p><p>'+esc(L(analysis.workload.note))+'</p><ul>'+analysis.path.support.map(function(row){return '<li>'+esc(L(row.label))+' · X '+row.wrong+' · '+esc(T('모름','Unknown','不会'))+' '+row.skipped+'</li>';}).join('')+'</ul></div>');
+      wireGoal();
+      if(analysis.path.assessment.answered > 0 && window.NM_DIAGNOSTIC_ROADMAP && window.NM_LEARNING_PLAN){
+        roadmap.hidden = false;
+        window.NM_DIAGNOSTIC_ROADMAP.mount(roadmap, {selection:SHEET_SEL, course:rec.course, session:rec.session, lang:LANG, settings:{},
+          save:saveSheetProfile, onGoalChange:function(){ SHEET_SEL.goalTarget = ''; syncGoalUrl(); showResult('goal'); }});
+      }
+      window.NM_STUDY_ROUTE.mount(planner, {lang:LANG, course:rec.course, session:rec.session});
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(move === 'result'){ out.scrollIntoView({block:'start', behavior:reduce ? 'auto' : 'smooth'}); out.focus({preventScroll:true}); }
+      else if(move === 'goal'){ var g = out.querySelector('#plGoalCard'); if(g)g.focus({preventScroll:true}); }
+    }catch(e){ out.textContent = String(e && e.message || e); }
+  };
+  /* 시작 수준 = 진단 사다리의 출발 칸(무엇을 하는 수준인지) + 수의 마법 과정·회차 + 그 근거 표본.
+     목표는 고른 값만 보여 준다. 고르지 않았으면 기본값으로 채우지 않고 고르게 한다. */
+  function resultHead(analysis){
+    var path = analysis.path, rec = path.main, b = analysis.result.bands, answered = path.assessment.answered;
+    var course = (window.NM_COURSES || {})[rec.course], no = Number(String(rec.course).slice(1));
+    var group = (window.NM_STAGES || []).find(function(s){ return s.courses && no >= s.courses.from && no <= s.courses.to; });
+    var title = course ? L(course.title) : rec.course;
+    /* 채점 결과가 권하는 출발(이전·현재 오답 중 가장 이른 곳)이 기준 범위와 다르면 「먼저 보강할 곳」으로 함께 보인다.
+       로드맵 출발점은 온라인 진단 결과와 같이 기준 범위(path.main)다. */
+    var fix = analysis.result.recommendation, fixCourse = fix && (window.NM_COURSES || {})[fix.course];
+    if(!fix || !answered || rec.ladder || (fix.course === rec.course && fix.session === rec.session))fix = null;
+    /* 사다리 진단: 단계마다 ○ 수와 처음 막힌 단계(시작점) */
+    var lad = rec.ladder, ladderHtml = lad ? '<ol class="pl-ladder">' + lad.steps.map(function(x, i){ return '<li class="' + (i === lad.start ? 'is-start' : i < lad.start ? 'is-pass' : 'is-later') + '"><span>' + esc(L(x.label)) + '</span><b>' + x.correct + '/' + x.asked + '</b>' + (i === lad.start ? '<em>' + esc(T('시작','Start','起点')) + '</em>' : '<span></span>') + '</li>'; }).join('') + '</ol>' +
+      '<p class="pl-muted">' + esc(lad.start >= lad.steps.length ? T('모든 단계를 2문항 이상 놓치지 않았어요. 다음 교재 수준에서 시작해요.','No step had two or more misses. Start at the next book level.','所有阶段都没有错两题以上，从下一本教材水平开始。') : T('처음으로 2문항 이상(1문항 단계는 그 문항) 틀리거나 모른 단계에서 시작해요.','Start at the first step with two or more wrong or unknown answers.','从第一个错或不会两题以上的阶段开始。')) + '</p>' : '';
+    var fixNo = fix ? Number(String(fix.course).slice(1)) : 0, fixTitle = fixCourse ? L(fixCourse.title) : (fix ? fix.course : '');
+    /* 현재 진도 20문항 중 10문항이 다룬 연산: 유형 이름(첫 레벨 이름 → 끝 레벨 이름) */
+    var skills = [];
+    (rec.practiceSessions || []).forEach(function(x){
+      var th = (window.NM_THREADS || {})[x.t]; if(!th)return;
+      var lv = (th.levels || []).find(function(v){ return v.id === x.lv; }), lvName = lv && lv.label ? L(lv.label) : '';
+      var row = skills.find(function(s){ return s.t === x.t; });
+      if(!row){ skills.push({t:x.t, name:L(th.name), levels:lvName ? [lvName] : []}); }
+      else if(lvName && row.levels.indexOf(lvName) < 0)row.levels.push(lvName);
+    });
+    var skillText = skills.slice(0, 4).map(function(s){ return s.name + (s.levels.length ? '(' + (s.levels.length > 1 ? s.levels[0] + ' → ' + s.levels[s.levels.length - 1] : s.levels[0]) + ')' : ''); }).join(' · ');
+    var cur = b.current, ratio = cur.asked ? cur.correct / cur.asked : 0, few = answered < 10, weak = !few && (cur.asked === 0 || ratio < 0.5);
+    /* 고른 범위·확인한 실력·보강 출발점을 나눠 적는다 — 고른 범위를 「확인한 수준」이라 부르지 않는다(2026-11-02 검수: 1문항만 채점하거나 다 틀려도 C17이 확인 수준으로 나옴) */
+    var verdict = lad ? '' : '<p class="pl-verdict is-' + (few ? 'few' : weak ? 'weak' : 'ok') + '"><b>' + esc(T('확인한 실력: ','What the check showed: ','测评结果：')) + '</b>' + esc(few
+      ? T('20문항 중 ' + answered + '문항만 채점했어요. 이 범위를 익혔는지는 아직 판단하지 않았어요. 나머지 문항도 ○·X를 넣으면 더 정확해져요.', 'Only ' + answered + ' of 20 marked. Whether this range is learned is not judged yet; mark the rest for a clearer result.', '20题中只批改了' + answered + '题，尚未判断是否掌握此范围。批改其余题目会更准确。')
+      : weak ? T('현재 범위 ' + cur.correct + '/' + cur.asked + ' 정답 — 이 범위를 익혔다고 보지 않아요. ' + (fix ? '아래 「먼저 보강할 곳」부터 시작하세요.' : '이 범위 첫 회차부터 천천히 다시 해요.'), 'Current range ' + cur.correct + '/' + cur.asked + ' correct — not yet learned. ' + (fix ? 'Start with “Practice first” below.' : 'Go through this range again from its first session.'), '当前范围答对' + cur.correct + '/' + cur.asked + ' — 尚未掌握。' + (fix ? '请先从下方“先补充练习”开始。' : '请从此范围第一课次起慢慢重做。'))
+      : T('현재 범위 ' + cur.correct + '/' + cur.asked + ' 정답 — 이 범위에서 연습을 시작해도 돼요.', 'Current range ' + cur.correct + '/' + cur.asked + ' correct — fine to start practising here.', '当前范围答对' + cur.correct + '/' + cur.asked + ' — 可以从此范围开始练习。')) + '</p>';
+    var level = answered ? '<small>' + esc(lad ? T('진단으로 정한 출발 단계','Starting step from this check','测评确定的起始阶段') : T('진단한 범위','Range checked','测评范围')) + '</small><strong>' + esc((L(rec.label) && L(rec.label) !== title ? L(rec.label) + ' · ' : '') + T('과정 ','Course ','课程 ') + no + ' 「' + title + '」 ' + T(rec.session + '회차부터', 'from session ' + rec.session, '第' + rec.session + '课次起')) + '</strong>' + verdict +
+      /* 단계의 band는 선행 시작 나이 참고이고 교과 학년이 아니다 — 교과 범위(aheadNote)를 따로 적는다(2026-11-02 검수: C17에 초2 말~3이 교과처럼 보임) */
+      (group ? '<p>' + esc(T('수의 마법 단계: ','Numbers of Magic stage: ','数之魔法阶段：') + L(group.name)) + '</p>' +
+        (group.aheadNote ? '<p class="pl-muted">' + esc(T('교과 범위: ','School content: ','教材范围：') + L(group.aheadNote)) + '</p>' : '') +
+        (group.band ? '<p class="pl-muted">' + esc(T('선행 시작 나이 참고: ','Typical early-start age: ','提前开始年龄参考：') + L(group.band) + T(' — 아이 학년과 맞출 필요는 없어요.',' — need not match the learner’s grade.',' — 不必与孩子的年级一致。')) + '</p>' : '') : '') +
+      (skillText ? '<p>' + esc(T('이 범위 문항이 다룬 연산: ','Arithmetic in these questions: ','这些题目涉及的运算：') + skillText) + '</p>' : '') +
+      (fix ? '<p><b>' + esc(T('먼저 보강할 곳: ','Practice first: ','先补充练习：')) + '</b>' + esc(T('과정 ','Course ','课程 ') + fixNo + ' 「' + fixTitle + '」 ' + T(fix.session + '회차', 'session ' + fix.session, '第' + fix.session + '课次') + (fix.label && L(fix.label) !== fixTitle ? ' · ' + L(fix.label) : '') + T(' — 이전·현재 문항에서 틀린 곳 중 가장 이른 위치예요.',' — the earliest place among missed earlier/current items.',' — 此前与当前错题中最早的位置。')) + '</p>' : '') +
+      (lad ? ladderHtml : '<p class="pl-muted">' + esc(T('현재 진도 ','Current topic ','当前进度 ') + b.current.correct + '/' + b.current.asked + T(' 정답 · 이전 ',' correct · earlier ',' 正确 · 此前 ') + b.previous.correct + '/' + b.previous.asked + T(' · 다음(미리보기) ',' · next (preview) ',' · 后续（预览）') + b.next.correct + '/' + b.next.asked) + '</p>') +
+      (path.next ? '<p class="pl-muted">' + esc(T('다음에 이어질 수준: ','Next level: ','接下来的水平：') + L(path.next.label)) + '</p>' : '') +
+      '<p class="pl-muted">' + esc(lad ? T('쉬운 단계부터 20문항으로 정한 연습 출발점이에요. 교재를 끝냈다는 판정은 아니에요.','A practice starting point from 20 questions climbing from easy steps, not proof of finishing the book.','从简单阶段起20题确定的练习起点，不代表完成教材。') : T('고른 범위의 20문항으로 정한 연습 출발점이에요. 과정 전체를 익혔다는 판정은 아니에요.','A practice starting point from 20 questions around the chosen range, not proof of whole-course mastery.','依据所选范围20题确定的练习起点，不代表掌握全部课程。')) + '</p>'
+      : '<small>' + esc(T('진단 결과','Check result','测评结果')) + '</small><strong>' + esc(T('아직 확인하지 못했어요','Not determined yet','尚未确认')) + '</strong><p>' + esc(T('○·X를 체크한 뒤 다시 「추천 보기」를 눌러 주세요. 체크한 답이 없으면 시작 수준과 로드맵을 만들지 않아요.','Mark ○ or X, then press “Show suggestion” again. Without marks, no starting level or roadmap is made.','请先勾选○或X，再点击“查看建议”。没有勾选就不生成起点和路线图。')) + '</p>';
+    var goals = window.NM_PLACEMENT_PATHS.goals, targets = window.NM_PLACEMENT_PATHS.targets;
+    var goal = goals.find(function(g){ return g.id === SHEET_SEL.goal; });
+    var target = goal && goal.id === 'competition' ? targets.find(function(x){ return x.id === SHEET_SEL.goalTarget; }) : null;
+    var goalHtml = '<small>' + esc(T('선택한 학습 목표','Selected learning goal','所选学习目标')) + '</small>';
+    if(goal){
+      goalHtml += '<strong>' + esc(L(goal.label)) + '</strong>' + (target ? '<p><b>' + esc(L(target.label)) + '</b> · ' + esc(T('목표 진도와 맞추는 시점은 확인이 필요해요','Timing against this target still needs checking','与该目标进度对应的时间仍需确认')) + '</p>' : '') +
+        '<p>' + esc(L(goal.direction)) + '</p><p class="pl-muted">' + esc(L(goal.focus)) + '</p>' +
+        (answered ? '<p class="pl-muted">' + esc(T('아래 월별 계획은 고른 범위에서 출발하는 공통 연산 순서예요. 목표를 바꿔도 순서와 날짜는 같고, 달라지는 것은 위 안내예요.','The monthly plan below is the common arithmetic order from the checked range. Changing the goal keeps the order and dates; only the guidance above changes.','下方月度计划是从测评范围出发的共同运算顺序。更改目标时顺序和日期不变，只有上方说明不同。')) + '</p>' : '') +
+        '<label>' + esc(T('목표 바꾸기','Change goal','更改目标')) + '<select data-sheet-goal>' + goals.map(function(g){ return '<option value="' + g.id + '"' + (g.id === goal.id ? ' selected' : '') + '>' + esc(L(g.label)) + '</option>'; }).join('') + '</select></label>' +
+        (goal.id === 'competition' ? '<label>' + esc(T('목표 진도(선택)','Target progress (optional)','目标进度（可选）')) + '<select data-sheet-target><option value="">' + esc(T('고르지 않음','Not chosen','未选择')) + '</option>' + targets.map(function(x){ return '<option value="' + x.id + '"' + (target && x.id === target.id ? ' selected' : '') + '>' + esc(L(x.label)) + '</option>'; }).join('') + '</select></label>' : '');
+    }else{
+      goalHtml += '<strong>' + esc(T('아직 고르지 않았어요','Not chosen yet','尚未选择')) + '</strong><p>' + esc(T('학습 목표는 자동으로 정하지 않아요. 아이에게 맞는 목표를 골라 주세요.','The learning goal is never chosen automatically. Choose the goal that fits the learner.','学习目标不会自动设定，请选择适合孩子的目标。')) + '</p>' +
+        '<div class="pl-goal-pick" role="group" aria-label="' + esc(T('학습 목표 고르기','Choose a learning goal','选择学习目标')) + '">' + goals.map(function(g){ return '<button type="button" data-goal-pick="' + g.id + '">' + esc(L(g.label)) + '</button>'; }).join('') + '</div>';
+    }
+    return '<div class="pl-result-head"><h2>' + esc(T('추천 결과','Suggestion','建议结果')) + '</h2><section class="pl-card' + (answered ? '' : ' is-missing') + '" id="plLevelCard" aria-label="' + esc(T('진단 결과','Check result','测评结果')) + '">' + level + '</section>' +
+      '<section class="pl-card' + (goal ? '' : ' is-missing') + '" id="plGoalCard" tabindex="-1" aria-label="' + esc(T('선택한 학습 목표','Selected learning goal','所选学习目标')) + '">' + goalHtml + '</section>' +
+      '<p class="pl-muted" role="status" style="grid-column:1/-1;margin:0">' + esc(answered ? T('추천 결과를 새로 만들었어요.','Suggestion updated.','建议已更新。') : T('체크한 답이 없어요.','No marks yet.','尚未勾选。')) + '</p></div>';
+  }
+  function wireGoal(){
+    out.querySelectorAll('[data-goal-pick]').forEach(function(el){ el.onclick = function(){ SHEET_SEL.goal = el.dataset.goalPick; SHEET_SEL.goalTarget = ''; syncGoalUrl(); showResult('goal'); }; });
+    var gs = out.querySelector('[data-sheet-goal]'); if(gs)gs.onchange = function(){ SHEET_SEL.goal = gs.value; SHEET_SEL.goalTarget = ''; syncGoalUrl(); showResult('goal'); };
+    var ts = out.querySelector('[data-sheet-target]'); if(ts)ts.onchange = function(){ SHEET_SEL.goalTarget = ts.value; syncGoalUrl(); showResult('goal'); };
+  }
+  box.querySelector('#plGo').onclick = function(){ showResult('result'); };
+  const invalidate=clearResult;
+  var count = box.querySelector('.pl-sc-count');
+  var paint = function(i){
+    var cell = box.querySelector('[data-mark-cell="' + i + '"]'), it = items[i];
+    cell.dataset.state = marks[i];
+    cell.querySelector('.pl-sc-mark').textContent = marks[i] === 'o' ? '○' : marks[i] === 'x' ? 'X' : '';
+    cell.setAttribute('aria-label', (i + 1) + T('번 · 정답 ',' · answer ',' · 答案 ') + shortAns(it) + ' · ' + MARK_NAME[marks[i]]);
+  };
+  var tally = function(){
+    var o = marks.filter(function(m){ return m === 'o'; }).length, x = marks.filter(function(m){ return m === 'x'; }).length;
+    count.textContent = T('○ ' + o + ' · X ' + x + ' · 비움 ' + (20 - o - x), '○ ' + o + ' · X ' + x + ' · blank ' + (20 - o - x), '○ ' + o + ' · X ' + x + ' · 空 ' + (20 - o - x));
+  };
+  box.querySelectorAll('[data-mark-cell]').forEach(function(el){ el.onclick = function(){
+    var i = Number(el.dataset.markCell); marks[i] = marks[i] === '' ? 'o' : marks[i] === 'o' ? 'x' : ''; paint(i); tally(); invalidate(); }; });
+  box.querySelectorAll('[data-mark-all]').forEach(function(el){ el.onclick = function(){
+    marks.forEach(function(_, i){ marks[i] = el.dataset.markAll; paint(i); }); tally(); invalidate(); }; });
+  tally();
+}
+
+/* ── 상단 도구(화면 전용) ── */
+function toolbar(){
+  var bar = document.getElementById('wsBar');
+  var sel = '<select id="plStage" aria-label="start">' + STAGES.map(function(s){ return '<option value="' + s.id + '"' + (s.id === BASE ? ' selected' : '') + '>' + esc((s.kind === 'foundation' ? T('유아 · ','Early · ','幼儿 · ') : s.course + ' · ') + L(s.label)) + '</option>'; }).join('') + '</select>';
+  var dn = '<select id="plDunoro" aria-label="' + esc(T('두뇌로 완료 과정', 'Completed Dunoro course', '已完成的Dunoro课程')) + '"><option value="">' + esc(T('두뇌로 과정 —', 'Dunoro course —', 'Dunoro课程 —')) + '</option>' +
+    Array.from({length:25}, function(_, i){ return '<option value="' + (i + 1) + '"' + (i + 1 === DUNORO ? ' selected' : '') + '>' + esc(T('두뇌로 과정 ' + (i + 1) + ' 완료', 'Dunoro course ' + (i + 1), 'Dunoro课程' + (i + 1))) + '</option>'; }).join('') + '</select>';
+  var sp = '<select id="plSomaP" aria-label="' + esc(T('소마셈 2019 P 완료 권', 'Completed 2019 SomaSem P volume', '已完成的2019 SomaSem P册')) + '"><option value="">' + esc(T('소마셈 P권 —', 'SomaSem P volume —', 'SomaSem P册 —')) + '</option>' +
+    Array.from({length:8}, function(_, i){ return '<option value="' + (i + 1) + '"' + (i + 1 === SOMA_P ? ' selected' : '') + '>' + esc(T('소마셈 P' + (i + 1) + '권 완료', 'SomaSem P volume ' + (i + 1), 'SomaSem P 第' + (i + 1) + '册')) + '</option>'; }).join('') + '</select>';
+  var other = '<select id="plOtherBook" aria-label="' + esc(T('다른 완료 교재 권', 'Other completed book volume', '其他已完成教材册次')) + '"><option value="">' + esc(T('다른 교재 권 —', 'Other book volume —', '其他教材册 —')) + '</option>' +
+    (AVAILABLE_MIX_SOURCES.length>1?'<option value="mixed"'+(MIX_SOURCES.length?' selected':'')+'>'+esc(T('완료한 교재 함께 확인', 'Check completed books together', '合并确认已完成教材'))+'</option>':'')+
+    Object.keys(BOOK_COUNTS).map(function(series){ var label=series.indexOf('soma-')===0?'소마셈 '+series.slice(-1).toUpperCase()+' · 2019':series==='miracle-pre-2023'?'기적의 계산법 예비초등 · 2023':'기적의 계산법 초등 · 2021';
+      return '<optgroup label="' + esc(label) + '">' + Array.from({length:BOOK_COUNTS[series]},function(_,i){ var n=i+1; return '<option value="'+series+':'+n+'"'+(series===BOOK_SERIES&&n===BOOK_VOLUME?' selected':'')+'>'+esc(label+' '+n+'권')+'</option>'; }).join('') + '</optgroup>'; }).join('') + '</select>';
+  var lg = '<select id="plLang">' + [['ko','한국어'],['en','English'],['zh','中文']].map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === LANG ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>';
+  var seedIn = '<input id="plSeed" value="' + esc(SEED) + '" size="10" aria-label="seed">';
+  var tools = document.createElement('div'); tools.className = 'pl-tools'; tools.innerHTML = sel + dn + sp + other + lg + seedIn;
+  bar.insertBefore(tools, document.getElementById('plDiagBtn') || document.getElementById('wsPrint'));
+  var go = function(e){ var u = new URL(location.href); u.searchParams.set('b', document.getElementById('plStage').value);
+    var changed=e&&e.target&&e.target.id, d=changed==='plStage'||changed==='plSomaP'||changed==='plOtherBook'?'':document.getElementById('plDunoro').value;
+    var p=changed==='plStage'||changed==='plDunoro'||changed==='plOtherBook'?'':document.getElementById('plSomaP').value;
+    var otherValue=changed==='plStage'||changed==='plDunoro'||changed==='plSomaP'?'':document.getElementById('plOtherBook').value;
+    if(d) u.searchParams.set('dunoro', d); else u.searchParams.delete('dunoro');
+    if(p) u.searchParams.set('somaP', p); else u.searchParams.delete('somaP');
+    if(otherValue==='mixed'){u.searchParams.set('mixBooks','1');u.searchParams.delete('bookSeries');u.searchParams.delete('bookVolume');}
+    else if(otherValue){ var parts=otherValue.split(':');u.searchParams.delete('mixBooks');u.searchParams.set('bookSeries',parts[0]);u.searchParams.set('bookVolume',parts[1]); }
+    else {u.searchParams.delete('mixBooks');u.searchParams.delete('bookSeries');u.searchParams.delete('bookVolume');}
+    u.searchParams.set('l', document.getElementById('plLang').value); u.searchParams.set('seed', document.getElementById('plSeed').value.trim() || 'sheet1'); location.href = u.toString(); };
+  ['plStage','plDunoro','plSomaP','plOtherBook','plLang'].forEach(function(id){ document.getElementById(id).onchange = go; });
+  document.getElementById('plSeed').onchange = go;
+  document.getElementById('wsTitle').textContent = 'Numbers of Magic · ' + T('시작점 확인 시험지', 'Starting-point check sheet', '起点测评卷');
+}
+toolbar();
+try{ build(); }catch(e){ return fail(T('시험지를 만드는 중 문제가 생겼어요: ', 'Could not create the check sheet: ', '生成测评卷时出现问题：') + (e && e.message || e)); }
+document.getElementById('wsPrint').onclick = function(){ window.print(); };
+function fitWidth(){ var z = Math.min(1, (document.documentElement.clientWidth - 16) / 794); document.documentElement.style.setProperty('--ws-zoom', z > 0 ? z.toFixed(3) : 1); }
+fitWidth(); window.addEventListener('resize', fitWidth);
+var fr = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+Promise.race([fr, new Promise(function(r){ setTimeout(r, 8000); })]).then(function(){ setTimeout(function(){ window.NM_WS_READY = true; }, 300); });
+})();
+</script>
+</body>
+</html>

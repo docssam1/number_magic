@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers of Magic — 수를 다루는 아이로 · DOCSSAM</title>
+<meta name="description" content="필산·창의연산·문장제를 이어서 배우는 수의 마법. 태블릿에 직접 쓰고 채점하거나, 인쇄한 학습지를 사진으로 찍어 답을 확인하세요.">
+<meta property="og:title" content="Numbers of Magic — 수를 다루는 아이로">
+<meta property="og:description" content="필산·창의연산·문장제를 이어서 배우는 수의 마법. 태블릿에 직접 쓰고 채점하거나, 인쇄한 학습지를 사진으로 찍어 답을 확인하세요.">
+<meta property="og:image" content="assets/landing/town-desktop.jpg">
+<link rel="preload" href="assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* 글꼴: 저장소 Pretendard 가변 글꼴 한 파일(2026-11-18, CDN 대신 — 오프라인에서도 같은 글꼴) */@font-face{font-family:'Pretendard';font-style:normal;font-weight:45 920;font-display:swap;src:local('Pretendard Variable'),url('assets/fonts/pretendard-var.woff2') format('woff2-variations'),url('assets/fonts/pretendard-var.woff2') format('woff2')}.practice-flow{background:#eef3ee}
+.practice-flow>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(20px,4vw,60px);align-items:center}
+.practice-flow .hero-cta{margin-top:22px}
+.practice-flow video{width:100%;height:auto;display:block;border-radius:16px;background:#132b25;box-shadow:0 16px 44px #172b2340}
+@media(max-width:760px){.practice-flow>.wrap{grid-template-columns:1fr}}
+@media(max-width:380px){
+  .top .wrap{gap:6px}
+  .top nav{flex:none;gap:4px}
+  .brand{gap:5px;min-width:0;font-size:12px;line-height:1.15}
+  .brand img{width:20px;height:30px;flex:none}
+  .top nav .btn.small{padding-inline:9px}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── tokens: about.html과 같은 가족(종이·먹·남색·금) + 지도에서 가져온 하늘·풀 ── */
+:root{
+  --paper:#FBFAF7; --paper-warm:#F5F1E8; --mist:#EFEDE7; --line:#E4E2DC;
+  --ink:#1A2233; --sub:#4a5468; --faint:#8a92a3;
+  --blue:#16417C; --blue-deep:#0E2C57; --blue-ink:#0A1C38;
+  --gold:#C9A063; --gold-soft:#EAC996; --gold-bright:#F5D98B;
+  --sky:#BFE0F2; --grass:#6FA85B; --grass-soft:#E4F0DC;
+  --serif:'Gowun Batang','Noto Serif KR',ui-serif,Georgia,serif;
+  --sans:'Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --shadow-1:0 8px 24px -12px rgba(26,34,51,.22);
+  --shadow-2:0 30px 60px -30px rgba(14,44,87,.45);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+b,strong{font-weight:800}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:72px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;text-wrap:balance;margin:0}
+/* 한국어는 낱말 중간에서 줄이 바뀌지 않게(2026-09-07) — '공/부해야'처럼 갈라져 보였다.
+   중국어에 keep-all 을 걸면 글자 사이에서 못 끊어 넘쳐 흐르므로 ko 일 때만 건다. */
+html[lang='ko'] body{word-break:keep-all;overflow-wrap:break-word}
+h2{font-size:clamp(28px,4.2vw,40px);line-height:1.25}
+h3{font-size:clamp(18px,2.4vw,22px);line-height:1.35}
+.lead{font-size:clamp(16px,2vw,18px);color:var(--sub);max-width:62ch;margin:16px 0 0}
+.accent{color:var(--gold)}
+section{padding:88px 0}
+@media(max-width:640px){section{padding:64px 0}}
+
+/* 상단 바 */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:17px;text-decoration:none}
+.brand img{width:30px;height:38px;object-fit:contain}
+.top nav{display:flex;align-items:center;gap:6px}
+.langsw{display:flex;gap:2px;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langbtn{padding:5px 11px;border-radius:999px;border:none;background:transparent;color:var(--sub);font-weight:700;font-size:11.5px;cursor:pointer;font-family:var(--sans)}
+.langbtn.active{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue-deep);color:#fff;box-shadow:0 12px 28px -12px rgba(14,44,87,.6)}
+.btn.primary:hover{box-shadow:0 16px 32px -12px rgba(14,44,87,.7)}
+.btn.gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:var(--blue-ink)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.small{padding:9px 16px;font-size:13.5px}
+.btn:focus-visible,.langbtn:focus-visible,.faq summary:focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px}
+
+/* 히어로: 낮의 마을 — 지도 그림이 주인공 */
+.hero{position:relative;padding:56px 0 0;overflow:hidden;background:linear-gradient(180deg,var(--sky) 0%,#E7F2F9 55%,var(--paper) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.18}
+.hero h1 .accent{color:var(--blue)}
+.hero .lead{margin-top:18px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.proof span b{font-family:var(--serif);font-size:18px;color:var(--ink);margin-right:3px}
+.hero-art{position:relative;aspect-ratio:4/3}
+.hero-art .map{position:absolute;inset:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-2);border:6px solid #fff;transform:rotate(-1.5deg)}
+.hero-art .map img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero-art .kid{position:absolute;width:30%;bottom:-6%;left:2%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.hero-art .doc{position:absolute;width:26%;bottom:-5%;right:4%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.hero-art .buddy{position:absolute;width:15%;bottom:6%;left:31%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
+@media(max-width:860px){
+  .hero{padding-top:32px}
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero-art{aspect-ratio:5/4;margin-top:6px}
+  .hero-art .map{transform:none}
+}
+
+/* 철학: 종이 위 두 장의 카드 */
+.philo .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-1)}
+.card.bad{border-color:#eadccb;background:#FBF7F1}
+.card.good{border-color:#cfe1d3;background:#F2F8F1}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.card.bad .tag{background:#f0e2d2;color:#8a5a2a}
+.card.good .tag{background:#d8ecd6;color:#2a6a35}
+.card .big{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);line-height:1.35;margin:0 0 10px}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:34px;padding:22px 24px;border-radius:var(--radius);background:var(--blue-deep);color:#fff}
+.eq .step{font-family:var(--serif);font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums}
+.eq .arrow{color:var(--gold-bright);font-size:20px}
+.eq .note{flex-basis:100%;font-size:14px;color:rgba(255,255,255,.78);margin-top:4px}
+.philo-link{margin-top:22px}
+@media(max-width:640px){.philo .grid{grid-template-columns:1fr}}
+
+/* 프로그램 화면: 가로로 넘기는 폰 화면 */
+.screens{background:var(--paper-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rail{display:flex;gap:18px;overflow-x:auto;padding:30px 24px 26px;scroll-snap-type:x mandatory;scroll-padding-left:24px;scrollbar-width:thin;margin:0 -24px}
+.phone{flex:0 0 232px;scroll-snap-align:start}
+.phone .frame{border-radius:28px;border:6px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:var(--shadow-2);aspect-ratio:390/844}
+.phone .frame img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--sub)}
+.phone figcaption b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+@media(min-width:1180px){.rail{margin:0;padding-left:0;padding-right:0}}
+
+/* 학습지: 주 1회 · 주 2회 */
+.sheet .split{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-top:30px}
+.cadence{display:grid;gap:14px}
+.cad{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-1)}
+.cad h3{font-family:var(--sans);font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cad h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--grass)}
+.cad.two h3 .dot{background:var(--gold)}
+.weeks{display:flex;flex-wrap:wrap;gap:6px}
+.wk{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--grass-soft);color:#2f5a25;font-variant-numeric:tabular-nums}
+.cad.two .wk{background:#FBF1D6;color:#6b4c00}
+.wk.env{background:var(--blue-deep);color:#fff}
+.cad p{margin:10px 0 0;font-size:13.5px;color:var(--sub)}
+.sheet-shot{border-radius:26px;border:6px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:var(--shadow-2);max-width:300px;margin:0 auto;aspect-ratio:390/844}
+.sheet-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.opt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13.5px;color:var(--sub)}
+.opt b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.opt .ic{font-size:22px;margin-bottom:8px}
+.soon{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--mist);color:var(--faint);margin-left:6px;vertical-align:middle}
+@media(max-width:860px){.sheet .split{grid-template-columns:1fr}.opts{grid-template-columns:1fr 1fr}}
+
+/* 왜 이 학습지인가: 같은 수를 세 방향에서 */
+.three .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:10px}
+.pillar .no{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--blue-deep);color:#fff}
+.pillar b{font-family:var(--serif);font-size:19px}
+.pillar .ex{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:17px;line-height:1.5;padding:14px 16px;border-radius:14px;background:var(--paper-warm);color:var(--ink);white-space:pre;font-variant-numeric:tabular-nums}
+.pillar .ex.story{font-family:var(--serif);white-space:normal;font-size:16px}
+.pillar p{margin:0;font-size:14px;color:var(--sub)}
+.tri-note{margin:18px 0 0;font-size:14px;color:var(--sub);max-width:70ch}
+@media(max-width:760px){.three .tri{grid-template-columns:1fr}}
+
+/* 단계 로드맵: 유아부터 고등까지 가로 한 줄 (2026-09-07, 세로 사다리를 대체) */
+.roadmap{background:var(--paper-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+/* 척추 띠 — 원장 논리 다섯 마디가 로드맵 위에 먼저 선다 */
+.rm-spine{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.rm-spine li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--blue-deep);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px}
+.rm-spine li::after{content:'→';color:var(--gold);font-weight:700;margin-left:2px}
+.rm-spine li:last-child::after{content:''}
+/* 가로 레일 — .rail 과 같은 스크롤 스냅 레시피 */
+.rm-wrap{position:relative}
+.rm-rail{display:flex;gap:18px;overflow-x:auto;padding:26px 24px 30px;scroll-snap-type:x mandatory;scroll-padding-left:24px;scrollbar-width:thin;margin:0 -24px;list-style:none;scroll-behavior:smooth}
+.rm-nav{display:none}
+@media(min-width:1180px){
+  .rm-rail{margin:0 calc(50% - 50vw);padding:26px calc(50vw - 50%) 30px;scroll-padding-left:calc(50vw - 50%)}
+  .rm-nav{display:flex;gap:8px;position:absolute;right:0;top:-46px}
+  .rm-nav button{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue-deep);font-size:16px;cursor:pointer;box-shadow:var(--shadow-1)}
+  .rm-nav button:hover{background:var(--sky)}
+  .rm-nav button:disabled{opacity:.35;cursor:default}
+}
+.rm-rail:focus-visible{outline:2px solid var(--blue);outline-offset:-4px;border-radius:12px}
+.rm-stage{flex:0 0 312px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--st,var(--blue-deep));border-radius:18px;padding:20px;box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:11px}
+.rm-top{display:flex;align-items:center;gap:9px}
+.rm-no{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--st,var(--blue-deep));border:1px solid var(--line);border-radius:999px;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.rm-band{font-size:12px;font-weight:800;color:var(--blue-deep);background:var(--sky);border-radius:999px;padding:4px 10px}
+.rm-stage h3{font-family:var(--serif);font-size:19px;line-height:1.3;margin:0}
+.rm-learn{margin:0;font-size:13.5px;line-height:1.55;color:var(--sub)}
+.rm-fx{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--paper-warm);padding:10px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
+.rm-how{margin:0;font-size:13.5px;line-height:1.6}
+.rm-how b{color:var(--st,var(--blue-deep))}
+.rm-syms{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.rm-syms li{font-size:12px;color:var(--sub);background:var(--mist);border-radius:8px;padding:5px 9px}
+.rm-syms b{font-family:var(--serif);color:var(--ink);font-size:13.5px;margin-right:4px}
+.rm-meta{margin:auto 0 0;padding-top:11px;border-top:1px dashed var(--line);font-size:12px;color:var(--faint);font-weight:700}
+.rm-note{margin:0;font-size:13.5px;color:var(--sub);max-width:74ch}
+.rm-note + .rm-note{margin-top:6px}
+.sym{margin-top:24px;padding:20px 22px;border-radius:var(--radius);background:var(--blue-deep);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.sym .glyph{font-family:var(--serif);font-size:44px;color:var(--gold-bright);line-height:1}
+.sym p{margin:0;font-size:15px;color:rgba(255,255,255,.85)}
+.sym p b{color:#fff}
+@media(max-width:640px){.rm-stage{flex:0 0 84vw}.sym{grid-template-columns:1fr;gap:10px}}
+
+/* 원칙 여섯 — 철학 섹션 안, 두 카드 아래 */
+.ph-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.ph-rules li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.ph-rules .n{display:block;font-family:var(--serif);font-size:14px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.ph-rules b{display:block;font-size:15px;line-height:1.4;margin-bottom:6px}
+.ph-rules p{margin:0;font-size:13.5px;line-height:1.6;color:var(--sub)}
+@media(max-width:900px){.ph-rules{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ph-rules{grid-template-columns:1fr}}
+
+/* 장점 여섯 — 근거를 달고 */
+.why{border-top:1px solid var(--line)}
+.why .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:9px}
+.wcard b{font-family:var(--serif);font-size:18px;line-height:1.35}
+.wcard p{margin:0;font-size:14px;line-height:1.65;color:var(--sub)}
+.wcard .fact{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+@media(max-width:900px){.why .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.why .grid{grid-template-columns:1fr}}
+
+/* 수학 실험실 */
+.labs .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.lab{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-1);transition:transform .15s}
+.lab:hover{transform:translateY(-2px)}
+.lab .ic{font-size:26px;margin-bottom:8px}
+.lab b{display:block;font-size:16px;margin-bottom:4px}
+.lab span{font-size:13.5px;color:var(--sub)}
+.lab em{display:block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:800;color:var(--blue)}
+@media(max-width:760px){.labs .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.labs .grid{grid-template-columns:1fr}}
+
+/* 수준 파악 → 로드맵 */
+.level .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.level .phone{flex:none;width:100%;max-width:250px;margin:0 auto}
+.level .phone figcaption{text-align:center}
+.level .stepno{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--blue-deep);color:#fff;font-weight:900;font-size:13px;line-height:26px;text-align:center;margin-bottom:8px}
+@media(max-width:760px){.level .trio{grid-template-columns:1fr}}
+
+/* 실험실 자동 재생 */
+.lab-live{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 22px}
+.lab-live figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-1);display:flex;flex-direction:column}
+.lab-live .shot{flex:1;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px 10px 0}
+.lab-live img{width:100%;max-height:330px;object-fit:contain;display:block}
+.lab-live figcaption{padding:14px 18px;font-size:14px;color:var(--sub)}
+.lab-live figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+@media(max-width:640px){.lab-live{grid-template-columns:1fr}}
+
+/* 수학사 네 컷 */
+.comic{background:var(--paper-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.comic .panels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.cpanel{margin:0;background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cpanel .cart svg{width:100%;height:auto;display:block;background:#fff}
+.cpanel figcaption{padding:12px 14px;font-size:13.5px;line-height:1.5;border-top:2px solid var(--ink);font-family:var(--serif);flex:1}
+.cpanel .cno{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:900;text-align:center;line-height:20px;margin-right:6px;font-family:var(--sans)}
+.comic .more{margin-top:18px;font-size:14px;color:var(--sub)}
+@media(max-width:860px){.comic .panels{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.comic .panels{grid-template-columns:1fr}}
+
+/* 가격 */
+.price{text-align:center}
+.price .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:30px auto 0}
+@media(max-width:760px){.price .plans{grid-template-columns:1fr}}
+.price .plan.two{border-color:var(--gold)}
+.price .plan.two .badge{background:var(--gold);color:var(--blue-ink)}
+.price .plan{max-width:560px;margin:0 auto;background:#fff;border:2px solid var(--blue-deep);border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow-2)}
+.plan .amt{display:flex;align-items:baseline;justify-content:center;gap:6px;font-family:var(--sans);font-weight:900;letter-spacing:-.035em;font-size:clamp(52px,9vw,84px);color:var(--blue-deep);line-height:1;font-variant-numeric:tabular-nums}
+.plan .amt .cur{font-size:.42em;font-weight:800;letter-spacing:0;color:var(--gold);align-self:flex-start;margin-top:.18em}
+.plan .amt .unit{white-space:nowrap;font-size:.36em;font-weight:800;letter-spacing:0;color:var(--sub)}
+.plan .per{font-size:15px;color:var(--sub);margin-top:10px;font-weight:600}
+.plan .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;padding:5px 12px;border-radius:999px;background:var(--blue-deep);color:#fff;margin-bottom:18px}
+.price .lead{margin-left:auto;margin-right:auto}
+.price .plans[hidden]{display:none}
+.lv-consult{text-align:center;margin:28px 0 0}
+.price .beta-cta{justify-content:center;margin-top:22px}
+.plan ul{list-style:none;padding:0;margin:22px 0;text-align:left;display:grid;gap:9px;font-size:15px}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:'✓';position:absolute;left:0;top:0;color:var(--grass);font-weight:900}
+.plan .fine{font-size:12.5px;color:var(--faint);margin-top:12px}
+
+/* 3단계 */
+.steps{background:var(--blue-deep);color:#fff}
+.steps .kicker{color:var(--gold-bright)}
+.steps .lead{color:rgba(255,255,255,.75)}
+.steps ol{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps li{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:26px 22px 22px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:32px;height:32px;border-radius:50%;background:var(--gold-bright);color:var(--blue-ink);font-weight:900;display:grid;place-items:center;font-family:var(--serif)}
+.steps li img{width:64px;height:80px;object-fit:contain;margin-bottom:12px}
+.steps li b{display:block;font-size:17px;margin-bottom:6px}
+.steps li p{margin:0;color:rgba(255,255,255,.78);font-size:14.5px}
+@media(max-width:760px){.steps ol{grid-template-columns:1fr;gap:26px}}
+
+/* 마을 사람들 */
+.people .row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.person{text-align:center}
+.person img{width:100%;aspect-ratio:1;object-fit:contain}
+.person b{display:block;font-size:15px;margin-top:6px}
+.person span{font-size:12.5px;color:var(--sub)}
+@media(max-width:640px){.people .row{grid-template-columns:repeat(3,1fr)}}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;font-weight:800;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-family:var(--serif);font-size:22px;color:var(--gold);flex:0 0 auto}
+.faq details[open] summary::after{content:'−'}
+.faq p{margin:0 0 14px;color:var(--sub);font-size:15px;max-width:70ch}
+
+/* 마무리 */
+.final{text-align:center;background:linear-gradient(180deg,var(--paper) 0%,var(--sky) 100%)}
+.final .hero-cta{justify-content:center}
+.final .fine{margin-top:14px;font-size:13px;color:var(--faint)}
+footer{padding:26px 0 40px;font-size:12.5px;color:var(--faint);text-align:center}
+footer a{color:var(--sub)}
+
+/* 살짝 떠오르기 — 움직임 줄이기 설정이면 없음 */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="promo/sample-shelf.css?v=20261203">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="landing.html"><img src="assets/characters/numi-0.png" alt=""><span>Numbers of Magic</span></a>
+    <nav>
+      <div class="langsw" role="group" aria-label="language"><button class="langbtn" data-lang="ko">한</button><button class="langbtn" data-lang="en">EN</button><button class="langbtn" data-lang="zh">中</button></div>
+      <a class="btn primary small" href="index.html?enter=1" data-i18n="navCta">시작하기</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-i18n="heroKicker">DOCSSAM · 만 5세부터</p>
+      <h1 data-i18n="heroH1">필산·창의연산·문장제<br><span class="accent">연산을 한 흐름으로</span></h1>
+      <p class="lead" data-i18n="heroLead">세로셈으로 풀고, 수를 묶어 다시 계산하고, 같은 연산을 문장 속에서 써 보세요. 태블릿에 직접 쓰고 채점하거나, 인쇄한 학습지를 풀고 휴대폰으로 찍어 정수 답을 확인해요.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#practice-flow" data-i18n="heroCta">연산과 채점 시연</a>
+        <a class="btn gold" href="index.html?enter=1&amp;trial=1" data-i18n="heroTrial">무료 체험하기</a>
+        <a class="btn ghost" href="about.html" data-i18n="heroCta2">철학 읽기</a>
+      </div>
+      <div class="proof">
+        <span><b>295</b><span data-i18n="pUnits">유닛</span></span>
+        <span><b>363</b><span data-i18n="pThreads">유형</span></span>
+        <span><b>3</b><span data-i18n="pLangs">개 언어 · 한·영·중</span></span>
+        <span><b>25</b><span data-i18n="pChars">캐릭터</span></span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="map"><img src="assets/landing/town-desktop.jpg" data-i18n-src="town-desktop.jpg" alt=""></div>
+      <img class="kid" src="assets/characters/kid-girl.png" alt="">
+      <img class="buddy" src="assets/characters/num-7.png" alt="">
+      <img class="doc" src="assets/characters/docssam.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section id="workbooks" aria-labelledby="sample-title"></section>
+<script src="promo/sample-shelf.js?v=20261203"></script>
+
+<section class="philo">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="phKicker">Philosophy · 무엇이 다른가</p>
+    <h2 class="reveal" data-i18n="phH2">답을 빨리 구하는 계산 학습이 <span class="accent">아닙니다</span></h2>
+    <p class="lead reveal" data-i18n="phLead">유형을 외워 답을 맞히는 공부는 문제 모양이 조금만 바뀌어도 막힙니다. DOCSSAM은 수의 규칙을 이용해 문제를 <b>내 손에 맞게 다시 만드는</b> 힘을 키웁니다. 실수는 줄고, 수에 대한 창의성과 자신감이 자랍니다.</p>
+    <div class="grid">
+      <div class="card bad reveal">
+        <span class="tag" data-i18n="badTag">유형 암기식</span>
+        <p class="big" data-i18n="badBig">"이렇게 나오면<br>이렇게 푼다"</p>
+        <p data-i18n="badP">세로셈으로 받아내림하다 실수. 답은 구해도 원리는 모르고, 유형이 바뀌면 무너집니다.</p>
+      </div>
+      <div class="card good reveal">
+        <span class="tag" data-i18n="goodTag">Numbers of Magic식</span>
+        <p class="big" data-i18n="goodBig">"수를 펼쳐<br>쉽게 만든다"</p>
+        <p data-i18n="goodP">8과 7을 더할 때 7을 2와 5로 가릅니다. 8에 2를 더해 10을 만든 뒤, 남은 5를 더하면 15입니다.</p>
+      </div>
+    </div>
+    <div class="eq reveal" aria-label="example">
+      <span class="step">8 + 7</span><span class="arrow">→</span>
+      <span class="step">8 + 2 + 5</span><span class="arrow">→</span>
+      <span class="step">10 + 5</span><span class="arrow">→</span>
+      <span class="step">15</span>
+      <span class="note" data-i18n="eqNote">받아올림을 외운 게 아니라, 10을 만들었을 뿐입니다. 아이가 스스로 고른 길이라 다음 문제에서도 씁니다.</span>
+    </div>
+    <ol class="ph-rules reveal">
+      <li><span class="n">01</span><b data-i18n="pr1b">목표는 수와 친해지는 것이지 빠른 연산이 아닙니다</b><p data-i18n="pr1p">속도만 재면 아이는 절차를 외웁니다. 5를 2와 3으로 손으로 갈라 보고, 8 + 7 앞에서 스스로 10을 먼저 만들 때 수가 친구가 됩니다. 그래서 유아 단계에는 시간 재기가 없습니다.</p></li>
+      <li><span class="n">02</span><b data-i18n="pr2b">수 감각은 수를 펼쳐 내 손에 맞게 만드는 힘입니다</b><p data-i18n="pr2p">8 + 7 → 8 + 2 + 5, 47 × 6 → 40 × 6 + 7 × 6, × 25 → × 100 ÷ 4. 같은 손놀림이 초1의 보수에서 중3의 (a+b)², 고등의 Σ까지 이어집니다. 과정을 바꿔도 방법은 바뀌지 않습니다.</p></li>
+      <li><span class="n">03</span><b data-i18n="pr3b">그래서 필산 교과연산입니다</b><p data-i18n="pr3p">47과 38을 더할 때 세로로 써서 더해 보세요. 이번에는 38을 40으로 생각해 더하고 2를 빼 보세요. 왜 답이 같을까요?</p></li>
+      <li><span class="n">04</span><b data-i18n="pr4b">문장 이해력이 같이 자라야 합니다</b><p data-i18n="pr4p">연산만 빨라진 아이는 절차만 익혔기 때문에 문장 속의 수 앞에서 멈춥니다. 수를 펼칠 줄 알아야 문장 속 수도 다룰 수 있습니다. 그래서 초등 연산 구간의 학습지에는 그 주 연산을 문장으로 옮긴 회차가 함께 인쇄됩니다.</p></li>
+      <li><span class="n">05</span><b data-i18n="pr5b">수학은 언어라서 기호는 개념 다음에 옵니다</b><p data-i18n="pr5p">f에 놀라고 i에서 놓아 버린 것은 기호가 개념보다 먼저 왔기 때문입니다. 여기서는 말 → 그림 → 내 표기 → 표준 기호 순서를 지키고, 기호마다 읽는 법과 한 줄 번역문을 붙입니다.</p></li>
+      <li><span class="n">06</span><b data-i18n="pr6b">연산은 가정에서 매일 하는 것입니다</b><p data-i18n="pr6p">그래서 저희가 드리는 것은 수업이 아니라 학습지와 진단, 계획입니다. 짧은 진단이 지금 자리를 찾고, 그 자리가 주차별 로드맵으로 펼쳐지고, 매주 학습지가 도착합니다.</p></li>
+    </ol>
+    <p class="philo-link reveal"><a class="btn ghost small" href="about.html" data-i18n="phMore">철학 전문 보기 →</a></p>
+  </div>
+</section>
+
+<section class="three" id="arithmetic-flow">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="trKicker">Worksheet DNA · 왜 이 학습지인가</p>
+    <h2 class="reveal" data-i18n="trH2">같은 연산을 세 가지 방법으로 배워요</h2>
+    <p class="lead reveal" data-i18n="trLead">세로셈으로 풀고, 수를 묶어 다시 계산하고, 같은 연산을 문장 속에서 써 보세요.</p>
+    <div class="tri">
+      <div class="pillar reveal"><span class="no" data-i18n="t1no">필산</span><b data-i18n="t1b">교과 연산</b><div class="ex">  47
++ 38
+────
+  85</div><p data-i18n="t1p">학교 진도 그대로, 세로셈으로 정확하게. 속도가 아니라 정확한 절차가 먼저입니다.</p></div>
+      <div class="pillar reveal"><span class="no" data-i18n="t2no">창의연산</span><b data-i18n="t2b">펼쳐서 다루기</b><div class="ex">47 + 38
+= 47 + 3 + 35
+= 50 + 35
+= 85</div><p data-i18n="t2p">독쌤처럼 한 번 더 생각해서, 같은 문제를 더 쉬운 길로 다시 만듭니다. 수 감각은 여기서 자랍니다.</p></div>
+      <div class="pillar reveal"><span class="no" data-i18n="t3no">문장제</span><b data-i18n="t3b">문장 속의 수</b><div class="ex story" data-i18n="t3ex">사과가 47개 있었어요. 38개를 더 땄어요. 이제 모두 몇 개일까요?</div><p data-i18n="t3p">문장을 읽고 어떤 계산이 필요한지 찾습니다.</p></div>
+    </div>
+    <p class="tri-note reveal" data-i18n="trNote">위의 세 예시는 모두 47 + 38을 다룹니다. 한 주 학습지에서 세 가지 연습을 이어서 할 수 있어요.</p>
+  </div>
+</section>
+
+<section id="practice-flow" class="practice-flow">
+  <div class="wrap">
+    <div class="practice-copy">
+      <h2 data-i18n="modesTitle">태블릿 펜 풀이와 사진 채점</h2>
+      <p class="lead" data-i18n="modesLead">태블릿에 직접 쓰고 채점하거나, 인쇄한 학습지를 풀고 휴대폰으로 찍어 정수 답을 확인해요.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="ws.html?c=C5&amp;r=5&amp;w=2026-W49&amp;boxes=wide&amp;mode=pen" data-i18n="modesPen">펜으로 풀어 보기</a>
+        <a class="btn ghost" href="ws.html?c=C5&amp;r=5&amp;w=2026-W49&amp;boxes=wide&amp;mode=photo" data-i18n="modesPhoto">사진 채점 열기</a>
+      </div>
+    </div>
+    <video controls playsinline preload="none" width="1280" height="720" poster="assets/promo/video/worksheet-modes-20261205.jpg"
+      aria-label="연산과 채점 시연">
+      <source src="assets/promo/video/worksheet-modes-20261205.mp4" type="video/mp4">
+      <track kind="captions" srclang="ko" label="한국어" src="assets/promo/video/worksheet-modes-20261205-ko.vtt">
+      <track kind="subtitles" srclang="en" label="English" src="assets/promo/video/worksheet-modes-20261205-en.vtt">
+      <track kind="subtitles" srclang="zh" label="中文" src="assets/promo/video/worksheet-modes-20261205-zh.vtt">
+    </video>
+  </div>
+</section>
+
+<section class="roadmap" id="roadmap">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="rmKicker">The Roadmap · 유아부터 미적분Ⅰ까지</p>
+    <h2 class="reveal" data-i18n="rmH2">수는 <span class="accent">이렇게</span> 공부해야 합니다</h2>
+    <p class="lead reveal" data-i18n="rmLead">먼저 수와 친해지고, 수 감각이 생기면 교과 흐름대로 필산으로 다지고, 그 수가 들어 있는 문장을 읽어 내고, 마지막에 기호로 옮겨 적습니다. 아래 열 단계가 그 순서입니다.</p>
+    <ol class="rm-spine reveal">
+      <li data-i18n="rmS1">수와 친해지기</li><li data-i18n="rmS2">수 감각</li><li data-i18n="rmS3">필산 교과연산</li><li data-i18n="rmS4">문장 이해력</li><li data-i18n="rmS5">기호</li>
+    </ol>
+    <div class="rm-wrap">
+    <div class="rm-nav" aria-hidden="true"><button type="button" data-rm="-1" title="이전 단계">◀</button><button type="button" data-rm="1" title="다음 단계">▶</button></div>
+    <ol class="rm-rail reveal" tabindex="0" aria-label="학습 단계 로드맵">
+
+      <li class="rm-stage" style="--st:#6FA85B">
+        <div class="rm-top"><span class="rm-no">1</span><span class="rm-band" data-i18n="rm1band">유아 5~7세</span></div>
+        <h3 data-i18n="rm1name">수의 나라</h3>
+        <p class="rm-learn" data-i18n="rm1learn">수 세기와 개수, 순서와 뛰어세기, 몇째와 크기 비교, 수의 여러 표현. 손으로 모으고 가릅니다.</p>
+        <div class="rm-fx">5 = 2 + 3</div>
+        <p class="rm-how" data-i18n="rm1how">구슬 5개를 두 접시에 2개와 3개로 나누어 놓아요. 다시 모으면 몇 개일까요?</p>
+        <ul class="rm-syms"><li data-i18n="rm1sym"><b>5</b>숫자와 탤리 막대 — 연산 기호는 아직 없습니다</li></ul>
+        <p class="rm-meta" data-i18n="rm1meta">과정 0 · 주 2회 기준 10주(주 1회 19주) · 유닛 15</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#16417C">
+        <div class="rm-top"><span class="rm-no">2</span><span class="rm-band" data-i18n="rm2band">6~7세 · 초등 1학년</span></div>
+        <h3 data-i18n="rm2name">계산의 새싹</h3>
+        <p class="rm-learn" data-i18n="rm2learn">100까지의 수와 받아올림 시작, 받아내림과 1학년 마무리, 세 자리 수와 두 자리 덧뺄셈, 곱셈구구, 세 자리 덧셈·뺄셈, 네 자리 수와 큰 수 계산, 2학년 종합 다지기</p>
+        <div class="rm-fx">8 + 7 → 8 + 2 + 5 → 10 + 5 → 15</div>
+        <p class="rm-how" data-i18n="rm2how"><b>수 감각의 첫 습관은 보수입니다.</b> 8 + 7이 어려우면 7에서 2를 빌려 10을 먼저 만듭니다. 필산은 학교 진도 그대로 정확한 절차로 다지고, 같은 문제를 그 옆에서 펼쳐 다시 만듭니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm2sym1"><b>=</b>양쪽이 같다</li><li data-i18n="rm2sym2"><b>□</b>아직 모르는 수의 자리</li></ul>
+        <p class="rm-meta" data-i18n="rm2meta">과정 1~7 · 주 2회 기준 25주(주 1회 49주) · 학교보다 앞서 구구단까지</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#16417C">
+        <div class="rm-top"><span class="rm-no">3</span><span class="rm-band" data-i18n="rm3band">초등 1학년 말 ~ 2학년</span></div>
+        <h3 data-i18n="rm3name">계산의 도약</h3>
+        <p class="rm-learn" data-i18n="rm3learn">두·세 자리 × 한 자리, 나눗셈의 시작과 두 자리 곱셈, 두 자리 곱셈 마무리와 나머지 나눗셈, 세 자리 ÷ 한 자리와 세 자리 × 두 자리, 큰 곱셈과 두 자리로 나누기, 큰 수와 나눗셈 심화, 분모가 같은 분수, 곱셈·나눗셈 종합, 소수의 덧셈과 뺄셈</p>
+        <div class="rm-fx">47 × 6 → 40 × 6 + 7 × 6 → 282</div>
+        <p class="rm-how" data-i18n="rm3how"><b>분배법칙을 문자보다 수로 먼저 배웁니다.</b> 47 × 6은 40 × 6과 7 × 6으로 쪼개고, × 5는 × 10의 절반으로 봅니다. 아이가 가장 자주 멈추는 시기라, 정체 감지와 보강이 여기서 제일 많이 일합니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm3sym1"><b>a/b</b>b로 나눈 것 중 a</li><li data-i18n="rm3sym2"><b>0.1</b>1보다 작은 자리를 여는 점</li></ul>
+        <p class="rm-meta" data-i18n="rm3meta">과정 8~16 · 주 2회 기준 30주(주 1회 57주) · 학교로는 초3~4 내용</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#0E2C57">
+        <div class="rm-top"><span class="rm-no">4</span><span class="rm-band" data-i18n="rm4band">초등 2학년 말 ~ 3학년</span></div>
+        <h3 data-i18n="rm4name">계산의 정복</h3>
+        <p class="rm-learn" data-i18n="rm4learn">약수와 배수, 약분·통분과 분모가 다른 분수, 혼합 계산, 분수·소수의 곱셈, 제곱수와 거듭제곱, 분수의 나눗셈, 소수의 나눗셈과 분수↔소수, 비와 비율·평균, 레벨 3 총정리</p>
+        <div class="rm-fx">1 + 2 + … + 100 → (1 + 100) × 50 → 5050</div>
+        <p class="rm-how" data-i18n="rm4how"><b>수 사이의 관계로 계산을 줄입니다.</b> 2와 5는 친구라서 × 25는 × 100 ÷ 4입니다. 과정은 가로줄이고 계보는 세로줄이라, 마법마다 나중에 무엇으로 자라는지가 카드에 적혀 있습니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm4sym1"><b>( )</b>먼저 계산할 묶음</li><li data-i18n="rm4sym2"><b>%</b>100 중 몇</li></ul>
+        <p class="rm-meta" data-i18n="rm4meta">과정 17~25 · 주 2회 기준 29주(주 1회 53주) · 학교로는 초5~6 내용</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#C9A063">
+        <div class="rm-top"><span class="rm-no">5</span><span class="rm-band" data-i18n="rm5band">초등 심화 · 중등 준비</span></div>
+        <h3 data-i18n="rm5name">경시의 탑</h3>
+        <p class="rm-learn" data-i18n="rm5learn">한쪽으로 모으기와 100 보수 곱, 피라미드 곱셈, 진법과 1001의 법칙, 순환소수, 50·100·1000 근처의 제곱.</p>
+        <div class="rm-fx">19 × 21 → 20² − 1 → 399</div>
+        <p class="rm-how" data-i18n="rm5how"><b>관계를 알면 계산이 사라집니다.</b> 이 단계의 출구가 곧 중학교의 입구라, 여기서 손으로 한 것이 중3의 곱셈공식으로 그대로 이어집니다. 권유일 뿐이라 건너뛰어도 됩니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm5sym"><b>a² a³</b>제곱과 세제곱 — (a+b)(a−b)의 수 버전</li></ul>
+        <p class="rm-meta" data-i18n="rm5meta">과정 26~28 · 주 2회 기준 16주(주 1회 32주)</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#0E2C57">
+        <div class="rm-top"><span class="rm-no">6</span><span class="rm-band" data-i18n="rm6band">중학교 1~3학년</span></div>
+        <h3 data-i18n="rm6name">기호가 바뀌는 자리</h3>
+        <p class="rm-learn" data-i18n="rm6learn">소인수분해와 정수·유리수의 덧뺄셈, 부호의 규칙과 유리수의 곱셈·나눗셈, 문자식·방정식과 좌표·그래프, 유한·순환소수와 식의 계산, 부등식과 연립방정식, 일차함수와 경우의 수, 제곱근의 세계, 인수분해와 이차방정식, 이차함수와 자료 분석</p>
+        <div class="rm-fx">40 × 6 + 7 × 6 → (a + b)c = ac + bc</div>
+        <p class="rm-how" data-i18n="rm6how"><b>기호가 바뀌는 순간이 진짜 고비입니다.</b> 그래서 말 → 그림 → 내 표기 → 표준 기호 순서를 지킵니다. 음수는 해발과 해저로, √는 땅 위의 9와 뿌리의 3으로 먼저 만납니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm6sym1"><b>x</b>초1의 □가 자란 것</li><li data-i18n="rm6sym2"><b>√</b>제곱하기 전의 나</li></ul>
+        <p class="rm-meta" data-i18n="rm6meta">과정 29~37 · 주 2회 기준 30주(주 1회 60주) · 학년별 1학기 연산 약 2.5개월 · 중3 고등 연결</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#0f2e4f">
+        <div class="rm-top"><span class="rm-no">7</span><span class="rm-band" data-i18n="rm7band">고등 · 공통수학1</span></div>
+        <h3 data-i18n="rm7name">다항식의 탑</h3>
+        <p class="rm-learn" data-i18n="rm7learn">다항식의 연산과 곱셈공식의 변형, 나머지정리와 인수분해, 복소수, 이차방정식, 이차방정식과 이차함수, 고차방정식, 연립이차방정식과 부정방정식, 여러 가지 부등식, 경우의 수와 순열, 조합, 행렬</p>
+        <div class="rm-fx">f(x) = (x − 1)Q(x) + R → R = f(1)</div>
+        <p class="rm-how" data-i18n="rm7how"><b>새 기호는 이미 아는 마법의 새 이름표입니다.</b> 괄호 두 개를 곱하는 것부터 판별식·근의 공식·행렬까지, 다항식을 다루는 손이 한 단계 더 정교해집니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm7sym"><b>f(x)</b>넣으면 결과가 나오는 기계</li></ul>
+        <p class="rm-meta" data-i18n="rm7meta">과정 38~48 · 주 2회 기준 12주(주 1회 24주)</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#1b6e5b">
+        <div class="rm-top"><span class="rm-no">8</span><span class="rm-band" data-i18n="rm8band">고등 · 공통수학2</span></div>
+        <h3 data-i18n="rm8name">도형의 방정식 나라</h3>
+        <p class="rm-learn" data-i18n="rm8learn">평면좌표, 직선의 방정식, 원의 방정식, 도형의 이동, 집합, 명제와 절대부등식, 함수와 합성함수·역함수, 유리식과 유리함수, 무리식과 무리함수</p>
+        <div class="rm-fx">(0, 0) ↔ (3, 4) → √(3² + 4²) → 5</div>
+        <p class="rm-how" data-i18n="rm8how"><b>좌표평면 위의 도형을 식으로 붙잡습니다.</b> 그림으로 보던 도형이 식이 되고, 식이 다시 그림이 됩니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm8sym"><b>(x, y)</b>좌표평면 위의 한 점 — 가로 x, 세로 y</li></ul>
+        <p class="rm-meta" data-i18n="rm8meta">과정 49~57 · 주 2회 기준 12주(주 1회 24주)</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#5b3a8f">
+        <div class="rm-top"><span class="rm-no">9</span><span class="rm-band" data-i18n="rm9band">고등 · 대수</span></div>
+        <h3 data-i18n="rm9name">기호의 탑</h3>
+        <p class="rm-learn" data-i18n="rm9learn">지수, 로그와 상용로그, 지수함수와 로그함수, 지수·로그 방정식과 부등식, 호도법과 삼각함수, 삼각함수의 그래프, 삼각방정식과 부등식, 사인·코사인법칙과 넓이, 등차수열, 등비수열, Σ와 여러 가지 수열의 합, 귀납적 정의와 수학적 귀납법</p>
+        <div class="rm-fx">1 + 2 + … + 100 = 5050 → Σk = n(n+1)/2</div>
+        <p class="rm-how" data-i18n="rm9how"><b>새 기호를 하나씩 만납니다.</b> Σ는 초등에서 하던 짝지어 더하기가 기호 옷을 입은 것이고, log는 지수 사다리를 거꾸로 읽는 것입니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm9sym1"><b>log</b>지수 사다리를 거꾸로 읽어라</li><li data-i18n="rm9sym2"><b>Σ</b>쭉 더해라</li></ul>
+        <p class="rm-meta" data-i18n="rm9meta">과정 58~69 · 주 2회 기준 12주(주 1회 24주)</p>
+      </li>
+
+      <li class="rm-stage" style="--st:#0d3b66">
+        <div class="rm-top"><span class="rm-no">10</span><span class="rm-band" data-i18n="rm10band">고등 · 미적분Ⅰ</span></div>
+        <h3 data-i18n="rm10name">변화의 정상</h3>
+        <p class="rm-learn" data-i18n="rm10learn">함수의 극한과 연속, 미분계수와 도함수, 도함수의 활용, 적분</p>
+        <div class="rm-fx">f(x) = x² → f′(x) = 2x → ∫2x dx = x² + C</div>
+        <p class="rm-how" data-i18n="rm10how"><b>미적분은 기법보다 왜 태어났는지를 실험실에서 먼저 보고 들어갑니다.</b> x가 다가가는 값에서 순간의 기울기, 잘게 쪼개 다 더하기까지 — 로드맵의 마지막 봉우리입니다.</p>
+        <ul class="rm-syms"><li data-i18n="rm10sym1"><b>f′</b>순간의 기울기</li><li data-i18n="rm10sym2"><b>∫</b>잘게 쪼개 다 더해라</li></ul>
+        <p class="rm-meta" data-i18n="rm10meta">과정 70~73 · 주 2회 기준 12주(주 1회 24주) · 20회차 · 실험실 2</p>
+      </li>
+
+    </ol>
+    </div>
+    <p class="rm-note reveal" data-i18n="rmNote1"><b>주 2회로 공부할 때의 예상 기간입니다.</b> 연산 구간(과정 0~25)은 94주 약 1년 10개월, 유아부터 미적분Ⅰ까지 전 구간은 188주 약 3년 7개월입니다. 주 1회로 천천히 가면 각각 178주와 366주가 됩니다.</p>
+    <p class="rm-note reveal" data-i18n="rmNote2">순서는 권유일 뿐 어디에도 잠금이 없습니다. 레벨은 언제든 바꿀 수 있습니다.</p>
+    <div class="sym reveal"><span class="glyph">f · i · ∫</span><p data-i18n="symP">함수의 <b>f</b>에 놀라고 허수의 <b>i</b>에서 수학을 놓아 버린 기억, 부모님도 있으실 겁니다. 수학은 언어라서, 기호가 바뀌는 순간이 진짜 고비입니다. 여기서는 모든 기호가 번역문을 갖습니다 — ∫는 "잘게 쪼개 다 더해라".</p></div>
+  </div>
+</section>
+
+<section class="level">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="lvKicker">Placement · 아이의 수준부터</p>
+    <h2 class="reveal" data-i18n="lvH2">먼저 아이의 수준을 파악하고, <span class="accent">그 자리에서</span> 로드맵을 그립니다</h2>
+    <p class="lead reveal" data-i18n="lvLead">처음 들어오면 짧은 진단으로 지금 어디쯤인지 봅니다. 그 결과가 학습 여행 지도 위의 "지금 여기"가 되고, 주 1회·주 2회 선택에 따라 주차별 로드맵으로 펼쳐집니다. 레벨은 언제든 바꿀 수 있습니다.</p>
+    <div class="trio">
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/m-diag.jpg" data-i18n-src="m-diag.jpg" alt=""></div><figcaption><span class="stepno">1</span><b data-i18n="lv1b">진단하기</b><span data-i18n="lv1">몇 문제로 어디서 시작할지 찾습니다. 틀려도 괜찮은 자리부터.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/m-roadmap.jpg" data-i18n-src="m-roadmap.jpg" alt=""></div><figcaption><span class="stepno">2</span><b data-i18n="lv2b">지금 여기</b><span data-i18n="lv2">학습 여행 지도에 내 위치가 표시되고, 다음 한 걸음이 보입니다.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/plan-items.webp" data-i18n-src="plan-items.webp" alt=""></div><figcaption><span class="stepno">3</span><b data-i18n="lv3b">월별 계획</b><span data-i18n="lv3">지금부터 어느 달에 어떤 과정을 배울지 볼 수 있어요.</span></figcaption></figure>
+    </div>
+    <p class="lv-consult reveal"><a class="btn ghost" href="consult.html" data-i18n="lvConsult">말로 먼저 해 보는 시작점 상담</a></p>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="wyKicker">Why · 상담에서 늘 받는 질문</p>
+    <h2 class="reveal" data-i18n="wyH2">학습지가 매주 오고, <span class="accent">멈춘 자리</span>를 아이별로 잡아냅니다</h2>
+    <p class="lead reveal" data-i18n="wyLead">같은 유형에서 두 번 연속 막히면 그 아이만 한 단계 아래로 내려갔다 옵니다. 반 전체가 멈출 필요가 없습니다.</p>
+    <div class="grid">
+      <div class="wcard reveal"><b data-i18n="wy1b">매주 도착하는 학습지</b><p data-i18n="wy1p">학습지에는 개념 설명과 풀이 예제, 연습 문제와 정답지가 있어요. 종이 교구가 있는 회차는 함께 인쇄해 오려 쓰세요.</p><span class="fact" data-i18n="wy1f">지금은 무료 베타 테스트</span></div>
+      <div class="wcard reveal"><b data-i18n="wy2b">개인별 정체 감지와 보강</b><p data-i18n="wy2p">같은 유형에서 최근 두 번이 연속으로 기준 아래면 봉투 맨 위에 몸풀기 카드가 올라옵니다. 십진블록·수직선처럼 한 단계 아래 시각화로 내려갔다 다시 올라옵니다.</p><span class="fact" data-i18n="wy2f">권유이지 잠금이 아닙니다</span></div>
+      <div class="wcard reveal"><b data-i18n="wy3b">진단 → 지금 여기 → 주차별 로드맵</b><p data-i18n="wy3p">몇 문제로 유아부터 고등까지 어디서 시작할지 찾고, 그 자리가 로드맵 위에 찍힙니다. 주 1회·주 2회를 고르면 과정 전체가 주차로 나뉜 개인 계획표로 인쇄됩니다.</p><span class="fact" data-i18n="wy3f">레벨은 언제든 바꿉니다</span></div>
+      <div class="wcard reveal"><b data-i18n="wy4b">한국어 · 영어 · 중국어</b><p data-i18n="wy4p">화면과 학습지에서 언어를 선택할 수 있어요. 고등 개념 해설 등 일부 자료는 한국어로만 제공됩니다.</p><span class="fact" data-i18n="wy4f">언어 선택</span></div>
+      <div class="wcard reveal"><b data-i18n="wy5b">수학사 만화와 개념 실험실</b><p data-i18n="wy5p">마법마다 그것이 태어난 장면을 만화로 먼저 보고, 눈으로 봐야 이해되는 개념은 손으로 움직이는 실험실에서 만집니다. 전설은 전설이라고 적습니다.</p><span class="fact" data-i18n="wy5f">만화 95편 · 실험실 6</span></div>
+      <div class="wcard reveal"><b data-i18n="wy6b">유아부터 미적분Ⅰ까지 한 줄</b><p data-i18n="wy6p">유아는 수 세기와 가르기부터, 중학생은 소인수분해나 방정식부터 공부할 수 있어요. 진단을 마치면 지금 풀 수 있는 문제를 기준으로 시작 과정을 추천해 드려요.</p><span class="fact" data-i18n="wy6f">유닛 295 · 과정 74 · 유형 363</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="screens" id="village-preview">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="scKicker">The App · 아이가 보는 화면</p>
+    <h2 class="reveal" data-i18n="scH2">숫자 마을에서 배우고, <span class="accent">편지함</span>으로 학습지가 옵니다</h2>
+    <p class="lead reveal" data-i18n="scLead">아이와 숫자 친구가 마을을 함께 걸어요. 길을 누르면 캐릭터가 움직이고, 표지판을 누르면 그곳에서 배울 내용을 볼 수 있어요.</p>
+    <div class="rail" tabindex="0">
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/town-items.webp" data-i18n-src="town-items.webp" alt=""></div><figcaption><b data-i18n="s1b">숫자 마을</b><span data-i18n="s1">찾는 곳이 안 보이면 마을 메뉴를 여세요. 연산 로드맵이나 학년별 교실로 바로 갈 수 있어요.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img loading="lazy" src="assets/landing/decor-items.webp" data-i18n-src="decor-items.webp" alt=""></div><figcaption><b data-i18n="decorTitle">마을 꾸미기</b><span data-i18n="decorBody">공부하며 모은 코인으로 숫자 친구에게 모자를 씌우거나 건물을 꾸며 보세요.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/m-unit.jpg" data-i18n-src="m-unit.jpg" alt=""></div><figcaption><b data-i18n="s2b">한 유닛의 흐름</b><span data-i18n="s2">개념과 예제를 읽고, 비슷한 문제를 직접 풀어 보세요.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/m-mailbox.jpg" data-i18n-src="m-mailbox.jpg" alt=""></div><figcaption><b data-i18n="s3b">편지함</b><span data-i18n="s3">매주 월요일, 지금 배우는 곳에 맞춘 학습지 봉투가 독쌤 이름으로 도착합니다.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/plan-items.webp" data-i18n-src="plan-items.webp" alt=""></div><figcaption><b data-i18n="s4b">월별 학습 계획</b><span data-i18n="s4">현재 진도와 속도로 매달 어느 과정까지 공부할지 예상해요. 과정 이름을 누르면 로드맵에서 위치를 볼 수 있어요.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/m-roadmap.jpg" data-i18n-src="m-roadmap.jpg" alt=""></div><figcaption><b data-i18n="s5b">마법 학습 여행</b><span data-i18n="s5">작은 수부터 분수까지 한 걸음씩. 지금 어디에 있는지 아이도 부모도 한눈에 봅니다.</span></figcaption></figure>
+      <figure class="phone reveal"><div class="frame"><img src="assets/landing/desk-items.webp" data-i18n-src="desk-items.webp" alt=""></div><figcaption><b data-i18n="s6b">다시 만나서 반가워</b><span data-i18n="s6">이어서 모험, 게임 모드, 학습지 모드, 연산 로드맵. 출석 일수와 모은 코인이 여기 보입니다.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="whKicker">Worksheets · 매주 도착하는 학습지</p>
+    <h2 class="reveal" data-i18n="whH2"><span class="accent">하루 10분</span>으로 연산 공부</h2>
+    <p class="lead reveal" data-i18n="whLead">우선 하루 10분부터 연습해 보세요. 학습지에 1일차, 2일차처럼 분량이 나뉘어 있어요. 한 번에 푸는 양과 걸리는 시간은 학생과 과정에 따라 달라요.</p>
+    <div class="split">
+      <div class="cadence">
+        <div class="cad one reveal">
+          <h3><span class="dot"></span><span data-i18n="c1h">주 1회</span></h3>
+          <div class="weeks"><span class="wk" data-i18n="wk1a">9월 1주차</span><span class="wk" data-i18n="wk1b">9월 2주차</span><span class="wk" data-i18n="wk1c">9월 3주차</span><span class="wk" data-i18n="wk1d">9월 4주차</span><span class="wk env">📬</span></div>
+          <p data-i18n="c1p">매주 한 회차씩 풀어요. 하루 분량은 학습지의 일차 표시를 보세요.</p>
+        </div>
+        <div class="cad two reveal">
+          <h3><span class="dot"></span><span data-i18n="c2h">주 2회</span></h3>
+          <div class="weeks"><span class="wk" data-i18n="wk2a">9월 1-1주차</span><span class="wk" data-i18n="wk2b">9월 1-2주차</span><span class="wk" data-i18n="wk2c">9월 2-1주차</span><span class="wk" data-i18n="wk2d">9월 2-2주차</span><span class="wk env">📬</span></div>
+          <p data-i18n="c2p">매주 두 회차씩 진행해요. 다음 회차를 시작하기 전에 틀린 문제를 다시 풀어 보세요.</p>
+        </div>
+      </div>
+      <div class="sheet-shot reveal"><img src="assets/landing/plan-items.webp" data-i18n-src="plan-items.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="opts">
+      <div class="opt reveal"><div class="ic">🖨️</div><b data-i18n="o1b">인쇄하면 끝</b><span data-i18n="o1">아이 이름이 워터마크로 들어간 학습지를 집에서 바로 인쇄합니다.</span></div>
+      <div class="opt reveal"><div class="ic">🧩</div><b data-i18n="o2b">개념 · 문항 수 · 혼합</b><span data-i18n="o2">개념 설명을 넣을지, 몇 문항을 낼지, 계산과 문장제를 섞을지 고릅니다.</span></div>
+      <div class="opt reveal"><div class="ic">🌏</div><b data-i18n="o3b">문장제 한·영·중</b><span data-i18n="o3">같은 문제를 세 언어로. 이중언어 가정도 그대로 씁니다.</span></div>
+      <div class="opt reveal"><div class="ic">📱</div><b data-i18n="o4b">보호자 문자 안내</b><span data-i18n="o4">보호자 번호를 등록하고 문자 안내에 동의하면 학습지 도착 알림을 받을 수 있습니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="labs">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="lbKicker">Math Lab · 수학 실험실</p>
+    <h2 class="reveal" data-i18n="lbH2">눈으로 봐야 이해되는 것은 <span class="accent">직접 만져</span> 봅니다</h2>
+    <p class="lead reveal" data-i18n="lbLead">실험실은 그 개념을 배우는 개념 노트 바로 아래에서 열립니다. 슬라이더를 밀고, 수를 바꿔 보고, 왜 그런지 눈으로 확인한 뒤 문제로 돌아옵니다. 과정과 상관없이 언제든 열어 볼 수 있습니다.</p>
+    <div class="lab-live">
+      <figure class="reveal"><div class="shot"><img src="assets/landing/rainbow.gif" data-i18n-src="rainbow.gif" alt=""></div><figcaption><b data-i18n="lv-rainbow-b">🌈 무지개 덧셈법 — 지금 그려지는 중</b><span data-i18n="lv-rainbow">1과 100, 2와 99… 짝마다 합이 101. 일곱 살 가우스가 한 그대로, 아이가 직접 무지개를 그립니다.</span></figcaption></figure>
+      <figure class="reveal"><div class="shot"><img src="assets/landing/calc.gif" data-i18n-src="calc.gif" alt=""></div><figcaption><b data-i18n="lv-calc-b">🍎 미적분은 왜 태어났나 — 접선이 만들어지는 중</b><span data-i18n="lv-calc">두 점을 가까이 끌어당기면 곡선의 순간 기울기가 나타납니다. 400년 전 그 순간을 손으로 다시 봅니다.</span></figcaption></figure>
+    </div>
+    <div class="grid">
+      <a class="lab reveal" href="labs/rainbow-sum.html" target="_blank" rel="noopener"><div class="ic">🌈</div><b data-i18n="l1b">무지개 덧셈법</b><span data-i18n="l1">1부터 100까지 더하기를 무지개처럼 짝지어 순식간에 끝내 봐요.</span><em data-i18n="lbOpen">열어 보기 →</em></a>
+      <a class="lab reveal" href="labs/square-friends.html" target="_blank" rel="noopener"><div class="ic">🟦</div><b data-i18n="l2b">사각수 친구들</b><span data-i18n="l2">홀수를 ㄱ자로 한 겹씩 두르면 정사각형이 자라는 걸 직접 만들어 봐요.</span><em data-i18n="lbOpen">열어 보기 →</em></a>
+      <a class="lab reveal" href="labs/secret-1001.html" target="_blank" rel="noopener"><div class="ic">🔢</div><b data-i18n="l3b">1001의 비밀</b><span data-i18n="l3">세 자리 수를 두 번 이어 쓰면 왜 7·11·13으로 나누어떨어지는지 확인해요.</span><em data-i18n="lbOpen">열어 보기 →</em></a>
+      <a class="lab reveal" href="labs/number-line-hole.html" target="_blank" rel="noopener"><div class="ic">🕳️</div><b data-i18n="l4b">수직선의 구멍</b><span data-i18n="l4">분수를 아무리 촘촘히 찍어도 남는 자리를 10배씩 확대해 찾아봐요.</span><em data-i18n="lbOpen">열어 보기 →</em></a>
+      <a class="lab reveal" href="labs/root-hunter.html" target="_blank" rel="noopener"><div class="ic">🌰</div><b data-i18n="l5b">루트 사냥꾼</b><span data-i18n="l5">√7은 몇일까? 넓이 슬라이더와 양쪽 조이기로 제곱근을 직접 사냥해요.</span><em data-i18n="lbOpen">열어 보기 →</em></a>
+      <a class="lab reveal" href="labs/why-calculus.html" target="_blank" rel="noopener"><div class="ic">🍎</div><b data-i18n="l6b">미적분은 왜 태어났나</b><span data-i18n="l6">변하는 것을 계산하려고 400년 전에 미적분이 생긴 이야기와 오늘의 쓰임을 봐요.</span><em data-i18n="lbOpen">열어 보기 →</em></a>
+    </div>
+  </div>
+</section>
+
+<section class="comic">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="cmKicker">Math History · 수학사 네 컷 만화 95편</p>
+    <h2 class="reveal" data-i18n="cmH2">개념마다 <span class="accent">그 수학이 태어난 이야기</span>가 붙어 있습니다</h2>
+    <p class="lead reveal" data-i18n="cmLead">개념 노트를 열면 산문 한 줄 대신 네 컷 만화가 나옵니다. 그중 하나 — 일곱 살 가우스의 이야기입니다. 오늘 배우는 "자리끼리 더하기"와 같은 마법이라는 데서 끝납니다.</p>
+    <div class="panels" id="comicPanels"></div>
+    <p class="more reveal" data-i18n="cmMore">기호가 태어난 날(−, =, √…), 0을 발견한 사람들, 미적분이 생긴 이유까지 — 95편이 각자의 개념 자리에서 기다립니다.</p>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="stKicker">How it works · 시작은 세 걸음</p>
+    <h2 class="reveal" data-i18n="stH2">오늘은 어디부터 풀지<br>함께 정해 보세요</h2>
+    <ol>
+      <li class="reveal"><img src="assets/characters/kid-boy.png" alt=""><b data-i18n="st1b">지금 배우는 내용을 고르세요</b><p data-i18n="st1">나이와 학년을 알려 주세요. 학교 진도나 끝낸 교재를 기준으로 진단할 수 있어요.</p></li>
+      <li class="reveal"><img src="assets/characters/docssam.png" alt=""><b data-i18n="st2b">추천 과정을 살펴보세요</b><p data-i18n="st2">진단 결과에서 월별 계획을 보고 진도와 속도를 조절하세요.</p></li>
+      <li class="reveal"><img src="assets/characters/elder.png" alt=""><b data-i18n="st3b">매주 풀고, 도장 찍고, 꾸밉니다</b><p data-i18n="st3">봉투를 열어 풀고, 유닛마다 도장을 받고, 출석과 학습으로 모은 코인으로 내 숫자 친구를 꾸밉니다. 뽑기도 강화도 없습니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="people">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="ppKicker">Who lives here · 마을 사람들</p>
+    <h2 class="reveal" data-i18n="ppH2">아이 곁에 서 있는 <span class="accent">다섯</span></h2>
+    <div class="row">
+      <div class="person reveal"><img src="assets/characters/kid-boy.png" alt=""><b data-i18n="p1b">유준</b><span data-i18n="p1">나</span></div>
+      <div class="person reveal"><img src="assets/characters/kid-girl.png" alt=""><b data-i18n="p2b">유빈</b><span data-i18n="p2">나</span></div>
+      <div class="person reveal"><img src="assets/characters/numi-0.png" alt=""><b data-i18n="p3b">누미와 친구들</b><span data-i18n="p3">동행 숫자·기호 21종</span></div>
+      <div class="person reveal"><img src="assets/characters/elder.png" alt=""><b data-i18n="p4b">할아버지</b><span data-i18n="p4">정자의 이야기꾼</span></div>
+      <div class="person reveal"><img src="assets/characters/docssam.png" alt=""><b data-i18n="p5b">독쌤</b><span data-i18n="p5">편지를 보내는 선생님</span></div>
+    </div>
+    <p class="philo-link reveal"><a class="btn ghost small" href="characters.html" data-i18n="ppMore">캐릭터 전부 만나기 →</a></p>
+  </div>
+</section>
+
+<section class="price">
+  <div class="wrap">
+    <!-- 가격 숨김(원장 2026-11-17 「가격 표시 부분은 숨겨 · 지금은 무료 베타 테스트」). 요금 칸(.plans)은 지우지 않고 숨겨 두었다 —
+         다시 보일 때는 hidden 을 빼고 prKicker·prH2·prLead·wy1f 를 git 이력(2026-11-16 판)의 가격 문구로 되돌린다. -->
+    <p class="kicker reveal" data-i18n="prKicker">Beta · 무료 베타 테스트</p>
+    <h2 class="reveal" data-i18n="prH2">지금은 <span class="accent">무료 베타 테스트</span> 기간입니다</h2>
+    <p class="lead reveal" data-i18n="prLead">베타 테스트 동안에는 매주 학습지·연산 게임 학습·무제한 연산 학습을 가입 없이 무료로 씁니다. 보호자 이메일로 가입하면 정보 등록·학습 기록 저장·매주 문자 안내를 가입일부터 1개월 동안 무료로 받습니다.</p>
+    <div class="hero-cta reveal beta-cta"><a class="btn gold" href="index.html?enter=1" data-i18n="heroTrial">무료 체험하기</a><a class="btn ghost" href="index.html?enter=1&amp;auth=1" data-i18n="betaJoin">가입하고 기록 이어 가기</a></div>
+    <div class="plans" hidden>
+      <div class="plan reveal">
+        <span class="badge" data-i18n="prBadge">주 1회</span>
+        <div class="amt" data-i18n="prAmt"><span class="cur">₩</span>60,000<span class="unit">/년</span></div>
+        <div class="per" data-i18n="prPer">아이 한 명 · 1년</div>
+        <ul>
+          <li data-i18n="pr1">학습지 <b>주 1회</b> — 매주 월요일 편지함 봉투, 집에서 인쇄</li>
+          <li data-i18n="pr2"><b>연산 게임 학습</b> — 숫자 마을의 모든 배움터와 아레나·도장</li>
+          <li data-i18n="pr3"><b>무제한 연산 학습</b> — 교과 연산 연습 · 수의 마법 탐험 · 연산 로드맵, 횟수 제한 없음</li>
+          <li data-i18n="pr4">수학 실험실 6곳 · 수학사 만화 95편 · 한국어·영어·중국어</li>
+        </ul>
+        <a class="btn primary" href="index.html?enter=1" data-i18n="prCta">시작하기 →</a>
+      </div>
+      <div class="plan two reveal">
+        <span class="badge" data-i18n="prBadge2">주 2회 · 두 배 코스</span>
+        <div class="amt" data-i18n="prAmt2"><span class="cur">₩</span>100,000<span class="unit">/년</span></div>
+        <div class="per" data-i18n="prPer2">아이 한 명 · 1년</div>
+        <ul>
+          <li data-i18n="pr21">학습지 <b>주 2회</b> — 한 주에 두 장, 같은 과정을 절반씩 더 자주</li>
+          <li data-i18n="pr22">주차가 <b>9월 1-1주차, 1-2주차</b>로 나뉜 개인 로드맵</li>
+          <li data-i18n="pr23">연산 게임 학습 · 무제한 연산 학습 · 실험실 · 만화 전부 포함</li>
+          <li data-i18n="pr24">한국어·영어·중국어</li>
+        </ul>
+        <a class="btn gold" href="index.html?enter=1" data-i18n="prCta2">주 2회로 시작하기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="fqKicker">FAQ · 자주 묻는 질문</p>
+    <h2 class="reveal" data-i18n="fqH2">부모님이 먼저 물어보신 것들</h2>
+    <div style="margin-top:22px">
+      <details class="reveal"><summary data-i18n="q1">몇 살부터 할 수 있나요?</summary><p data-i18n="a1">만 5세부터입니다. 0급 "수의 나라"는 9까지의 수를 알고, 세고, 나누고, 비교하는 데서 시작합니다. 글을 몰라도 톡톡 짚으며 할 수 있게 만들었습니다.</p></details>
+      <details class="reveal"><summary data-i18n="q2">학습지는 어떻게 받나요?</summary><p data-i18n="a2">앱 안의 편지함에 매주 월요일 봉투가 도착하고, 학습지 모드에서 주 1회·주 2회를 골라 개인 로드맵째로 인쇄할 수도 있습니다. 보호자 번호를 등록하고 동의하면 문자 안내를 받을 수 있습니다.</p></details>
+      <details class="reveal"><summary data-i18n="q3">게임 아닌가요?</summary><p data-i18n="a3">마을에서 갈 곳을 누르면 학습 활동을 고를 수 있어요. 종이로 풀고 싶을 때는 학습지 모드를 열어 인쇄하세요.</p></details>
+      <details class="reveal"><summary data-i18n="q4">영어나 중국어로도 되나요?</summary><p data-i18n="a4">네. 한국어, 영어, 중국어 중 고를 수 있어요. 고등 개념 해설 등 일부 자료는 한국어로만 제공됩니다.</p></details>
+      <details class="reveal"><summary data-i18n="q5">어떤 기기가 필요한가요?</summary><p data-i18n="a5">휴대폰, 태블릿, PC의 브라우저에서 열 수 있어요. 다른 기기에서 기록을 이어 보려면 같은 보호자 계정으로 로그인하세요.</p></details>
+      <details class="reveal"><summary data-i18n="q6">학원 수업과는 어떻게 이어지나요?</summary><p data-i18n="a6">학원에서는 아이의 과정과 학습지 주기를 정하고, 인쇄한 학습지를 채점해 다음 주 봉투에 반영합니다. 아이가 어디서 막히는지 앱이 잡아내면 편지함에 짧은 몸풀기 문제가 먼저 옵니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="fnKicker">Welcome · 입장</p>
+    <h2 class="reveal" data-i18n="fnH2">수의 <span class="accent">마법</span>을 시작해볼까요?</h2>
+    <p class="lead reveal" style="margin-left:auto;margin-right:auto" data-i18n="fnLead">아이가 수와 친구가 되는 첫걸음. 설치도, 결제 정보도 필요 없습니다.</p>
+    <div class="hero-cta reveal">
+      <a class="btn gold" href="index.html?enter=1&amp;trial=1" data-i18n="heroTrial">무료 체험하기</a>
+      <a class="btn ghost" href="index.html?enter=1" data-i18n="fnCta">마을에 들어가 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<footer><span data-i18n="foot">GFIELD · Numbers of Magic</span> · <a href="about.html" data-i18n="footAbout">철학</a> · <a href="characters.html" data-i18n="footChars">캐릭터</a></footer>
+
+<script src="data/story-comics.js?v=20261026-review1"></script>
+<script>
+(function(){
+  /* 수학사 네 컷 — 앱과 같은 데이터(NM_COMICS)에서 가우스 편(A-07)을 그대로 그린다 */
+  function renderComic(lang){
+    var c=window.NM_COMICS&&window.NM_COMICS['A-07'], host=document.getElementById('comicPanels');
+    if(!c||!host) return;
+    host.innerHTML=c.panels.map(function(p,i){
+      return '<figure class="cpanel reveal in"><div class="cart">'+p.art+'</div><figcaption><span class="cno">'+(i+1)+'</span>'+(p.text[lang]||p.text.ko)+'</figcaption></figure>';
+    }).join('');
+  }
+  var I18N={
+    ko:{
+      navCta:'시작하기', heroKicker:'DOCSSAM · 만 5세부터',
+      modesTitle:'태블릿 펜 풀이와 사진 채점', modesLead:'태블릿에 직접 쓰고 채점하거나, 인쇄한 학습지를 풀고 휴대폰으로 찍어 정수 답을 확인해요.', modesWatch:'연산과 채점 시연', modesPen:'펜으로 풀어 보기', modesPhoto:'사진 채점 열기',
+      heroH1:'필산·창의연산·문장제<br><span class="accent">연산을 한 흐름으로</span>',
+      heroLead:'세로셈으로 풀고, 수를 묶어 다시 계산하고, 같은 연산을 문장 속에서 써 보세요. 태블릿에 직접 쓰고 채점하거나, 인쇄한 학습지를 풀고 휴대폰으로 찍어 정수 답을 확인해요.',
+      heroCta:'연산과 채점 시연', heroCta2:'철학 읽기',
+      pUnits:'유닛', pThreads:'유형', pLangs:'개 언어 · 한·영·중', pChars:'캐릭터',
+      phKicker:'Philosophy · 무엇이 다른가', phH2:'답을 빨리 구하는 계산 학습이 <span class="accent">아닙니다</span>',
+      phLead:'유형을 외워 답을 맞히는 공부는 문제 모양이 조금만 바뀌어도 막힙니다. DOCSSAM은 수의 규칙을 이용해 문제를 <b>내 손에 맞게 다시 만드는</b> 힘을 키웁니다. 실수는 줄고, 수에 대한 창의성과 자신감이 자랍니다.',
+      badTag:'유형 암기식', badBig:'"이렇게 나오면<br>이렇게 푼다"', badP:'세로셈으로 받아내림하다 실수. 답은 구해도 원리는 모르고, 유형이 바뀌면 무너집니다.',
+      goodTag:'Numbers of Magic식', goodBig:'"수를 펼쳐<br>쉽게 만든다"', goodP:'8과 7을 더할 때 7을 2와 5로 가릅니다. 8에 2를 더해 10을 만든 뒤, 남은 5를 더하면 15입니다.',
+      eqNote:'받아올림을 외운 게 아니라, 10을 만들었을 뿐입니다. 아이가 스스로 고른 길이라 다음 문제에서도 씁니다.',
+      phMore:'철학 전문 보기 →',
+      scKicker:'The App · 아이가 보는 화면', scH2:'숫자 마을에서 배우고, <span class="accent">편지함</span>으로 학습지가 옵니다',
+      scLead:'아이와 숫자 친구가 마을을 함께 걸어요. 길을 누르면 캐릭터가 움직이고, 표지판을 누르면 그곳에서 배울 내용을 볼 수 있어요.',
+      decorTitle:'마을 꾸미기', decorBody:'공부하며 모은 코인으로 숫자 친구에게 모자를 씌우거나 건물을 꾸며 보세요.',
+      s1b:'숫자 마을', s1:'찾는 곳이 안 보이면 마을 메뉴를 여세요. 연산 로드맵이나 학년별 교실로 바로 갈 수 있어요.',
+      s2b:'한 유닛의 흐름', s2:'개념과 예제를 읽고, 비슷한 문제를 직접 풀어 보세요.',
+      s3b:'편지함', s3:'매주 월요일, 지금 배우는 곳에 맞춘 학습지 봉투가 독쌤 이름으로 도착합니다.',
+      s4b:'월별 학습 계획', s4:'현재 진도와 속도로 매달 어느 과정까지 공부할지 예상해요. 과정 이름을 누르면 로드맵에서 위치를 볼 수 있어요.',
+      s5b:'마법 학습 여행', s5:'작은 수부터 분수까지 한 걸음씩. 지금 어디에 있는지 아이도 부모도 한눈에 봅니다.',
+      s6b:'다시 만나서 반가워', s6:'이어서 모험, 게임 모드, 학습지 모드, 연산 로드맵. 출석 일수와 모은 코인이 여기 보입니다.',
+      whKicker:'Worksheets · 매주 도착하는 학습지', whH2:'<span class="accent">하루 10분</span>으로 연산 공부',
+      whLead:'우선 하루 10분부터 연습해 보세요. 학습지에 1일차, 2일차처럼 분량이 나뉘어 있어요. 한 번에 푸는 양과 걸리는 시간은 학생과 과정에 따라 달라요.',
+      c1h:'주 1회', c1p:'매주 한 회차씩 풀어요. 하루 분량은 학습지의 일차 표시를 보세요.',
+      c2h:'주 2회', c2p:'매주 두 회차씩 진행해요. 다음 회차를 시작하기 전에 틀린 문제를 다시 풀어 보세요.',
+      wk1a:'9월 1주차', wk1b:'9월 2주차', wk1c:'9월 3주차', wk1d:'9월 4주차',
+      wk2a:'9월 1-1주차', wk2b:'9월 1-2주차', wk2c:'9월 2-1주차', wk2d:'9월 2-2주차',
+      o1b:'인쇄하면 끝', o1:'아이 이름이 워터마크로 들어간 학습지를 집에서 바로 인쇄합니다.',
+      o2b:'개념 · 문항 수 · 혼합', o2:'개념 설명을 넣을지, 몇 문항을 낼지, 계산과 문장제를 섞을지 고릅니다.',
+      o3b:'문장제 한·영·중', o3:'같은 문제를 세 언어로. 이중언어 가정도 그대로 씁니다.',
+      o4b:'보호자 문자 안내', o4:'보호자 번호를 등록하고 문자 안내에 동의하면 학습지 도착 알림을 받을 수 있습니다.',
+      stKicker:'How it works · 시작은 세 걸음', stH2:'오늘은 어디부터 풀지<br>함께 정해 보세요',
+      st1b:'지금 배우는 내용을 고르세요', st1:'나이와 학년을 알려 주세요. 학교 진도나 끝낸 교재를 기준으로 진단할 수 있어요.',
+      st2b:'추천 과정을 살펴보세요', st2:'진단 결과에서 월별 계획을 보고 진도와 속도를 조절하세요.',
+      st3b:'매주 풀고, 도장 찍고, 꾸밉니다', st3:'봉투를 열어 풀고, 유닛마다 도장을 받고, 출석과 학습으로 모은 코인으로 내 숫자 친구를 꾸밉니다. 뽑기도 강화도 없습니다.',
+      ppKicker:'Who lives here · 마을 사람들', ppH2:'아이 곁에 서 있는 <span class="accent">다섯</span>',
+      p1b:'유준', p1:'나', p2b:'유빈', p2:'나', p3b:'누미와 친구들', p3:'동행 숫자·기호 21종', p4b:'할아버지', p4:'정자의 이야기꾼', p5b:'독쌤', p5:'편지를 보내는 선생님',
+      ppMore:'캐릭터 전부 만나기 →',
+      fqKicker:'FAQ · 자주 묻는 질문', fqH2:'부모님이 먼저 물어보신 것들',
+      q1:'몇 살부터 할 수 있나요?', a1:'만 5세부터입니다. 0급 "수의 나라"는 9까지의 수를 알고, 세고, 나누고, 비교하는 데서 시작합니다. 글을 몰라도 톡톡 짚으며 할 수 있게 만들었습니다.',
+      q2:'학습지는 어떻게 받나요?', a2:'앱 안의 편지함에 매주 월요일 봉투가 도착하고, 학습지 모드에서 주 1회·주 2회를 골라 개인 로드맵째로 인쇄할 수도 있습니다. 보호자 번호를 등록하고 동의하면 문자 안내를 받을 수 있습니다.',
+      q3:'게임 아닌가요?', a3:'마을에서 갈 곳을 누르면 학습 활동을 고를 수 있어요. 종이로 풀고 싶을 때는 학습지 모드를 열어 인쇄하세요.',
+      q4:'영어나 중국어로도 되나요?', a4:'네. 한국어, 영어, 중국어 중 고를 수 있어요. 고등 개념 해설 등 일부 자료는 한국어로만 제공됩니다.',
+      q5:'어떤 기기가 필요한가요?', a5:'휴대폰, 태블릿, PC의 브라우저에서 열 수 있어요. 다른 기기에서 기록을 이어 보려면 같은 보호자 계정으로 로그인하세요.',
+      q6:'학원 수업과는 어떻게 이어지나요?', a6:'학원에서는 아이의 과정과 학습지 주기를 정하고, 인쇄한 학습지를 채점해 다음 주 봉투에 반영합니다. 아이가 어디서 막히는지 앱이 잡아내면 편지함에 짧은 몸풀기 문제가 먼저 옵니다.',
+      fnKicker:'Welcome · 입장', fnH2:'수의 <span class="accent">마법</span>을 시작해볼까요?', fnLead:'아이가 수와 친구가 되는 첫걸음. 설치도, 결제 정보도 필요 없습니다.',
+      fnCta:'마을에 들어가 보기 →', fnCta2:'철학 읽기',
+      trKicker:'Worksheet DNA · 왜 이 학습지인가', trH2:'같은 연산을 세 가지 방법으로 배워요',
+      trLead:'세로셈으로 풀고, 수를 묶어 다시 계산하고, 같은 연산을 문장 속에서 써 보세요.',
+      t1no:'필산', t1b:'교과 연산', t1p:'학교 진도 그대로, 세로셈으로 정확하게. 속도가 아니라 정확한 절차가 먼저입니다.',
+      t2no:'창의연산', t2b:'펼쳐서 다루기', t2p:'독쌤처럼 한 번 더 생각해서, 같은 문제를 더 쉬운 길로 다시 만듭니다. 수 감각은 여기서 자랍니다.',
+      t3no:'문장제', t3b:'문장 속의 수', t3ex:'사과가 47개 있었어요. 38개를 더 땄어요. 이제 모두 몇 개일까요?', t3p:'문장을 읽고 어떤 계산이 필요한지 찾습니다.',
+      trNote:'위의 세 예시는 모두 47 + 38을 다룹니다. 한 주 학습지에서 세 가지 연습을 이어서 할 수 있어요.',
+      rmKicker:'The Roadmap · 유아부터 미적분Ⅰ까지', rmH2:'수는 <span class="accent">이렇게</span> 공부해야 합니다',
+      rmLead:'먼저 수와 친해지고, 수 감각이 생기면 교과 흐름대로 필산으로 다지고, 그 수가 들어 있는 문장을 읽어 내고, 마지막에 기호로 옮겨 적습니다. 아래 열 단계가 그 순서입니다.',
+      rmS1:'수와 친해지기', rmS2:'수 감각', rmS3:'필산 교과연산', rmS4:'문장 이해력', rmS5:'기호',
+      rm1band:'유아 5~7세', rm1name:'수의 나라',
+      rm1learn:'수 세기와 개수, 순서와 뛰어세기, 몇째와 크기 비교, 수의 여러 표현. 손으로 모으고 가릅니다.',
+      rm1how:'구슬 5개를 두 접시에 2개와 3개로 나누어 놓아요. 다시 모으면 몇 개일까요?',
+      rm1sym:'<b>5</b>숫자와 탤리 막대 — 연산 기호는 아직 없습니다', rm1meta:'과정 0 · 주 2회 기준 10주(주 1회 19주) · 유닛 15',
+      rm2band:'6~7세 · 초등 1학년', rm2name:'계산의 새싹',
+      rm2learn:'100까지의 수와 받아올림 시작, 받아내림과 1학년 마무리, 세 자리 수와 두 자리 덧뺄셈, 곱셈구구, 세 자리 덧셈·뺄셈, 네 자리 수와 큰 수 계산, 2학년 종합 다지기',
+      rm2how:'<b>수 감각의 첫 습관은 보수입니다.</b> 8 + 7이 어려우면 7에서 2를 빌려 10을 먼저 만듭니다. 필산은 학교 진도 그대로 정확한 절차로 다지고, 같은 문제를 그 옆에서 펼쳐 다시 만듭니다.',
+      rm2sym1:'<b>=</b>양쪽이 같다', rm2sym2:'<b>□</b>아직 모르는 수의 자리', rm2meta:'과정 1~7 · 주 2회 기준 25주(주 1회 49주) · 학교보다 앞서 구구단까지',
+      rm3band:'초등 1학년 말 ~ 2학년', rm3name:'계산의 도약',
+      rm3learn:'두·세 자리 × 한 자리, 나눗셈의 시작과 두 자리 곱셈, 두 자리 곱셈 마무리와 나머지 나눗셈, 세 자리 ÷ 한 자리와 세 자리 × 두 자리, 큰 곱셈과 두 자리로 나누기, 큰 수와 나눗셈 심화, 분모가 같은 분수, 곱셈·나눗셈 종합, 소수의 덧셈과 뺄셈',
+      rm3how:'<b>분배법칙을 문자보다 수로 먼저 배웁니다.</b> 47 × 6은 40 × 6과 7 × 6으로 쪼개고, × 5는 × 10의 절반으로 봅니다. 아이가 가장 자주 멈추는 시기라, 정체 감지와 보강이 여기서 제일 많이 일합니다.',
+      rm3sym1:'<b>a/b</b>b로 나눈 것 중 a', rm3sym2:'<b>0.1</b>1보다 작은 자리를 여는 점', rm3meta:'과정 8~16 · 주 2회 기준 30주(주 1회 57주) · 학교로는 초3~4 내용',
+      rm4band:'초등 2학년 말 ~ 3학년', rm4name:'계산의 정복',
+      rm4learn:'약수와 배수, 약분·통분과 분모가 다른 분수, 혼합 계산, 분수·소수의 곱셈, 제곱수와 거듭제곱, 분수의 나눗셈, 소수의 나눗셈과 분수↔소수, 비와 비율·평균, 레벨 3 총정리',
+      rm4how:'<b>수 사이의 관계로 계산을 줄입니다.</b> 2와 5는 친구라서 × 25는 × 100 ÷ 4입니다. 과정은 가로줄이고 계보는 세로줄이라, 마법마다 나중에 무엇으로 자라는지가 카드에 적혀 있습니다.',
+      rm4sym1:'<b>( )</b>먼저 계산할 묶음', rm4sym2:'<b>%</b>100 중 몇', rm4meta:'과정 17~25 · 주 2회 기준 29주(주 1회 53주) · 학교로는 초5~6 내용',
+      rm5band:'초등 심화 · 중등 준비', rm5name:'경시의 탑',
+      rm5learn:'한쪽으로 모으기와 100 보수 곱, 피라미드 곱셈, 진법과 1001의 법칙, 순환소수, 50·100·1000 근처의 제곱.',
+      rm5how:'<b>관계를 알면 계산이 사라집니다.</b> 이 단계의 출구가 곧 중학교의 입구라, 여기서 손으로 한 것이 중3의 곱셈공식으로 그대로 이어집니다. 권유일 뿐이라 건너뛰어도 됩니다.',
+      rm5sym:'<b>a² a³</b>제곱과 세제곱 — (a+b)(a−b)의 수 버전', rm5meta:'과정 26~28 · 주 2회 기준 16주(주 1회 32주)',
+      rm6band:'중학교 1~3학년', rm6name:'기호가 바뀌는 자리',
+      rm6learn:'소인수분해와 정수·유리수의 덧뺄셈, 부호의 규칙과 유리수의 곱셈·나눗셈, 문자식·방정식과 좌표·그래프, 유한·순환소수와 식의 계산, 부등식과 연립방정식, 일차함수와 경우의 수, 제곱근의 세계, 인수분해와 이차방정식, 이차함수와 자료 분석',
+      rm6how:'<b>기호가 바뀌는 순간이 진짜 고비입니다.</b> 그래서 말 → 그림 → 내 표기 → 표준 기호 순서를 지킵니다. 음수는 해발과 해저로, √는 땅 위의 9와 뿌리의 3으로 먼저 만납니다.',
+      rm6sym1:'<b>x</b>초1의 □가 자란 것', rm6sym2:'<b>√</b>제곱하기 전의 나', rm6meta:'과정 29~37 · 주 2회 기준 30주(주 1회 60주) · 학년별 1학기 연산 약 2.5개월 · 중3 고등 연결',
+      rm7band:'고등 · 공통수학1', rm7name:'다항식의 탑',
+      rm7learn:'다항식의 연산과 곱셈공식의 변형, 나머지정리와 인수분해, 복소수, 이차방정식, 이차방정식과 이차함수, 고차방정식, 연립이차방정식과 부정방정식, 여러 가지 부등식, 경우의 수와 순열, 조합, 행렬',
+      rm7how:'<b>새 기호는 이미 아는 마법의 새 이름표입니다.</b> 괄호 두 개를 곱하는 것부터 판별식·근의 공식·행렬까지, 다항식을 다루는 손이 한 단계 더 정교해집니다.',
+      rm7sym:'<b>f(x)</b>넣으면 결과가 나오는 기계', rm7meta:'과정 38~48 · 주 2회 기준 12주(주 1회 24주)',
+      rm8band:'고등 · 공통수학2', rm8name:'도형의 방정식 나라',
+      rm8learn:'평면좌표, 직선의 방정식, 원의 방정식, 도형의 이동, 집합, 명제와 절대부등식, 함수와 합성함수·역함수, 유리식과 유리함수, 무리식과 무리함수',
+      rm8how:'<b>좌표평면 위의 도형을 식으로 붙잡습니다.</b> 그림으로 보던 도형이 식이 되고, 식이 다시 그림이 됩니다.',
+      rm8sym:'<b>(x, y)</b>좌표평면 위의 한 점 — 가로 x, 세로 y', rm8meta:'과정 49~57 · 주 2회 기준 12주(주 1회 24주)',
+      rm9band:'고등 · 대수', rm9name:'기호의 탑',
+      rm9learn:'지수, 로그와 상용로그, 지수함수와 로그함수, 지수·로그 방정식과 부등식, 호도법과 삼각함수, 삼각함수의 그래프, 삼각방정식과 부등식, 사인·코사인법칙과 넓이, 등차수열, 등비수열, Σ와 여러 가지 수열의 합, 귀납적 정의와 수학적 귀납법',
+      rm9how:'<b>새 기호를 하나씩 만납니다.</b> Σ는 초등에서 하던 짝지어 더하기가 기호 옷을 입은 것이고, log는 지수 사다리를 거꾸로 읽는 것입니다.',
+      rm9sym1:'<b>log</b>지수 사다리를 거꾸로 읽어라', rm9sym2:'<b>Σ</b>쭉 더해라', rm9meta:'과정 58~69 · 주 2회 기준 12주(주 1회 24주)',
+      rm10band:'고등 · 미적분Ⅰ', rm10name:'변화의 정상',
+      rm10learn:'함수의 극한과 연속, 미분계수와 도함수, 도함수의 활용, 적분',
+      rm10how:'<b>미적분은 기법보다 왜 태어났는지를 실험실에서 먼저 보고 들어갑니다.</b> x가 다가가는 값에서 순간의 기울기, 잘게 쪼개 다 더하기까지 — 로드맵의 마지막 봉우리입니다.',
+      rm10sym1:'<b>f′</b>순간의 기울기', rm10sym2:'<b>∫</b>잘게 쪼개 다 더해라', rm10meta:'과정 70~73 · 주 2회 기준 12주(주 1회 24주) · 20회차 · 실험실 2',
+      rmNote1:'<b>주 2회로 공부할 때의 예상 기간입니다.</b> 연산 구간(과정 0~25)은 94주 약 1년 10개월, 유아부터 미적분Ⅰ까지 전 구간은 188주 약 3년 7개월입니다. 주 1회로 천천히 가면 각각 178주와 366주가 됩니다.',
+      rmNote2:'순서는 권유일 뿐 어디에도 잠금이 없습니다. 레벨은 언제든 바꿀 수 있습니다.',
+      pr1b:'목표는 수와 친해지는 것이지 빠른 연산이 아닙니다', pr1p:'속도만 재면 아이는 절차를 외웁니다. 5를 2와 3으로 손으로 갈라 보고, 8 + 7 앞에서 스스로 10을 먼저 만들 때 수가 친구가 됩니다. 그래서 유아 단계에는 시간 재기가 없습니다.',
+      pr2b:'수 감각은 수를 펼쳐 내 손에 맞게 만드는 힘입니다', pr2p:'8 + 7 → 8 + 2 + 5, 47 × 6 → 40 × 6 + 7 × 6, × 25 → × 100 ÷ 4. 같은 손놀림이 초1의 보수에서 중3의 (a+b)², 고등의 Σ까지 이어집니다. 과정을 바꿔도 방법은 바뀌지 않습니다.',
+      pr3b:'그래서 필산 교과연산입니다', pr3p:'47과 38을 더할 때 세로로 써서 더해 보세요. 이번에는 38을 40으로 생각해 더하고 2를 빼 보세요. 왜 답이 같을까요?',
+      pr4b:'문장 이해력이 같이 자라야 합니다', pr4p:'연산만 빨라진 아이는 절차만 익혔기 때문에 문장 속의 수 앞에서 멈춥니다. 수를 펼칠 줄 알아야 문장 속 수도 다룰 수 있습니다. 그래서 초등 연산 구간의 학습지에는 그 주 연산을 문장으로 옮긴 회차가 함께 인쇄됩니다.',
+      pr5b:'수학은 언어라서 기호는 개념 다음에 옵니다', pr5p:'f에 놀라고 i에서 놓아 버린 것은 기호가 개념보다 먼저 왔기 때문입니다. 여기서는 말 → 그림 → 내 표기 → 표준 기호 순서를 지키고, 기호마다 읽는 법과 한 줄 번역문을 붙입니다.',
+      pr6b:'연산은 가정에서 매일 하는 것입니다', pr6p:'그래서 저희가 드리는 것은 수업이 아니라 학습지와 진단, 계획입니다. 짧은 진단이 지금 자리를 찾고, 그 자리가 주차별 로드맵으로 펼쳐지고, 매주 학습지가 도착합니다.',
+      wyKicker:'Why · 상담에서 늘 받는 질문', wyH2:'학습지가 매주 오고, <span class="accent">멈춘 자리</span>를 아이별로 잡아냅니다',
+      wyLead:'같은 유형에서 두 번 연속 막히면 그 아이만 한 단계 아래로 내려갔다 옵니다. 반 전체가 멈출 필요가 없습니다.',
+      wy1b:'매주 도착하는 학습지', wy1p:'학습지에는 개념 설명과 풀이 예제, 연습 문제와 정답지가 있어요. 종이 교구가 있는 회차는 함께 인쇄해 오려 쓰세요.', wy1f:'지금은 무료 베타 테스트',
+      wy2b:'개인별 정체 감지와 보강', wy2p:'같은 유형에서 최근 두 번이 연속으로 기준 아래면 봉투 맨 위에 몸풀기 카드가 올라옵니다. 십진블록·수직선처럼 한 단계 아래 시각화로 내려갔다 다시 올라옵니다.', wy2f:'권유이지 잠금이 아닙니다',
+      wy3b:'진단 → 지금 여기 → 주차별 로드맵', wy3p:'몇 문제로 유아부터 고등까지 어디서 시작할지 찾고, 그 자리가 로드맵 위에 찍힙니다. 주 1회·주 2회를 고르면 과정 전체가 주차로 나뉜 개인 계획표로 인쇄됩니다.', wy3f:'레벨은 언제든 바꿉니다',
+      wy4b:'한국어 · 영어 · 중국어', wy4p:'화면과 학습지에서 언어를 선택할 수 있어요. 고등 개념 해설 등 일부 자료는 한국어로만 제공됩니다.', wy4f:'언어 선택',
+      wy5b:'수학사 만화와 개념 실험실', wy5p:'마법마다 그것이 태어난 장면을 만화로 먼저 보고, 눈으로 봐야 이해되는 개념은 손으로 움직이는 실험실에서 만집니다. 전설은 전설이라고 적습니다.', wy5f:'만화 95편 · 실험실 6',
+      wy6b:'유아부터 미적분Ⅰ까지 한 줄', wy6p:'유아는 수 세기와 가르기부터, 중학생은 소인수분해나 방정식부터 공부할 수 있어요. 진단을 마치면 지금 풀 수 있는 문제를 기준으로 시작 과정을 추천해 드려요.', wy6f:'유닛 295 · 과정 74 · 유형 363',
+      symP:'함수의 <b>f</b>에 놀라고 허수의 <b>i</b>에서 수학을 놓아 버린 기억, 부모님도 있으실 겁니다. 수학은 언어라서, 기호가 바뀌는 순간이 진짜 고비입니다. 여기서는 모든 기호가 번역문을 갖습니다 — ∫는 "잘게 쪼개 다 더해라".',
+      lbKicker:'Math Lab · 수학 실험실', lbH2:'눈으로 봐야 이해되는 것은 <span class="accent">직접 만져</span> 봅니다',
+      lbLead:'실험실은 그 개념을 배우는 개념 노트 바로 아래에서 열립니다. 슬라이더를 밀고, 수를 바꿔 보고, 왜 그런지 눈으로 확인한 뒤 문제로 돌아옵니다. 과정과 상관없이 언제든 열어 볼 수 있습니다.',
+      l1b:'무지개 덧셈법', l1:'1부터 100까지 더하기를 무지개처럼 짝지어 순식간에 끝내 봐요.',
+      l2b:'사각수 친구들', l2:'홀수를 ㄱ자로 한 겹씩 두르면 정사각형이 자라는 걸 직접 만들어 봐요.',
+      l3b:'1001의 비밀', l3:'세 자리 수를 두 번 이어 쓰면 왜 7·11·13으로 나누어떨어지는지 확인해요.',
+      l4b:'수직선의 구멍', l4:'분수를 아무리 촘촘히 찍어도 남는 자리를 10배씩 확대해 찾아봐요.',
+      l5b:'루트 사냥꾼', l5:'√7은 몇일까? 넓이 슬라이더와 양쪽 조이기로 제곱근을 직접 사냥해요.',
+      l6b:'미적분은 왜 태어났나', l6:'변하는 것을 계산하려고 400년 전에 미적분이 생긴 이야기와 오늘의 쓰임을 봐요.',
+      lbOpen:'열어 보기 →',
+      lvKicker:'Placement · 아이의 수준부터', lvH2:'먼저 아이의 수준을 파악하고, <span class="accent">그 자리에서</span> 로드맵을 그립니다',
+      lvConsult:'말로 먼저 해 보는 시작점 상담',
+      lvLead:'처음 들어오면 짧은 진단으로 지금 어디쯤인지 봅니다. 그 결과가 학습 여행 지도 위의 "지금 여기"가 되고, 주 1회·주 2회 선택에 따라 주차별 로드맵으로 펼쳐집니다. 레벨은 언제든 바꿀 수 있습니다.',
+      lv1b:'진단하기', lv1:'몇 문제로 어디서 시작할지 찾습니다. 틀려도 괜찮은 자리부터.',
+      lv2b:'지금 여기', lv2:'학습 여행 지도에 내 위치가 표시되고, 다음 한 걸음이 보입니다.',
+      lv3b:'월별 계획', lv3:'지금부터 어느 달에 어떤 과정을 배울지 볼 수 있어요.',
+      'lv-rainbow-b':'🌈 무지개 덧셈법 — 지금 그려지는 중', 'lv-rainbow':'1과 100, 2와 99… 짝마다 합이 101. 일곱 살 가우스가 한 그대로, 아이가 직접 무지개를 그립니다.',
+      'lv-calc-b':'🍎 미적분은 왜 태어났나 — 접선이 만들어지는 중', 'lv-calc':'두 점을 가까이 끌어당기면 곡선의 순간 기울기가 나타납니다. 400년 전 그 순간을 손으로 다시 봅니다.',
+      cmKicker:'Math History · 수학사 네 컷 만화 95편', cmH2:'개념마다 <span class="accent">그 수학이 태어난 이야기</span>가 붙어 있습니다',
+      cmLead:'개념 노트를 열면 산문 한 줄 대신 네 컷 만화가 나옵니다. 그중 하나 — 일곱 살 가우스의 이야기입니다. 오늘 배우는 "자리끼리 더하기"와 같은 마법이라는 데서 끝납니다.',
+      cmMore:'기호가 태어난 날(−, =, √…), 0을 발견한 사람들, 미적분이 생긴 이유까지 — 95편이 각자의 개념 자리에서 기다립니다.',
+      prKicker:'Beta · 무료 베타 테스트', prH2:'지금은 <span class="accent">무료 베타 테스트</span> 기간입니다', prLead:'베타 테스트 동안에는 매주 학습지·연산 게임 학습·무제한 연산 학습을 가입 없이 무료로 씁니다. 보호자 이메일로 가입하면 정보 등록·학습 기록 저장·매주 문자 안내를 가입일부터 1개월 동안 무료로 받습니다.', betaJoin:'가입하고 기록 이어 가기', prBadge:'주 1회', prBadge2:'주 2회 · 두 배 코스', prAmt2:'<span class="cur">₩</span>100,000<span class="unit">/년</span>', prPer2:'아이 한 명 · 1년', pr21:'학습지 <b>주 2회</b> — 한 주에 두 장, 같은 과정을 절반씩 더 자주', pr22:'주차가 <b>9월 1-1주차, 1-2주차</b>로 나뉜 개인 로드맵', pr23:'연산 게임 학습 · 무제한 연산 학습 · 실험실 · 만화 전부 포함', pr24:'한국어·영어·중국어', prCta2:'주 2회로 시작하기 →',
+      prAmt:'<span class="cur">₩</span>60,000<span class="unit">/년</span>', prPer:'아이 한 명 · 1년',
+      pr1:'학습지 <b>주 1회</b> — 매주 월요일 편지함 봉투, 집에서 인쇄', pr2:'<b>연산 게임 학습</b> — 숫자 마을의 모든 배움터와 아레나·도장',
+      pr3:'<b>무제한 연산 학습</b> — 교과 연산 연습 · 수의 마법 탐험 · 연산 로드맵, 횟수 제한 없음', pr4:'수학 실험실 6곳 · 수학사 만화 95편 · 한국어·영어·중국어',
+      prCta:'시작하기 →', heroTrial:'무료 체험하기',
+      foot:'GFIELD · Numbers of Magic', footAbout:'철학', footChars:'캐릭터'
+    },
+    en:{
+      navCta:'Start', heroKicker:'Doc-T · From age 5',
+      modesTitle:'Solve with a tablet pen or grade a photo', modesLead:'Write and check answers on a tablet, or print the worksheet and photograph it to check whole-number answers.', modesWatch:'Watch the worksheet and grading demo', modesPen:'Try with a pen', modesPhoto:'Open photo grading',
+      heroH1:'Written arithmetic, creative strategies and word problems<br><span class="accent">Learn them together</span>',
+      heroLead:'Work in columns, regroup the numbers, then use the same operation in a word problem. Write and check answers on a tablet, or print the worksheet and photograph it to check whole-number answers.',
+      heroCta:'Watch the worksheet and grading demo', heroCta2:'Read the philosophy',
+      pUnits:'units', pThreads:'threads', pLangs:'languages · KO·EN·ZH', pChars:'characters',
+      phKicker:"Philosophy · What's different", phH2:'This is <span class="accent">not</span> speed arithmetic',
+      phLead:'Memorizing problem types stalls as soon as a problem changes shape. Doc-T builds the power to <b>remake a problem to fit your own hands</b> using the rules of numbers. Fewer slips, more creativity and confidence.',
+      badTag:'Pattern memorizing', badBig:'"When it looks like this,<br>solve it like that"', badP:'A slip while borrowing in column subtraction. The answer comes without the why, and it collapses when the pattern changes.',
+      goodTag:'The Numbers of Magic way', goodBig:'"Unfold the number<br>to make it easy"', goodP:'Split 7 into 2 and 5. Add 8 and 2 to make 10, then add the remaining 5 to get 15.',
+      eqNote:'Nothing was memorized — the child just made a 10. Because it was their own choice, they use it again next time.',
+      phMore:'Read the full philosophy →',
+      scKicker:'The App · What the child sees', scH2:'Learn in the number village, and worksheets arrive in the <span class="accent">mailbox</span>',
+      scLead:'Walk through the village with a number friend. Tap a path to move or a sign to see what you can learn there.',
+      decorTitle:'Decorate the village', decorBody:'Use the coins you earn while studying to dress your number friend or decorate buildings.',
+      s1b:'Number Village', s1:'Open the village menu to jump to the course road or your grade room.',
+      s2b:'One unit, one flow', s2:'Read an example, then solve a similar problem.',
+      s3b:'Mailbox', s3:'Every Monday, a worksheet envelope matched to where the child is arrives from Doc-T.',
+      s4b:'Monthly plan', s4:'See which lessons you could reach each month at your pace. Tap a course to find it on the roadmap.',
+      s5b:'Learning journey', s5:'From small numbers to fractions, one step at a time. Child and parent both see where they are.',
+      s6b:'Welcome back', s6:'Continue, Game mode, Worksheet mode, Course road. Attendance days and coins live here.',
+      whKicker:'Worksheets · Delivered every week', whH2:'Arithmetic practice in <span class="accent">10 minutes a day</span>',
+      whLead:'Start with ten minutes of practice. Day labels divide the worksheet. The time needed depends on the student and course.',
+      c1h:'Once a week', c1p:'One lesson per week. Day labels show how to divide the work.',
+      c2h:'Twice a week', c2p:'Two lessons per week. Revisit mistakes before the next lesson.',
+      wk1a:'Sep Wk 1', wk1b:'Sep Wk 2', wk1c:'Sep Wk 3', wk1d:'Sep Wk 4',
+      wk2a:'Sep Wk 1-1', wk2b:'Sep Wk 1-2', wk2c:'Sep Wk 2-1', wk2d:'Sep Wk 2-2',
+      o1b:'Print and done', o1:'Print at home with the child\'s name as a watermark.',
+      o2b:'Concept · count · mix', o2:'Choose whether to include the concept, how many items, and whether to mix computation with word problems.',
+      o3b:'Word problems in KO·EN·ZH', o3:'The same problem in three languages — bilingual homes use it as is.',
+      o4b:'Guardian text alerts', o4:'Guardians can receive worksheet alerts after adding a phone number and giving consent.',
+      stKicker:'How it works · Three steps', stH2:'Decide where to start',
+      st1b:'Choose a topic', st1:'Enter an age or grade. Take a placement test based on schoolwork or a completed workbook.',
+      st2b:'Review your starting course', st2:'Review the monthly plan and adjust your pace.',
+      st3b:'Solve, stamp, decorate — every week', st3:'Open the envelope, earn a stamp per unit, and dress your number friend with coins from attendance and learning. No gacha, no upgrades.',
+      ppKicker:'Who lives here · Village people', ppH2:'The <span class="accent">five</span> standing beside your child',
+      p1b:'Yujun', p1:'you', p2b:'Yubin', p2:'you', p3b:'Numi & friends', p3:'21 number & symbol companions', p4b:'Elder', p4:'storyteller at the gazebo', p5b:'Doc-T', p5:'the teacher who sends letters',
+      ppMore:'Meet every character →',
+      fqKicker:'FAQ', fqH2:'What parents asked first',
+      q1:'From what age?', a1:'From age 5. Level 0 "Number Land" starts with knowing, counting, splitting and comparing numbers up to 9. Built to be tapped through even before reading.',
+      q2:'How do worksheets arrive?', a2:'An envelope lands in the in-app mailbox every Monday, and in Worksheet mode you can print the whole personal roadmap at once or twice a week. Guardians can receive text alerts after adding a phone number and giving consent.',
+      q3:'Isn\'t this a game?', a3:'Choose a place in the village for activities. To work on paper, open worksheet mode and print.',
+      q4:'Does it work in English or Chinese?', a4:'Yes. Some material, including detailed high school explanations, is available only in Korean.',
+      q5:'What device do I need?', a5:'Use a browser on your phone, tablet or computer. Sign in to the same guardian account to continue on another device.',
+      q6:'How does it connect with the academy?', a6:'The academy sets the course and cadence, grades the printed sheets and feeds next week\'s envelope. When the app spots where a child is stuck, a short warm-up arrives in the mailbox first.',
+      fnKicker:'Welcome', fnH2:'Shall we start the <span class="accent">magic</span> of numbers?', fnLead:'The first step to a child becoming friends with numbers. No install, no payment details.',
+      fnCta:'Step into the village →', fnCta2:'Read the philosophy',
+      trKicker:'Worksheet DNA · Why this worksheet', trH2:'Practice the same operation three ways',
+      trLead:'Work in columns, regroup the numbers, then use the same operation in a word problem.',
+      t1no:'Written', t1b:'Curriculum arithmetic', t1p:'Exactly the school sequence, in columns, correctly. Accurate procedure before speed.',
+      t2no:'Creative strategies', t2b:'Unfold and handle', t2p:'Think once more, the way Doc-T does, and remake the same problem along an easier path. This is where number sense grows.',
+      t3no:'Word problem', t3b:'The number in the sentence', t3ex:'There were 47 apples. We picked 38 more. How many are there now?', t3p:'Read the story and decide which calculation you need.',
+      trNote:'All three examples use 47 + 38. A weekly worksheet brings the three kinds of practice together.',
+      rmKicker:'The Roadmap · From age 5 to Calculus I', rmH2:'This is <span class="accent">how</span> numbers should be studied',
+      rmLead:'First befriend numbers. Once number sense is there, drill the column method along the school curriculum, read the sentence the number lives in, and only at the end write it in symbols. The ten stages below are that order.',
+      rmS1:'Befriend numbers', rmS2:'Number sense', rmS3:'Column arithmetic', rmS4:'Reading sentences', rmS5:'Symbols',
+      rm1band:'Ages 5–7', rm1name:'Number Land',
+      rm1learn:'Counting and quantity, order and skip-counting, ordinals and comparing, the many ways to show a number. Gathering and splitting by hand.',
+      rm1how:'Put two beads on one plate and three on another. How many are there when you put them back together?',
+      rm1sym:'<b>5</b>numerals and tally marks — no operation signs yet', rm1meta:'Course 0 · 10 weeks at two sheets a week (19 at one) · 15 units',
+      rm2band:'Ages 6–7 · Grade 1', rm2name:'Sprout',
+      rm2learn:'Numbers to 100 &amp; First Carrying, Borrowing &amp; Grade 1 Wrap-up, Three-digit Numbers &amp; Two-digit ±, Times Tables, Three-digit ±, Four-digit Numbers &amp; Large-number Arithmetic, Grade 2 Review',
+      rm2how:'<b>The first habit of number sense is the complement.</b> If 8 + 7 is hard, borrow 2 from the 7 and make 10 first. The column method is practised exactly as school teaches it, and beside it the same problem is unfolded and remade.',
+      rm2sym1:'<b>=</b>both sides are the same', rm2sym2:'<b>□</b>the seat of a number we do not know yet', rm2meta:'Courses 1–7 · 25 weeks at two sheets a week (49 at one) · times tables already here',
+      rm3band:'End of Grade 1 – Grade 2', rm3name:'Leap',
+      rm3learn:'Multiplying by One Digit, Division Begins &amp; 2-digit ×, 2-digit × Wrap-up &amp; Remainders, 3-digit ÷ 1-digit &amp; 3-digit × 2-digit, Big Multiplication &amp; Dividing by 2 Digits, Big Numbers &amp; Advanced Division, Fractions with Like Denominators, Multiplication &amp; Division Review, Adding &amp; Subtracting Decimals',
+      rm3how:'<b>The distributive law is learned with numbers before letters.</b> 47 × 6 splits into 40 × 6 and 7 × 6; × 5 is half of × 10. This is where children stall most often, so stall detection works hardest here.',
+      rm3sym1:'<b>a/b</b>a of b equal parts', rm3sym2:'<b>0.1</b>the point that opens places below one', rm3meta:'Courses 8–16 · 30 weeks at two sheets a week (57 at one) · Grade 3–4 material in school terms',
+      rm4band:'End of Grade 2 – Grade 3', rm4name:'Mastery',
+      rm4learn:'Factors &amp; Multiples, Simplifying, Common Denominators &amp; Unlike Fractions, Mixed Operations, Multiplying Fractions &amp; Decimals, Squares &amp; Powers, Dividing Fractions, Dividing Decimals &amp; Fraction↔Decimal, Ratio, Rate &amp; Average, Level 3 Final Review',
+      rm4how:'<b>Relations between numbers remove the calculation.</b> 2 and 5 are friends, so × 25 is × 100 ÷ 4. Courses run across and lineages run down, so every magic card says what it grows into later.',
+      rm4sym1:'<b>( )</b>the bundle to compute first', rm4sym2:'<b>%</b>how many out of 100', rm4meta:'Courses 17–25 · 29 weeks at two sheets a week (53 at one) · Grade 5–6 material in school terms',
+      rm5band:'Elementary deep-dive · bridge to middle school', rm5name:'The Tower',
+      rm5learn:'Shifting to one side, complement multiplication near 100, pyramid multiplication, number bases and the 1001 rule, repeating decimals, squares near 50, 100 and 1000.',
+      rm5how:'<b>Know the relation and the calculation disappears.</b> The exit here is the entrance to middle school: what the hand does now becomes the product formulas of Grade 9. It is a suggestion, so it can be skipped.',
+      rm5sym:'<b>a² a³</b>squares and cubes — the number version of (a+b)(a−b)', rm5meta:'Courses 26–28 · 16 weeks at two sheets a week (32 at one)',
+      rm6band:'Grades 7–9', rm6name:'Where the symbols change',
+      rm6learn:'Prime Factors &amp; Signed Addition, Signs &amp; Rational Multiplication, Expressions, Equations &amp; Graphs, Rational Decimals &amp; Algebraic Expressions, Inequalities &amp; Systems, Linear Functions &amp; Counting, World of Square Roots, Factoring &amp; Quadratic Equations, Quadratic Functions &amp; Data Analysis',
+      rm6how:'<b>The real hurdle is the moment the symbols change.</b> So the order is fixed: words → picture → my own notation → the standard symbol. Negatives arrive as altitude and depth, √ as the 9 above ground and the 3 in the root.',
+      rm6sym1:'<b>x</b>the □ of Grade 1, grown up', rm6sym2:'<b>√</b>me, before I was squared', rm6meta:'Courses 29–37 · 30 weeks at two sheets a week (60 at one) · first-semester arithmetic: about 2.5 months per grade · Grade 9 high-school bridge',
+      rm7band:'High school · Common Math 1', rm7name:'Tower of Polynomials',
+      rm7learn:'Polynomial Operations &amp; Rearranged Product Formulas, The Remainder Theorem &amp; Factoring, Complex Numbers, Quadratic Equations, Quadratic Equations &amp; Quadratic Functions, Higher-Degree Equations, Simultaneous Quadratic &amp; Indeterminate Equations, Various Inequalities, Counting &amp; Permutations, Combinations, Matrices',
+      rm7how:'<b>A new symbol is a new label on a magic already known.</b> From multiplying two brackets to the discriminant, the quadratic formula and matrices, handling polynomials gets a level more precise.',
+      rm7sym:'<b>f(x)</b>a machine: put x in, a result comes out', rm7meta:'Courses 38–48 · 12 weeks at two sheets a week (24 at one)',
+      rm8band:'High school · Common Math 2', rm8name:'Land of Coordinate Geometry',
+      rm8learn:'Coordinates in the Plane, Equations of Lines, Equations of Circles, Transformations of Figures, Sets, Propositions &amp; Absolute Inequalities, Functions, Composition &amp; Inverses, Rational Expressions &amp; Functions, Irrational Expressions &amp; Functions',
+      rm8how:'<b>Shapes on the coordinate plane are pinned down with equations.</b> A shape seen as a picture becomes an equation, and the equation becomes a picture again.',
+      rm8sym:'<b>(x, y)</b>one point on the plane — across x, up y', rm8meta:'Courses 49–57 · 12 weeks at two sheets a week (24 at one)',
+      rm9band:'High school · Algebra', rm9name:'Tower of Symbols',
+      rm9learn:'Exponents, Logarithms &amp; Common Logarithms, Exponential &amp; Logarithmic Functions, Exponential &amp; Log Equations and Inequalities, Radians &amp; Trigonometric Functions, Graphs of Trigonometric Functions, Trigonometric Equations &amp; Inequalities, The Sine &amp; Cosine Laws and Area, Arithmetic Sequences, Geometric Sequences, Sigma &amp; Sums of Various Sequences, Recursive Definitions &amp; Mathematical Induction',
+      rm9how:'<b>New symbols are met one at a time.</b> Σ is the pairing-and-adding of elementary school in symbolic clothing; log reads the ladder of exponents backwards.',
+      rm9sym1:'<b>log</b>read the ladder of exponents backwards', rm9sym2:'<b>Σ</b>add them all up', rm9meta:'Courses 58–69 · 12 weeks at two sheets a week (24 at one)',
+      rm10band:'High school · Calculus I', rm10name:'Summit of Change',
+      rm10learn:'Limits &amp; Continuity, Differential Coefficients &amp; Derivatives, Applications of Derivatives, Integration',
+      rm10how:'<b>Calculus begins in the lab with why it was born, before any technique.</b> From the value x approaches to the instantaneous slope and adding up thin pieces — the final peak of the roadmap.',
+      rm10sym1:'<b>f′</b>the instantaneous slope', rm10sym2:'<b>∫</b>cut it fine and add it all up', rm10meta:'Courses 70–73 · 12 weeks at two sheets a week (24 at one) · 20 sessions · 2 labs',
+      rmNote1:'<b>Estimate for two lessons a week.</b> The arithmetic track (Courses 0–25) runs 94 weeks, about 1 year 10 months, and the whole way from age 5 to Calculus I runs 188 weeks, about 3 years 7 months. One sheet a week stretches those to 178 and 366 weeks.',
+      rmNote2:'The order is a suggestion; nothing is ever locked. The level can be changed at any time.',
+      pr1b:'The goal is to befriend numbers, not to compute fast', pr1p:'Measure only speed and the child memorises the procedure. Numbers become friends when a child splits 5 into 2 and 3 by hand and chooses to make 10 first in front of 8 + 7. That is why nothing is timed in the early stage.',
+      pr2b:'Number sense is the power to unfold a number to fit your own hand', pr2p:'8 + 7 → 8 + 2 + 5, 47 × 6 → 40 × 6 + 7 × 6, × 25 → × 100 ÷ 4. The same movement runs from the complements of Grade 1 to (a+b)² in Grade 9 and Σ in high school. The course changes; the method does not.',
+      pr3b:'That is why it is column arithmetic along the curriculum', pr3p:'Add 47 and 38 in columns. Then add 40 to 47 and subtract 2. Why do both methods work?',
+      pr4b:'Reading sentences has to grow alongside', pr4p:'A child who only got faster has learned only the procedure, and stops in front of a number inside a sentence. You have to be able to unfold a number to handle the number in a sentence. So in the elementary arithmetic track, each week\'s worksheet also prints that week\'s computation as word problems.',
+      pr5b:'Mathematics is a language, so symbols come after the idea', pr5p:'Being startled by f and letting go at i happens because the symbol arrived before the idea. Here the order is words → picture → my own notation → the standard symbol, and every symbol carries how to read it and a one-line translation.',
+      pr6b:'Arithmetic is something done at home, every day', pr6p:'So what we provide is not a class but worksheets, a diagnosis and a plan. A short diagnosis finds where the child is now, that place unfolds into a week-by-week roadmap, and a worksheet arrives every week.',
+      wyKicker:'Why · the questions parents always ask', wyH2:'A sheet every week, and the <span class="accent">place a child stalls</span> caught one child at a time',
+      wyLead:'When the same type falls short twice in a row, that one child steps down a level and comes back up — no one else has to wait.',
+      wy1b:'A worksheet every week', wy1p:'The worksheet includes explanations, worked examples, practice and answers. Some lessons include printable tools.', wy1f:'Free during the beta test',
+      wy2b:'Per-child stall detection and follow-up', wy2p:'When the two most recent attempts at one type both fall short, a warm-up card goes on top of the envelope. The child steps down to a lower visualisation — base-ten blocks, the number line — and climbs back.', wy2f:'A suggestion, never a lock',
+      wy3b:'Diagnosis → you are here → a week-by-week roadmap', wy3p:'A few questions find where to start, anywhere from age 5 to high school, and that place is marked on the roadmap. Choose one or two sheets a week and the whole course prints as a personal plan divided into weeks.', wy3f:'The level can change any time',
+      wy4b:'Korean · English · Chinese', wy4p:'Choose a language for the app and worksheets. Some content, including detailed high school explanations, is available only in Korean.', wy4f:'Language options',
+      wy5b:'History-of-maths comics and concept labs', wy5p:'Each magic opens with the scene where it was born, and ideas that need to be seen are handled in a lab you move with your hands. A legend is labelled a legend.', wy5f:'95 comics · 6 labs',
+      wy6b:'One line from age 5 to Calculus I', wy6p:'Start with counting, prime factorization, equations or a later topic. The placement test recommends a course based on the problems you can solve.', wy6f:'295 units · 74 courses · 363 types',
+      symP:'Being startled by the <b>f</b> of a function and letting go of math at the <b>i</b> of imaginary numbers — many parents remember it. Math is a language, and the moment the symbols change is the real hurdle. Here every symbol comes with a translation — ∫ means "cut it fine and add it all up".',
+      lbKicker:'Math Lab', lbH2:'What must be seen to be understood, you <span class="accent">touch</span> yourself',
+      lbLead:'Each lab opens right under the concept note it belongs to. Drag a slider, change a number, see why, then return to the problem. Open any of them any time, whatever course you are on.',
+      l1b:'The Rainbow Sum', l1:'Pair the numbers like a rainbow and finish 1+2+…+100 in seconds.',
+      l2b:'Square Number Friends', l2:'Wrap odd numbers in L-shapes and watch a square grow, one layer at a time.',
+      l3b:'The Secret of 1001', l3:'Write a 3-digit number twice and see why 7, 11 and 13 always divide it.',
+      l4b:'The Hole in the Number Line', l4:'Zoom in 10× at a time to find the spot no fraction ever lands on.',
+      l5b:'Root Hunter', l5:'What is √7? Hunt square roots yourself with an area slider and a squeeze play.',
+      l6b:'Why Calculus Was Born', l6:'How calculus was invented 400 years ago to measure change — and where it lives today.',
+      lbOpen:'Open →',
+      lvKicker:'Placement · Start from the child\'s level', lvH2:'First find the child\'s level, then draw the roadmap <span class="accent">from right there</span>',
+      lvConsult:'Starting-point check — just talk, no test',
+      lvLead:'On the first visit a short placement shows where the child is now. That becomes "you are here" on the learning-journey map, and unfolds into a week-by-week roadmap for once or twice a week. The level can be changed any time.',
+      lv1b:'Placement', lv1:'A few problems find where to start — from a spot where mistakes are fine.',
+      lv2b:'You are here', lv2:'Your position shows on the journey map, and the next step is visible.',
+      lv3b:'Monthly plan', lv3:'See what you will study each month.',
+      'lv-rainbow-b':'🌈 The Rainbow Sum — drawing right now', 'lv-rainbow':'1 with 100, 2 with 99… every pair makes 101. Exactly what seven-year-old Gauss did, drawn by the child.',
+      'lv-calc-b':'🍎 Why Calculus Was Born — making the tangent', 'lv-calc':'Pull two points together and the curve\'s instantaneous slope appears. The moment from 400 years ago, by hand.',
+      cmKicker:'Math History · 95 four-panel comics', cmH2:'Every concept carries <span class="accent">the story of how that math was born</span>',
+      cmLead:'Open a concept note and a four-panel comic appears instead of a line of prose. Here is one — seven-year-old Gauss. It ends by showing it is the same magic as today\'s "add the tens with the tens".',
+      cmMore:'The day a symbol was born (−, =, √…), the people who found zero, why calculus exists — 95 stories wait at their own concept.',
+      prKicker:'Beta · Free beta test', prH2:'Right now it is a <span class="accent">free beta test</span>', prLead:'During the beta, weekly worksheets, arithmetic game learning and unlimited practice are free without signing up. Sign up with a parent email to register, save progress and get weekly text messages free for 1 month from sign-up.', betaJoin:'Sign up and keep my progress', prBadge:'ONCE A WEEK', prBadge2:'TWICE A WEEK · DOUBLE', prAmt2:'<span class="cur">$</span>75<span class="unit">/yr</span>', prPer2:'one child · one year', pr21:'Worksheet <b>twice a week</b> — two sheets, the same course in halves, more often', pr22:'A personal roadmap split into <b>Sept week 1-1, 1-2…</b>', pr23:'Arithmetic game learning · unlimited practice · labs · comics all included', pr24:'Korean, English, Chinese', prCta2:'Start twice a week →',
+      prAmt:'<span class="cur">$</span>45<span class="unit">/yr</span>', prPer:'one child · one year',
+      pr1:'Worksheet <b>once a week</b> — an envelope in the mailbox every Monday, print at home', pr2:'<b>Arithmetic game learning</b> — every classroom, arena and stamp in the number village',
+      pr3:'<b>Unlimited arithmetic practice</b> — curriculum practice · Number Magic exploration · course road, no limits', pr4:'6 math labs · 95 math-history comics · Korean, English, Chinese',
+      prCta:'Start →', heroTrial:'Try it free',
+      foot:'GFIELD · Numbers of Magic', footAbout:'Philosophy', footChars:'Characters'
+    },
+    zh:{
+      navCta:'开始', heroKicker:'独先生 · 5岁起',
+      modesTitle:'平板手写与拍照批改', modesLead:'在平板上写答案并批改，或打印学习单，做完后用手机拍照核对整数答案。', modesWatch:'观看练习和批改演示', modesPen:'试用手写答题', modesPhoto:'打开拍照批改',
+      heroH1:'笔算、创意运算与应用题<br><span class="accent">连起来学</span>',
+      heroLead:'先用竖式算一算，再把数字重新组合，最后把同一种运算用到应用题中。 在平板上写答案并批改，或打印学习单，做完后用手机拍照核对整数答案。',
+      heroCta:'观看练习和批改演示', heroCta2:'阅读理念',
+      pUnits:'单元', pThreads:'题型', pLangs:'种语言 · 韩·英·中', pChars:'角色',
+      phKicker:'理念 · 有何不同', phH2:'这<span class="accent">不是</span>追求速算的计算训练',
+      phLead:'靠背题型答题的学习，题目稍一变化就会卡住。独先生 培养的是用数的规律<b>把题目改造成自己顺手的样子</b>的能力。失误变少，对数的创造力与自信随之生长。',
+      badTag:'背题型', badBig:'"这样出<br>就这样解"', badP:'竖式借位时出错。得了答案却不懂原理，题型一变就崩。',
+      goodTag:'Numbers of Magic 之道', goodBig:'"把数拆开<br>让它变简单"', goodP:'把7分成2和5。先把8加2凑成10，再加上剩下的5，得到15。',
+      eqNote:'不是背了进位，只是凑了一个10。因为是孩子自己选的路，下一题还会用。',
+      phMore:'阅读完整理念 →',
+      scKicker:'应用 · 孩子看到的画面', scH2:'在数字村学习，学习单送到<span class="accent">信箱</span>',
+      scLead:'和数字朋友一起逛村庄。点小路行走，点路牌查看学习内容。',
+      decorTitle:'装饰村庄', decorBody:'用学习时积攒的金币为数字朋友选帽子，或装饰村里的建筑。',
+      s1b:'数字村', s1:'打开村庄菜单，直接进入运算路线图或年级教室。',
+      s2b:'一个单元的流程', s2:'先看例题，再自己做一道类似的题。',
+      s3b:'信箱', s3:'每周一，贴合孩子当前进度的学习单信封以独先生的名义送达。',
+      s4b:'月度学习计划', s4:'按当前进度与速度估算每月的学习安排。点课程名称可查看它在路线图上的位置。',
+      s5b:'魔法学习之旅', s5:'从小数目到分数，一步一步。孩子和家长都能一眼看到现在在哪。',
+      s6b:'欢迎回来', s6:'继续冒险、游戏模式、学习单模式、运算路线图。出勤天数和金币都在这里。',
+      whKicker:'学习单 · 每周送达', whH2:'每天10分钟，练习计算',
+      whLead:'先从每天练习十分钟开始。学习单按天划分，实际用时因学生和课程而异。',
+      c1h:'每周1次', c1p:'每周一课，按学习单上的天数分配练习。',
+      c2h:'每周2次', c2p:'每周两课，开始下一课前先重做错题。',
+      wk1a:'9月第1周', wk1b:'9月第2周', wk1c:'9月第3周', wk1d:'9月第4周',
+      wk2a:'9月第1-1周', wk2b:'9月第1-2周', wk2c:'9月第2-1周', wk2d:'9月第2-2周',
+      o1b:'打印即可', o1:'在家直接打印带孩子姓名水印的学习单。',
+      o2b:'概念 · 题量 · 混合', o2:'可选是否附概念说明、出多少题、计算与应用题是否混合。',
+      o3b:'应用题 韩·英·中', o3:'同一道题三种语言，双语家庭直接使用。',
+      o4b:'监护人短信通知', o4:'添加监护人手机号并同意接收后，即可收到学习单提醒短信。',
+      stKicker:'如何开始 · 三步', stH2:'一起决定从哪里开始',
+      st1b:'选择正在学的内容', st1:'输入年龄或年级，按学校进度或学完的教材进行诊断。',
+      st2b:'查看推荐课程', st2:'查看每月计划，调整学习进度和速度。',
+      st3b:'每周做题、盖章、装扮', st3:'打开信封做题，每单元领印章，用出勤和学习攒的金币装扮数字朋友。没有抽卡，没有强化。',
+      ppKicker:'村里的人', ppH2:'站在孩子身边的<span class="accent">五位</span>',
+      p1b:'宥俊', p1:'我', p2b:'宥彬', p2:'我', p3b:'努米和朋友们', p3:'同行的数字·符号21种', p4b:'爷爷', p4:'凉亭的讲故事人', p5b:'独先生', p5:'寄信的老师',
+      ppMore:'认识全部角色 →',
+      fqKicker:'常见问题', fqH2:'家长最先问的',
+      q1:'几岁可以开始？', a1:'5岁起。0级"数字王国"从认识、数、拆分、比较9以内的数开始。不识字也能点着做。',
+      q2:'学习单怎么收到？', a2:'每周一信封送到应用内的信箱；在学习单模式选择每周1次或2次，也可整套个人路线图打印。添加监护人手机号并同意接收后，即可收到学习单提醒短信。',
+      q3:'这不是游戏吗？', a3:'在村庄点击地点选择活动。也可以打开学习单模式，打印后在纸上练习。',
+      q4:'支持英文或中文吗？', a4:'可以。高中概念详解等部分内容仅提供韩文。',
+      q5:'需要什么设备？', a5:'用手机、平板或电脑浏览器打开。换设备时请登录同一家长账号查看学习记录。',
+      q6:'和补习班怎么衔接？', a6:'补习班设定课程与频率，批改打印的学习单并反映到下周信封。应用发现孩子卡在哪里时，信箱会先送来简短的热身题。',
+      fnKicker:'欢迎', fnH2:'开始数的<span class="accent">魔法</span>吧？', fnLead:'孩子与数成为朋友的第一步。无需安装，无需支付信息。',
+      fnCta:'走进村庄 →', fnCta2:'阅读理念',
+      trKicker:'学习单 DNA · 为什么是这份学习单', trH2:'从三个角度练习同一种运算',
+      trLead:'先用竖式算一算，再把数字重新组合，最后把同一种运算用到应用题中。',
+      t1no:'笔算', t1b:'教材运算', t1p:'按学校进度，竖式算准。先求准确的步骤，再谈速度。',
+      t2no:'创意运算', t2b:'拆开来运用', t2p:'像独先生那样再多想一步，把同一道题改造成更简单的走法。数感在这里生长。',
+      t3no:'应用题', t3b:'句子里的数', t3ex:'原来有47个苹果，又摘了38个。现在一共有多少个？', t3p:'读懂题目，找出该用哪一种运算。',
+      trNote:'上面的三个例子都用了 47 + 38。每周学习单把这三种练习连在一起。',
+      rmKicker:'路线图 · 从幼儿到微积分Ⅰ', rmH2:'数就该<span class="accent">这样</span>学',
+      rmLead:'先与数亲近，有了数感就按教材顺序用竖式打牢，再读懂数所在的句子，最后才写成符号。下面十个阶段就是这个顺序。',
+      rmS1:'与数亲近', rmS2:'数感', rmS3:'教材竖式运算', rmS4:'读懂句子', rmS5:'符号',
+      rm1band:'幼儿5~7岁', rm1name:'数字之国',
+      rm1learn:'数数与数量、顺序与跳数、第几个与大小比较、数的多种表示。用手来合与分。',
+      rm1how:'把5颗珠子分到两个盘子里，一盘2颗，另一盘3颗。合起来一共有几颗？',
+      rm1sym:'<b>5</b>数字与计数符号 —— 还没有运算符号', rm1meta:'课程0 · 每周2次约10周(每周1次19周) · 15个单元',
+      rm2band:'6~7岁 · 小学一年级', rm2name:'计算的新芽',
+      rm2learn:'100以内的数与进位入门、退位与一年级总结、三位数与两位数加减、乘法口诀、三位数加减、四位数与大数计算、二年级综合巩固',
+      rm2how:'<b>数感的第一个习惯是补数。</b> 8＋7难，就从7里借2先凑成10。竖式按学校进度扎实练，旁边再把同一道题拆开重做一遍。',
+      rm2sym1:'<b>=</b>两边一样', rm2sym2:'<b>□</b>还不知道的数的位置', rm2meta:'课程1~7 · 每周2次约25周(每周1次49周) · 比学校提前到乘法口诀',
+      rm3band:'小学一年级末~二年级', rm3name:'计算的跃进',
+      rm3learn:'乘一位数、除法入门与两位数乘法、两位数乘法总结与有余数除法、三位数除以一位数与三位数乘两位数、大数乘法与除以两位数、大数与除法提高、同分母分数、乘除法综合、小数加减法',
+      rm3how:'<b>分配律先用数学会，再用字母。</b> 47×6拆成40×6和7×6；×5看作×10的一半。这个阶段最容易卡住，所以停滞检测在这里工作得最多。',
+      rm3sym1:'<b>a/b</b>分成b份中的a份', rm3sym2:'<b>0.1</b>打开比1更小的位的点', rm3meta:'课程8~16 · 每周2次约30周(每周1次57周) · 按学校进度是小三~小四内容',
+      rm4band:'小学二年级末~三年级', rm4name:'计算的征服',
+      rm4learn:'因数与倍数、约分、通分与异分母分数、混合运算、分数与小数乘法、平方数与乘方、分数除法、小数除法与分数小数互化、比、比率与平均数、第三级总复习',
+      rm4how:'<b>用数与数的关系省掉计算。</b> 2和5是朋友，所以×25就是×100÷4。课程是横线，脉络是竖线，每张魔法卡都写着它以后会长成什么。',
+      rm4sym1:'<b>( )</b>先算的那一组', rm4sym2:'<b>%</b>100中的几', rm4meta:'课程17~25 · 每周2次约29周(每周1次53周) · 按学校进度是小五~小六内容',
+      rm5band:'小学进阶 · 初中衔接', rm5name:'竞赛之塔',
+      rm5learn:'向一边归拢与100补数乘法、金字塔乘法、进位制与1001法则、循环小数、50·100·1000附近的平方。',
+      rm5how:'<b>懂了关系，计算就消失了。</b> 这一阶段的出口就是初中的入口，现在手上做的正是初三的乘法公式。只是建议，可以跳过。',
+      rm5sym:'<b>a² a³</b>平方与立方 —— (a+b)(a−b)的数字版', rm5meta:'课程26~28 · 每周2次约16周(每周1次32周)',
+      rm6band:'初中一~三年级', rm6name:'符号改变的地方',
+      rm6learn:'质因数分解与有理数加减、符号与有理数乘除、代数式·方程与坐标图像、有限·循环小数与式的运算、不等式与方程组、一次函数与情况数、平方根的世界、因式分解与二次方程、二次函数与数据分析',
+      rm6how:'<b>真正的坎是符号改变的瞬间。</b> 所以顺序固定为：话 → 图 → 自己的写法 → 标准符号。负数先以海拔和海底出现，√先看作地上的9和根部的3。',
+      rm6sym1:'<b>x</b>小一的□长大了', rm6sym2:'<b>√</b>平方之前的我', rm6meta:'课程29~37 · 每周2次约30周(每周1次60周) · 各年级上学期运算约2.5个月 · 初三高中衔接',
+      rm7band:'高中 · 共同数学1', rm7name:'多项式之塔',
+      rm7learn:'多项式运算与乘法公式的变形、余数定理与因式分解、复数、一元二次方程、二次方程与二次函数、高次方程、二次方程组与不定方程、各种不等式、计数与排列、组合、矩阵',
+      rm7how:'<b>新符号只是熟悉魔法的新标签。</b> 从两括号相乘到判别式、求根公式、矩阵，处理多项式的手法更进一层。',
+      rm7sym:'<b>f(x)</b>放进去就出结果的机器', rm7meta:'课程38~48 · 每周2次约12周(每周1次24周)',
+      rm8band:'高中 · 共同数学2', rm8name:'图形方程之国',
+      rm8learn:'平面坐标、直线的方程、圆的方程、图形的移动、集合、命题与绝对不等式、函数与复合函数·反函数、有理式与有理函数、无理式与无理函数',
+      rm8how:'<b>用方程把坐标平面上的图形定住。</b> 看作图的图形变成方程，方程又变回图。',
+      rm8sym:'<b>(x, y)</b>坐标平面上的一个点——横x，竖y', rm8meta:'课程49~57 · 每周2次约12周(每周1次24周)',
+      rm9band:'高中 · 代数', rm9name:'符号之塔',
+      rm9learn:'指数、对数与常用对数、指数函数与对数函数、指数·对数方程与不等式、弧度制与三角函数、三角函数的图像、三角方程与不等式、正弦·余弦定理与面积、等差数列、等比数列、Σ与各种数列的和、递推定义与数学归纳法',
+      rm9how:'<b>一个个认识新符号。</b> Σ是小学的首尾配对相加穿上了符号的外衣；log是把指数的梯子倒过来读。',
+      rm9sym1:'<b>log</b>把指数的梯子倒过来读', rm9sym2:'<b>Σ</b>一路加下去', rm9meta:'课程58~69 · 每周2次约12周(每周1次24周)',
+      rm10band:'高中 · 微积分Ⅰ', rm10name:'变化之巅',
+      rm10learn:'函数的极限与连续、微分系数与导数、导数的应用、积分',
+      rm10how:'<b>微积分先在实验室看它为什么诞生，再谈技巧。</b> 从x趋近的值到瞬时斜率，再到把细小碎片全部加起来——路线图的最后一座山峰。',
+      rm10sym1:'<b>f′</b>瞬时斜率', rm10sym2:'<b>∫</b>切细了全部加起来', rm10meta:'课程70~73 · 每周2次约12周(每周1次24周) · 20课次 · 2个实验室',
+      rmNote1:'<b>以下按每周两次估算。</b>运算段（课程0~25）约94周、1年10个月；从幼儿到微积分Ⅰ的全程约188周、3年7个月。若选每周1次，则分别为178周和366周。',
+      rmNote2:'顺序只是建议，任何地方都没有锁。级别随时可以更换。',
+      pr1b:'目标是与数亲近，不是算得快', pr1p:'只测速度，孩子就只背步骤。当孩子亲手把5分成2和3，在8＋7面前自己先凑出10，数才成为朋友。所以幼儿阶段不计时。',
+      pr2b:'数感是把数拆开、变成合自己手的力量', pr2p:'8＋7 → 8＋2＋5，47×6 → 40×6＋7×6，×25 → ×100÷4。同一个手法从小一的补数一直连到初三的(a+b)²和高中的Σ。课程会变，方法不变。',
+      pr3b:'所以是跟着教材的竖式运算', pr3p:'先列竖式计算47加38，再把47加40后减2。为什么两种方法都对？',
+      pr4b:'读懂句子的能力要一起长', pr4p:'只是变快的孩子只学会了步骤，遇到句子里的数就停住。会拆数，才会处理句子里的数。所以小学运算段的学习单里，会把当周的运算也印成应用题。',
+      pr5b:'数学是语言，所以符号在概念之后', pr5p:'被f吓到、在i放弃，是因为符号来得比概念早。这里坚持“话 → 图 → 自己的写法 → 标准符号”的顺序，每个符号都配读法和一行译文。',
+      pr6b:'运算是在家里每天做的事', pr6p:'所以我们提供的不是课，而是学习单、诊断和计划。简短的诊断找到现在的位置，那个位置展开成按周的路线图，学习单每周寄到。',
+      wyKicker:'Why · 家长最常问的问题', wyH2:'学习单每周寄到，<span class="accent">卡住的地方</span>按孩子一个一个抓出来',
+      wyLead:'同一类型连续两次不达标，就只让那个孩子降一级再回来，其他人不必等待。',
+      wy1b:'每周寄到的学习单', wy1p:'学习单附概念讲解、例题、练习和答案。部分课程附可打印的教具。', wy1f:'目前为免费公测',
+      wy2b:'按孩子的停滞检测与补强', wy2p:'同一类型最近两次都低于标准，信封最上面就会加一张热身卡。用十进制方块、数轴等低一级的可视化下去一趟，再爬回来。', wy2f:'是建议，不是锁',
+      wy3b:'诊断 → 现在这里 → 按周路线图', wy3p:'用几道题找出从幼儿到高中该从哪里开始，那个位置会标在路线图上。选每周1次或2次，整个课程会印成按周划分的个人计划表。', wy3f:'级别随时可以改',
+      wy4b:'韩语 · 英语 · 中文', wy4p:'可选择应用和学习单的语言。高中概念详解等部分内容仅提供韩文。', wy4f:'语言选项',
+      wy5b:'数学史漫画与概念实验室', wy5p:'每个魔法先看它诞生的场景，需要用眼睛看才懂的概念，就在能动手操作的实验室里摸一摸。传说会注明是传说。', wy5f:'漫画95篇 · 实验室6个',
+      wy6b:'从幼儿到微积分Ⅰ的一条线', wy6p:'从数数、分解质因数、方程或其他主题开始。诊断会根据答题情况推荐起始课程。', wy6f:'单元295 · 课程74 · 类型363',
+      symP:'被函数的 <b>f</b> 吓到、在虚数的 <b>i</b> 放弃数学的记忆，很多家长都有。数学是语言，符号变化的那一刻才是真正的坎。在这里每个符号都有译文 —— ∫ 就是"切碎了全部加起来"。',
+      lbKicker:'数学实验室', lbH2:'要用眼睛看才懂的，就<span class="accent">亲手</span>试',
+      lbLead:'实验室就开在对应概念笔记的下方。拉动滑块、改变数字、亲眼确认为什么，然后回到题目。不论学到哪里，随时可以打开。',
+      l1b:'彩虹加法法', l1:'像彩虹一样把数配成对，几秒钟算完1加到100。',
+      l2b:'平方数朋友', l2:'把奇数一层层围成直角，亲手看正方形长大。',
+      l3b:'1001的秘密', l3:'把三位数连写两遍，看看为什么7、11、13都能整除它。',
+      l4b:'数轴上的缺口', l4:'每次放大10倍，找出分数永远填不满的那个位置。',
+      l5b:'求根猎人', l5:'√7是多少？用面积滑块和两边夹逼，亲手猎取平方根。',
+      l6b:'微积分为何诞生', l6:'400年前为了计算变化而诞生的微积分，以及它今天用在哪里。',
+      lbOpen:'打开 →',
+      lvKicker:'分级 · 从孩子的水平开始', lvH2:'先了解孩子的水平，<span class="accent">就从那里</span>画出路线图',
+      lvConsult:'不做题的起点咨询',
+      lvLead:'第一次进入时，用简短的诊断看看孩子现在在哪里。结果会成为学习之旅地图上的"现在位置"，并按每周1次或2次展开为逐周路线图。级别随时可以更改。',
+      lv1b:'诊断', lv1:'用几道题找到起点——从一个错了也没关系的位置开始。',
+      lv2b:'现在位置', lv2:'学习之旅地图上标出我的位置，下一步一目了然。',
+      lv3b:'每月计划', lv3:'查看每个月将学习哪些课程。',
+      'lv-rainbow-b':'🌈 彩虹加法法 —— 正在画', 'lv-rainbow':'1配100、2配99……每一对都是101。七岁的高斯就是这样做的，孩子亲手画出彩虹。',
+      'lv-calc-b':'🍎 微积分为何诞生 —— 正在做出切线', 'lv-calc':'把两个点拉近，曲线的瞬时斜率就出现了。400年前的那一刻，亲手再看一遍。',
+      cmKicker:'数学史 · 四格漫画95篇', cmH2:'每个概念都带着<span class="accent">那个数学诞生的故事</span>',
+      cmLead:'打开概念笔记，出现的不是一行文字，而是四格漫画。这是其中一篇——七岁的高斯。结尾告诉你，这和今天学的"同位相加"是同一种魔法。',
+      cmMore:'符号诞生的那一天（−、=、√……）、发现0的人们、微积分为何存在——95个故事各自在它的概念旁等着。',
+      prKicker:'公测 · 免费公测', prH2:'现在是<span class="accent">免费公测</span>期间', prLead:'公测期间，每周学习单、运算游戏学习和无限运算练习无需注册即可免费使用。用家长邮箱注册后，自注册日起1个月内可免费登记信息、保存学习记录并接收每周短信。', betaJoin:'注册并保存学习记录', prBadge:'每周1次', prBadge2:'每周2次 · 双倍课程', prAmt2:'<span class="cur">$</span>75<span class="unit">/年</span>', prPer2:'一个孩子 · 一年', pr21:'学习单<b>每周2次</b> —— 每周两张，同一课程一分为二、更频繁', pr22:'按<b>9月1-1周、1-2周……</b>划分的个人路线图', pr23:'运算游戏学习 · 无限运算练习 · 实验室 · 漫画全部包含', pr24:'韩语、英语、中文', prCta2:'以每周2次开始 →',
+      prAmt:'<span class="cur">$</span>45<span class="unit">/年</span>', prPer:'一个孩子 · 一年',
+      pr1:'学习单<b>每周1次</b> —— 每周一信箱送达信封，在家打印', pr2:'<b>运算游戏学习</b> —— 数字村所有学习场所、竞技场与印章',
+      pr3:'<b>无限运算练习</b> —— 教材运算练习 · 数字魔法探索 · 运算路线图，不限次数', pr4:'6个数学实验室 · 95篇数学史漫画 · 韩语、英语、中文',
+      prCta:'开始 →', heroTrial:'免费体验',
+      foot:'GFIELD · Numbers of Magic', footAbout:'理念', footChars:'角色'
+    }
+  };
+  var KEY='nm_landing_lang';
+  function pick(){
+    var q=new URLSearchParams(location.search).get('lang');if(['ko','en','zh'].includes(q))return q;
+    try{ var s=localStorage.getItem(KEY); if(s&&I18N[s]) return s; }catch(e){}
+    try{ var st=JSON.parse(localStorage.getItem('nm_state_v1')||'null'); if(st&&I18N[st.lang]) return st.lang; }catch(e){}
+    var n=(navigator.language||'ko').slice(0,2); return I18N[n]?n:'ko';
+  }
+  function apply(lang){
+    var d=I18N[lang]||I18N.ko;
+    document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(d[k]!=null) el.innerHTML=d[k]; });
+    /* 화면 사진·GIF도 언어별로: assets/landing/<lang>/<file> (ko는 루트) */
+    document.querySelectorAll('img[data-i18n-src]').forEach(function(img){ var f=img.getAttribute('data-i18n-src'); img.src='assets/landing/'+(lang==='ko'?'':lang+'/')+f; });
+    document.querySelectorAll('.langbtn').forEach(function(b){ b.classList.toggle('active',b.dataset.lang===lang); });
+    var demo=document.querySelector('#practice-flow video');
+    demo.setAttribute('aria-label',d.modesWatch);
+    Array.from(demo.textTracks).forEach(function(track){ track.mode=lang!=='ko'&&track.language===lang?'showing':'disabled'; });
+    document.querySelectorAll('#practice-flow .hero-cta a').forEach(function(link){
+      var target=new URL(link.href); target.searchParams.set('l',lang); link.href=target.href;
+    });
+    if(window.renderSampleShelf)renderSampleShelf(lang);
+    renderComic(lang);
+    try{ localStorage.setItem(KEY,lang); }catch(e){}
+  }
+  document.querySelectorAll('.langbtn').forEach(function(b){ b.onclick=function(){ apply(b.dataset.lang); }; });
+  apply(pick());
+
+  /* 스크롤 등장 — 지원 안 되면 전부 보이게 */
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* 로드맵 레일 ◀ ▶ (2026-09-09, 원장 "맵도 잘 정리 — 오류 없고 더 넓게"). 데스크톱에서만 보인다.
+   한 번에 카드 하나 폭만큼 움직이고, 양끝에 닿으면 그쪽 버튼을 잠근다. */
+(function(){
+  var rail=document.querySelector('.rm-rail'); if(!rail) return;
+  var btns=[].slice.call(document.querySelectorAll('.rm-nav button'));
+  function step(){ var c=rail.querySelector('.rm-stage'); return c ? c.getBoundingClientRect().width+18 : 330; }
+  function sync(){ var max=rail.scrollWidth-rail.clientWidth-1; btns.forEach(function(b){ var d=+b.dataset.rm; b.disabled = d<0 ? rail.scrollLeft<=1 : rail.scrollLeft>=max; }); }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ rail.scrollBy({left:step()*(+b.dataset.rm),behavior:'smooth'}); }); });
+  rail.addEventListener('scroll',sync,{passive:true}); window.addEventListener('resize',sync); sync();
+})();
+</script>
+</body>
+</html>

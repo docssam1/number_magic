@@ -1,0 +1,223 @@
+/* 글꼴(2026-11-18, 원장 「폰트 좀 잘 구현해봐」): Pretendard를 CDN(굵기마다 따로 큰 파일, 끊기면 기기 기본 글꼴) 대신
+   저장소의 가변 글꼴 한 파일로 — 모든 굵기(650 같은 중간 굵기도)가 한 파일, 오프라인 앱에서도 같은 글꼴. 기기에 깔려 있으면 그것부터. */
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:45 920;font-display:swap;
+  src:local('Pretendard Variable'),url('../assets/fonts/pretendard-var.woff2') format('woff2-variations'),url('../assets/fonts/pretendard-var.woff2') format('woff2')}
+.nm-placement{--pd-ink:#193b3c;--pd-accent:#27665b;--pd-paper:#fffdf8;max-width:850px;margin:0 auto;padding:24px 26px 60px;color:var(--pd-ink);font-family:Pretendard,system-ui,sans-serif;line-height:1.6;box-sizing:border-box;background:var(--pd-paper);border-radius:18px}
+.nm-placement *{box-sizing:border-box}.nm-placement button,.nm-placement input,.nm-placement select{font:inherit}.nm-placement button{cursor:pointer}.nm-placement button:disabled{opacity:.45;cursor:default}.nm-placement button:focus-visible,.nm-placement select:focus-visible,.nm-placement input:focus-visible{outline:3px solid #b07b30;outline-offset:3px}.pd-art{display:inline-flex;width:36px;height:36px;vertical-align:middle}.pd-art svg{width:100%;height:100%;display:block}.pd-tap .pd-art{width:42px;height:42px}
+.pd-flow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d9dfd9;padding-bottom:16px;font-size:13px;color:#637d78}.pd-flow [aria-current]{color:var(--pd-ink);font-weight:800}.pd-header{padding:26px 0 20px}.pd-header h1{font-size:clamp(27px,4vw,39px);font-weight:750;line-height:1.28;letter-spacing:-.035em;margin:10px 0 16px}.pd-header p{margin:0;max-width:610px;color:#526d68}.pd-kicker{font-size:12px;font-weight:750;letter-spacing:.1em}.pd-context{max-width:230px}.nm-placement label{display:block;font-size:14px;font-weight:650}.nm-placement select{width:100%;min-height:48px;border:1px solid #bccac3;border-radius:9px;background:#fff;color:var(--pd-ink);padding:10px 34px 10px 12px;margin-top:7px;text-overflow:ellipsis}
+.pd-routes{display:flex;margin:24px 0 0;border-bottom:1px solid #d9dfd9}.pd-routes button{flex:1;border:0;border-bottom:3px solid transparent;background:transparent;padding:15px 4px;color:#60766e;font-weight:650}.pd-routes button[aria-pressed=true]{border-color:var(--pd-accent);color:var(--pd-ink)}.pd-selection{padding:22px 0}.pd-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pd-fields label:last-child{grid-column:1/-1;max-width:350px}.pd-note{font-size:13px;color:#63746e;line-height:1.7;margin:14px 0}.pd-topic{margin-top:20px}.pd-blueprint{border-top:1px solid #d9dfd9;border-bottom:1px solid #d9dfd9;padding:20px 0}.nm-placement h2{font-size:18px;margin:0 0 12px}.pd-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pd-bands>div{padding:14px 8px;text-align:center;background:#eef3ed;border-radius:9px}.pd-bands b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.3}.pd-bands span,.pd-bands small{display:block;font-size:13px;margin-top:5px}.pd-primary,.pd-secondary{border:0;border-radius:10px;padding:13px 22px;min-height:50px;font-weight:700!important;line-height:1.4}.pd-primary{background:var(--pd-accent);color:#fff}.pd-secondary{background:#e9eee7;color:var(--pd-ink)}#pdStart{width:100%;margin-top:12px}.pd-error{color:#973d25;font-size:14px;min-height:20px;margin:6px 0}.pd-question-top{padding-top:20px}.pd-question-top p{margin:0 0 8px;font-size:15px}.pd-question-top progress{display:block;width:100%;height:6px;accent-color:var(--pd-accent)}.pd-question{padding:28px 0 0}.pd-question h1{font-size:25px;line-height:1.5;margin:0 0 24px;font-weight:700}.nm-placement-young .pd-question h1{font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:28px}
+.pd-scene{min-height:190px;padding:15px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}.pd-count-board{display:grid;grid-template-columns:repeat(4,70px);gap:14px;justify-content:center}.pd-tap{width:70px;height:70px;border:2px solid transparent;background:#f0eee5;border-radius:15px;font-size:39px!important}.pd-tap[aria-pressed=true]{border-color:var(--pd-accent);background:#deebe1;box-shadow:0 0 0 2px #27665b33}.pd-interact-note{margin:0;font-size:15px}.pd-target{font-size:28px;padding-left:10px}.pd-number-target{font-family:Fredoka,Pretendard,sans-serif;font-size:65px;line-height:1.1}.pd-objects{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;min-height:40px;max-width:230px}.pd-object{display:flex;align-items:center;justify-content:center;width:35px;height:38px;font-size:31px;line-height:1}.pd-orb{width:29px;height:29px;border-radius:50%;display:inline-block;background:radial-gradient(circle at 30% 27%,#effcfb 0,#84b8ac 28%,#357b71 65%,#255950 100%);box-shadow:0 3px 4px #264c4126;flex-shrink:0}.pd-made{min-height:85px;display:flex;align-items:center}.pd-make-controls{display:flex;align-items:center;justify-content:center;gap:24px}.pd-make-controls>span{font-size:29px}.pd-make-controls button{width:60px;height:55px;border:1px solid #b8cbbf;border-radius:10px;background:#edf2e9;font-size:30px!important}
+.pd-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:100%}.pd-choices>button{min-height:125px;min-width:120px;max-width:230px;padding:18px;border:2px solid #d3ded6;border-radius:16px;background:#fff}.pd-choices>button[aria-pressed=true]{border-color:var(--pd-accent);background:#edf4ec}.pd-compare>button{flex:1;min-width:0}.pd-sequence{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:Fredoka,Pretendard,sans-serif;font-size:37px}.pd-sequence>span{min-width:45px;text-align:center}.pd-blank{border:2px dashed #93aaa0;border-radius:9px;padding:4px 12px;min-width:49px;text-align:center;color:#687c75}.pd-bond{max-width:340px;width:100%;text-align:center}.pd-whole{padding-bottom:22px;position:relative}.pd-whole:after{content:'';position:absolute;bottom:8px;left:28%;width:44%;height:12px;border:1px solid #9fb6a6;border-bottom:0}.pd-bond b{font-family:Fredoka,Pretendard,sans-serif;font-size:32px;display:block}.pd-bond .pd-objects{margin:auto}.pd-parts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pd-parts>div{min-height:100px;border:1px solid #c8d7cb;border-radius:13px;padding:12px}.pd-unknown{font-size:45px;display:flex;align-items:center;justify-content:center}.pd-join{display:flex;gap:14px;align-items:center;justify-content:center;width:100%;font-size:29px}.pd-join .pd-objects{max-width:180px}.pd-tenframe{display:grid;grid-template-columns:repeat(5,52px);gap:4px}.pd-tenframe>span{height:52px;border:2px solid #8da89b;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#fff}.pd-formula{font-size:clamp(19px,3vw,29px);max-width:100%;overflow-x:auto;padding:10px 0}.pd-formula-steps{font-size:19px;max-width:100%;overflow-x:auto;display:grid;gap:12px}.pd-answer-fields{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:18px 0}.pd-answer-fields label{max-width:100%;flex:0 1 170px}.pd-answer{width:100%;min-height:55px;padding:9px 12px;border:2px solid #a6bbad;border-radius:10px;color:var(--pd-ink);background:#fff;font-size:26px!important;font-variant-numeric:tabular-nums}.pd-keypad{display:grid;grid-template-columns:repeat(3,65px);justify-content:center;gap:8px;margin:20px auto}.pd-keypad button{height:47px;font-size:22px!important;border:1px solid #ced8d0;background:#f5f6ef;border-radius:8px}.pd-keypad button:last-child{grid-column:1/-1}.pd-question-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.pd-recommended{margin-top:24px;padding:20px 0;border-top:1px solid #c7d6ca}.pd-recommended>span{font-size:14px;font-weight:700}.pd-recommended h2{font-size:25px;margin-top:8px}.pd-score{margin:18px 0;font-size:22px;color:#55756b}.pd-score b{font-size:45px;color:var(--pd-ink)}.pd-score span{font-size:14px;margin-left:8px}.pd-skill-results{margin:28px 0}.pd-skill-results>div{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:12px 0;border-bottom:1px solid #e0e6de;font-size:14px}.pd-skill-results small{color:#687f74}.pd-result-actions{display:grid;gap:12px;margin-top:24px}.pd-text-button{border:0;background:transparent;color:#426c5c;padding:13px;min-height:46px;text-decoration:underline;font-size:14px!important}
+.pd-answer-fields label{flex-basis:230px}.pd-practice{font-size:13px;color:#526d68}
+.pd-goal-selection{padding:20px 0;margin:0 0 22px;border-top:1px solid #d9dfd9;border-bottom:1px solid #d9dfd9}.pd-goal-selection label+label{margin-top:16px}.pd-goal-selection .pd-cadence{max-width:230px}.pd-goal-plan{border-top:1px solid #c7d6ca;border-bottom:1px solid #c7d6ca;margin:18px 0 24px;padding:24px 0;overflow-wrap:anywhere}.pd-goal-plan h2{font-size:24px;line-height:1.4}.pd-goal-plan h3{font-size:17px;margin:26px 0 10px}.pd-goal-plan p{margin:10px 0}.pd-target-label{font-weight:650}.pd-support-list{list-style:none;padding:0;margin:0}.pd-support-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #e0e6de}.pd-support-list li>div{min-width:0}.pd-support-list strong,.pd-support-list span,.pd-support-list small{display:block}.pd-support-list span{font-size:14px;margin-top:5px}.pd-support-list small{font-size:12px;color:#63746e;margin-top:4px}.pd-support-link{flex-shrink:0;min-height:48px;border:1px solid #bccac3;background:#fff;color:var(--pd-ink);border-radius:7px;padding:8px 12px;font-size:13px!important}.nm-placement select#pdGoal{min-height:54px}.pd-road-goal{margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:550px){.pd-goal-plan h2{font-size:21px}.pd-support-list li{gap:10px}.pd-support-link{padding:8px;max-width:95px}.pd-support-list span{font-size:13px}}
+.pd-road-goal{border-top:1px solid #d9dfd9;border-bottom:1px solid #d9dfd9;padding:20px 0;color:#193b3c}.pd-road-goal h3{font-size:20px;line-height:1.5;margin:0 0 12px}.pd-road-goal p{font-size:14px;line-height:1.7;margin:8px 0}.pd-road-goal .pd-note{font-size:13px;color:#63746e}.pd-road-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pd-road-goal .pd-support-link{max-width:none;font-family:inherit;color:#193b3c}
+/* Inline fractions scale their numerator/denominator down. Keep those numbers
+   readable, rather than making the instruction much larger than the problem. */
+.nm-placement{width:100%;min-width:0}
+.nm-placement .pd-scene{width:100%;min-width:0}
+.nm-placement .pd-formula,.nm-placement .pd-formula-steps{min-width:0}
+.nm-placement .pd-formula{font-size:clamp(26px,3.4vw,34px)}
+.nm-placement .pd-formula-steps{font-size:26px}
+.nm-placement-young .pd-formula,.nm-placement-young .pd-formula-steps{font-size:32px}
+@media(max-width:550px){.nm-placement{padding:18px 17px 40px;border-radius:0}.pd-flow{font-size:11px;gap:7px}.pd-header{padding:24px 0 18px}.pd-header h1{font-size:30px}.pd-fields{grid-template-columns:1fr}.pd-fields label:last-child{grid-column:auto;max-width:none}.pd-bands{gap:7px}.pd-bands>div{padding:13px 4px}.pd-bands b{font-size:23px}.pd-bands span,.pd-bands small{font-size:12px}.pd-question{padding-top:24px}.pd-question h1{font-size:23px}.nm-placement-young .pd-question h1{font-size:25px}.pd-count-board{grid-template-columns:repeat(4,59px);gap:10px}.pd-tap{width:59px;height:62px;font-size:34px!important}.pd-choices{gap:10px}.pd-choices>button{padding:14px;min-width:110px}.pd-compare>button{min-width:0}.pd-tenframe{grid-template-columns:repeat(5,47px)}.pd-tenframe>span{height:47px}.pd-join{gap:8px;font-size:25px}.pd-join .pd-objects{gap:5px;max-width:110px}.pd-object{width:29px;font-size:27px}.pd-answer-fields label{flex-basis:220px}.pd-primary,.pd-secondary{padding:13px 12px}.pd-skill-results>div{gap:9px}.pd-recommended h2{font-size:22px}}
+.pd-paper{display:block;box-sizing:border-box;width:100%;margin-top:10px;text-align:center;text-decoration:none}
+.pd-session-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:8px 0;border-bottom:1px solid #d9dfd9}.pd-session-tools button{min-height:44px;margin:0;padding:8px 10px;font-size:14px}
+.pd-purposes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.pd-purposes button{min-height:48px;padding:10px;border:1px solid #8aab9e;border-radius:8px;background:#fff;color:var(--pd-ink);font:inherit;font-weight:700;cursor:pointer}.pd-purposes button[aria-pressed=true]{background:var(--pd-accent);color:#fff;border-color:var(--pd-accent)}
+.pd-print-options{margin:12px 0 24px;border-block:1px solid #bccac3;padding:0 0 12px}.pd-print-options:not([open]){padding:0}.pd-print-options summary{min-height:48px;cursor:pointer;padding:12px 4px;font-size:15px;font-weight:700}.pd-print-options .pd-note{margin:4px 0 12px}
+.pd-reset-dialog{max-width:440px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;border:1px solid #8aab9e;border-radius:16px;padding:24px;color:#193b3c;background:#fffdf8;font-family:Pretendard,system-ui,sans-serif;line-height:1.65}.pd-reset-dialog::backdrop{background:#142f3b80}.pd-reset-dialog h2{font-size:22px;margin:0 0 16px}.pd-reset-dialog>div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.pd-reset-dialog p{margin:0 0 22px}.pd-reset-dialog .pd-primary{background:#27665b}.pd-reset-dialog .pd-secondary{color:#193b3c}.pd-check-history{margin:24px 0;padding:18px 0;border-block:1px solid #bccac3}.pd-check-history ul{padding-left:20px}.pd-check-history li{margin:8px 0}.pd-score small{display:block;font-size:14px;font-weight:400;line-height:1.6;margin-top:8px}
+.pd-purposes button:focus-visible,.pd-session-tools button:focus-visible,.pd-print-options summary:focus-visible,.pd-reset-dialog button:focus-visible{outline:3px solid #b07b30;outline-offset:3px}
+.pd-auto{margin:14px 0 4px;padding:14px 16px;border:1.5px solid #cfdcd2;border-radius:12px;background:#f3f7f1}.pd-auto h4{margin:0 0 6px;font-size:15px}.pd-auto ul{margin:6px 0 8px;padding-left:20px;line-height:1.6;font-size:14px}.pd-auto .pd-note{margin:6px 0}
+.pd-optional{margin:16px 0;border:1px solid #d9dfd9;border-radius:10px;padding:0 16px}.pd-optional summary{cursor:pointer;padding:14px 0;min-height:48px;font-size:14px;font-weight:650}.pd-optional .pd-goal-selection{border:0;margin:0;padding:4px 0 16px}.pd-optional .pd-topic{margin:0 0 16px}.pd-context{max-width:330px}.pd-selection>label+label{margin-top:12px}.pd-routes button{min-height:65px;line-height:1.5}.pd-routes button:disabled{cursor:default}
+.pd-starting-point{padding:16px;background:#edf3eb;border-radius:10px;margin:0}
+.pd-routes button{font-size:14px!important;word-break:keep-all;text-wrap:balance;padding-left:8px;padding-right:8px}
+.pd-route-planner{font-family:Pretendard,system-ui,sans-serif;color:#193b3c;font-size:14px;background:#fbfcf7;overflow-wrap:anywhere;min-width:0}.pd-route-planner *{box-sizing:border-box}.pd-route-planner label{display:block;font-size:13px;font-weight:600}.pd-projection-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pd-route-planner input:not([type=checkbox]):not([type=range]),.pd-route-planner select{display:block;width:100%;min-width:0;min-height:48px;margin-top:6px;padding:10px;border:1px solid #b7c9bc;border-radius:8px;font:inherit;background:#fff;color:#193b3c}.pd-route-planner h3{margin:22px 0 12px;font-size:17px}.pd-route-planner .pd-reviewed{display:flex;align-items:flex-start;gap:9px;margin-top:18px;min-height:48px;line-height:1.6}.pd-reviewed input{width:24px;height:24px;flex:none;accent-color:#27665b}.pd-projection-stage{height:360px;min-width:0;width:100%;overflow:hidden;border-radius:14px;background:#eaf1e8}.pd-projection-stage canvas{display:block;width:100%;height:100%;cursor:pointer}.pd-projection-controls,.pd-projection-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pd-projection-controls button,.pd-projection-options button{font:inherit;min-height:48px;min-width:48px;padding:10px;border:1px solid #a8bcad;border-radius:8px;background:white;color:#193b3c;cursor:pointer}.pd-projection-options button[aria-pressed=true]{background:#235e55;color:white}.pd-projection-week{display:block;width:100%;min-height:48px;accent-color:#27665b}.pd-projection-table{max-width:100%;overflow:auto;margin:18px 0}.pd-projection-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}.pd-projection-table caption{text-align:left;font-size:12px;padding-bottom:10px}.pd-projection-table th,.pd-projection-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #d9e4d8;line-height:1.5}.pd-projection-table tr.is-selected{background:#e4eee0}.pd-route-planner button:focus-visible,.pd-route-planner input:focus-visible,.pd-route-planner select:focus-visible,.pd-route-planner summary:focus-visible{outline:3px solid #b07b30;outline-offset:2px}
+@media(max-width:550px){.pd-projection-fields{grid-template-columns:1fr}.pd-projection-stage{height:320px}.pd-route-planner{padding:0 12px}.pd-projection-options{display:grid;grid-template-columns:1fr}.pd-projection-controls button{flex:1}.pd-projection-table table{font-size:12px}}
+.pd-route-planner [hidden]{display:none!important}
+.pd-projection-stage{position:relative}.pd-study-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pd-study-label{position:absolute;font:600 11px/1.4 Pretendard,system-ui,sans-serif;white-space:nowrap;border-radius:5px;background:#fffdf4e8;color:#273d37;padding:3px 6px;box-shadow:0 1px 4px #163d3224;border-left:3px solid #a98d5d;transform:translate(-50%,-50%)}.pd-study-label.is-route{font-weight:750}.pd-study-label.is-axis{background:transparent;box-shadow:none;border:0;padding:1px 3px;font-size:10px}
+.pd-projection-options button{border-left-width:5px;border-left-color:var(--route-color,#246d62)}.pd-projection-options button[aria-pressed=true]{background:var(--route-color,#246d62)}.pd-projection-options button:disabled{opacity:.5;cursor:default}
+.pd-evidence{border-block:1px solid #b7c7ba;margin:18px 0;padding:12px 0;color:#193b3c;line-height:1.7}.pd-evidence-lead{font-weight:750}.pd-evidence ul{padding-left:22px;margin:12px 0}.pd-session-confirm{margin:16px 0}.pd-session-confirm summary{min-height:48px;cursor:pointer;padding:12px 0;font-weight:700}.pd-session-form{padding:8px 0}.pd-save-goal{font:inherit;min-height:48px;padding:10px 16px;background:#fff;border:1px solid #27665b;border-radius:6px;color:#235e55;cursor:pointer}.pd-projection-fields input[readonly]{background:#edf0ec;color:#405448}.pd-record-message,.pd-goal-message{margin-top:8px;font-size:14px;overflow-wrap:anywhere}.pd-reviewed:has(input:disabled){opacity:.7}
+.pd-route-planner{--pd-accent:#27665b;--pd-ink:#183c34;font-family:Pretendard,system-ui,sans-serif}.pd-evidence-summary p{margin:8px 0}.pd-session-form .pd-projection-fields label{min-width:0;overflow-wrap:anywhere}
+.pd-routes button{min-height:56px;word-break:keep-all;font-size:15px}.pd-intake-hint{margin:14px 0;color:#355f53;font-size:14px;line-height:1.6}@media(max-width:550px){.nm-placement .pd-routes button{font-size:13px;padding:12px 4px}}
+.pd-book-list{display:grid;gap:12px}.pd-book-row{border:1px solid #d6e1d8;border-radius:12px;background:#f8faf6;padding:16px}.pd-book-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.pd-book-row-head strong{font-size:15px}.pd-book-remove,.pd-book-add{min-height:44px;border:1px solid #a9c3b3;border-radius:8px;background:#fff;color:#24554b;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;cursor:pointer}.pd-book-add{justify-self:start}.pd-book-remove:focus-visible,.pd-book-add:focus-visible{outline:3px solid #b07b30;outline-offset:2px}.pd-book-add:disabled{opacity:.5;cursor:default}.pd-book-row .pd-fields label:last-child{grid-column:auto;max-width:none}.pd-selection>.pd-topic{margin-top:16px}
+@media(max-width:550px){.nm-placement .pd-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nm-placement .pd-routes button{min-height:52px}.pd-book-row{padding:13px}.pd-book-add{width:100%}}
+/* Common learner profile; studied level is independent of actual school grade. */
+.pd-profile{padding:18px 0;border-bottom:1px solid #d9dfd9}.pd-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pd-profile-fields label{min-width:0}.pd-source-title{margin-top:24px!important}.pd-calendar{margin:24px 0;padding:20px 0;border-block:1px solid #bccac3}.pd-calendar h3{font-size:16px;margin:0 0 8px}.pd-lead-rule{border-left:4px solid var(--pd-accent);padding:12px 16px;background:#f1f6f2;margin:20px 0}.pd-lead-rule p{margin:0}.pd-calendar-table{overflow:auto;margin:14px 0;max-height:440px}.pd-calendar table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}.pd-calendar th,.pd-calendar td{padding:12px 10px;border-bottom:1px solid #d9dfd9;vertical-align:top;min-width:110px}.pd-calendar thead th{position:sticky;top:0;background:#edf3ee;z-index:1}.pd-calendar small{font-weight:400;color:#526d68}.pd-calendar hr{border:0;border-top:1px solid #d9dfd9}.nm-placement .pd-routes{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-calendar select{min-width:0}.pd-goal-plan>summary{min-height:48px;cursor:pointer;font-weight:700}.pd-blueprint>summary{min-height:48px;cursor:pointer;font-weight:700}
+@media(max-width:550px){.pd-profile-fields{grid-template-columns:1fr}.pd-profile{padding-top:8px}.pd-calendar-table{max-height:380px}.pd-calendar th,.pd-calendar td{padding:10px 8px;font-size:13px}.pd-header{padding:18px 0 14px}}
+
+/* Self-marking: correct, wrong, or neither (unknown). */
+.nm-placement .pd-marks-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.nm-placement .pd-mark-cell{position:relative;display:grid;justify-items:center;gap:2px;min-height:64px;padding:6px 4px 8px;border:1.5px solid #c4cec8;border-radius:8px;background:#fff;color:#182230;font:inherit;cursor:pointer;min-width:0}
+.nm-placement .pd-mark-cell b{font-size:12px;color:#63746e;font-variant-numeric:tabular-nums}
+.nm-placement .pd-mark-cell span{font-size:14px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.nm-placement .pd-mark-cell i{position:absolute;top:4px;right:6px;font:800 17px/1 Pretendard,system-ui,sans-serif;font-style:normal}
+.nm-placement .pd-mark-cell[data-state=o]{border-color:var(--pd-accent);background:#eef3ed}.nm-placement .pd-mark-cell[data-state=o] i{color:var(--pd-accent)}
+.nm-placement .pd-mark-cell[data-state=x]{border-color:#a8452c;background:#fbf0ec}.nm-placement .pd-mark-cell[data-state=x] i{color:#a8452c}
+.nm-placement .pd-mark-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.nm-placement .pd-mark-tools button{min-height:44px;padding:6px 12px;border:1.5px solid #c4cec8;border-radius:8px;background:#eef3ed;color:#193b3c;font:600 14px/1.3 inherit;cursor:pointer}
+.nm-placement .pd-mark-count{margin:4px 0 12px;font-size:13px;color:#63746e;font-variant-numeric:tabular-nums}
+.nm-placement :is(.pd-mark-cell,.pd-mark-tools button,.pd-answer-key summary):focus-visible{outline:3px solid var(--pd-accent);outline-offset:2px}
+@media(max-width:340px){.nm-placement .pd-marks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nm-placement .pd-answer-key{border-block:1px solid #a6bbad;padding:8px 0;margin:8px 0 20px}
+.nm-placement .pd-answer-key summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:18px}
+.nm-placement .pd-answer-key table{border-collapse:collapse;width:100%;font-size:18px;background:#fff}
+.nm-placement .pd-answer-key :is(th,td){padding:10px 12px;border:1px solid #c4cec8;text-align:left;overflow-wrap:anywhere}
+/* 연산을 안 배운 5·6·7세 사다리 진단(2026-10-27) — 단계 목록과 단계별 결과 */
+.pd-ladder-steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:step;display:grid;gap:4px}
+.pd-ladder-steps li{counter-increment:step;display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:1.5;color:#193b3c}
+.pd-ladder-steps li::before{content:counter(step);flex:0 0 22px;height:22px;border-radius:50%;background:#eef3ed;color:#2d5a4f;font-size:12px;font-weight:700;display:grid;place-items:center}
+.pd-ladder-steps small{color:#63746e;font-variant-numeric:tabular-nums}
+.pd-ladder-result{border-top:1px solid #d9dfd9;padding:18px 0 4px}
+.pd-ladder-result ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pd-ladder-result li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.45}
+.pd-ladder-result li b{font-variant-numeric:tabular-nums}
+.pd-ladder-result li.is-pass{color:#63746e}
+.pd-ladder-result li.is-start{background:#eef3ed;color:#193b3c;font-weight:700}
+.pd-ladder-result li.is-later{color:#8a9893}
+.pd-ladder-result em{font-style:normal;font-size:12px;background:var(--pd-accent);color:#fff;border-radius:999px;padding:2px 9px}
+/* 진단 문항 한 화면 맞춤(2026-10-31 원장 「1문제씩 나오니 스크롤 안 해도 되게, 문제는 왼쪽·답 칸은 오른쪽」).
+   넓고 높은 창(가로 900px↑·세로 560px↑)에서 숫자 입력 문항만: 왼쪽 = 문제 글 + 그림, 오른쪽 = 답 칸 + 숫자판 + 버튼.
+   휴대폰·좁은 창은 예전 그대로 세로로 쌓는다. 그림만 고르는 문항(숫자판 없음)도 그대로. */
+@media (min-width:900px) and (min-height:560px){
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad){max-width:1120px;padding-top:14px;padding-bottom:18px}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-flow{margin-bottom:0;padding-bottom:10px}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-session-tools{padding:2px 0;border-bottom:0}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-session-tools button{min-height:32px;padding:4px 10px}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-question-top{padding-top:10px}
+  .nm-placement .pd-question:has(.pd-keypad){
+    display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:56px;align-items:start;padding-top:14px;
+    grid-template-areas:"prompt answer" "scene keypad" "scene error" "scene actions" "paper paper";
+    grid-template-rows:auto auto auto 1fr auto}
+  .nm-placement .pd-question:has(.pd-keypad) h1{grid-area:prompt;margin:0 0 6px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-scene{grid-area:scene;align-self:center;min-height:0;padding:10px 6px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-answer-fields{grid-area:answer;margin:0;gap:12px;flex-wrap:nowrap;justify-content:stretch}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-answer-fields label{flex:1 1 0;min-width:0}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad{grid-area:keypad;margin:12px 0 0;grid-template-columns:repeat(3,1fr);gap:7px;justify-content:stretch}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad button{height:44px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-error{grid-area:error;margin:4px 0;min-height:18px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-question-actions{grid-area:actions;margin-top:6px;align-self:start}
+  .nm-placement .pd-question:has(.pd-keypad) #pdQuestionPaper{grid-area:paper;justify-self:start}
+}
+@media (min-width:900px) and (min-height:560px) and (max-height:760px){
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad{gap:5px;margin-top:8px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad button{height:36px;font-size:19px!important}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-answer{min-height:42px;font-size:22px!important}
+  .nm-placement .pd-question:has(.pd-keypad) h1{font-size:22px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-question-actions .pd-primary,.nm-placement .pd-question:has(.pd-keypad) .pd-question-actions .pd-secondary{min-height:42px;padding-top:8px;padding-bottom:8px}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad){padding-top:6px;padding-bottom:8px}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-flow{display:none}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-question-top{padding-top:2px}
+  .nm-placement[data-pd-view^="question"]:has(.pd-keypad) .pd-question-top p{margin-bottom:4px}
+  .nm-placement .pd-question:has(.pd-keypad){padding-top:8px}
+  .nm-placement .pd-question:has(.pd-keypad) #pdQuestionPaper{min-height:28px;padding:2px 0}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad{margin-bottom:0}
+}
+
+/* 낮은 창(높이 760px 이하): 제출·모르겠어요 버튼과 인쇄 링크를 왼쪽 빈 곳 아래로 내려 숫자판 아래가 잘리지 않게 (2026-11-02 검수: 900×560에서 제출 버튼이 잘림) */
+@media (min-width:900px) and (min-height:560px) and (max-height:820px){
+  .nm-placement .pd-question:has(.pd-keypad){
+    grid-template-areas:"prompt answer" "scene keypad" "actions keypad" "paper error";grid-template-rows:auto 1fr auto auto}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-question-actions{align-self:end;margin-top:0}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-error{margin:2px 0;min-height:0;align-self:center}
+  .nm-placement .pd-question:has(.pd-keypad) #pdQuestionPaper{justify-self:start;align-self:center}
+}
+@media (min-width:900px) and (min-height:560px) and (max-height:640px){
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad{gap:4px;margin-top:6px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-keypad button{height:30px;font-size:17px!important}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-answer{min-height:36px;font-size:20px!important}
+  .nm-placement .pd-question:has(.pd-keypad) h1{font-size:20px;margin-bottom:2px}
+  .nm-placement .pd-question:has(.pd-keypad) .pd-question-actions .pd-primary,.nm-placement .pd-question:has(.pd-keypad) .pd-question-actions .pd-secondary{min-height:38px}
+}
+
+/* 월별 계획 표: 좁은 휴대폰(320~360px)에서 3칸이 상자보다 넓어 오른쪽이 잘리던 것 — 칸 최소 폭을 풀어 글이 줄바꿈되게(2026-11-01) */
+@media(max-width:550px){.pd-calendar th,.pd-calendar td{min-width:0;padding:10px 6px}.pd-calendar-table{max-height:none}}
+/* 8세 이하 · 소마·필즈 반별 연산 진도 비교 그래프(2026-11-17, app/academy-compare.js) — 색은 이 화면의 초록 잉크 결에 맞추고, 반 줄만 주황 */
+.pd-compare{margin:22px 0;padding:18px 16px;border:1px solid #ced8d0;border-radius:12px;background:#fff}
+.pd-compare h3{font-size:17px;margin:0 0 6px}
+.ac-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ac-group{font-size:12px;font-weight:700;color:#526d68;letter-spacing:.04em;margin-right:2px}
+.ac-group:not(:first-child){margin-left:8px}
+.ac-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #ced8d0;background:#f5f6ef;color:#193b3c;font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ac-chip small{font-size:11px;font-weight:600;color:#7a6a52;background:#efe6d6;border-radius:999px;padding:1px 6px}
+.ac-chip[aria-pressed="true"]{background:#c4581d;border-color:#c4581d;color:#fff}
+.ac-chip[aria-pressed="true"] small{background:rgba(255,255,255,.22);color:#fff}
+.ac-chip:focus-visible,.ac-scroll:focus-visible{outline:3px solid #e9b26d;outline-offset:2px}
+.ac-say{margin:4px 0 12px;font-size:15.5px;line-height:1.65;color:#193b3c}
+.ac-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3c5552;margin:0 0 8px}
+.ac-legend span{display:inline-flex;align-items:center;gap:7px}
+.ac-key{display:inline-block;width:24px;border-top:3px solid #c4581d}
+.ac-key.kid{border-top-color:#1f7a55}.ac-key.kid.dash{border-top-style:dashed}.ac-key.other{border-top:2px solid #c5cfca}
+.ac-ring{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #193b3c}
+.ac-scroll{overflow-x:auto;border:1px solid #e1e7e2;border-radius:10px;background:#fbfcf9}
+.ac-svg{display:block}
+.ac-svg text{font-family:inherit;font-size:12px;fill:#193b3c}
+.ac-axis{fill:#526d68!important}.ac-axis.yr{font-weight:700;fill:#193b3c!important}
+.ac-grid{stroke:#e1e7e2;stroke-width:1}.ac-grid.yr{stroke:#b9c6bf}
+.ac-other{fill:none;stroke:#c5cfca;stroke-width:1.5;stroke-linejoin:round}
+.ac-class{fill:none;stroke:#c4581d;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ac-class-dot{fill:#c4581d;stroke:#fff;stroke-width:2}
+.ac-tag{font-weight:700;font-size:11.5px!important;fill:#8e3f14!important;paint-order:stroke;stroke:#fbfcf9;stroke-width:4px}
+.ac-kid{fill:none;stroke:#1f7a55;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ac-kid-dot{fill:#193b3c;stroke:#fff;stroke-width:2}
+.ac-meet{fill:#fff;stroke:#193b3c;stroke-width:2}
+.ac-today{stroke:#193b3c;stroke-width:1}.ac-today-t{font-weight:700}
+.ac-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.ac-two>div{border:1px solid #ced8d0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:#f5f6ef}
+.ac-two span{font-size:14.5px;line-height:1.6;color:#3c5552}.ac-two span b{color:#193b3c}
+.ac-table>summary{min-height:44px;cursor:pointer;font-weight:700;display:flex;align-items:center}
+@media(max-width:550px){.pd-compare{padding:14px 12px}.ac-say{font-size:15px}}
+.ac-swipe{margin:0 0 6px;font-size:12.5px;color:#526d68;text-align:center}
+.ac-plot{position:relative}
+.ac-yaxis{position:absolute;left:1px;top:1px;background:linear-gradient(90deg,#fbfcf9 78%,rgba(251,252,249,0));border-radius:10px 0 0 10px;pointer-events:none}
+.ac-yaxis text{font-family:inherit;font-size:12px}
+
+/* 1분 계산 속도(2026-11-18, app/speed-check.js) */
+.nm-placement .pd-speed{margin:22px 0;padding:18px;border:1px solid #c7d6ca;border-radius:14px;background:#fff}
+.nm-placement .pd-speed h2{font-size:20px;margin:0 0 8px}
+.nm-placement .pd-speed p{margin:8px 0}
+.nm-placement .pd-speed-score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.nm-placement .pd-speed-score b{font-size:44px;font-variant-numeric:tabular-nums;color:var(--pd-ink)}
+.nm-placement .pd-speed-score span{font-size:14px;color:#55756b}
+.nm-placement .pd-speed-score em{font-style:normal;font-weight:700;color:#426c5c;font-size:14px}
+.nm-placement .pd-speed-run{display:grid;justify-items:center;gap:10px;padding:10px 0}
+.nm-placement .pd-speed-ready{display:grid;gap:10px;width:min(320px,100%)}
+.nm-placement .pd-speed-top{display:flex;align-items:baseline;gap:6px;width:min(420px,100%);font-variant-numeric:tabular-nums}
+.nm-placement .pd-speed-top span,.nm-placement .pd-speed-top b{font-size:30px;font-weight:800}
+.nm-placement .pd-speed-top progress{flex:1;height:10px;margin:0 8px}
+.nm-placement .pd-speed-q{display:flex;align-items:center;justify-content:center;gap:14px;font-family:Fredoka,Pretendard,sans-serif;font-size:clamp(36px,9vw,56px);font-variant-numeric:tabular-nums;min-height:84px}
+.nm-placement .pd-speed-a{min-width:2.4ch;border-bottom:3px solid #a6bbad;text-align:center}
+.nm-placement .pd-speed-keys{grid-template-columns:repeat(3,76px);margin:6px auto}
+.nm-placement .pd-speed-keys button{height:56px;font-size:26px!important}
+/* 재는 동안은 안내 글·위 메뉴를 감춰 휴대폰에서도 자판이 한 화면에 들어오게 */
+.nm-placement[data-pd-view="speed"]:has(.pd-speed-keys) :is(.pd-flow,.pd-session-tools,.pd-header>p:not(.pd-kicker)){display:none}
+.nm-placement[data-pd-view="speed"]:has(.pd-speed-keys) .pd-header{padding:8px 0 4px}
+.nm-placement[data-pd-view="speed"]:has(.pd-speed-keys) .pd-header h1{font-size:22px}
+/* 기준 고르기(2026-11-18) — 창 하나에 한 질문. 고르면 다음 질문, 「이전 질문」으로 되돌림. 긴 양식은 「한 화면에서 모두 고르기」.
+   원장 「촌스러워」 → 조용하게: 질문은 굵기·자간으로만, 선택지는 테두리 없는 옅은 판, 강조는 진단 초록 하나. */
+.nm-placement .pd-ask{word-break:keep-all;overflow-wrap:anywhere;margin:16px 0 0;background:#fff;border:0;border-radius:24px;padding:20px 22px 24px;box-shadow:0 20px 50px -34px rgba(20,48,38,.5);display:flex;flex-direction:column;gap:16px}
+.nm-placement .pd-ask-top{display:flex;align-items:center;justify-content:space-between;min-height:28px}
+.nm-placement .pd-ask-back{border:0;background:none;color:#66756f;font:inherit;font-weight:600;font-size:14px;padding:4px 0;cursor:pointer}
+.nm-placement .pd-ask-back:hover{color:var(--pd-ink)}
+.nm-placement .pd-ask-step{font-size:13px;font-weight:600;color:#8a9893}
+.nm-placement .pd-ask-q{margin:2px 0 0;font-weight:700;font-size:clamp(21px,5.2vw,25px);line-height:1.38;letter-spacing:-.025em;color:var(--pd-ink);text-wrap:balance}
+.nm-placement .pd-talk-note{margin:-6px 0 0;font-size:14px;color:#66756f;line-height:1.6;letter-spacing:-.01em}
+.nm-placement .pd-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.nm-placement .pd-picks.long{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));max-height:min(54vh,480px);overflow-y:auto;padding:0 2px;margin:0 -2px}
+.nm-placement .pd-picks button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;padding:13px 16px;border:0;border-radius:14px;background:#F1F4F2;color:var(--pd-ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .12s}
+.nm-placement .pd-picks button b{font-weight:650;font-size:15.5px;line-height:1.35;letter-spacing:-.015em}
+.nm-placement .pd-picks button small{font-size:12.5px;font-weight:600;color:#66756f;line-height:1.3}
+.nm-placement .pd-picks button:hover{background:#E7ECE9}
+.nm-placement .pd-picks button:active{background:#DCE3DF}
+.nm-placement .pd-picks button.is-hint{box-shadow:inset 0 0 0 1.5px var(--pd-accent)}
+.nm-placement .pd-picks button:focus-visible,.nm-placement .pd-ask-back:focus-visible,.nm-placement .pd-form-mode:focus-visible{outline:2px solid var(--pd-accent);outline-offset:2px}
+.nm-placement .pd-ask #pdStart{margin:0;width:100%}
+.nm-placement .pd-talk-paper{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nm-placement .pd-talk-paper .pd-paper{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:14px;border:0;background:#F1F4F2}
+.nm-placement .pd-ask .pd-error{margin:0;min-height:0}
+.nm-placement .pd-form-mode{display:block;margin:14px auto 0}
+@media(prefers-reduced-motion:reduce){.nm-placement .pd-picks button{transition:none}}
+@media(max-width:550px){
+  .nm-placement .pd-ask{padding:18px 16px 20px;border-radius:20px}
+  .nm-placement .pd-picks,.nm-placement .pd-picks.long{grid-template-columns:1fr}
+  .nm-placement .pd-talk-paper{grid-template-columns:1fr}
+}

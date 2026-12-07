@@ -1,0 +1,867 @@
+/* ============================================================
+   Numbers of Magic — widgets.css
+   Styles for NM_WIDGETS renderers (widgets.js).
+   All classes prefixed nm-w- to avoid collisions.
+   Uses CSS variables from styles.css.
+   ============================================================ */
+
+/* ── art() 동물 SVG 래퍼 — 감싸는 요소의 font-size를 1em 기준으로 따라감
+      (기존 이모지 칩과 같은 자리에 꽂히므로 별도 크기 규칙 불필요) ── */
+.nm-art-animal{
+  /* 이모지 글리프는 em 박스를 꽉 채워 보이는 반면 동물 viewBox는 여백+세로형이라
+     1em이면 체감 크기가 ~60%로 작아진다 → 1.35em으로 시각 크기를 맞춘다 */
+  display:inline-block;width:1.35em;height:1.35em;
+  vertical-align:-0.3em;line-height:1;flex-shrink:0;
+}
+.nm-art-animal svg{display:block;width:100%;height:100%;}
+/* 젤리 물건 SVG — 이모지 글자 자리에 같은 크기로 꽂힌다 */
+.nm-art-obj{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;line-height:1;flex-shrink:0}
+.nm-art-obj svg{display:block;width:100%;height:100%}
+.nm-art-dg{width:1.05em;height:1.25em}
+
+/* ── shared cube base ── */
+.nm-w-cube{
+  width:28px;height:28px;min-width:28px;
+  border-radius:5px;
+  /* 디자인 패스 2 — 조작용 큐브도 매직 랩 타일처럼 부피감(윗면 하이라이트·아랫면 어두운 띠) */
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.22),0 3px 0 rgba(0,0,0,.18);
+  transition:transform .12s, box-shadow .12s;
+  flex-shrink:0;
+}
+
+/* ── shake animation ── */
+@keyframes nm-w-shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(4px)}
+}
+.nm-w-shake{animation:nm-w-shake .4s ease;}
+
+/* ── 오답 표정 이모지(유아 전용) — 위젯 근처에 잠깐 떴다 사라짐. 벌주는 톤 아님(😅).
+   position:fixed로 body 바로 아래 붙여 어떤 위젯의 어떤 요소든 겹치는 부모 없이 뜬다. */
+@keyframes nm-w-wrongface{
+  0%{opacity:0;transform:translate(-50%,4px) scale(.6)}
+  18%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}
+  30%{transform:translate(-50%,-6px) scale(1)}
+  78%{opacity:1;transform:translate(-50%,-6px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-14px) scale(.9)}
+}
+.nm-w-wrongface{
+  position:fixed;z-index:9999;pointer-events:none;
+  font-size:30px;line-height:1;
+  animation:nm-w-wrongface .8s ease forwards;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.18));
+}
+
+/* ══════════════════════════════════════
+   CUBES WIDGET
+══════════════════════════════════════ */
+.nm-w-cubes{
+  display:flex;flex-direction:column;align-items:center;
+  gap:12px;padding:10px 4px;width:100%;
+}
+.nm-w-cubes-header{
+  text-align:center;font-size:15px;font-weight:700;color:var(--ink);
+}
+.nm-w-cubes-header strong{color:var(--blue);font-size:17px;}
+.nm-w-cubes-stage{
+  display:flex;align-items:flex-end;gap:10px;
+  justify-content:center;width:100%;
+}
+.nm-w-cubes-col{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  min-width:100px;
+}
+.nm-w-pile-tag{
+  font-size:12px;font-weight:700;color:var(--sub);
+  text-align:center;
+}
+.nm-w-pile{
+  display:flex;flex-wrap:wrap;gap:4px;
+  justify-content:center;align-items:flex-end;
+  min-height:60px;min-width:80px;
+  padding:8px;
+  border:2px dashed var(--line);border-radius:14px;
+  background:rgba(251,250,247,.7);
+  transition:border-color .2s;
+}
+.nm-w-pile-a{border-color:#E0682F44;}
+.nm-w-pile-b{border-color:#3B82F644;}
+.nm-w-pile-count{
+  font-size:22px;font-weight:900;
+  min-width:32px;text-align:center;
+}
+.nm-w-cube-a{
+  background:linear-gradient(145deg,#F07348,#C9552A);
+  border:1.5px solid #A84623;
+  cursor:default;
+}
+.nm-w-cube-a.nm-w-cube-new{
+  background:linear-gradient(145deg,#FFB366,#E07340);
+  animation:cube-land .25s ease;
+}
+@keyframes cube-land{from{transform:translateY(-12px) scale(.8);opacity:.6}to{transform:none;opacity:1}}
+.nm-w-cube-b{
+  background:linear-gradient(145deg,#60A5FA,#2563EB);
+  border:1.5px solid #1D4ED8;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.nm-w-cube-b:hover{transform:translateY(-3px);box-shadow:0 5px 0 rgba(0,0,0,.22);}
+.nm-w-cube-b:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.18);}
+.nm-w-cubes-mid{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:0 4px;
+}
+.nm-w-cubes-target-badge{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--blue);color:var(--gold);
+  font-size:20px;font-weight:900;
+  display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(22,65,124,.4);
+}
+.nm-w-cubes-move-info{
+  font-size:11px;font-weight:700;color:var(--sub);
+  text-align:center;white-space:nowrap;
+}
+.nm-w-cubes-hint{
+  font-size:12px;font-weight:700;color:#9aa2b1;text-align:center;
+  min-height:18px;
+}
+.nm-w-done{margin-top:4px;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ══════════════════════════════════════
+   ARRAY WIDGET
+══════════════════════════════════════ */
+.nm-w-array{
+  display:flex;flex-direction:column;gap:10px;
+  padding:10px 4px;width:100%;
+}
+.nm-w-array-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4px;
+}
+.nm-w-array-total{
+  font-size:14px;font-weight:700;color:var(--sub);
+}
+.nm-w-array-stepper{
+  display:flex;align-items:center;gap:10px;
+}
+.nm-w-step-btn{
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--line);background:#fff;
+  font-size:22px;font-weight:900;color:var(--blue);
+  cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 3px 0 #e0ddd6;transition:.12s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.nm-w-step-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e0ddd6;}
+.nm-w-rows-display{
+  display:flex;flex-direction:column;align-items:center;
+  min-width:36px;
+}
+.nm-w-rows-val{font-size:26px;font-weight:900;color:var(--blue);line-height:1;}
+.nm-w-rows-lbl{font-size:11px;font-weight:700;color:var(--sub);}
+.nm-w-array-grid-wrap{
+  display:flex;flex-direction:column;gap:8px;
+  background:#f7f9ff;border:1.5px solid #cdddf3;
+  border-radius:14px;padding:12px;overflow-x:auto;
+}
+.nm-w-array-grid{
+  display:grid;gap:4px;width:max-content;max-width:100%;
+}
+.nm-w-cube-arr{
+  width:26px;height:26px;
+  border-radius:5px;
+  box-shadow:0 2px 0 rgba(0,0,0,.18);
+  border:1.5px solid rgba(0,0,0,.12);
+  transition:background .25s;
+}
+.nm-w-array-sep{
+  height:2px;background:var(--line);
+  grid-column:1/-1;margin:3px 0;
+}
+.nm-w-array-rem{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;
+}
+.nm-w-rem-label{
+  font-size:11px;font-weight:700;color:#9aa2b1;margin-right:4px;
+}
+.nm-w-cube-rem{
+  background:#e5e7eb;border:1.5px dashed #9ca3af;
+}
+.nm-w-array-eq{
+  text-align:center;min-height:28px;
+}
+.nm-w-array-expr{
+  font-size:17px;font-weight:800;color:var(--blue-deep);
+}
+.nm-w-array-expr strong{color:var(--ok);}
+.nm-w-array-wrong{font-size:15px;font-weight:700;color:var(--no);}
+
+/* ══════════════════════════════════════
+   TENFRAME WIDGET
+══════════════════════════════════════ */
+.nm-w-tenframe{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  padding:14px 4px;
+}
+.nm-w-tf-goal{
+  font-size:15px;font-weight:700;color:var(--ink);text-align:center;
+}
+.nm-w-tf-goal strong{color:var(--blue);}
+.nm-w-tf-frame{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+  background:#f0f4ff;
+  border:2px solid #cdddf3;
+  border-radius:14px;
+  padding:10px;
+  width:min(280px,92vw);
+}
+.nm-w-tf-slot{
+  aspect-ratio:1;border-radius:50%;
+  min-width:40px;min-height:40px;
+  border:none;cursor:pointer;
+  transition:transform .12s, background .15s, box-shadow .12s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.nm-w-tf-slot.nm-w-tf-orig{
+  background:linear-gradient(145deg,#F07348,#C9552A);
+  box-shadow:0 3px 0 #A84623;
+  cursor:default;
+}
+.nm-w-tf-slot.nm-w-tf-new{
+  background:linear-gradient(145deg,#4ADE80,#22C55E);
+  box-shadow:0 3px 0 #16A34A;
+  animation:cube-land .2s ease;
+}
+.nm-w-tf-slot.nm-w-tf-new:active{transform:scale(.9);}
+.nm-w-tf-slot.nm-w-tf-empty{
+  background:#fff;
+  border:2.5px dashed #d1d5db;
+  box-shadow:none;
+}
+.nm-w-tf-slot.nm-w-tf-empty:hover{
+  border-color:var(--blue);background:#eff6ff;
+}
+.nm-w-tf-slot.nm-w-tf-empty:active{transform:scale(.9);}
+.nm-w-tf-count{
+  font-size:22px;font-weight:900;color:var(--blue-deep);
+}
+.nm-w-tf-count span{color:var(--ok);}
+
+/* ══════════════════════════════════════
+   STEPS WIDGET
+══════════════════════════════════════ */
+.nm-w-steps{
+  display:flex;flex-direction:column;
+  flex:1;min-height:0;gap:8px;
+}
+.nm-w-steps-prog{
+  display:flex;gap:6px;justify-content:center;flex:none;padding:2px 0;
+}
+.nm-w-step-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--line);transition:background .2s, transform .2s;
+}
+.nm-w-step-dot.done{background:var(--gold-deep);}
+.nm-w-step-dot.cur{background:var(--blue);transform:scale(1.35);}
+.nm-w-steps-scroll{
+  flex:1;min-height:0;overflow-y:auto;
+  display:flex;flex-direction:column;gap:8px;padding:4px 2px;
+  -webkit-overflow-scrolling:touch;
+}
+.nm-w-step-card{
+  border-radius:14px;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:background .2s, border-color .2s;
+}
+.nm-w-step-done{
+  background:#fdf6e8;
+  border:1.5px solid var(--gold-deep);
+}
+.nm-w-step-active{
+  background:#fff;
+  border:2px solid var(--blue);
+  box-shadow:0 8px 20px -10px rgba(22,65,124,.3);
+}
+.nm-w-step-ktx{
+  font-weight:700;color:var(--blue-deep);
+  overflow-x:auto;
+}
+.nm-w-step-ktx .katex{font-size:clamp(16px,4.5vw,22px);}
+.nm-w-step-check{
+  color:var(--ok);font-size:18px;font-weight:900;flex:none;
+}
+.nm-w-steps-input{
+  flex:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.nm-w-steps-input .nm-numpad-screen{margin:0;}
+.nm-w-steps-input .nm-numpad{max-width:260px;width:100%;}
+
+/* 틀렸을 때 카드 빨간 테두리 플래시 */
+@keyframes nm-w-err-flash{0%,100%{border-color:var(--line);background:#fff}50%{border-color:var(--no);background:#fff5f5}}
+.nm-w-step-err{animation:nm-w-err-flash .6s ease;}
+
+/* 스텝 피드백 (정답/오답/힌트) */
+.nm-w-feedback{min-height:22px;text-align:center;font-size:13px;font-weight:800;padding:0 4px;}
+.nm-w-feedback.err{color:var(--no);}
+.nm-w-feedback.ok{color:var(--ok);}
+.nm-w-hint-btn{
+  background:#fffbeb;border:1.5px solid var(--gold-deep);border-radius:99px;
+  padding:4px 16px;font-size:13px;font-weight:800;color:#7a5a12;cursor:pointer;
+  box-shadow:0 2px 0 var(--gold-deep);transition:.1s;
+}
+.nm-w-hint-btn:active{transform:translateY(1px);box-shadow:none;}
+.nm-w-hint-reveal{
+  font-size:13px;font-weight:800;color:#7a5a12;
+  background:#fffbeb;border-radius:10px;padding:3px 12px;
+}
+.nm-w-hint-reveal b{color:var(--blue);font-size:16px;}
+
+/* ══════════════════════════════════════
+   VERTICAL WIDGET
+══════════════════════════════════════ */
+.nm-w-vertical{
+  display:flex;flex-direction:column;align-items:center;
+  gap:12px;padding:10px 4px;
+}
+.nm-w-vert-box{
+  display:flex;flex-direction:column;align-items:flex-end;
+  background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:14px 22px;
+  font-size:clamp(24px,7vw,36px);font-weight:900;
+  font-variant-numeric:tabular-nums;
+  color:var(--blue-deep);
+  min-width:130px;
+  box-shadow:0 10px 24px -14px rgba(22,65,124,.25);
+}
+.nm-w-vert-top,.nm-w-vert-bot,.nm-w-vert-ans{
+  text-align:right;width:100%;
+}
+.nm-w-vert-opsym{
+  color:var(--blue);margin-right:6px;
+}
+.nm-w-vert-line{
+  width:100%;height:3px;background:var(--blue-deep);
+  border-radius:2px;margin:6px 0;
+}
+.nm-w-vert-ans{color:var(--ok);}
+.nm-w-vertical .nm-numpad{max-width:260px;width:100%;}
+.nm-w-vertical .nm-hint{margin-top:2px;}
+
+/* ══════════════════════════════════════
+   MISSING WIDGET
+══════════════════════════════════════ */
+.nm-w-missing{
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:14px 4px;
+}
+.nm-w-missing-eq{
+  background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:14px 24px;
+  font-weight:700;color:var(--blue-deep);
+  text-align:center;
+  box-shadow:0 8px 20px -12px rgba(22,65,124,.25);
+  overflow-x:auto;max-width:100%;
+}
+.nm-w-missing-eq .katex{font-size:clamp(22px,6vw,30px);}
+.nm-w-missing .nm-numpad{max-width:260px;width:100%;}
+
+/* ══════════════════════════════════════
+   FALLBACK WIDGET
+══════════════════════════════════════ */
+.nm-w-fallback{
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:14px 4px;
+}
+.nm-w-fallback-eq{
+  background:#fff;border:2px solid var(--line);
+  border-radius:14px;padding:14px 24px;
+  font-weight:700;color:var(--blue-deep);
+  text-align:center;overflow-x:auto;max-width:100%;
+  box-shadow:0 8px 20px -12px rgba(22,65,124,.25);
+}
+.nm-w-fallback-eq .katex{font-size:clamp(20px,5.5vw,28px);}
+.nm-w-fallback .nm-numpad{max-width:260px;width:100%;}
+
+/* ══════════════════════════════════════
+   MATCHLINE WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-ml-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:8px 4px;
+}
+.nm-ml-arena{
+  position:relative;
+  display:flex;gap:40px;justify-content:center;align-items:flex-start;
+  padding:8px 12px;
+}
+.nm-ml-lines{
+  position:absolute;inset:0;
+  pointer-events:none;overflow:visible;
+}
+.nm-ml-col{display:flex;flex-direction:column;gap:10px;}
+.nm-ml-card{
+  width:64px;height:64px;
+  border-radius:18px;
+  border:2.5px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 4px 0 #e0dbd2;
+  transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;
+  touch-action:manipulation;user-select:none;
+}
+.nm-ml-num{font-size:32px;font-weight:900;color:var(--blue-deep);}
+.nm-ml-dot{color:var(--blue-deep);}
+.nm-ml-dots{width:42px;height:42px;}
+.nm-ml-tally{width:44px;height:44px;}
+.nm-ml-tally line{stroke:var(--blue-deep);stroke-width:3;stroke-linecap:round;}
+.nm-ml-card.sel{
+  border-color:var(--gold-deep);
+  background:linear-gradient(145deg,#fff6e6,#fbeccd);
+  transform:translateY(-4px);
+  box-shadow:0 8px 0 #e2c893;
+}
+.nm-ml-card.matched{
+  border-color:var(--ok);background:#eafaf1;
+  pointer-events:none;color:var(--ok);
+  animation:tc-pop .3s ease;
+}
+.nm-ml-line{
+  fill:none;
+  stroke:#8A5CD0;stroke-width:4.5;stroke-linecap:round;
+  stroke-dasharray:2 10;
+  opacity:0;transform-origin:center;
+  animation:ml-appear .32s ease forwards;
+}
+@keyframes ml-appear{from{opacity:0}to{opacity:.9}}
+
+/* ══════════════════════════════════════
+   GRIDPAINT WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-gp-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:8px 4px;
+}
+/* 2차 디자인 패스(대비 검토): var(--gold-deep) 텍스트가 크림 배경에서 2.3:1이었다.
+   테두리·장식용으로는 그대로 쓰되(그 쓰임엔 대비 요건이 다름), 글자색은 이미 다른
+   위젯(tapMake 카운터 등)에 쓰던 짙은 골드(#7a5a12, 6:1대)로 통일 */
+.nm-gp-goal{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;color:#7a5a12;}
+.nm-gp-goal-n{font-size:24px;font-weight:900;color:var(--blue-deep);}
+.nm-gp-rowline{display:flex;align-items:center;gap:10px;max-width:100%;}
+/* 서수(왼쪽에서 몇째) 줄은 절대 줄바꿈 금지 — 넘치면 칸을 줄이고, 그래도 넘치면 가로 스크롤 */
+.nm-gp-row.oneline{
+  flex-wrap:nowrap;max-width:100%;width:100%;gap:4px;justify-content:center;padding:2px;
+}
+/* 칸이 적으면 크게(최대 52px), 9칸까지 늘어나면 자동으로 줄어들어 항상 한 화면에 */
+.nm-gp-row.oneline .nm-gp-cell{
+  flex:1 1 0;min-width:0;max-width:52px;height:auto;aspect-ratio:1/1;
+}
+.nm-gp-arrow{font-size:26px;animation:gp-point 1s ease-in-out infinite;}
+.nm-gp-arrow.flip{transform:scaleX(-1);}
+@keyframes gp-point{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.nm-gp-arrow.flip{animation:gp-point-flip 1s ease-in-out infinite;}
+@keyframes gp-point-flip{0%,100%{transform:scaleX(-1) translateX(0)}50%{transform:scaleX(-1) translateX(4px)}}
+.nm-gp-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:320px;}
+.nm-gp-cell{
+  width:52px;height:52px;border-radius:12px;
+  border:2.5px solid var(--line);background:#fff;
+  cursor:pointer;transition:transform .15s,background .15s,border-color .15s;
+  touch-action:manipulation;user-select:none;
+}
+.nm-gp-cell.on{
+  background:linear-gradient(145deg,var(--gold-bright),var(--gold-deep));
+  border-color:var(--gold-deep);transform:scale(1.08);
+  animation:tc-pop .3s ease;
+}
+.nm-gp-counter{font-size:15px;font-weight:800;color:var(--sub);}
+.nm-gp-cnt{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:12px;background:#fff9e0;color:#7a5a12;font-size:20px;font-weight:900;padding:0 8px;} /* 대비 보정: 2.3:1→6:1 */
+.nm-gp-done{
+  width:56px;height:56px;border-radius:18px;border:none;
+  background:var(--blue);color:#fff;font-size:24px;font-weight:900;
+  cursor:pointer;box-shadow:0 5px 0 var(--blue-deep);
+  touch-action:manipulation;
+}
+.nm-gp-done:active{transform:translateY(3px);box-shadow:none;}
+
+/* ══════════════════════════════════════
+   WPSCENE WIDGET  (문장제 WP2 · 그림으로 나타내기, 2026-09-30)
+   사물을 늘어놓고 탭으로 색을 바꾸거나(파랑=처음·빨강=더한 것) ×로 지우거나 짝 없는 것을 표시한다.
+══════════════════════════════════════ */
+.nm-ws-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 4px;}
+.nm-ws-legend{display:flex;align-items:center;gap:6px 8px;font-size:14px;font-weight:800;color:var(--sub);flex-wrap:wrap;justify-content:center;}
+.nm-ws-key{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:8px;}
+.nm-ws-key.blue{background:#3b7dd8;}
+.nm-ws-key.red{background:#e0524b;}
+.nm-ws-board{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px;}
+.nm-ws-board.nm-ws-pair,.nm-ws-board.nm-ws-groups{flex-direction:column;align-items:stretch;gap:10px;}
+.nm-ws-item{
+  width:46px;height:46px;border-radius:12px;border:2.5px solid var(--line);background:#fff;
+  display:grid;place-items:center;font-size:24px;line-height:1;padding:0;
+  cursor:pointer;transition:transform .15s,background .15s,border-color .15s,opacity .15s;
+  touch-action:manipulation;user-select:none;position:relative;
+}
+.nm-ws-item .nm-ws-em{filter:grayscale(1);opacity:.55;}
+.nm-ws-cross .nm-ws-item .nm-ws-em,.nm-ws-pair .nm-ws-item .nm-ws-em{filter:none;opacity:1;}
+.nm-ws-item.blue{background:#dbe8fb;border-color:#3b7dd8;}
+.nm-ws-item.blue .nm-ws-em{filter:none;opacity:1;}
+.nm-ws-item.lock{cursor:default;}
+.nm-ws-item.red{background:#fbe0de;border-color:#e0524b;transform:scale(1.06);animation:tc-pop .3s ease;}
+.nm-ws-item.red .nm-ws-em{filter:none;opacity:1;}
+.nm-ws-item.x .nm-ws-em{opacity:.35;}
+.nm-ws-item.x::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900;color:#e0524b;}
+.nm-ws-item.mark{background:linear-gradient(145deg,var(--gold-bright),var(--gold-deep));border-color:var(--gold-deep);transform:scale(1.06);animation:tc-pop .3s ease;}
+/* 짝짓기 두 줄 — "위아래로 짝"이 뜻을 가지려면 줄바꿈이 없어야 하고 두 줄의 칸 너비가 같아야 한다.
+   위젯이 두 줄 모두 `44px repeat(긴 줄 수, 1fr)` 격자로 놓는다(최대 12칸, wp2_picture 가 n1 ≤ 12 로 뽑는다). */
+.nm-ws-row{display:grid;align-items:center;gap:4px;width:100%;max-width:340px;}
+.nm-ws-row .nm-ws-item{width:auto;height:auto;aspect-ratio:1/1;max-width:46px;min-width:0;font-size:clamp(13px,5vw,24px);border-width:2px;border-radius:9px;}
+.nm-ws-rowlab{font-size:14px;font-weight:900;color:var(--blue-deep);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nm-ws-group{
+  min-height:56px;padding:6px;border:2.5px dashed var(--blue);border-radius:14px;background:#fff;
+  display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;cursor:pointer;touch-action:manipulation;user-select:none;
+}
+.nm-ws-group.lock{border-style:solid;cursor:default;background:#f4f7fc;}
+.nm-ws-stamp{font-size:22px;line-height:1;}
+.nm-ws-hint{font-size:13px;font-weight:700;color:var(--sub);text-align:center;}
+.nm-ws-counter{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--sub);}
+.nm-ws-cnt{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:12px;background:#fff9e0;color:#7a5a12;font-size:20px;font-weight:900;padding:0 8px;}
+.nm-ws-done{
+  width:56px;height:56px;border-radius:18px;border:none;background:var(--blue);color:#fff;font-size:24px;font-weight:900;
+  cursor:pointer;box-shadow:0 5px 0 var(--blue-deep);touch-action:manipulation;
+}
+.nm-ws-done:active{transform:translateY(3px);box-shadow:none;}
+
+/* ══════════════════════════════════════
+   STORYCARD WIDGET  (유아 · 수의 나라 · 생활 서수 문장제)
+══════════════════════════════════════ */
+.nm-sc-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  gap:8px;padding:4px;width:100%;max-width:360px;margin:0 auto;
+}
+.nm-sc-replay{
+  align-self:flex-end;
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--gold-deep);background:#fffbeb;
+  font-size:20px;cursor:pointer;
+  box-shadow:0 3px 0 var(--gold-deep);transition:.12s;
+  touch-action:manipulation;
+}
+.nm-sc-replay:active{transform:translateY(2px);box-shadow:none;}
+.nm-sc-scene{display:flex;justify-content:center;}
+.nm-sc-row{
+  flex-wrap:nowrap;gap:4px;max-width:100%;width:100%;justify-content:center;padding:2px;
+}
+.nm-sc-row .nm-sc-char{
+  flex:1 1 0;min-width:0;max-width:58px;height:auto;aspect-ratio:1/1;
+  font-size:clamp(18px,5.2vw,32px);
+}
+.nm-sc-char{
+  width:58px;height:58px;border-radius:16px;
+  border:2.5px solid var(--line);background:#fff;
+  font-size:32px;cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 4px 0 #e0dbd2;transition:transform .15s,border-color .15s,background .15s;
+  touch-action:manipulation;user-select:none;
+}
+.nm-sc-char.on{
+  border-color:var(--ok);background:#eafaf1;transform:scale(1.1);
+  animation:tc-pop .3s ease;
+}
+.nm-sc-char:disabled{cursor:default;}
+.nm-sc-stairs{align-items:flex-end;gap:4px;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;}
+.nm-sc-stairs::-webkit-scrollbar{display:none}
+.nm-sc-stairs .nm-sc-stairq{flex:0 0 auto}
+.nm-sc-stairq{display:flex;flex-direction:column;align-items:center;gap:0;}
+.nm-sc-stairq-em{font-size:19px;line-height:1.15;}
+.nm-sc-stairq-bar{
+  width:22px;border-radius:5px 5px 0 0;
+  background:#f0eade;border:2px solid #e2d6c0;border-bottom:none;
+}
+.nm-sc-stairq-bar.has{background:linear-gradient(145deg,#fff6e6,#fbeccd);border-color:var(--gold-deep);}
+.nm-sc-screen{min-height:22px!important;font-size:22px!important;margin:0!important;}
+.nm-sc-pad.nm-numpad{gap:5px!important;max-width:250px!important;}
+/* 디자인 패스 1로 .nm-key 기본이 56px 키로 커졌다 — 이 위젯은 위 장면(계단)과
+   한 화면에 같이 들어가야 해서 넘패드만 계속 컴팩트하게 고정한다(height 명시). */
+.nm-sc-pad .nm-key{height:36px!important;padding:0!important;font-size:17px!important;border-radius:10px!important;}
+
+/* ══════════════════════════════════════
+   BALANCESCALE WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-bs-wrap{display:flex;justify-content:center;padding:8px 4px;}
+.nm-bs-scale{position:relative;width:280px;height:118px;margin:0 auto;}
+.nm-bs-post{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:14px solid transparent;border-right:14px solid transparent;
+  border-bottom:46px solid var(--blue-deep);
+}
+.nm-bs-beam{
+  position:absolute;left:50%;top:30px;margin-left:-130px;
+  width:260px;transform-origin:center center;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:transform .4s ease;
+}
+.nm-bs-pan{
+  width:112px;min-height:60px;border-radius:14px;
+  background:#fff;border:2.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:4px;box-shadow:0 4px 0 #e0dbd2;
+  touch-action:manipulation;transition:border-color .15s,background .15s,transform .15s;
+}
+.nm-bs-pan.on{border-color:var(--ok);background:#eafaf1;transform:scale(1.06);animation:tc-pop .3s ease;}
+.nm-bs-items{
+  font-size:16px;line-height:1.25;text-align:center;
+  display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
+  gap:0;max-width:100px;max-height:46px;overflow:hidden;
+}
+
+/* ══════════════════════════════════════
+   NUMBERMACHINE WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-nm-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px;max-width:360px;margin:0 auto;}
+.nm-nm-row{display:flex;align-items:center;justify-content:center;gap:8px;}
+.nm-nm-io{
+  min-width:44px;height:44px;padding:0 8px;border-radius:12px;
+  background:#fff;border:2px solid var(--line);
+  display:grid;place-items:center;font-size:20px;font-weight:900;color:var(--blue-deep);
+}
+.nm-nm-io.out.ask{background:#fffaf0;border-color:var(--gold-deep);border-style:dashed;color:#7a5a12;} /* 대비 보정: 2.3→6:1(글자만, 테두리는 그대로) */
+.nm-nm-arrow{font-size:16px;color:#68707f;} /* 대비 보정: 2.46→4.8:1 */
+.nm-nm-machine{
+  min-width:48px;height:44px;padding:0 8px;border-radius:12px;
+  background:linear-gradient(145deg,#eef3fb,#dbe6f5);border:2px solid #cdddf3;
+  display:grid;place-items:center;font-size:22px;
+}
+.nm-nm-rule{font-size:17px;font-weight:900;color:var(--blue);}
+.nm-nm-row.ask .nm-nm-io.in{border-color:var(--blue);}
+.nm-nm-screen{min-height:22px!important;font-size:22px!important;margin:2px 0!important;}
+.nm-nm-pad.nm-numpad{gap:5px!important;max-width:250px!important;}
+/* 디자인 패스 1 — 위와 같은 이유(숫자 기계 장면과 한 화면), 넘패드 컴팩트 고정 */
+.nm-nm-pad .nm-key{height:36px!important;padding:0!important;font-size:17px!important;border-radius:10px!important;}
+
+/* ══════════════════════════════════════
+   CROSSSUM WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-cs-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 4px;}
+.nm-cs-cross{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.nm-cs-mid{display:flex;align-items:center;gap:6px;}
+.nm-cs-cell{
+  width:56px;height:56px;border-radius:14px;
+  background:#fff;border:2.5px solid var(--line);
+  display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--blue-deep);
+}
+.nm-cs-cell.ask{background:#fffaf0;border-color:var(--gold-deep);border-style:dashed;color:#7a5a12;} /* 대비 보정: 2.3→6:1(글자만) */
+.nm-cs-cell.found{background:#eafaf1;border-color:var(--ok);color:var(--ok);border-style:solid;animation:tc-pop .3s ease;}
+.nm-cs-plus{font-size:22px;color:#68707f;width:24px;text-align:center;} /* 대비 보정: 2.46→4.8:1 */
+.nm-cs-choices{display:flex;gap:14px;justify-content:center;}
+
+/* ══════════════════════════════════════
+   SORTBASKET WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-sb-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px;max-width:340px;margin:0 auto;}
+.nm-sb-scatter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:50px;}
+.nm-sb-chip{
+  width:50px;height:50px;border-radius:14px;
+  background:#fff;border:2.5px solid var(--line);
+  font-size:26px;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 3px 0 #e0dbd2;transition:transform .15s;
+  touch-action:manipulation;user-select:none;
+}
+.nm-sb-chip:active{transform:scale(.9);}
+.nm-sb-baskets{display:flex;gap:16px;}
+.nm-sb-basket{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:70px;padding:10px 12px;border-radius:16px;
+  background:#fdfbf5;border:2px dashed var(--line);
+}
+.nm-sb-basket-em{font-size:28px;}
+.nm-sb-basket-cnt{font-size:17px;font-weight:900;color:var(--blue-deep);}
+.nm-sb-basket.tappable{cursor:pointer;border-style:solid;touch-action:manipulation;transition:transform .15s,border-color .15s,background .15s;}
+.nm-sb-basket.tappable:active{transform:scale(.95);}
+.nm-sb-basket.on{border-color:var(--ok);background:#eafaf1;animation:tc-pop .3s ease;}
+.nm-sb-choices{display:flex;gap:14px;justify-content:center;}
+
+/* ══════════════════════════════════════
+   TALLYBUILD WIDGET  (유아 · 수의 나라)
+══════════════════════════════════════ */
+.nm-tb-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px;}
+.nm-tb-goal{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;color:#7a5a12;} /* 대비 보정: 2.3→6:1 */
+.nm-tb-goal-n{font-size:24px;font-weight:900;color:var(--blue-deep);}
+.nm-tb-board{
+  width:220px;height:100px;border-radius:16px;
+  background:#fdfbf5;border:2px dashed var(--line);
+  cursor:pointer;touch-action:manipulation;padding:0;
+}
+.nm-tb-svg{width:100%;height:100%;}
+.nm-tb-svg line{stroke:var(--blue-deep);stroke-width:4;stroke-linecap:round;}
+.nm-tb-controls{display:flex;gap:14px;}
+.nm-tb-undo{
+  width:52px;height:52px;border-radius:16px;border:2px solid var(--line);
+  background:#fff;font-size:22px;color:var(--sub);cursor:pointer;
+  box-shadow:0 4px 0 #e0dbd2;touch-action:manipulation;
+}
+.nm-tb-done{
+  width:52px;height:52px;border-radius:16px;border:none;
+  background:var(--blue);color:#fff;font-size:22px;font-weight:900;
+  cursor:pointer;box-shadow:0 4px 0 var(--blue-deep);touch-action:manipulation;
+}
+.nm-tb-undo:active,.nm-tb-done:active{transform:translateY(2px);box-shadow:none;}
+.nm-tb-screen{min-height:22px!important;font-size:22px!important;margin:2px 0!important;}
+.nm-tb-pad.nm-numpad{gap:5px!important;max-width:250px!important;margin-top:8px;}
+/* 디자인 패스 1 — 위와 같은 이유(테이블 장면과 한 화면), 넘패드 컴팩트 고정 */
+.nm-tb-pad .nm-key{height:36px!important;padding:0!important;font-size:17px!important;border-radius:10px!important;}
+
+/* ══════════════════════════════════════
+   NUMLINE WIDGET  (§4 다함식 위젯 1/3, 2026-08-27 Phase 3)
+══════════════════════════════════════ */
+.nm-w-numline{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 4px 2px;}
+.nm-nl-hint{font-size:14px;font-weight:800;color:var(--blue-deep);text-align:center;}
+.nm-nl-svg{width:100%;max-width:320px;height:auto;}
+.nm-nl-line{stroke:var(--line);stroke-width:3;stroke-linecap:round;}
+.nm-nl-arc{
+  fill:none;stroke:var(--gold-deep);stroke-width:3;stroke-linecap:round;
+  opacity:0;animation:nl-arc-in .4s ease forwards;
+}
+.nm-nl-step{
+  font-size:11px;font-weight:900;fill:var(--gold-deep);text-anchor:middle;
+  opacity:0;animation:nl-arc-in .4s ease forwards;
+}
+@keyframes nl-arc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.nm-nl-dot circle{fill:#fff;stroke:var(--blue);stroke-width:2.5;}
+.nm-nl-dot text{font-size:13px;font-weight:900;fill:var(--blue-deep);text-anchor:middle;}
+.nm-nl-dot.nm-nl-blank circle{fill:#fffdf7;stroke:var(--gold-deep);stroke-dasharray:3 2;}
+.nm-nl-dot.nm-nl-blank text{fill:var(--gold-deep);}
+.nm-nl-dot.found circle{fill:#eafaf1;stroke:var(--ok);animation:tc-pop .3s ease;}
+.nm-nl-dot.found text{fill:var(--ok);}
+
+/* ══════════════════════════════════════
+   BASE10 WIDGET  (§4 다함식 위젯 2/3, 2026-08-27 Phase 3)
+══════════════════════════════════════ */
+.nm-w-base10{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 4px 2px;}
+.nm-b10-hint{font-size:14px;font-weight:800;color:var(--blue-deep);text-align:center;}
+.nm-b10-stage{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:320px;}
+.nm-b10-stage.nm-b10-two{gap:8px;}
+.nm-b10-group{display:flex;align-items:center;}
+.nm-b10-row{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;justify-content:center;}
+.nm-b10-plus{font-size:22px;font-weight:900;color:var(--gold-deep);}
+.nm-b10-flat{width:40px;height:40px;flex-shrink:0;}
+.nm-b10-flat rect{fill:#eaf1fb;stroke:var(--blue);stroke-width:.6;}
+.nm-b10-rod{width:8px;height:40px;flex-shrink:0;}
+.nm-b10-rod rect{fill:#dcecff;stroke:var(--blue);stroke-width:.6;}
+.nm-b10-cube{width:9px;height:9px;flex-shrink:0;}
+.nm-b10-cube rect{fill:var(--gold);stroke:var(--gold-deep);stroke-width:.6;}
+.nm-w-base10.nm-b10-ok .nm-b10-flat rect,
+.nm-w-base10.nm-b10-ok .nm-b10-rod rect{fill:#dcf5e6;stroke:var(--ok);}
+.nm-w-base10.nm-b10-ok .nm-b10-cube rect{fill:#c8f0d6;stroke:var(--ok);}
+
+/* ══════════════════════════════════════
+   COMPARESTEPS WIDGET  (§4 다함식 위젯 3/3, 2026-08-27 Phase 3)
+══════════════════════════════════════ */
+.nm-w-cmp{width:100%;padding:2px 2px 0;}
+.nm-cmp-cols{display:flex;align-items:stretch;gap:8px;}
+.nm-cmp-col{
+  flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:12px 8px;border-radius:16px;border:2px solid var(--line);background:#fdfbf5;
+  transition:border-color .2s,background .2s;
+}
+.nm-cmp-col.done{border-color:var(--ok);background:#f2fbf5;}
+.nm-cmp-col.locked{opacity:.55;}
+.nm-cmp-arrow{align-self:center;font-size:20px;font-weight:900;color:var(--gold-deep);flex-shrink:0;}
+.nm-cmp-h{font-size:15px;font-weight:900;color:var(--blue-deep);}
+.nm-cmp-eq{font-size:15px;}
+.nm-cmp-step0{opacity:.75;}
+.nm-cmp-hint{font-size:12px;font-weight:800;color:var(--gold-deep);text-align:center;line-height:1.4;}
+.nm-cmp-lock{font-size:13px;font-weight:700;color:var(--sub);padding:10px 4px;}
+.nm-cmp-col .nm-numpad-screen{min-height:24px;font-size:22px;}
+.nm-cmp-col .nm-numpad{gap:5px;max-width:210px;}
+/* 디자인 패스 1 — 좌우 2열 비교 카드라 넘패드가 좁아야 한다, 컴팩트 고정 */
+.nm-cmp-col .nm-key{height:32px;padding:0;font-size:15px;border-radius:10px;}
+@media (max-width:420px){
+  .nm-cmp-cols{flex-direction:column;}
+  .nm-cmp-arrow:not(.ok){transform:rotate(90deg);}
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width:360px){
+  .nm-w-cube{width:24px;height:24px;min-width:24px;}
+  .nm-w-cube-arr{width:22px;height:22px;}
+  .nm-w-tf-slot{min-width:34px;min-height:34px;}
+  .nm-w-tf-frame{gap:4px;padding:8px;}
+  .nm-b10-flat{width:32px;height:32px;}
+  .nm-b10-rod{width:7px;height:32px;}
+}
+
+/* ── GRAPHPLANE (2026-09-21) — 좌표평면 위젯 ──
+   원장 "일차함수 그래프는". 격자 1칸 = 정수 1 이라 "오른쪽 1칸에 위로 몇 칸"을
+   눈으로 셀 수 있어야 한다 — 격자선을 곡선보다 확실히 연하게, 축은 그 중간으로. */
+.nm-w-graph{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 4px 2px;}
+.nm-gp-hint{font-size:14px;font-weight:800;color:var(--blue-deep);text-align:center;}
+.nm-gp-svg{width:100%;max-width:300px;height:auto;}
+.nm-gp-grid{stroke:var(--line);stroke-width:.6;opacity:.42;fill:none;}
+.nm-gp-axis{stroke:var(--ink);stroke-width:1.6;opacity:.75;}
+.nm-gp-curve{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.nm-gp-pt{fill:#fff;stroke:var(--gold-deep);stroke-width:2.5;}
+.nm-gp-tick{font-size:9px;font-weight:700;fill:var(--ink);opacity:.6;text-anchor:middle;}
+.nm-gp-ticky{text-anchor:end;}
+.nm-gp-axname{font-size:11px;font-weight:800;fill:var(--ink);opacity:.7;text-anchor:middle;}
+.nm-gp-tex{font-size:17px;font-weight:800;color:var(--blue-deep);text-align:center;}
+
+/* 좌표평면 — 모눈이 정사각형(2026-09-21). 인쇄(exam.js .nm-gp)와 같은 규약. */
+.nm-gp-svg .nm-gp-frame{fill:#fff;stroke:var(--line);stroke-width:1;}
+.nm-gp-svg .nm-gp-grid{fill:none;stroke:var(--line);stroke-width:.9;opacity:.85;}
+.nm-gp-svg .nm-gp-axis{stroke:var(--ink);stroke-width:1.8;opacity:.8;stroke-linecap:square;}
+.nm-gp-svg .nm-gp-arrow{fill:var(--ink);opacity:.8;}
+.nm-gp-svg .nm-gp-tickbig{stroke:var(--ink);stroke-width:1.8;opacity:.8;}
+.nm-gp-svg .nm-gp-ticksm{stroke:var(--ink);stroke-width:1;opacity:.55;}
+.nm-gp-svg .nm-gp-curve{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.nm-gp-svg .nm-gp-pt{fill:#fff;stroke:var(--gold-deep);stroke-width:2.5;}
+.nm-gp-svg .nm-gp-tick{font-size:9px;font-weight:700;fill:var(--ink);opacity:.62;}
+.nm-gp-svg .nm-gp-ax{font-size:11px;font-weight:800;fill:var(--ink);opacity:.72;}
+.nm-gp-svg .nm-gp-ptlabel{font-size:12px;font-weight:900;fill:var(--gold-deep);}
+
+/* ── 유아 tapCount · 흩어진 장면 판 (교재의 '여기저기 널린 그림 세기') ───────────
+   좌표는 생성기(nl.js dress)가 정한다. 판은 종이 질감의 둥근 액자, 물건은 제각각 기울고 크기가 다르다. */
+.nm-tc-scene.nm-tc-scatter{
+  position:relative;display:block;width:min(340px,92vw);aspect-ratio:1/.86;max-width:none;padding:0;
+  border:3px solid #e3d3ac;border-radius:22px;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 16%,rgba(255,255,255,.7) 0 3.5%,transparent 4.5%),
+    radial-gradient(120% 40% at 50% 112%,rgba(139,185,111,.28) 0 60%,transparent 61%),
+    repeating-linear-gradient(135deg,rgba(201,160,99,.06) 0 6px,transparent 6px 12px),
+    linear-gradient(180deg,#fffaf0,#f7ecd2);
+  box-shadow:inset 0 2px 8px rgba(120,90,40,.10),0 4px 0 #efe6cf}
+.nm-tc-item.sc{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;
+  transform:rotate(var(--r,0deg)) scale(var(--s,1))}
+.nm-tc-item.sc.on{transform:rotate(var(--r,0deg)) scale(calc(var(--s,1)*1.14));z-index:2}
+.nm-tc-item.sc .nm-tc-emoji{font-size:46px}
+.nm-tc-item.sc .nm-tc-ord{transform:rotate(calc(var(--r,0deg)*-1))}
+/* 글꼴이 제각각인 숫자 */
+.nm-dg{display:inline-block;font-size:44px;line-height:1;font-weight:900;color:#1a2233;filter:drop-shadow(0 2px 1px rgba(0,0,0,.12))}
+.dgf0 .nm-dg{font-family:Georgia,'Times New Roman',serif;color:#16417c}
+.dgf1 .nm-dg{font-family:'Courier New',monospace;color:#8b3a62}
+.dgf2 .nm-dg{font-family:'Trebuchet MS',system-ui,sans-serif;color:#1a2233;font-size:40px}
+.dgf3 .nm-dg{font-family:'Comic Sans MS','Segoe Print',cursive;color:#2e7d57}
+.dgf4 .nm-dg{font-family:Impact,'Arial Black',sans-serif;font-weight:400;color:#b5651d;font-size:38px}
+
+/* ── 유아 10칸 틀 (frameRead · framePaint) — 교재의 10칸 점 그림을 물건 칩으로 ──────── */
+.nm-fr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 4px}
+.nm-fr-frame{display:grid;grid-template-columns:repeat(5,56px);grid-auto-rows:56px;gap:0;
+  border:3px solid #c8b583;border-radius:16px;overflow:hidden;background:#fffaf0;
+  box-shadow:inset 0 2px 8px rgba(120,90,40,.10),0 4px 0 #efe6cf}
+.nm-fr-cell{border:0;border-right:2px solid #e3d3ac;border-bottom:2px solid #e3d3ac;background:transparent;padding:0;display:grid;place-items:center;cursor:default;touch-action:manipulation}
+.nm-fr-cell:nth-child(5n){border-right:0}.nm-fr-cell:nth-child(n+6){border-bottom:0}
+.nm-fr-cell.on{background:rgba(255,226,140,.35)}
+.nm-fr-chip{font-size:36px;line-height:1;animation:tc-pop .25s ease-out}
+button.nm-fr-cell.tap{cursor:pointer}
