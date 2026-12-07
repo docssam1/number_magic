@@ -4,8 +4,10 @@
 문항은 시드 생성기가 만들며, 한 학습지에서 학생에게 보이는 변형을 다시 쓰지 않는다.
 유한한 유형의 후보를 모두 썼다면 중복으로 채우지 않고 부족을 알리며 출력을 막는다.
 
-**운영 화면** https://lete-on.gfieldacademy.net/number_magic/ — 현재는 기존 `lete-on` 저장소의 Pages 작업이 배포한다.
-이 저장소는 2026-12-08에 전체 수의 마법 소스의 새 기준 저장소로 만들어졌다. 기존 Pages·문자·QR 연결은 아직 전환 중이므로, 이 저장소에 푸시해도 운영 사이트가 자동 배포되지는 않는다. 전환 완료 전 운영 코드 수정은 기존 운영 경로와 이 저장소를 함께 맞춘다.
+**새 운영 주소** https://docssam1.github.io/number_magic/  
+**이전 주소** https://lete-on.gfieldacademy.net/number_magic/ — 주소 안내 배너와 새 주소 링크를 유지한다.  
+**코드 기준 저장소** https://github.com/docssam1/number_magic — 수의 마법 전체 파일과 분리한 브랜치 이력을 보관한다.
+
 **빌드 도구 없음** — 순수 HTML·JS·CSS. `index.html`이 스크립트를 순서대로 읽는다.
 
 ---
@@ -40,36 +42,4 @@
 | `data/stages.js` | 10단계 (광고·앱 로드맵) |
 | `scripts/check-*.js` | 동기화·수학·무중복·A4·모바일 검사기 |
 
----
-
-## 일하는 법
-
-```bash
-# 이 저장소 루트에서 실행
-
-# 데이터를 고쳤으면 매번 (각 수 초)
-node scripts/check-roadmap-sync.js --self-test
-node scripts/check-ladder.js
-node scripts/check-stages.js
-node scripts/check-answerable.js
-node scripts/check-step-equations.js
-node scripts/check-tone.js
-
-# 커밋 전 (수 분)
-node scripts/check-print.js
-node scripts/check-print-page.js
-node scripts/check-middle-concepts.js
-node scripts/check-worksheet-uniqueness.js --browser
-node scripts/check-middle-pacing-print.js
-node scripts/check-solution-steps.js
-node scripts/check-new-levels-math.js
-```
-
-**새 유형·유닛을 추가할 때는 `인수인계서.md` §4의 여덟 걸음을 그대로 따를 것.**
-네 번째(`index.html` 태그)와 여섯 번째(`data/roadmap.js` 챕터) 누락 사고를
-`check-roadmap-sync`가 잡는다. 새 생성기 파일은 `index.html`·`drill.html`·`ws.html`
-태그를 함께 확인하고, 새 스레드는 `data/drill-topics.js` 분류에 넣는다.
-설계·검증·남은 항목은 `docs/sync-ux-20260922.md` 참고.
-중등 개념 원본 대조와 학습지 설계는 `docs/middle-concepts-source-audit.md` 참고.
-
-일부 검사와 GitHub Actions는 아직 상위 `lete-on` 저장소의 `number_magic/` 경로를 전제로 한다. 독립 저장소에서 돌릴 때 경로 오류가 나는 검사는 저장소 분리 과정에서 이행 중이며, 관련 상태는 `REPOSITORY-SPLIT.md`와 `HANDOFF.md`에 기록한다.
+상위 `lete-on`은 예전 서비스 주소의 배너와 호환 경로를 제공한다. 수의 마법 코드 변경은 이 저장소에서 하고, 상위 사이트의 배포 작업은 이 저장소의 `main`을 가져오도록 연결한다. 자세한 전환 상태는 `REPOSITORY-SPLIT.md`와 `HANDOFF.md`를 확인한다.

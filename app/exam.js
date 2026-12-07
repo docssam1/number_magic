@@ -2377,11 +2377,11 @@ function runSessionTabs(container, items, meta){
 }
 
 /* ── 학습지 ID QR + 개념 연동 (2026-08-25) ──────────────────
-   QR에 담는 URL은 불변 규약: https://docssam1.github.io/lete-on/number_magic/?ws=<학습지ID>
+   QR에 담는 URL은 불변 규약: https://docssam1.github.io/number_magic/?ws=<학습지ID>
    학습지 ID(=worksheetCode에서 '#'을 뗀 값)는 스레드·레벨·문항수·시드를 그대로 담고 있어서
    나중에 문항을 재생성할 수 있다(과정-로드맵.md §11) — 채점 회수는 Phase 2. */
-const WS_BASE_URL = 'https://docssam1.github.io/lete-on/number_magic/?ws=';
-const APP_HOME_URL = 'https://docssam1.github.io/lete-on/number_magic/'; // 주간 학습지 표지 QR(원장 2026-09-06 "추가 학습은 홈페이지로")
+const WS_BASE_URL = 'https://docssam1.github.io/number_magic/?ws=';
+const APP_HOME_URL = 'https://docssam1.github.io/number_magic/'; // 주간 학습지 표지 QR(원장 2026-09-06 "추가 학습은 홈페이지로")
 function wsUrlFromCode(code){ return WS_BASE_URL + String(code||'').replace(/^#/,''); }
 
 /* QR을 <img>/canvas가 아니라 인라인 SVG(경로 하나)로 그린다 — 인쇄 시 canvas는

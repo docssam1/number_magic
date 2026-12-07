@@ -461,7 +461,7 @@ function css(){
 /* Build a fresh public URL. Never forward location.search, the student name, a login
    link or the original personal plan. Only this assignment's lesson references travel. */
 function printLink(opts){
-  const u = new URL('https://lete-on.gfieldacademy.net/number_magic/ws.html'), q = u.searchParams;
+  const u = new URL('https://docssam1.github.io/number_magic/ws.html'), q = u.searchParams;
   const course = (opts.lessons ? opts.lessons[0].courseKey : qs.get('c') || '').trim();
   if(!/^C[0-9]{1,2}$/.test(course) || NM_DELIVERY_PLAN.weekMonday(opts.week) === null) return null;
   q.set('c',course); q.set('w',opts.week);
