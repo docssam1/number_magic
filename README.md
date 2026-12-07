@@ -4,7 +4,8 @@
 문항은 시드 생성기가 만들며, 한 학습지에서 학생에게 보이는 변형을 다시 쓰지 않는다.
 유한한 유형의 후보를 모두 썼다면 중복으로 채우지 않고 부족을 알리며 출력을 막는다.
 
-**배포** https://lete-on.gfieldacademy.net/number_magic/ (`main` 푸시 시 GitHub Actions 자동 배포)
+**운영 화면** https://lete-on.gfieldacademy.net/number_magic/ — 현재는 기존 `lete-on` 저장소의 Pages 작업이 배포한다.
+이 저장소는 2026-12-08에 전체 수의 마법 소스의 새 기준 저장소로 만들어졌다. 기존 Pages·문자·QR 연결은 아직 전환 중이므로, 이 저장소에 푸시해도 운영 사이트가 자동 배포되지는 않는다. 전환 완료 전 운영 코드 수정은 기존 운영 경로와 이 저장소를 함께 맞춘다.
 **빌드 도구 없음** — 순수 HTML·JS·CSS. `index.html`이 스크립트를 순서대로 읽는다.
 
 ---
@@ -44,7 +45,7 @@
 ## 일하는 법
 
 ```bash
-cd number_magic
+# 이 저장소 루트에서 실행
 
 # 데이터를 고쳤으면 매번 (각 수 초)
 node scripts/check-roadmap-sync.js --self-test
@@ -70,3 +71,5 @@ node scripts/check-new-levels-math.js
 태그를 함께 확인하고, 새 스레드는 `data/drill-topics.js` 분류에 넣는다.
 설계·검증·남은 항목은 `docs/sync-ux-20260922.md` 참고.
 중등 개념 원본 대조와 학습지 설계는 `docs/middle-concepts-source-audit.md` 참고.
+
+일부 검사와 GitHub Actions는 아직 상위 `lete-on` 저장소의 `number_magic/` 경로를 전제로 한다. 독립 저장소에서 돌릴 때 경로 오류가 나는 검사는 저장소 분리 과정에서 이행 중이며, 관련 상태는 `REPOSITORY-SPLIT.md`와 `HANDOFF.md`에 기록한다.
