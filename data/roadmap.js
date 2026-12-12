@@ -640,7 +640,7 @@ window.NM_ROADMAP = {
       id:'LAB-CALC1', icon:'🔬', grade:'미적분Ⅰ',
       edu:{ko:'미적분Ⅰ 개념 실험실',en:'Calculus Ⅰ Concept Lab',zh:'微积分Ⅰ概念实验室'},
       theme:{ko:'🔬 미적분 실험실 — 극값·부정적분·적분조건·유사문제를 직접 조작해봐요',en:'🔬 Calculus Lab — manipulate extrema, antiderivatives, integral conditions & practice problems yourself',zh:'🔬微积分实验室——亲手操作极值·不定积分·积分条件与相似题'},
-      link:'../fields-classic/calculus/',
+      link:'https://lete-on.gfieldacademy.net/fields-classic/calculus/',
       tip:{ko:'그래프를 직접 움직여 보면서 극한·접선·극값·넓이가 왜 그렇게 되는지 눈으로 확인해요(새 탭에서 열려요).',en:'Drag the graph yourself to see why limits, tangents, extrema, and area work the way they do (opens in a new tab).',zh:'亲自拖动图像，用眼睛确认极限、切线、极值和面积为什么是那样(会在新标签页打开)。'}
     }
 

@@ -26,8 +26,7 @@
 function need(){
   const GR = global.GW_RENDER;
   if (!GR || !GR.fmt || !GR.polygon || !GR.wrapSvg) {
-    throw new Error('GW_RENDER(geometry/worksheet/render.js)를 못 불러왔습니다 — ' +
-      '서빙 루트를 확인하세요(저장소 루트 기준 ../geometry/…).');
+    throw new Error('화면을 다시 열어 주세요. 문제가 계속되면 새로고침해 주세요.');
   }
   return GR;
 }
