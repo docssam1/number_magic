@@ -1662,6 +1662,24 @@ function buildCourses(NM_THREADS){
   connectMiddleStrategies(OUT, NM_THREADS, parsePin);
   alignMiddleCurriculum(OUT, NM_THREADS);
   connectOuterStrategies(OUT, NM_THREADS);
+  /* C21's word application is versioned separately. Keep the original
+     course-1 sessions for existing links, and leave previousOuter as the
+     pre-outer-strategy snapshot created above. */
+  const squarePowerCourse=OUT.C21;
+  if(squarePowerCourse&&NM_THREADS.WP12){
+    const previousWordSessions=squarePowerCourse.sessions;
+    squarePowerCourse.previousWordSessions=previousWordSessions;
+    squarePowerCourse.sessions=squarePowerCourse.sessions.map((ss,sessionIndex)=>{
+      if(ss.test)return ss;
+      const prior=ss.application||[], index=prior.findIndex(d=>d.kind==='word');
+      if(index<0)throw Error('Missing word application in C21 session '+(sessionIndex+1));
+      const replacement={...prior[index],t:'WP12',lv:1,kind:'word',from:'creative'};
+      const application=prior.map((d,i)=>i===index?replacement:d);
+      return {...ss,application,
+        creative:(ss.creative||[]).map(d=>d.t===prior[index].t?replacement:d)
+      };
+    });
+  }
   return OUT;
 }
 

@@ -1543,6 +1543,54 @@
       wp:{kind:cut?'factor':'multiple',mode:cut?'gcd':'lcm',n1:a,n2:b,range:'factors',correct:answer}
     };
   };
+  /* Course 21 application: use square arrays, square area, and nested equal
+     groups so every story requires a square or a power, with integer answers. */
+  NM_TGEN['wp12_squarePower'] = function (params, rng) {
+    const mode = pick(rng, ['array','area','nested']);
+    let story, ask, equation, equationText, answer, unit, unitEn, unitZh;
+    if(mode==='array'){
+      const side=R(rng,3,32), material=pick(rng,[
+        {ko:'타일',koObj:'타일을',koTopic:'타일은',en:'tiles',zh:'瓷砖',zhUnit:'块'},
+        {ko:'스티커',koObj:'스티커를',koTopic:'스티커는',en:'stickers',zh:'贴纸',zhUnit:'张'},
+        {ko:'블록',koObj:'블록을',koTopic:'블록은',en:'blocks',zh:'积木',zhUnit:'块'}
+      ]); answer=side*side;
+      story={ko:`${material.koObj} 정사각형 모양으로 가로 ${side}개씩 ${side}줄 놓았어요.`,
+        en:`${material.en[0].toUpperCase()+material.en.slice(1)} are arranged in a square, with ${side} in each of ${side} rows.`,
+        zh:`把${material.zh}排成正方形，每行${side}${material.zhUnit}，共${side}行。`};
+      ask={ko:`${material.koTopic} 모두 몇 개일까요?`,en:`How many ${material.en} are there altogether?`,zh:`一共有多少${material.zhUnit}${material.zh}？`};
+      equation=`${side}\\times${side}`; equationText=`${side} × ${side}`; unit='개'; unitEn=material.en; unitZh=`${material.zhUnit}${material.zh}`;
+    }else if(mode==='area'){
+      const side=R(rng,3,32), material=pick(rng,[
+        {ko:'색종이',koSubject:'색종이가',en:'sheet of colored paper',zh:'彩纸',zhMeasure:'张'},
+        {ko:'손수건',koSubject:'손수건이',en:'handkerchief',zh:'手帕',zhMeasure:'块'},
+        {ko:'바닥 타일',koSubject:'바닥 타일이',en:'floor tile',zh:'地砖',zhMeasure:'块'}
+      ]); answer=side*side;
+      story={ko:`한 변의 길이가 ${side} cm인 정사각형 ${material.koSubject} 있어요.`,
+        en:`A square ${material.en} has a side length of ${side} cm.`,
+        zh:`一${material.zhMeasure}正方形${material.zh}的边长是${side}厘米。`};
+      ask={ko:`정사각형 ${material.ko}의 넓이는 몇 cm²일까요?`,en:`What is the area of the square ${material.en} in cm²?`,zh:`这${material.zhMeasure}正方形${material.zh}的面积是多少平方厘米？`};
+      equation=`${side}\\times${side}`; equationText=`${side} × ${side}`; unit='cm²'; unitEn='cm²'; unitZh='平方厘米';
+    }else{
+      const each=R(rng,2,9), material=pick(rng,[
+        {ko:'씨앗',koObj:'씨앗을',koTopic:'씨앗은',en:'seeds',zh:'种子',zhUnit:'粒'},
+        {ko:'구슬',koObj:'구슬을',koTopic:'구슬은',en:'beads',zh:'珠子',zhUnit:'颗'},
+        {ko:'단추',koObj:'단추를',koTopic:'단추는',en:'buttons',zh:'纽扣',zhUnit:'颗'}
+      ]); answer=each*each*each;
+      story={ko:`${material.koObj} 작은 봉지에 ${each}개씩 담아요. 상자마다 봉지를 ${each}개씩 넣고, 선반 한 칸에 상자를 ${each}개씩 놓아요.`,
+        en:`Put ${each} ${material.en} in each small bag, ${each} bags in each box, and ${each} boxes on one shelf.`,
+        zh:`每个小袋装${each}${material.zhUnit}${material.zh}，每个箱子放${each}袋，一个架子上放${each}个箱子。`};
+      ask={ko:`선반 한 칸에 ${material.koTopic} 모두 몇 개일까요?`,en:`How many ${material.en} are on one shelf?`,zh:`一层架子上共有多少${material.zhUnit}${material.zh}？`};
+      equation=`${each}\\times${each}\\times${each}`; equationText=`${each} × ${each} × ${each}`; unit='개'; unitEn=material.en; unitZh=`${material.zhUnit}${material.zh}`;
+    }
+    const prompt={}; ['ko','en','zh'].forEach(lang=>{prompt[lang]=story[lang]+' '+ask[lang];});
+    const answerNote={ko:`${equationText} = ${unit==='개'?answer+unit:answer+' '+unit}`,
+      en:`${equationText} = ${answer} ${unitEn}`,
+      zh:`${equationText.split(' × ').join('×')}=${answer}${unitZh}`};
+    return {prompt,word:story,wordAsk:ask,answer,answerType:'number',widget:'numpad',
+      tex:equation+'\\quad=\\quad\\square',
+      solution:[{tex:equation+'\\quad=\\quad\\square',blank:answer}],answerNote,
+      wp:{kind:'square-power',mode,correct:answer}};
+  };
   function lackStory(kind, s, lang, V) {
     const { n1, n2, o, A, B } = s, u = o.ko.u, on = o.ko.n, en = o.en.n, zn = o.zh.n, zu = o.zh.u;
     if (kind === '합병') return {

@@ -1,6 +1,12 @@
 /* C29 first common worksheet. The full practice and assigned worksheets use exam.js. */
 (function(){
   'use strict';
+  let archivedInk = false;
+
+  function isLegacy(q){
+    return archivedInk || (q.get('view') === 'prime' && q.get('pf') !== '2' &&
+      (q.has('ck') || q.get('pf') === '1'));
+  }
 
   function available(q){
     if(q.get('c')?.trim() !== 'C29' || ['en','zh'].includes(q.get('l'))) return false;
@@ -18,7 +24,27 @@
 
   function storageParams(q, saved){
     if(!available(q)) return;
-    if(use(q)) saved.set('view', 'prime');
+    if(use(q)){
+      saved.set('view', 'prime');
+      if(q.get('pf')==='2'){
+        archivedInk=false;
+        saved.set('pf','2');
+        return;
+      }
+      if(isLegacy(q))return;
+      const previous = new URLSearchParams(saved);
+      previous.delete('pf');
+      const key = previous.toString();
+      try{
+        archivedInk = ['nm_pen_v1:','nm_pen_v2:'].some(prefix => {
+          const data = JSON.parse(localStorage.getItem(prefix + key) || 'null');
+          return !!data && (Object.values(data.pages || {}).some(strokes => strokes && strokes.length) ||
+            Object.keys(data.fix || {}).length > 0 || Object.keys(data.self || {}).length > 0);
+        });
+      }catch(e){ archivedInk = false; }
+      if(archivedInk)saved.delete('pf');
+      else saved.set('pf','2');
+    }
     else if(q.get('view') === 'full') saved.delete('view');
   }
 
@@ -71,7 +97,7 @@
     </section>`;
   }
 
-  function render(name){
+  function render(name, legacy = isLegacy(new URLSearchParams(location.search))){
     const root = document.createElement('div');
     root.className = 'nm-print-sheet nm-prime-paper';
     root.innerHTML =
@@ -119,8 +145,10 @@
             <div class="pf-answer">답 <span class="pf-math">${factors(a,true)}</span></div></article>`).join('')}
       </div>
       <section class="pf-section">${label('확','끝까지 쪼갰는지 확인해요')}
-        <div class="pf-two"><article class="pf-card nm-w2-item" ${attrs('d1-check-72',[2,3,3,2])}><h3>72</h3><p>소인수분해하고, 소인수의 곱으로 72가 되는지 확인하세요.</p>${lines(3)}</article>
-          <article class="pf-card nm-w2-item" ${attrs('d1-check-108',[2,2,3,3])}><h3>108</h3><p>소인수분해하고, 소인수의 곱으로 108이 되는지 확인하세요.</p>${lines(3)}</article></div>
+        <div class="pf-two"><article class="pf-card nm-w2-item" ${attrs('d1-check-72',[2,3,3,2])}><h3>72</h3><p>소인수분해하고, 소인수의 곱으로 72가 되는지 확인하세요.</p>${lines(legacy?3:1)}
+            ${legacy?'':'<div class="pf-answer">답 <span class="pf-math">'+factors([2,3,3,2],true)+'</span></div>'}</article>
+          <article class="pf-card nm-w2-item" ${attrs('d1-check-108',[2,2,3,3])}><h3>108</h3><p>소인수분해하고, 소인수의 곱으로 108이 되는지 확인하세요.</p>${lines(legacy?3:1)}
+            ${legacy?'':'<div class="pf-answer">답 <span class="pf-math">'+factors([2,2,3,3],true)+'</span></div>'}</article></div>
       </section>`) +
       page(3,2,'필산과 개념 확인','소인수 확인과 연습','',`
       ${label('A','짧게 확인 · 8문항')}
@@ -181,8 +209,8 @@
         <article class="pf-card nm-w2-item" ${attrs('d3-gcd-'+(i+1),[g,l])}><div class="pf-problem">${number(i+1)} ${math(a+' 과 '+b)}</div>
           <p>두 수를 소인수분해한 뒤 최대공약수와 최소공배수를 구하세요.</p>${lines(2)}
           <div class="pf-answer">최대공약수 ${blank('pf-two-digit')}　최소공배수 ${blank('pf-three-digit')}</div></article>`).join('')}</div>
-      <article class="pf-exit nm-w2-item" ${attrs('d3-final',[2,4,3,1,5,1,12,240])}><h2>${number(4)} 파이널 체크</h2>
-        <p>48과 60을 소인수분해하고, 최대공약수와 최소공배수를 구하세요.</p>${lines(3)}
+      <article class="pf-exit nm-w2-item" ${attrs('d3-final',legacy?[2,4,3,1,5,1,12,240]:[18,108])}><h2>${number(4)} 파이널 체크</h2>
+        <p>${legacy?'48과 60':'36과 54'}를 소인수분해하고, 최대공약수와 최소공배수를 구하세요.</p>${lines(3)}
         <div class="pf-answer">최대공약수 ${blank('pf-two-digit')}　최소공배수 ${blank('pf-three-digit')}</div></article>`) +
       page(7,0,'정답과 풀이','정답','소인수분해한 수를 곱해 처음 수가 되는지도 확인하세요.',`
       <p class="pf-tip"><strong>따라 풀기</strong> ${math('36 = (2 × 2) × (3 × 3) = 2<sup>2</sup> × 3<sup>2</sup>')}</p>
@@ -201,7 +229,7 @@
         <section class="pf-section">${label('C','1·2일차 연습 정답')}
           <div class="pf-key pf-two"><div>1일차 01　42 = 2 × 3 × 7</div><div>1일차 02　56 = 2<sup>3</sup> × 7</div>
             <div>1일차 03　75 = 3 × 5<sup>2</sup></div><div>1일차 04　98 = 2 × 7<sup>2</sup></div>
-            <div>72 = 2<sup>3</sup> × 3<sup>2</sup></div><div>108 = 2<sup>2</sup> × 3<sup>3</sup></div>
+            <div>${legacy?'72 = 2<sup>3</sup> × 3<sup>2</sup>':'1일차 확인 72　72 = 2<sup>3</sup> × 3<sup>2</sup>'}</div><div>${legacy?'108 = 2<sup>2</sup> × 3<sup>3</sup>':'1일차 확인 108　108 = 2<sup>2</sup> × 3<sup>3</sup>'}</div>
             <div>2일차 01　64 = 2<sup>6</sup></div><div>2일차 02　72 = 2<sup>3</sup> × 3<sup>2</sup></div>
             <div>2일차 03　84 = 2<sup>2</sup> × 3 × 7</div><div>2일차 04　120 = 2<sup>3</sup> × 3 × 5</div>
             <div>2일차 05　150 = 2 × 3 × 5<sup>2</sup></div><div>2일차 06　180 = 2<sup>2</sup> × 3<sup>2</sup> × 5</div></div>
@@ -223,6 +251,7 @@
           <p>18과 30은 ${math('2 × 3<sup>2</sup>')}, ${math('2 × 3 × 5')}예요. 최대공약수는 6, 최소공배수는 90이에요.</p>
           <p>28과 42는 ${math('2<sup>2</sup> × 7')}, ${math('2 × 3 × 7')}이므로 최대공약수 14, 최소공배수 84예요.</p>
           <p>48과 60은 ${math('2<sup>4</sup> × 3')}, ${math('2<sup>2</sup> × 3 × 5')}이므로 최대공약수 12, 최소공배수 240이에요.</p>
+          ${legacy?'':'<p>파이널 체크: '+math('36 = 2<sup>2</sup> × 3<sup>2</sup>')+', '+math('54 = 2 × 3<sup>3</sup>')+'예요. 최대공약수는 '+math('2 × 3<sup>2</sup> = 18')+', 최소공배수는 '+math('2<sup>2</sup> × 3<sup>3</sup> = 108')+'예요.</p>'}
         </article>
       </section>`);
     const nameLabel = document.createElement('div');
@@ -234,5 +263,5 @@
     document.body.appendChild(root);
   }
 
-  window.NM_PRIME_WORKSHEET = {available,use,storageParams,render};
+  window.NM_PRIME_WORKSHEET = {available,use,isLegacy,storageParams,render};
 })();

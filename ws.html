@@ -117,7 +117,7 @@
 <script src="engine/threads/g1-7-9.js"></script>
 <script src="engine/threads/g1-10-12.js"></script>
 <script src="engine/threads/g1-13-15.js"></script>
-<script src="engine/threads/wp.js?v=20261106-release-audit"></script>
+<script src="engine/threads/wp.js?v=20261212-c21"></script>
 <script src="engine/threads/adv.js?v=20261125-daily20"></script>
 <script src="engine/threads/mid.js?v=20261206-middle-strategy"></script>
 <script src="engine/threads/middle-strategy.js?v=20261206-middle-curriculum"></script>
@@ -144,7 +144,7 @@
 <script src="engine/threads/mid21.js"></script>
 <script src="engine/threads/mid22.js"></script>
 <script src="engine/threads/mid23.js"></script>
-<script src="data/threads.js?v=20261206-finalcopy"></script>
+<script src="data/threads.js?v=20261212-c21"></script>
 <script src="data/g1/1-3-threads.js?v=20261203-names"></script>
 <script src="data/g1/4-6-threads.js?v=20261203-names"></script>
 <script src="data/g1/7-9-threads.js?v=20261203-names"></script>
@@ -158,13 +158,13 @@
 <script src="data/graph-drawing.js?v=20261116-i18n"></script>
 <script src="data/math-tips.js?v=20261203-spacing"></script>
 <script src="data/wordable.js"></script>
-<script src="data/courses.js?v=20261206-middle-curriculum"></script>
+<script src="data/courses.js?v=20261212-c21"></script>
 <script src="data/high-pacing.js?v=20261125-middaily20"></script>
 <script src="data/middle-extension.js?v=20261206-middle-curriculum"></script>
 <script src="app/learning-plan.js?v=20261102-carry1"></script>
 <script src="app/plan-control.js?v=20261024-middle-extension1"></script>
 <script src="data/delivery-courses-v1.js?v=22d782b1"></script>
-<script src="app/delivery-plan.js?v=20261026-personal2"></script>
+<script src="app/delivery-plan.js?v=20261212-limits"></script>
 <script src="data/stages.js?v=20261106-release-audit"></script>
 <script src="data/story-comics.js?v=20261026-review1"></script>
 <script src="data/hero3d.js"></script>
@@ -203,10 +203,10 @@
 <script src="data/middle-examples-a.js?v=20261203-selfstudy"></script>
 <script src="data/middle-examples-b.js?v=20261206-c33-substitution-hint"></script>
 <link rel="stylesheet" href="app/prime-worksheet.css?v=20261206-prime-application-2">
-<script src="app/prime-worksheet.js?v=20261206-prime-application-2"></script>
+<script src="app/prime-worksheet.js?v=20261212-pf2"></script>
 <link rel="stylesheet" href="app/middle-paper.css?v=20261206-book-design-1">
-<script src="app/middle-paper.js?v=20261206-middle-curriculum"></script>
-<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261206-tip-label"></script><script src="app/pen-sheet.js?v=20261206-middle-curriculum"></script>
+<script src="app/middle-paper.js?v=20261212-c21"></script>
+<script src="app/scatter-answer.js?v=20261026-review5"></script><script src="app/c0-concrete.js?v=20261122-bigcell"></script><script src="app/exam.js?v=20261212-c21"></script><script src="app/pen-sheet.js?v=20261212-c21"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -335,21 +335,34 @@
   var unversionedMiddlePrint = !requestedLayout && (q.has('ck') || q.get('marks') === '1' || q.get('boxes') === 'original');
   var legacyMiddleStrategy = ['middle-1','middle-2','legacy'].includes(requestedLayout) || unversionedMiddlePrint;
   var legacyMiddleCurriculum = requestedLayout === 'middle-3' || legacyMiddleStrategy;
-  var unitIds = {};
+  var unitIds = {}, needsBridgeUnits = false;
+  function addUnit(id){
+    if(!id)return;
+    /* 마법 항목은 실제 유닛 ID일 수도, 유닛 파일이 없는 스레드 키일 수도 있다.
+       스레드에 연결된 유닛만 따라가고, 유닛 없는 스레드(예: ML10)는 파일 요청을 생략한다. */
+    var thread = (window.NM_THREADS || {})[id];
+    if(thread){ if(thread.unit)addUnit(thread.unit); return; }
+    if(/^T-/.test(id))needsBridgeUnits=true;
+    unitIds[id] = 1;
+  }
   var sParam = parseInt(q.get('s') || '', 10);
   var scheduled = q.get('hp')==='1' && q.get('hs') && window.NM_HIGH_PACING
     ? NM_HIGH_PACING.assignment(NM_COURSES,{courseKey:c,startSession:sParam,startDate:q.get('hs'),speed:Number(q.get('hv')||1),cadence:cad,weekKey:w,k:k}) : null;
   var sourceCourses = personalAt ? personalAt.weekLessons.map(function(ref){return ref.kind==='middle-extension'?NM_MIDDLE_EXTENSION.course(ref.grade,legacyMiddleCurriculum):NM_COURSES[ref.courseKey];})
     : scheduled ? [...new Set(scheduled.lessons.map(function(ref){return ref.courseKey;}))].map(function(key){return NM_COURSES[key];}) : [course];
   sourceCourses.forEach(function(sourceCourse){sourceCourse.sessions.forEach(function(s){
-    (s.magic || []).forEach(function(u){ (Array.isArray(u) ? u : [u]).forEach(function(x){ if(x) unitIds[x] = 1; }); });
-    (s.drills || []).concat(s.creative || []).forEach(function(d){ var th = d && NM_THREADS[d.t]; if(th && th.unit) unitIds[th.unit] = 1; });
+    (s.magic || []).forEach(function(u){ (Array.isArray(u) ? u : [u]).forEach(addUnit); });
+    (s.drills || []).concat(s.creative || []).forEach(function(d){ var th = d && (window.NM_THREADS || {})[d.t]; if(th && th.unit) addUnit(th.unit); });
   });});
-  var loads = Object.keys(unitIds).filter(function(id){ return /^[A-Za-z0-9-]+$/.test(id) && !(window.NM_UNITS && NM_UNITS[id]); }).map(function(id){
-    return new Promise(function(res){ var sc = document.createElement('script'); sc.src = 'data/units/' + id + '.js?v=' + (id==='C-23'?'20261203-selfstudy':/^M-13[68]$/.test(id)?'20261203-high-order':'20261203-powers');
-      sc.onload = sc.onerror = function(){ res(); }; document.head.appendChild(sc); });
-  });
-  Promise.all(loads).then(build);
+  function loadScript(src){ return new Promise(function(res){ var sc = document.createElement('script'); sc.src = src; sc.onload = sc.onerror = function(){ res(); }; document.head.appendChild(sc); }); }
+  var bridgeReady = needsBridgeUnits && !(window.NM_UNITS && NM_UNITS['T-AD1'])
+    ? loadScript('data/units/bridge-units.js?v=20261203-concept') : Promise.resolve();
+  bridgeReady.then(function(){
+    var loads = Object.keys(unitIds).filter(function(id){ return /^[A-Za-z0-9-]+$/.test(id) && !(window.NM_UNITS && NM_UNITS[id]); }).map(function(id){
+      return loadScript('data/units/' + id + '.js?v=' + (id==='C-23'?'20261203-selfstudy':/^M-13[68]$/.test(id)?'20261203-high-order':'20261203-powers'));
+    });
+    return Promise.all(loads);
+  }).then(build);
   function build(){
   /* 봉투 구성은 exam.js weeklyEnvelope 하나(2026-09-08) — 앱 편지함 인쇄와 같은 학습지가 나온다.
      세션 선택(주 2회 두 번째 회차)·필산 회차·독셈 회차·문장제(대안 포함)·표지·마법 유닛 전부 그쪽. */
@@ -365,6 +378,10 @@
       return [key,c.previousOuter?{...c,sessions:c.previousOuter}:c];
     }));
     course=NM_COURSES[c];
+  }
+  if(!legacyOuterCurriculum && outerEdition==='course-1' && c==='C21' && course.previousWordSessions){
+    course={...course,sessions:course.previousWordSessions};
+    window.NM_COURSES={...window.NM_COURSES,C21:course};
   }
   var compact = !!(course.studyPlan && course.studyPlan.lessons);
   var rParam = parseInt(q.get('r') || '', 10);
@@ -526,7 +543,7 @@
     var previousLayout = (middlePaper || outerEdition) && window.NM_PEN_SHEET?.previousInkLayout();
     if(previousLayout || window.NM_PEN_ARCHIVED_OUTER){
       var older = new URL(location.href);
-      older.searchParams.set('layout',previousLayout || window.NM_MIDDLE_PAPER.OUTER_VERSION);
+      older.searchParams.set('layout',previousLayout || (c==="C21" ? window.NM_MIDDLE_PAPER.C21_OUTER_VERSION : window.NM_MIDDLE_PAPER.OUTER_VERSION));
       ['auto','mode','pg','ck','marks','boxes'].forEach(function(key){older.searchParams.delete(key);});
       older.hash = '';
       var legacyLink = document.createElement('a');
@@ -571,7 +588,7 @@
     }
     if(/^#(?:nm-paper-tool|nm-study-contents|nm-study-page-\d+)$/.test(location.hash))jumpToPage(location.hash.slice(1));
    };
-   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261206-lesson-connection';
+   var ph = document.createElement('script'); ph.src = 'app/photo-grade.js?v=20261212-c21';
    function photoUnavailable(){
      sub.textContent=text('사진 채점을 불러오지 못했어요. 새로고침해 주세요.','Photo grading unavailable. Reload to try again.','拍照评分加载失败。请刷新。');
      ready();

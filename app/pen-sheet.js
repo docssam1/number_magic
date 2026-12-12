@@ -60,7 +60,9 @@ function previousInkLayout(){
   if(!current)return null;
   const previous = new URLSearchParams(savedParams);
   const hasInk = () => ['nm_pen_v1:','nm_pen_v2:'].some(prefix => hasMarks(load(prefix + previous.toString())));
-  const editions = outer ? [paper.OUTER_VERSION] : [paper.VERSION,...paper.ARCHIVED];
+  const editions = outer
+    ? (current === paper.C21_OUTER_VERSION ? [paper.C21_OUTER_VERSION,paper.OUTER_VERSION] : [paper.OUTER_VERSION])
+    : [paper.VERSION,...paper.ARCHIVED];
   for(const archived of editions.slice(editions.indexOf(current)+1)){
     previous.set('layout',archived);
     if(hasInk())return archived;

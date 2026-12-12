@@ -500,7 +500,10 @@ function printLink(opts){
     if(NM_DELIVERY_PLAN.managedVersion(course,qs.get('highPlanVersion'))) q.set('highPlanVersion',qs.get('highPlanVersion'));
   }
   if(opts.middlePaper || opts.outerEdition) q.set('layout',opts.middlePaper || opts.outerEdition);
-  if(opts.prime) q.set('view','prime');
+  if(opts.prime){
+    q.set('view','prime');
+    if(window.NM_PRIME_WORKSHEET?.isLegacy?.(qs) === false) q.set('pf','2');
+  }
   else if(opts.core) q.set('view','core');
   else if(qs.get('view') === 'full') q.set('view','full');
   if(lang !== 'ko') q.set('l',lang);

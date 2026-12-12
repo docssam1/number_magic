@@ -4,6 +4,7 @@
   const VERSION = 'middle-4';
   const ARCHIVED = ['middle-3','middle-2','middle-1'];
   const OUTER_VERSION = 'course-1';
+  const C21_OUTER_VERSION = 'course-2';
 
   function outerEligible(q){
     const c = q.get('c')?.trim() || '';
@@ -15,7 +16,9 @@
     if(!outerEligible(q))return null;
     const layout = q.get('layout');
     if(layout===OUTER_VERSION)return OUTER_VERSION;
-    return !layout && !q.has('ck') && q.get('marks')!=='1' && q.get('boxes')!=='original' ? OUTER_VERSION : null;
+    if(q.get('c')==='C21' && layout===C21_OUTER_VERSION)return C21_OUTER_VERSION;
+    return !layout && !q.has('ck') && q.get('marks')!=='1' && q.get('boxes')!=='original'
+      ? (q.get('c')==='C21' ? C21_OUTER_VERSION : OUTER_VERSION) : null;
   }
 
   function eligible(q){
@@ -31,7 +34,7 @@
   function storageParams(q,saved){
     if(outerEligible(q)){
       if(window.NM_PEN_ARCHIVED_OUTER)saved.delete('layout');
-      else if(outerEdition(q))saved.set('layout',OUTER_VERSION);
+      else if(outerEdition(q))saved.set('layout',outerEdition(q));
       else if(q.get('layout')==='legacy')saved.delete('layout');
       return;
     }
@@ -92,5 +95,5 @@
     });
   }
 
-  window.NM_MIDDLE_PAPER = {VERSION,ARCHIVED,OUTER_VERSION,outerEligible,outerEdition,edition,storageParams,answerBoxes,work,markFinal,verifyAnswerAreas};
+  window.NM_MIDDLE_PAPER = {VERSION,ARCHIVED,OUTER_VERSION,C21_OUTER_VERSION,outerEligible,outerEdition,edition,storageParams,answerBoxes,work,markFinal,verifyAnswerAreas};
 })();

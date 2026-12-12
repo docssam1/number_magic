@@ -213,25 +213,27 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     assert.ok(await p.locator('.nm-ph-row[aria-current=page]').isVisible());
     // C29: a separate base and exponent for each factor, and a three-digit product.
     await open(p, 'w=2026-W49&c=C29&r=1&auto=0&n=검수');
-    assert.equal(await p.locator('.pf-page').count(),4);
+    assert.equal(await p.locator('.pf-page').count(),8);
     assert.equal(await p.locator('.nm-print-answer-key .nm-ph-qr').count(),0);
+    assert.equal(await p.locator('.pf-page').nth(6).locator('.nm-ph-qr').count(),0,'first answer-key page has no QR');
+    assert.equal(await p.locator('.pf-page').nth(7).locator('.nm-ph-qr').count(),0,'second answer-key page has no QR');
     const primeLink = new URL(await p.locator('.nm-ph-qr').last().getAttribute('href'));
     assert.equal(primeLink.searchParams.get('view'),'prime');
-    assert.equal(primeLink.searchParams.get('pg'),'3');
+    assert.equal(primeLink.searchParams.get('pg'),'6');
     assert.equal(primeLink.searchParams.has('n'),false);
     report.prime = [];
-    for(const [i,n] of [[0,1],[1,14],[2,2]]){
+    for(const [i,n] of [[0,1],[1,6],[2,14],[3,6],[4,2],[5,4]]){
       const prime = await grade(p,i,await shoot(p,i,{margin:220}));
       assert.ok(!prime.error,'prime photo page '+(i+1)+': '+prime.error);
       assert.equal(gradable(prime).length,n);
       assert.ok(gradable(prime).every(item => item.state === 'ok'),JSON.stringify(prime.items));
-      if(i === 2) assert.deepEqual(prime.items.slice(0,2).map(item => item.state),['self','self']);
+      if(i === 4) assert.deepEqual(prime.items.slice(0,2).map(item => item.state),['self','self']);
       report.prime.push(n);
     }
     await open(p,primeLink.searchParams.toString());
-    assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),/^3쪽/);
+    assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),/^6쪽/);
     await open(p,'w=2026-W49&c=C29&p=1&hp=1&s=1&auto=0');
-    assert.equal(await p.locator('.pf-page').count(),4,'common worksheet gallery');
+    assert.equal(await p.locator('.pf-page').count(),8,'common worksheet gallery');
     await open(p,'w=2026-W49&c=C29&r=1&marks=1&ck=old');
     assert.equal(await p.locator('.pf-page').count(),0,'old print QR stays on the original worksheet');
     // Middle-school fraction answers follow ①/② rather than KaTeX DOM order.
