@@ -1,9 +1,9 @@
 /* Presentation rules for the middle-school edition of linked worksheets. */
 (function(){
   'use strict';
-  const VERSION = 'middle-4';
-  const ARCHIVED = ['middle-3','middle-2','middle-1'];
-  const OUTER_VERSION = 'course-1';
+  const VERSION = 'middle-5';
+  const ARCHIVED = ['middle-4','middle-3','middle-2','middle-1'];
+  const OUTER_VERSION = 'course-3';
   const C21_OUTER_VERSION = 'course-2';
 
   function outerEligible(q){
@@ -15,10 +15,10 @@
   function outerEdition(q){
     if(!outerEligible(q))return null;
     const layout = q.get('layout');
-    if(layout===OUTER_VERSION)return OUTER_VERSION;
-    if(q.get('c')==='C21' && layout===C21_OUTER_VERSION)return C21_OUTER_VERSION;
+    if(layout===OUTER_VERSION || layout==='course-1' || (layout===C21_OUTER_VERSION && q.get('c')==='C21'))return layout;
+
     return !layout && !q.has('ck') && q.get('marks')!=='1' && q.get('boxes')!=='original'
-      ? (q.get('c')==='C21' ? C21_OUTER_VERSION : OUTER_VERSION) : null;
+      ? OUTER_VERSION : null;
   }
 
   function eligible(q){

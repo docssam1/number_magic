@@ -1762,3 +1762,166 @@
   window.NM_WP = { makeSituation, storyText, resultOf, koQ, enQ, zhQ, OPS, NAMES, OBJECTS };
 
 })();
+(function(){
+const {R,pick}=window.NM_RNG;
+window.NM_TGEN.ap_school=function({course:c,round:r},rng){
+ const wider=[18,22,28,31,32,36,37].includes(c);
+ const a=R(rng,3,wider?39:c===30?19:9), b=R(rng,2,8), k=R(rng,11,c===36?99:68), p=R(rng,11,19), m=R(rng,2,4), t=a*b;
+ function Q(ko,en,zh,answer,expr){
+   const prompt={ko,en,zh},tex='\\square',note=expr+' = '+answer;
+   return {prompt,word:prompt,answer,answerType:'number',widget:'numpad',tex,solution:[{tex,blank:answer}],answerNote:{ko:note,en:note,zh:note},wp:{kind:'school-'+c+'-'+r,correct:answer}};
+ }
+ const gcd=(x,y)=>y?gcd(y,x%y):x;
+ const div=(u,v)=>Q(`구슬 ${u}개를 한 봉지에 ${v}개씩 담으면 몇 봉지를 가득 채울 수 있을까요?`,`Pack ${u} beads in bags of ${v}. How many full bags?`,`${u} 颗珠子每袋装 ${v} 颗，能装满几袋？`,Math.floor(u/v),`${u} ÷ ${v} ⇒ 몫`);
+ const cnt=x=>{let n=0;for(let i=1;i<=x;i++)if(x%i===0)n++;return n;};
+ const factors=x=>Q(`타일 ${x}개를 직사각형으로 놓아요. 한 줄의 타일 수로 가능한 자연수는 모두 몇 개일까요?`,`Arrange ${x} tiles in equal rows. How many possible row lengths?`,`${x} 块砖排成矩形，每排块数有几种？`,cnt(x),`${x}의 약수의 개수`);
+ const lcm=()=>{const a=R(rng,2,42),x=a*2,y=a*3;return Q(`두 버스가 ${x}분, ${y}분 간격으로 출발해요. 지금 함께 출발했다면 몇 분 뒤에 처음 다시 함께 출발할까요?`,`Buses run every ${x} and ${y} minutes. Minutes until the next joint departure?`,`两车每 ${x}、${y} 分钟发车，刚同时出发，几分钟后再次同时出发？`,6*a,`${x} × 3`);};
+ switch(c){
+ case 29:{
+ if(r===1){
+ const x=k*2;
+ return Q(`번호가 ${x}부터 ${x+9}까지인 카드 중 소수가 적힌 카드는 몇 장인가요?`,`Count prime numbers from ${x} to ${x+9}.`,`从 ${x} 到 ${x+9} 有几个质数？`,
+ Array.from({length:10},(_,i)=>x+i).filter(v=>cnt(v)===2).length,`${x}~${x+9} 중 약수가 두 개인 수의 개수`);}
+ if(r===2){const a=R(rng,2,6),b=R(rng,1,3),m=pick(rng,[1,5,7]),x=2**a*3**b*m;return Q(`${x}을 소인수분해할 때 소인수 2의 지수를 구하세요.`,`Find the exponent of 2 in the prime factorization of ${x}.`,`求 ${x} 的质因数 2 的指数。`,a,`${x}÷${3**b*m} = ${2**a} ⇒ 2의 지수`);}
+ if(r===3)return factors(k*2);
+ if(r===4)return Q(`가로 ${2*k} cm, 세로 ${3*k} cm인 판을 같은 크기의 정사각형으로 남김없이 자릅니다. 가능한 가장 긴 한 변은 몇 cm인가요?`,`Largest square tile side for ${2*k} by ${3*k} cm?`,`${2*k} 厘米乘 ${3*k} 厘米的长方形分成相同正方形，最大边长是多少？`,k,`gcd(${2*k}, ${3*k})`);
+ if(r===5)return lcm();
+ if(r<=8)return Q(`수직선에서 관측소는 −${a}, 대피소는 ＋${k}에 있습니다. 두 지점 사이의 거리를 구하세요.`,`Distance between −${a} and +${k} on a number line?`,`数轴上 −${a} 与 +${k} 的距离是多少？`,a+k,`${k}−(−${a})`);
+ const x=r>=10&&r<=12?0.5:0;
+ return Q(`아침 기온은 영하 ${a+x} ℃였고 낮에 ${k+x} ℃ 올랐습니다. 낮 기온은 몇 ℃인가요?`,`Temperature rises ${k+x}°C from −${a+x}°C. Final temperature?`,`气温从 −${a+x}℃ 上升 ${k+x}℃，现为几度？`,k-a,`−${a+x}＋${k+x}`);}
+ case 30:{
+ if(r<=3)return Q(`정답은 ${a}점, 오답은 −${b}점입니다. ${k}문제를 맞히고 ${m}문제를 틀리면 몇 점인가요?`,`Score +${a} per hit and −${b} per miss. Total for ${k} hits and ${m} misses?`,`答对得 ${a} 分，答错扣 ${b} 分。对 ${k} 题错 ${m} 题共几分？`,k*a-m*b,`${a}×${k}＋(−${b})×${m}`);
+ if(r===4)return Q(`첫 신호의 값은 ${k}입니다. 신호가 장치를 지날 때마다 −${b}배가 됩니다. 두 번 통과한 값은 얼마인가요?`,`Multiply signal ${k} by −${b} twice. Final value?`,`信号 ${k} 连续两次乘 −${b}，结果是多少？`,k*b*b,`${k}×(−${b})²`);
+ return Q(`수면에서 출발한 잠수정의 높이가 1분마다 −${a}.5 m씩 변합니다. ${2*b}분 후 수면을 기준으로 한 높이는 몇 m인가요?`,`From sea level change by −${a}.5 m per minute for ${2*b} minutes. Final signed height?`,`从水面开始每分钟高度变化 −${a}.5 米，${2*b} 分钟后高度是多少米？`,-(2*a+1)*b,`(−${a}.5)×${2*b}`);}
+ case 31:{
+ if(r===2)return Q(`수첩 한 권이 ${k}원이고 연필 한 자루가 ${b}원입니다. 수첩 x권과 연필 두 자루의 값은 ${k}x＋${2*b}원입니다. x＝${a}일 때 얼마인가요?`,`Evaluate ${k}x+${2*b} for x=${a}.`,`x=${a} 时求 ${k}x+${2*b}。`,k*a+2*b,`${k}×${a}＋${2*b}`);
+ if(r<=3)return Q(`직사각형의 가로는 x＋${a}, 세로는 x＋${b}입니다. 둘레를 4x＋k로 나타낼 때 k는 얼마인가요?`,`Sides x+${a} and x+${b} give perimeter 4x+k. Find k.`,`边长 x+${a}、x+${b}，周长为 4x+k，求 k。`,2*(a+b),`2×(${a}＋${b})`);
+ if(r===4)return Q(`기본료 ${k}원에 한 장당 ${b}원씩 내고 복사했더니 ${k+t}원이 들었습니다. 몇 장을 복사했나요?`,`Base ${k}, per copy ${b}, total ${k+t}. How many copies?`,`基本费 ${k}，每张 ${b}，共 ${k+t}，几张？`,a,`(${k+t}−${k})÷${b}`);
+ if(r===6)return Q(`지도에서 (−${a}, ${b})를 y축에 대하여 대칭이동한 점의 x좌표는 얼마인가요?`,`Reflect (−${a}, ${b}) across the y-axis. Find x.`,`点 (−${a}, ${b}) 关于 y 轴对称后横坐标是多少？`,a,`−(−${a})`);
+ if(r<10)return Q(`일정한 거리를 시속 ${k} km로 ${a}시간 달렸습니다. 시속 ${a} km로 같은 거리를 가면 몇 시간 걸리나요?`,`A trip takes ${a} h at ${k} km/h. Hours at ${a} km/h?`,`时速 ${k} 千米行驶 ${a} 小时，同程时速 ${a} 千米需几小时？`,k,`${k}×${a}÷${a}`);
+ return Q(`세 경기의 평균 득점은 ${k}점이고 두 경기에서 ${k-b}점과 ${k}점을 받았습니다. 남은 경기의 득점은 얼마인가요?`,`Mean of three scores is ${k}. Two are ${k-b} and ${k}. Find the third.`,`三场平均 ${k} 分，两场 ${k-b} 和 ${k}，第三场几分？`,k+b,`3×${k}−${k-b}−${k}`);}
+ case 32:{
+ if(r===1)return Q(`분수 ${k*b}/${k*10}을 소수로 나타내면 소수점 아래 첫째 자리 숫자는 무엇인가요?`,`Tenths digit of ${k*b}/${k*10}?`,`${k*b}/${k*10} 的十分位数字是多少？`,b,`0.${b} ⇒ 숫자`);
+ if(r<=2){const x=k+10*a%40;return Q(`0.${x}${x}${x}…을 기약분수로 나타낼 때 분자를 구하세요. 소수점 아래에서는 ${x} 두 자리가 반복됩니다.`,`Find the reduced numerator for 0.${String(x%100).padStart(2,"0")}… repeating that pair.`,`循环节为 ${String(x%100).padStart(2,"0")}，整数部分为零，求最简分数分子。`,(x%100)/gcd(x%100,99),`${x%100}÷${gcd(x%100,99)}`);}
+ if(r<=5)return Q(`직사각형의 두 변이 x의 ${a}제곱과 x의 ${b}제곱입니다. 넓이를 x의 몇 제곱으로 나타낼 수 있나요?`,`Sides are x to powers ${a} and ${b}. Exponent of x in area?`,`边长为 x 的 ${a} 次方和 ${b} 次方，面积中 x 的指数是多少？`,a+b,`${a}＋${b}`);
+ return r<=7?Q(`두 길이 ${a}x＋${k}, ${b}x＋1을 더한 식에서 x의 계수는 얼마인가요?`,`Find the x coefficient of (${a}x+${k})+(${b}x+1).`,`求 (${a}x+${k})+(${b}x+1) 中 x 的系数。`,a+b,`${a}＋${b}`):Q(`두 변이 ${a}x와 ${b}x＋${k}인 직사각형의 넓이를 전개하면 x의 계수는 얼마인가요?`,`Find the x coefficient in ${a}x(${b}x+${k}).`,`求 ${a}x(${b}x+${k}) 中 x 的系数。`,a*k,`${a}×${k}`);}
+ case 33:return Q(`예산이 ${k*a+b}원입니다. 배송비 ${b}원을 내고 한 개에 ${a}원인 부품을 최대 몇 개 살 수 있나요?`,`Budget ${k*a+b}, delivery ${b}, ${a} per part. Maximum quantity?`,`预算 ${k*a+b}，运费 ${b}，每件 ${a}，最多买几件？`,k,`(${k*a+b}−${b})÷${a}`);
+ case 34:return r===8?Q(`서로 다른 모자 ${a}개, 상의 ${b}벌, 바지 ${m}벌 중 하나씩 고르는 방법은 몇 가지인가요?`,`Choose one each of ${a} hats, ${b} tops and ${m} pants. How many outfits?`,`${a} 顶帽子、${b} 件上衣、${m} 条裤子各选一件，有几种？`,t*m,`${a}×${b}×${m}`):Q(`물탱크의 물이 ${k} L에서 매분 ${a} L씩 늘어납니다. ${b}분 후 몇 L인가요?`,`Start with ${k} L and add ${a} L/min for ${b} minutes. Final liters?`,`原有 ${k} 升，每分钟加 ${a} 升，${b} 分钟后共几升？`,k+t,`${k}＋${a}×${b}`);
+ case 35:return r===3?Q(`넓이가 ${2*k*k} cm²인 정사각형의 한 변을 a√2 cm로 나타내면 a는 얼마인가요?`,`A square of area ${2*k*k} has side a√2. Find a.`,`正方形面积 ${2*k*k}，边长 a√2，求 a。`,k,`√${2*k*k} = ${k}√2 ⇒ a`):Q(`길이가 ${a}√2 cm와 ${k}√2 cm인 끈을 이으면 x√2 cm입니다. x는 얼마인가요?`,`${a}√2 + ${k}√2 = x√2. Find x.`,`${a}√2 + ${k}√2 = x√2，求 x。`,a+k,`${a}＋${k}`);
+ case 36:if(r<=3)return Q(`한 변이 x＋${k}인 정사각형의 넓이를 전개할 때 x의 계수를 구하세요.`,`Find the x coefficient in (x+${k})².`,`求 (x+${k})² 中 x 的系数。`,2*k,`2×${k}`);
+ if(r<=5)return Q(`직사각형의 넓이는 x²−${k*k}, 가로는 x−${k}입니다. 세로를 x＋a로 나타낼 때 a를 구하세요.`,`Area x²−${k*k}, width x−${k}, length x+a. Find a.`,`面积 x²−${k*k}，宽 x−${k}，长 x+a，求 a。`,k,`x²−${k*k} = (x−${k})(x＋${k}) ⇒ a`);
+ return Q(`직사각형의 가로가 세로보다 ${b} cm 길고 넓이는 ${k*(k+b)} cm²입니다. 세로는 몇 cm인가요?`,`Width exceeds height by ${b} cm, area ${k*(k+b)} cm². Find height.`,`长比宽多 ${b} 厘米，面积 ${k*(k+b)} 平方厘米，求宽。`,k,`x(x＋${b}) = ${k*(k+b)} ⇒ x`);
+ case 37:{
+ if(r===1)return Q(`제동 거리 y는 속력 x에 따라 y＝${a}x²으로 정해집니다. x＝${b}일 때 y는 얼마인가요?`,`For y=${a}x² find y at x=${b}.`,`y=${a}x²，x=${b} 时求 y。`,a*b*b,`${a}×${b}²`);
+ if(r===7)return Q(`포물선 y＝ax²이 점 (${b}, ${a*b*b})을 지납니다. a의 값을 구하세요.`,`Find a if y=ax² passes through (${b}, ${a*b*b}).`,`y=ax² 过 (${b}, ${a*b*b})，求 a。`,a,`${a*b*b}÷${b}²`);
+ if(r<=7)return Q(`아치의 높이가 y＝−(x−${a})²＋${k}입니다. 높이가 가장 클 때의 x좌표를 구하세요.`,`Where does y=−(x−${a})²+${k} reach its maximum?`,`y=−(x−${a})²+${k} 最大时求 x。`,a,`x−${a} = 0 ⇒ x`);
+ if(r<11){const data=Array.from({length:8},(_,i)=>a+i*b).join(', ');return Q(`배달 시간(분)이 ${data}입니다. 사분위범위는 몇 분인가요?`,`Find the IQR of ${data}.`,`求 ${data} 的四分位距。`,4*b,`${a+5.5*b}−${a+1.5*b}`);}
+ const positive=a%2,ys=[0,1,2,3].map(i=>k+(positive?1:-1)*i*b);
+ return Q(`x가 1, 2, 3, 4일 때 y는 차례로 ${ys.join(", ")}입니다. 양의 상관관계이면 1, 음의 상관관계이면 2를 쓰세요.`,`For x=1,2,3,4 and y=${ys.join(", ")}, enter 1 for positive or 2 for negative correlation.`,`x=1,2,3,4，y=${ys.join(", ")}，正相关填 1，负相关填 2。`,positive?1:2,`${ys[3]}−${ys[0]} = ${ys[3]-k} ⇒ 선택`);}
+ case 1:return Q(`열 자루씩 묶은 연필이 ${a}묶음, 낱개가 ${b}자루예요. 모두 몇 자루일까요?`,`${a} tens and ${b} single pencils. How many pencils?`,`${a} 捆铅笔每捆十支，另有 ${b} 支，共几支？`,10*a+b,`${a*10}＋${b}`);
+ case 2:return r===4?Q(`네 접시에 딸기가 각각 ${a}, ${b}, 1, 2개 있어요. 모두 몇 개일까요?`,`Four plates hold ${a}, ${b}, 1 and 2 berries. Find the total.`,`四盘各有 ${a}、${b}、1、2 颗草莓，共几颗？`,a+b+3,`${a}＋${b}＋1＋2`):Q(`구슬을 ${a}개 더 받으니 ${a+b}개가 됐어요. 처음에는 몇 개였을까요?`,`After adding ${a} beads there are ${a+b}. How many before?`,`加 ${a} 颗后有 ${a+b} 颗，原来几颗？`,b,`${a+b}−${a}`);
+ case 3:case 6:case 7:{
+  if(c===6&&r===6)return Q(`수직선에서 ${k*10}부터 오른쪽으로 ${a*10}씩 ${b}번 움직여요. 어느 수에 도착할까요?`,`Move ${b} jumps of ${a*10} right from ${k*10}. Where do you land?`,`从 ${k*10} 向右跳 ${b} 次，每次 ${a*10}，到几？`,k*10+t*10,`${k*10}＋${a*10}×${b}`);
+  if(c===7){const x=r===1?k*100+2*b:2*k;return Q(`색종이 ${x}장을 두 사람에게 똑같이 나누면 한 사람당 몇 장일까요?`,`Share ${x} sheets equally between two. How many each?`,`${x} 张纸平分给两人，每人几张？`,x/2,`${x}÷2`);}
+  const x=c===3?a*10:r===1?a*100:a*100+k,y=c===3?b*10:r===1?b*100:100-k;
+  return Q(`도서관에 책이 ${x}권 있었어요. ${y}권이 더 들어왔어요. 이제 몇 권일까요?`,`Add ${y} books to ${x}. How many now?`,`原有 ${x} 本书，又来 ${y} 本，共几本？`,x+y,`${x}＋${y}`);
+ }
+ case 9:return div(2*k+(r===7?1:0),2);
+ case 10:return div((a+3)*b+(r===1?0:1),b);
+ case 11:if(r===3)return div((k+40)*b,b);return r===4?Q(`사탕 ${k*b+m%(b-1)+1}개를 ${b}개씩 봉지에 담으면 몇 개가 남을까요?`,`Pack ${k*b+m%(b-1)+1} candies in groups of ${b}. How many remain?`,`${k*b+m%(b-1)+1} 颗糖每 ${b} 颗一袋，剩几颗？`,m%(b-1)+1,`${k*b+m%(b-1)+1}−${k}×${b}`):div(k*b,k);
+ case 12:if(r===4)return div(k*p,p);return r===3?div(10*t,10*b):div(k*p+a,p);
+ case 13:if(r===1)return div((k+10)*p*50,p);{const x=r===2?10000+k*100:k*10000000;return Q(`두 도시의 인구가 각각 ${x}명, ${x+a*1000}명입니다. 몇 명 차이일까요?`,`Populations are ${x} and ${x+a*1000}. Find the difference.`,`两市人口 ${x} 和 ${x+a*1000}，相差多少？`,a*1000,`${x+a*1000}−${x}`);}
+ case 14:return Q(`길이가 ${a} 3/5 m와 ${b} 2/5 m인 끈을 겹치지 않게 이어요. 모두 몇 m일까요?`,`Join cords of ${a} 3/5 m and ${b} 2/5 m. How many meters?`,`${a} 3/5 米与 ${b} 2/5 米的绳子相接，共几米？`,a+b+1,`${a}＋${b}＋1`);
+ case 16:{const x=k*100+a*10,y=b*100+p,plus=r===3;
+ return Q(`길이가 ${x/100} m와 ${y/100} m인 두 끈의 길이${plus?"의 합":" 차"}는 몇 cm일까요?`,`Find the ${plus?"sum":"difference"} in cm of ${x/100} m and ${y/100} m.`,`${x/100} 米和 ${y/100} 米的${plus?"和":"差"}是多少厘米？`,plus?x+y:x-y,`${x}${plus?"＋":"−"}${y}`);}
+ case 17:{
+ if(r===1||r===8)return factors(r===1?t:6*k);
+ if(r===2)return Q(`의자를 한 줄에 ${a}개씩 놓아요. ${k}줄에 모두 몇 개가 필요할까요?`,`${k} rows of ${a} seats. How many seats?`,`${k} 排，每排 ${a} 把椅子，共几把？`,k*a,`${a}×${k}`);
+ if(r===3)return Q(`사과 ${2*k}개와 배 ${3*k}개를 남김없이 똑같이 나누려고 해요. 한 명에게 모두 주는 경우를 포함해 가능한 인원수는 몇 가지인가요?`,`How many group sizes divide both ${2*k} and ${3*k}, including 1?`,`${2*k} 与 ${3*k} 有几个公因数？`,cnt(k),`${k}의 약수의 개수`);
+ if(r===4)return Q(`사과 ${2*k}개와 배 ${3*k}개를 남김없이 나누어 각 꾸러미에 사과도 배도 같은 수씩 넣어요. 꾸러미를 최대 몇 개 만들 수 있을까요?`,`Split ${2*k} apples and ${3*k} pears into identical packs. Maximum number of packs?`,`${2*k} 个苹果和 ${3*k} 个梨最多分成几份相同的礼包？`,k,`${2*k}÷2`);
+ if(r===5||r===6)return lcm();
+ const x=2**a*3**b;return Q(`${x}을 소인수분해할 때 2를 몇 번 곱해야 할까요?`,`How many factors of 2 are in ${x}?`,`分解 ${x} 时因数 2 出现几次？`,a,`${x}÷${3**b} = ${2**a} ⇒ 2의 지수`);}
+ case 18:{
+ if(r===1)return Q(`구슬 ${k*(a+1)}개 중 ${k*a}개가 빨간색이에요. 빨간 구슬의 비율을 기약분수로 나타낼 때 분모는 얼마일까요?`,`Reduce ${k*a}/${k*(a+1)}. Find its denominator.`,`${k*a}/${k*(a+1)} 约分后的分母是多少？`,a+1,`${k*(a+1)}÷${k}`);
+ if(r===2)return Q(`1/${2*a}과 1/${3*a}을 통분할 때 가장 작은 공통분모를 구하세요.`,`Least common denominator for 1/${2*a} and 1/${3*a}?`,`1/${2*a} 和 1/${3*a} 的最小公分母？`,6*a,`${2*a}×3`);
+ if(r===4)return Q(`1/${a}에서 1/${a*(a+1)}과 1/${(a+1)*(a+2)}을 차례로 뺀 뒤 기약분수로 나타내세요. 분모는 얼마인가요?`,`Solve 1/${a*(a+1)} + 1/${(a+1)*(a+2)} = 1/${a} − the reciprocal of □.`,`1/${a*(a+1)}＋1/${(a+1)*(a+2)}＝1/${a}−□的倒数，求 □。`,a+2,`${a}＋2`);
+ return Q(`물 ${a} 1/2 L와 ${b} 1/4 L를 합하면 몇 mL일까요?`,`Combine ${a} 1/2 L and ${b} 1/4 L. How many mL?`,`${a} 1/2 升和 ${b} 1/4 升合计多少毫升？`,(a+b)*1000+750,`${a*1000+500}＋${b*1000+250}`);}
+ case 15:return div(k*p,p);
+ case 19:return Q(`한 상자에 ${k}자루씩 든 연필 ${a}상자에서 ${b}자루씩 ${m}명에게 주면 몇 자루가 남을까요?`,`From ${a} boxes of ${k} pencils give ${m} people ${b} each. How many are left?`,`${a} 盒每盒 ${k} 支笔，${m} 人每人拿 ${b} 支，还剩几支？`,k*a-b*m,`${k}×${a}−${b}×${m}`);
+ case 20:{
+ const x=r===4?k:k/10,y=r===3?b:b/10;
+ return Q(`가로 ${x} m, 세로 ${y} m인 직사각형 화단의 넓이는 몇 cm²일까요?`,`Area in cm² of a ${x} m by ${y} m garden?`,`长 ${x} 米、宽 ${y} 米，面积为多少平方厘米？`,Math.round(x*y*10000),`${x}×${y}×10000`);}
+ case 22:return r===1?Q(`물 ${a}/${a+1} L를 ${a}명이 똑같이 나누어 마셔요. 한 사람이 마시는 양을 기약분수로 나타낼 때 분모는 얼마인가요?`,`Share ${a}/${a+1} L among ${a}. Denominator of each reduced share?`,`${a}/${a+1} 升平均分给 ${a} 人，每份最简分数的分母是多少？`,a+1,`1 ÷ (1 ÷ ${a+1})`):Q(`주스 ${a} 1/2 L를 한 컵에 1/4 L씩 따르면 몇 컵일까요?`,`How many 1/4 L cups from ${a} 1/2 L?`,`${a} 1/2 升果汁可装几杯 1/4 升？`,4*a+2,`${a}×4＋2`);
+ case 23:if(r===2)return Q(`끈 ${2*k+1} m를 반으로 나누면 한 도막은 몇 cm일까요?`,`Halve ${2*k+1} m. Length in cm?`,`${2*k+1} 米对半分，每段几厘米？`,100*k+50,`${2*k+1}÷2×100`);
+ if(r!==6){const unit=r===5?0.5:r===4?0.25:b/10,num=r===5?2*k:r===4?4*k+2:k;
+ return Q(`물 ${Number((unit*num).toFixed(2))} L를 ${unit} L씩 담으면 몇 병일까요?`,`How many ${unit} L bottles fit ${Number((unit*num).toFixed(2))} L?`,`${Number((unit*num).toFixed(2))} 升分装成每瓶 ${unit} 升，共几瓶？`,num,`${Number((unit*num).toFixed(2))}÷${unit}`);}
+ // Mixed decimal and fraction operations.
+ case 25:{const l=k+0.5;
+ return Q(`끈 ${l} m에서 ${a} 1/4 m를 잘라 냈어요. 남은 끈을 1/4 m씩 자르면 몇 도막일까요?`,`Remove ${a} 1/4 m from ${l} m. How many 1/4 m lengths remain?`,`${l} 米剪去 ${a} 1/4 米，还可剪几段 1/4 米？`,4*(k-a)+1,`(${l}−${a}.25)×4`);}
+ case 24:return Q(`빨간 구슬과 파란 구슬의 수의 비는 ${a} 대 ${b}입니다. ${r===4?"빨간 구슬이 "+a*k+"개":"구슬이 모두 "+(a+b)*k+"개"}라면 파란 구슬은 몇 개일까요?`,`Red to blue is ${a}:${b}. Given ${r===4?a*k+" red":(a+b)*k+" total"}, find blue.`,`红蓝比 ${a}:${b}，${r===4?"红珠"+a*k:"共有"+(a+b)*k} 颗，蓝珠几颗？`,b*k,`${k}×${b}`);
+ case 27:{
+ if(r===1)return lcm();
+ if(r===2){const x=a*100+b*10;return Q(`세 자리 번호 ${x}부터 ${x+9}까지 중 11의 배수는 몇 개인가요?`,`Count multiples of 11 from ${x} to ${x+9}.`,`${x} 到 ${x+9} 中有几个 11 的倍数？`,Math.floor((x+9)/11)-Math.floor((x-1)/11),`${x}…${x+9} ⇒ 개수`);}
+ if(r===3||r===7){const base=r===7?16:b+1,u=r===7?a:1+a%(base-1),v=r===7?b+7:k%base;
+ return Q(`${base}진법으로 쓴 ${u}${v.toString(base).toUpperCase()}을 십진법으로 나타내세요.`,`Convert ${u}${v.toString(base).toUpperCase()} from base ${base} to decimal.`,`把 ${base} 进制的 ${u}${v.toString(base).toUpperCase()} 转成十进制。`,u*base+v,`${u}×${base}＋${v}`);}
+ if(r===5)return Q(`십진법의 ${k}을 이진법으로 나타낼 때 1은 몇 번 나올까요?`,`Count ones in the binary form of ${k}.`,`${k} 的二进制表示有几个 1？`,k.toString(2).split('1').length-1,`${k.toString(2)} ⇒ 1의 개수`);
+ if(r===10){const u=R(rng,10,98);return Q(`소수점 아래 두 자리가 ${u}, ${u}, …로 반복되는 순환소수를 기약분수로 나타내세요. 분자는 얼마인가요?`,`Reduced numerator of 0.${u}${u}${u}… with ${u} repeating?`,`0.${u}${u}${u}…（${u} 循环）的最简分数分子是多少？`,u/gcd(u,99),`${u}÷${gcd(u,99)}`);}
+ return Q(`소수점 아래 두 자리가 ${k}, ${k}, …로 계속 반복돼요. 소수점 아래 ${a*b+1}번째 숫자는 무엇일까요?`,`Block ${k} repeats after the decimal point. Find digit ${a*b+1}.`,`小数部分循环节为 ${k}，第 ${a*b+1} 位是什么？`,String(k).charAt(a*b%2)*1,`${k}${k}… ⇒ ${a*b+1}번째 숫자`);}
+ case 28:{const x=r===2?k:r===8?100-a:r===9?100+k:r===10?1000+k:1000-k;
+ return r===2?Q(`정사각형으로 타일 ${x*x}장을 놓으면 한 줄에 몇 장일까요?`,`Arrange ${x*x} tiles in a square. Tiles per row?`,`${x*x} 块砖排成正方形，每排几块？`,x,`√${x*x}`):Q(`정사각형 전광판에 한 줄에 ${x}개씩 ${x}줄의 전구가 있습니다. 모두 몇 개인가요?`,`Count bulbs in ${x} rows of ${x}.`,`每排 ${x} 盏灯，共 ${x} 排，一共几盏？`,x*x,`${x}²`);}
+ }
+ throw Error('Unknown application '+c+'-'+r);
+};
+})();
+
+(function(){
+ const {R}=window.NM_RNG;
+ window.NM_TGEN.ap_high=function({course},rng){
+  const sup=x=>String(x).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("");
+  const a=R(rng,3,[46,47,54,64,68,72].includes(course)?48:12), b=R(rng,2,8), n=R(rng,3,7), d=a+b;
+  const make=(ko,en,zh,answer,why)=>{
+    const prompt={ko,en,zh},tex='\\square',note=why+' = '+answer;
+    return {prompt,word:prompt,wordAsk:{ko:'',en:'',zh:''},tex,answer,answerType:'number',widget:'numpad',
+      solution:[{tex,blank:answer}],answerNote:{ko:note,en:note,zh:note},wp:{kind:'high-'+course,correct:answer}};
+  };
+  switch(course){
+   case 38:return make(`직사각형의 가로는 x＋${a}, 세로는 x＋${b}입니다. 넓이를 전개했을 때 x의 계수를 구하세요.`,`Sides are x+${a} and x+${b}. Find the coefficient of x in the area.`,`长方形两边为 x+${a} 和 x+${b}，求面积中 x 的系数。`,d,`${a}＋${b}`);
+   case 39:return make(`x²＋${a}x＋${b}를 x−${n}으로 나눈 나머지를 구하세요.`,`Find the remainder of (x²+${a}x+${b}) divided by x−${n}.`,`求 x²+${a}x+${b} 除以 x−${n} 的余数。`,n*n+a*n+b,`P(${n}) = ${n}²＋${a}×${n}＋${b}`);
+   case 40:return make(`복소수 ${a}＋${b}i와 그 켤레복소수의 곱은 얼마인가요?`,`Multiply ${a}+${b}i by its conjugate.`,`求 ${a}+${b}i 与其共轭复数的积。`,a*a+b*b,`${a}²＋${b}²`);
+   case 41:return make(`방정식 x²−${d}x＋${a*b}=0의 두 근의 제곱의 합을 구하세요.`,`Sum the squares of the roots of x²−${d}x+${a*b}=0.`,`求方程 x²−${d}x+${a*b}=0 的两根平方和。`,a*a+b*b,`${d}²−2×${a*b}`);
+   case 42:return make(`공을 던진 지 t초 후 높이는 −t²＋${2*a}t＋${b} m입니다. 최고 높이는 몇 m인가요?`,`Height is −t²+${2*a}t+${b} m after t seconds. Find the maximum in m.`,`t 秒后高度为 −t²+${2*a}t+${b} 米。最高几米？`,a*a+b,`t = ${a} ⇒ ${a}²＋${b}`);
+   case 43:return make(`세 변이 x, x, x＋${b}인 직육면체의 부피가 ${a*a*d}입니다. x를 구하세요.`,`A box with sides x, x, x+${b} has volume ${a*a*d}. Find x.`,`长方体三边为 x、x、x+${b}，体积为 ${a*a*d}。求 x。`,a,`x²(x＋${b}) = ${a*a*d} ⇒ x`);
+   case 44:return make(`두 양수의 합은 ${d}, 제곱의 합은 ${a*a+b*b}입니다. 두 수의 곱은 얼마인가요?`,`Two positive numbers sum to ${d}. Their squares sum to ${a*a+b*b}. Find their product.`,`两正数和为 ${d}，平方和为 ${a*a+b*b}。求积。`,a*b,`(${d}²−${a*a+b*b})÷2`);
+   case 45:return make(`x²−${a+d}x＋${a*d}≤0을 만족하는 정수 x는 몇 개인가요?`,`Count integers satisfying x²−${a+d}x+${a*d}≤0.`,`求 x²−${a+d}x+${a*d}≤0 的整数解个数。`,b+1,`${a}≤x≤${d} ⇒ ${d}−${a}＋1`);
+   case 46:return make(`${d}명 중 회장과 부회장을 한 명씩 뽑는 방법은 몇 가지인가요? 겸임할 수 없습니다.`,`Choose distinct chair and deputy from ${d} people. How many ways?`,`${d} 人选正副班长各一人，有几种选法？`,d*(d-1),`${d}×${d-1}`);
+   case 47:return make(`${d}명 중 대표 두 명을 뽑는 방법은 몇 가지인가요?`,`Choose two representatives from ${d} people. How many pairs?`,`${d} 人选两名代表，有几种选法？`,d*(d-1)/2,`${d}×${d-1}÷2`);
+   case 48:return make(`판매량을 나타내는 행행렬 [${a}  ${b}]에 단가를 나타내는 열행렬을 곱합니다. 단가가 차례로 ${n}원, 10원일 때 매출은 몇 원인가요?`,`Multiply sales row [${a}  ${b}] by a price column with entries ${n}, 10. Find revenue.`,`销量行矩阵 [${a}  ${b}] 乘单价列矩阵（依次为 ${n}、10）。求收入。`,a*n+10*b,`${a}×${n}＋${b}×10`);
+   case 49:return make(`두 지점 (${a}, 0), (${a+3*b}, ${4*b}) 사이의 직선거리를 구하세요.`,`Find the distance from (${a}, 0) to (${a+3*b}, ${4*b}).`,`求 (${a}, 0) 与 (${a+3*b}, ${4*b}) 的距离。`,5*b,`√(${3*b}²＋${4*b}²)`);
+   case 50:return make(`기울기가 ${b}이고 (${a}, ${a*b+n})을 지나는 직선의 y절편을 구하세요.`,`A line of slope ${b} passes through (${a}, ${a*b+n}). Find its y-intercept.`,`斜率 ${b} 的直线过 (${a}, ${a*b+n})，求纵截距。`,n,`${a*b+n}−${a}×${b}`);
+   case 51:return make(`원 (x−${a})²＋(y−${b})²＝${d*d} 위에서 x좌표가 가장 큰 점의 x좌표를 구하세요.`,`Largest x on (x−${a})²+(y−${b})²=${d*d}?`,`求圆 (x−${a})²+(y−${b})²=${d*d} 上最大的 x。`,a+d,`${a}＋√${d*d}`);
+   case 52:return make(`점 (${a}, ${b})를 직선 y＝x에 대하여 대칭이동한 뒤 x축 방향으로 ${n}만큼 평행이동합니다. 새 x좌표는 얼마인가요?`,`Reflect (${a}, ${b}) in y=x then move ${n} right. Find x.`,`点 (${a}, ${b}) 关于 y=x 对称后向右移 ${n}，求横坐标。`,b+n,`(${b}, ${a}) ⇒ ${b}＋${n}`);
+   case 53:return make(`두 동아리 회원이 각각 ${d}명, ${b+n}명이고 두 곳에 모두 가입한 학생은 ${b}명입니다. 하나 이상 가입한 학생은 몇 명인가요?`,`Clubs have ${d} and ${b+n} members with ${b} in both. Find the union size.`,`两社团各有 ${d}、${b+n} 人，${b} 人都参加。求并集人数。`,d+n,`${d}＋${b+n}−${b}`);
+   case 54:return make(`양수 x, y의 곱이 ${d*d}일 때 x＋y의 최솟값은 얼마인가요?`,`For positive x,y with xy=${d*d}, minimize x+y.`,`正数 x、y 的积为 ${d*d}，求和的最小值。`,2*d,`x = y = ${d} ⇒ 2×${d}`);
+   case 55:return make(`f(x)＝${a}x＋${b}, g(x)＝x²일 때 f(g(${n}))을 구하세요.`,`For f(x)=${a}x+${b}, g(x)=x² find f(g(${n})).`,`已知 f(x)=${a}x+${b}，g(x)=x²，求 f(g(${n}))。`,a*n*n+b,`${a}×${n}²＋${b}`);
+   case 56:return make(`총비용이 x개 생산할 때 ${a}x＋${n*b}원입니다. 개당 평균 비용이 ${d}원일 때 생산량은 몇 개인가요?`,`Total cost is ${a}x+${n*b}. At average cost ${d}, find x.`,`总成本为 ${a}x+${n*b}，平均成本为 ${d}，求 x。`,n,`${n*b}÷(${d}−${a})`);
+   case 57:return make(`제동 거리 x m와 속력 v 사이에 v＝${b}√x의 관계가 있습니다. v＝${a*b}일 때 x를 구하세요.`,`For v=${b}√x and v=${a*b}, find braking distance x.`,`刹车距离满足 v=${b}√x，v=${a*b} 时求 x。`,a*a,`(${a*b}÷${b})²`);
+   case 58:return make(`한 번 접을 때마다 종이의 층수가 두 배가 됩니다. ${a}장을 포개어 ${n}번 접으면 몇 층인가요?`,`Fold ${a} sheets together ${n} times, doubling layers each time. How many layers?`,`${a} 张纸叠在一起对折 ${n} 次，共几层？`,a*2**n,`${a}×2${sup(n)}`);
+   case 59:return make(`N＝${a+10}×10${sup(d)}일 때 상용로그 log N의 정수 부분을 구하세요.`,`Find the integer part of log₁₀(${a+10}×10${sup(d)}).`,`求 log₁₀(${a+10}×10${sup(d)}) 的整数部分。`,d+1,`1 < log₁₀(${a+10}) < 2 ⇒ ${d}＋1`);
+   case 60:return make(`함수 y＝2ˣ⁻${sup(a)}＋${b}의 그래프에서 x＝${a+n}인 점의 y좌표는 얼마인가요?`,`Find y at x=${a+n} on y=2ˣ⁻${sup(a)}+${b}.`,`在 y=2ˣ⁻${sup(a)}+${b} 上，x=${a+n} 时求 y。`,2**n+b,`2${sup(n)}＋${b}`);
+   case 61:return make(`처음 ${a}개인 세포가 한 시간마다 두 배가 됩니다. 처음으로 ${a*2**n-1}개 이상이 되는 것은 몇 시간 후인가요?`,`${a} cells double hourly. After how many whole hours are there at least ${a*2**n-1}?`,`${a} 个细胞每小时翻倍。至少几小时后达到 ${a*2**n-1} 个？`,n,`${a*2**(n-1)} < ${a*2**n-1} ≤ ${a}×2${sup(n)} ⇒ t`);
+   case 62:{const b=R(rng,1,6);return make(`반지름이 ${a} cm이고 중심각이 ${b} 라디안인 부채꼴의 호의 길이는 몇 cm인가요?`,`Radius ${a} cm, angle ${b} radians. Find arc length in cm.`,`半径 ${a} 厘米，圆心角 ${b} 弧度，求弧长。`,a*b,`${a}×${b}`);
+   }case 63:return make(`조수의 높이가 ${a} sin(${n}t)＋${d} m입니다. 최고 수위와 최저 수위의 차는 몇 m인가요?`,`Tide height is ${a} sin(${n}t)+${d} m. Find its range in m.`,`潮水高度为 ${a} sin(${n}t)+${d} 米，求最高与最低水位差。`,2*a,`(${d}＋${a})−(${d}−${a})`);
+   case 64:return make(`0≤x<${2*d}π에서 sin x＝0을 만족하는 x는 몇 개인가요?`,`Count zeros of sin x for 0≤x<${2*d}π.`,`在 0≤x<${2*d}π 内 sin x 有几个零点？`,2*d,`0, π, …, ${2*d-1}π ⇒ ${2*d-1}＋1`);
+   case 65:return make(`두 갈래 길이 60°로 갈라집니다. 갈림길에서 각각 ${a} m와 ${b} m 떨어진 두 지점 사이의 거리의 제곱은 얼마인가요?`,`Two paths diverge at 60°. Find the squared distance between points ${a} and ${b} m along them.`,`两路夹角 60°，各走 ${a} 米和 ${b} 米，求两点距离的平方。`,a*a+b*b-a*b,`${a}²＋${b}²−${a}×${b}`);
+   case 66:return make(`첫 줄에 ${a}석이 있고 다음 줄마다 ${b}석씩 늘어납니다. ${n}번째 줄은 몇 석인가요?`,`Row 1 has ${a} seats, increasing by ${b} per row. Seats in row ${n}?`,`首排 ${a} 座，每排增加 ${b} 座，第 ${n} 排几座？`,a+b*(n-1),`${a}＋${n-1}×${b}`);
+   case 67:return make(`첫 단계에 삼각형이 ${a}개입니다. 한 단계마다 각 삼각형을 세 개로 나눕니다. ${n}단계의 삼각형은 모두 몇 개인가요?`,`Stage 1 has ${a} triangles. Split each into three per stage. Count at stage ${n}.`,`第一阶段 ${a} 个三角形，每次一分为三。第 ${n} 阶段几个？`,a*3**(n-1),`${a}×3${sup(n-1)}`);
+   case 68:return make(`k층에 블록을 k²개씩 놓습니다. 1층부터 ${d}층까지 모두 몇 개인가요?`,`Layer k has k² blocks. Find the total through layer ${d}.`,`第 k 层有 k² 块，前 ${d} 层共几块？`,d*(d+1)*(2*d+1)/6,`${d}×${d+1}×${2*d+1}÷6`);
+   case 69:return make(`첫날 ${a}점을 받고 매일 전날 받은 점수의 두 배보다 ${b}점 더 받습니다. 셋째 날 받는 점수는 얼마인가요?`,`Day one pays ${a} points. Each day pays twice the previous award plus ${b}. Find day three.`,`首日 ${a} 分，以后每天为前一天的两倍再加 ${b}。求第三天得分。`,4*a+3*b,`2×(2×${a}＋${b})＋${b}`);
+   case 70:return make(`x＜${a}일 때 f(x)＝${b}x, x≥${a}일 때 f(x)＝x＋k입니다. 연속이 되도록 k를 정하세요.`,`f(x)=${b}x for x<${a} and x+k otherwise. Find k for continuity.`,`x<${a} 时 f(x)=${b}x，否则为 x+k。求使函数连续的 k。`,a*b-a,`${a*b} = ${a}＋k ⇒ k`);
+   case 71:return make(`t초 후 위치가 ${a}t²＋${b}t m입니다. ${n}초일 때 속도는 초속 몇 m인가요?`,`Position is ${a}t²+${b}t m. Find velocity at ${n} s in m/s.`,`位置为 ${a}t²+${b}t 米，求 ${n} 秒时的速度。`,2*a*n+b,`${2*a}×${n}＋${b}`);
+   case 72:return make(`시간 t≥0에서 수익은 −t³＋${3*d}t²입니다. 수익이 최대가 되는 t를 구하세요.`,`Maximize −t³+${3*d}t² over t≥0. Find t.`,`t≥0 时 −t³+${3*d}t² 最大，求 t。`,2*d,`3t(${2*d}−t) = 0 ⇒ t > 0 ⇒ t`);
+   case 73:return make(`t초일 때 속도가 초속 (${2*a}t＋${b}) m입니다. 처음 ${n}초 동안 이동한 거리는 몇 m인가요?`,`Velocity is ${2*a}t+${b} m/s. Find distance over the first ${n} seconds.`,`速度为 ${2*a}t+${b} 米每秒，求前 ${n} 秒路程。`,a*n*n+b*n,`${a}×${n}²＋${b}×${n}`);
+   default:throw Error('Unknown application '+course);
+  }
+ };
+})();

@@ -801,13 +801,14 @@ function buildTopics(threads){
   [['MS29','MS30','MS31'],['MS32','MS33','MS34'],['MS35','MS36','MS37']].forEach(function(ids, grade){
     ids.forEach(function(id){ if(threads[id])owners[id]='middle'+(grade+1); });
   });
+  for(const id of ['WP13','WP14','WP15'])if(threads[id])owners[id]=owners.WP12;
   if(threads.HP1)owners.HP1='highStrategy';
   Object.keys(threads).forEach(function(id){
     var th=threads[id],cat=topics.find(function(c){return c.id===owners[id];});
     if(!cat) throw new Error('drill-topics: choose a category for '+id);
     (th.levels||[]).forEach(function(lv){
       if(cat.subs.some(function(s){return s.thread===id && s.level===lv.id;})) return;
-      var sub=['middleStrategy','elementaryLessonStrategy','highLessonStrategy'].includes(th.gen)
+      var sub=['middleStrategy','elementaryLessonStrategy','highLessonStrategy','ap_school','ap_high'].includes(th.gen)
         ? {thread:id,level:lv.id,label:lv.label.ko,desc:th.name.ko}
         : {thread:id,level:lv.id,label:th.name.ko,desc:lv.label.ko};
       var before=cat.subs.findIndex(function(s){return s.thread===id && s.level>lv.id;});

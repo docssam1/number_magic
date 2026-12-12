@@ -170,7 +170,7 @@ function digitsCheck(){
       JSON.stringify({pages:{4:[{p:[[250,175],[270,190]],w:2}]}})));
     assert.deepEqual(await guideWidths(''),originalWidths, 'saved pen stays aligned with the original sheet');
     const freshWorksheet=p.getByRole('link',{name:'새 학습지 보기'});
-    assert.equal(new URL(await freshWorksheet.getAttribute('href')).searchParams.get('layout'),'course-1');
+    assert.equal(new URL(await freshWorksheet.getAttribute('href')).searchParams.get('layout'),'course-3');
     report.answerWidths = {checked:true, originalInk:true};
     // 11 A real Chromium touch sequence on a narrow HiDPI viewport. Pinch
     // near an answer, keep its ink and position, write again, rotate, reset.

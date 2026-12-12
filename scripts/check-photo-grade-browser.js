@@ -251,7 +251,7 @@ const gradable = r => r.items.filter(i => i.a && i.state !== 'self');
     report.middleFraction = {read:fractions.length,automatic:accepted};
     const middleLink = new URL(await p.locator('body>.nm-print-sheet .nm-w2-page').nth(fractionPage)
       .locator('.nm-ph-qr').getAttribute('href'));
-    assert.equal(middleLink.searchParams.get('layout'),'middle-4');
+    assert.equal(middleLink.searchParams.get('layout'),'middle-5');
     await open(p,middleLink.searchParams.toString());
     assert.match(await p.locator('.nm-ph-row[aria-current=page]').innerText(),
       new RegExp('^' + middleLink.searchParams.get('pg') + '쪽'));

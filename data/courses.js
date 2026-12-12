@@ -1680,6 +1680,56 @@ function buildCourses(NM_THREADS){
       };
     });
   }
+  // Keep previous sessions intact for paper QR codes and pen coordinates.
+  if(NM_THREADS.WP13 && NM_THREADS.WP14 && NM_THREADS.WP15){
+    const detached=new Set(['C-04','C-34','C-03','H-11','C-27','H-12']);
+    for(const [key,course] of Object.entries(OUT)){
+      const c=Number(key.slice(1));
+      if(!c||!course.sessions)continue;
+      const t=c<29?'WP13':c<38?'WP14':'WP15';
+      const old=course.sessions;
+      const updated=old.map((ss,i)=>{
+        if(ss.test)return ss;
+        const round=i+1,lv=c*100+round;
+        const use=NM_THREADS[t].levels.some(l=>l.id===lv);
+        if(c>=38){
+          if(!use)return ss;
+          const capstone={t,lv,kind:'transfer',from:'school',count:4,n:4};
+          return {...ss,capstone,application:[...ss.application,capstone]};
+        }
+        let next=ss;
+        if([17,21,24].includes(c)&&ss.magic?.some(id=>detached.has(id))){
+          const magic=ss.magic.filter(id=>!detached.has(id));
+          next={...ss,magic,strategy:{...ss.strategy,units:magic},worksheetNotes:magic};
+        }
+        const swap={
+          '31:8':['MD69',1,'inverse'],'37:1':['MD78',1,'quadratic'],
+          '33:4':['MD71',3],'33:5':['MD72',2],'33:6':['MD71',1],
+          '34:2':['MD76',3],'34:4':['MD76',3]
+        }[c+':'+round];
+        if(!use&&!swap)return next;
+        const drills=ss.drills.slice(),creative=(ss.creative||[]).slice();
+        const application=ss.application.map(a=>{
+          if(c===34&&a.t==='MD76')return a;
+          const item={t:swap?swap[0]:t,lv:swap?swap[1]:lv,n:a.n,count:a.count,
+            kind:swap?.[2]?'drawing':c<29?'word':'model',from:a.from==='school'?'creative':a.from};
+          if(swap?.[2])item.mode=swap[2];
+          const arr=item.from==='creative'?creative:drills;
+          if(a.from==='school')arr.push(item);
+          else{
+            const idx=arr.includes(a)?arr.indexOf(a):arr.findIndex(x=>x.t===a.t&&x.lv===a.lv);
+            if(idx>=0)arr[idx]=item;
+          }
+          return item;
+        });
+        return {...next,application,drills,creative};
+      });
+      if(updated.some((s,i)=>s!==old[i])){
+        course.previousApplications=old;
+        course.sessions=updated;
+      }
+    }
+  }
   return OUT;
 }
 

@@ -5212,7 +5212,18 @@ function sessionRoleItems(course, session, seed, legacyMiddleStrategy){
      적용 칸의 그래프 직접 그리기(kind 'drawing')는 renderDrawingRound 로 간다. */
   const thNm = (t,lv) => printLevelName(t,lv);
   const drills = session.drills || [], cre = session.creative || [];
-  const finish=R=>{if(session.c0)Object.values(R).flat().forEach(it=>{it.c0=session.c0;const copy=window.NM_C0?.copy(it.thread,it.level);if(copy){it.topicName=pickL(copy.title);it.levelOnly=true;it.levelTitle=copy.title;it.levelConcept=copy.concept;}});return R;};
+  const finish=R=>{
+    // Take the capstone from the scaled work, keeping review and strategy intact.
+    if(session.capstone){
+      const target=R.school.find((it,i)=>!session.school[i].review && !session.school[i].highStrategy && it.count>4);
+      if(target){
+        const count=Math.min(4,target.count-1);
+        target.beforeTransfer=target.count;
+        target.count-=count;
+        R.application.push({...creItem({...session.capstone,count,n:count},lk('활용 · ','Application · ','应用 · ')),role:'application',seed:seed('cap',0)});
+      }
+    }
+    if(session.c0)Object.values(R).flat().forEach(it=>{it.c0=session.c0;const copy=window.NM_C0?.copy(it.thread,it.level);if(copy){it.topicName=pickL(copy.title);it.levelOnly=true;it.levelTitle=copy.title;it.levelConcept=copy.concept;}});return R;};
   const at = (arr, d) => arr.indexOf(d) >= 0 ? arr.indexOf(d) : arr.findIndex(x => x.t === d.t && x.lv === d.lv);
   const drillItem = (d, tag) => ({ thread:d.t, level:d.lv, n:d.n, count:d.count || undefined, seed:seed('', at(drills, d)),
     topicName:d.optionalChallenge ? (d.optionalChallenge.kind==='competition'
@@ -6636,6 +6647,12 @@ function fractionConversionExampleHtml(p){
    먼저, 나눗셈 뜻 그림(divPictureHtml)이 있으면 사슬 앞에 붙인다(2026-09-17). 문장제만인
    회차(w2WordExampleHtml)도 생성기 자체 이야기가 있으면 이 본체를 그대로 쓴다. */
 function w2ExampleBodyHtml(p, threadId, young, condition){
+  if(['WP13','WP14','WP15'].includes(threadId)&&p.word&&p.answerNote){
+    return `<div class="nm-w2-example" data-worked-word="application">
+      <span class="nm-w2-ex-badge">${esc(lk('예시','Example','示例'))}</span>
+      <div class="nm-w2-ex-story">${wordHtml(pickL(p.word),'nm-w2-tex')}</div>
+      <div class="nm-w2-ex-line nm-w2-ex-ans">${wordHtml(pickL(p.answerNote),'nm-w2-tex')}</div></div>`;
+  }
   if(hasPaperPictureExample(threadId)&&p.widget&&!p.tex&&!p.word)return w2NeighborExampleHtml(p);
   if(p.word&&p.wordEqn&&!p.tex&&p.wp){
     const values=Array.isArray(p.answer)?p.answer:[p.answer],template=String(pickL(p.wordEqn)||'');
@@ -7556,7 +7573,7 @@ function renderRoundPagesBody(item, opts){
   // and render the learner's own box through the numeric grading path.
   const layout = classifyRoundLayout(problems, item.thread, young, !!item.creative && item.thread!=='EP1');
   // 약수·배수 문장제는 맥락 두 줄과 풀이칸이 필요하다. 첫 쪽의 예시·따라 풀기 아래에는 두 문항만 둔다.
-  if(['WP11','WP12'].includes(item.thread))Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:2,pitch:62});
+  if(['WP11','WP12','WP13','WP14','WP15'].includes(item.thread))Object.assign(layout,{cols:1,rows:4,perPage:4,firstRows:2,pitch:62});
   if(['EP1','HP1'].includes(item.thread) && !['solve','train','visual','word'].includes(layout.type)){
     const wide=['l','xl'].includes(getFontSize()) && [48,70].includes(item.level);
     const rows=[48,70].includes(item.level) ? 4 : 5;
@@ -7588,7 +7605,7 @@ function renderRoundPagesBody(item, opts){
     Object.assign(layout,{cols:2,rows:3,perPage:6,firstRows:3,pitch:74});
     if(problems.some(p=>p.graph?.kind==='numberline'))Object.assign(layout,{cols:1,rows:6,perPage:6,pitch:37});
   }
-  if(opts.middlePaper==='middle-4' && item.thread==='MD75' && item.level===2 && layout.type==='visual' && getFontSize()==='xl'){
+  if(['middle-4','middle-5'].includes(opts.middlePaper) && item.thread==='MD75' && item.level===2 && layout.type==='visual' && getFontSize()==='xl'){
     Object.assign(layout,{cols:2,rows:2,perPage:4,firstRows:1,pitch:100});
   }
   // 간격만 넓힌다. 기존 판정 type은 정렬/부분 빈칸/그림 표시의 계약이므로 바꾸지 않는다.
@@ -8858,7 +8875,20 @@ function coreHighWorksheet(envelope){
     if(seenTypes.has(type))continue;
     seenTypes.add(type);
     // Start with the first level assigned to each skill. Later levels are in the full edition.
-    const count=Math.min(6,item.count || item.n || 6);
+    const count=Math.min(6,item.beforeTransfer || item.count || item.n || 6);
+    if(item.thread==='WP15'){
+      let rest=count;
+      for(const source of items.slice().reverse()){
+        if(source.noTeach||!source.thread||source.thread==='WP15'||source.count<=2)continue;
+        const take=Math.min(rest,source.count-2);
+        source.count-=take;
+        rest-=take;
+        if(!rest)break;
+      }
+      if(rest===count)continue;
+      items.push({...item,count:count-rest});
+      continue;
+    }
     items.push({...item,count});
   }
   const wsId=envelope.wsId+'-core';

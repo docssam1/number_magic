@@ -7,6 +7,9 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.resolve(__dirname,'..');
 const STORY_ONLY={
+  // Multiplication strategies stay in the story library, outside unrelated lessons.
+  'C-04':'100 만들기','C-34':'1000 만들기','C-03':'분해곱셈',
+  'H-11':'몰아주기','C-27':'일의 자리 9','H-12':'어림곱셈',
   'T-AD1':'교과 드릴을 재사용하는 큰 수 연결 카드',
   'T-NS1':'교과 드릴을 재사용하는 자릿값 연결 카드',
   'T-DV1':'교과 드릴을 재사용하는 나눗셈 입문 카드',

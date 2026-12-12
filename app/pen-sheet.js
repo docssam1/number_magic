@@ -61,7 +61,7 @@ function previousInkLayout(){
   const previous = new URLSearchParams(savedParams);
   const hasInk = () => ['nm_pen_v1:','nm_pen_v2:'].some(prefix => hasMarks(load(prefix + previous.toString())));
   const editions = outer
-    ? (current === paper.C21_OUTER_VERSION ? [paper.C21_OUTER_VERSION,paper.OUTER_VERSION] : [paper.OUTER_VERSION])
+    ? (qs.get('c')==='C21' ? [paper.OUTER_VERSION,paper.C21_OUTER_VERSION,'course-1'] : [paper.OUTER_VERSION,'course-1'])
     : [paper.VERSION,...paper.ARCHIVED];
   for(const archived of editions.slice(editions.indexOf(current)+1)){
     previous.set('layout',archived);
