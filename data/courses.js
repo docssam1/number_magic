@@ -1703,7 +1703,8 @@ function buildCourses(NM_THREADS){
           next={...ss,magic,strategy:{...ss.strategy,units:magic},worksheetNotes:magic};
         }
         const swap={
-          '31:8':['MD69',1,'inverse'],'37:1':['MD78',1,'quadratic'],
+          '29:5':['DV7',10],'31:4':['MD70',3],'32:6':['MD11',5],
+          '31:7':['MD51',1,'direct'],'31:8':['MD69',1,'inverse'],'37:3':['MD78',1,'quadratic'],
           '33:4':['MD71',3],'33:5':['MD72',2],'33:6':['MD71',1],
           '34:2':['MD76',3],'34:4':['MD76',3]
         }[c+':'+round];

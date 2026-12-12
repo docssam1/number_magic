@@ -375,6 +375,7 @@
   var legacyOuterCurriculum = window.NM_MIDDLE_PAPER.outerEligible(q) && !outerEdition;
   var archivedApplications = legacyOuterCurriculum || unversionedMiddlePrint ||
     ['middle-1','middle-2','middle-3','middle-4','course-1','course-2','legacy'].includes(requestedLayout);
+  window.NM_ARCHIVED_APPLICATIONS=archivedApplications;
   if(archivedApplications){
     window.NM_COURSES=Object.fromEntries(Object.entries(NM_COURSES).map(function([key,c]){
       return [key,c.previousApplications?{...c,sessions:c.previousApplications}:c];

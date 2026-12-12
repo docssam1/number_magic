@@ -5204,6 +5204,8 @@ const ELEM_TIERS = { level0:1, level1:1, level2:1, level3:1, challenge:1 };
 function printLevelName(threadId,level){
   const th=(window.NM_THREADS||{})[threadId]||{},lv=(th.levels||[]).find(l=>l.id===level);
   const label=pickL(lv&&(lv.title||lv.label));
+  // The source session number may differ from the bundled worksheet number.
+  if(['WP13','WP14','WP15'].includes(threadId)&&label)return label.replace(/ · [0-9]+과정 [0-9]+회$/,'');
   return label&&!/^(?:기본|연습|실전|심화|basic|practice|main|基本|练习|实战)$/i.test(label.trim())?label:(pickL(th.name)||threadId);
 }
 function sessionRoleItems(course, session, seed, legacyMiddleStrategy){
@@ -7848,6 +7850,8 @@ function renderRoundPagesBody(item, opts){
   if(middle && writeRows && !noTeach && !wordOnly) firstRows=0;
   if((pictureWorked&&exampleHtml)||(['DC3','MD118'].includes(item.thread)&&!noTeach&&!wordOnly))firstRows=0;
   // The wider ML7 guide wraps above the vertical work. Give that work its full writing height.
+  // Leave the worked story and all three guided answers together. Old QR pages keep their breaks.
+  if(guided.html && !window.NM_ARCHIVED_APPLICATIONS && /^WP1[2-5]$/.test(item.thread))firstRows=0;
   if(!window.NM_ORIGINAL_ANSWER_BOXES && guided.html && item.thread==='ML7' && item.level===1 && layout.type==='vertical') firstRows=0;
   /* 합칠지는 이 회차 글씨 밴드의 잰 값으로 본다 — 여러 회차를 묶은 학습지의 「세 밴드 중 가장 좁은 값」(worstBand)은
      중등 회차에도 유아 큰 글씨 값을 써서 아무것도 합치지 못했다. 혹시 넘치면 fitOverflowingPages 가 받는다. */

@@ -1768,6 +1768,7 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
  const wider=[18,22,28,31,32,36,37].includes(c);
  const a=R(rng,3,wider?39:c===30?19:9), b=R(rng,2,8), k=R(rng,11,c===36?99:68), p=R(rng,11,19), m=R(rng,2,4), t=a*b;
  function Q(ko,en,zh,answer,expr){
+   ko=ko.replace(/(\d+(?:\/\d+)?)(을|를|과|와|이|가)(?= |$)/g,(_,v,j)=>window.NM_RNG.koJosa(v,...('을를'.includes(j)?['을','를']:'과와'.includes(j)?['과','와']:['이','가'])));
    const prompt={ko,en,zh},tex='\\square',note=expr+' = '+answer;
    return {prompt,word:prompt,answer,answerType:'number',widget:'numpad',tex,solution:[{tex,blank:answer}],answerNote:{ko:note,en:note,zh:note},wp:{kind:'school-'+c+'-'+r,correct:answer}};
  }
@@ -1790,7 +1791,7 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
  const x=r>=10&&r<=12?0.5:0;
  return Q(`아침 기온은 영하 ${a+x} ℃였고 낮에 ${k+x} ℃ 올랐습니다. 낮 기온은 몇 ℃인가요?`,`Temperature rises ${k+x}°C from −${a+x}°C. Final temperature?`,`气温从 −${a+x}℃ 上升 ${k+x}℃，现为几度？`,k-a,`−${a+x}＋${k+x}`);}
  case 30:{
- if(r<=3)return Q(`정답은 ${a}점, 오답은 −${b}점입니다. ${k}문제를 맞히고 ${m}문제를 틀리면 몇 점인가요?`,`Score +${a} per hit and −${b} per miss. Total for ${k} hits and ${m} misses?`,`答对得 ${a} 分，答错扣 ${b} 分。对 ${k} 题错 ${m} 题共几分？`,k*a-m*b,`${a}×${k}＋(−${b})×${m}`);
+ if(r<=3)return Q(`한 문제를 맞히면 ${a}점, 틀리면 −${b}점입니다. ${k}문제를 맞히고 ${m}문제를 틀리면 몇 점인가요?`,`Score +${a} per hit and −${b} per miss. Total for ${k} hits and ${m} misses?`,`答对得 ${a} 分，答错扣 ${b} 分。对 ${k} 题错 ${m} 题共几分？`,k*a-m*b,`${a}×${k}＋(−${b})×${m}`);
  if(r===4)return Q(`첫 신호의 값은 ${k}입니다. 신호가 장치를 지날 때마다 −${b}배가 됩니다. 두 번 통과한 값은 얼마인가요?`,`Multiply signal ${k} by −${b} twice. Final value?`,`信号 ${k} 连续两次乘 −${b}，结果是多少？`,k*b*b,`${k}×(−${b})²`);
  return Q(`수면에서 출발한 잠수정의 높이가 1분마다 −${a}.5 m씩 변합니다. ${2*b}분 후 수면을 기준으로 한 높이는 몇 m인가요?`,`From sea level change by −${a}.5 m per minute for ${2*b} minutes. Final signed height?`,`从水面开始每分钟高度变化 −${a}.5 米，${2*b} 分钟后高度是多少米？`,-(2*a+1)*b,`(−${a}.5)×${2*b}`);}
  case 31:{
@@ -1798,13 +1799,13 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
  if(r<=3)return Q(`직사각형의 가로는 x＋${a}, 세로는 x＋${b}입니다. 둘레를 4x＋k로 나타낼 때 k는 얼마인가요?`,`Sides x+${a} and x+${b} give perimeter 4x+k. Find k.`,`边长 x+${a}、x+${b}，周长为 4x+k，求 k。`,2*(a+b),`2×(${a}＋${b})`);
  if(r===4)return Q(`기본료 ${k}원에 한 장당 ${b}원씩 내고 복사했더니 ${k+t}원이 들었습니다. 몇 장을 복사했나요?`,`Base ${k}, per copy ${b}, total ${k+t}. How many copies?`,`基本费 ${k}，每张 ${b}，共 ${k+t}，几张？`,a,`(${k+t}−${k})÷${b}`);
  if(r===6)return Q(`지도에서 (−${a}, ${b})를 y축에 대하여 대칭이동한 점의 x좌표는 얼마인가요?`,`Reflect (−${a}, ${b}) across the y-axis. Find x.`,`点 (−${a}, ${b}) 关于 y 轴对称后横坐标是多少？`,a,`−(−${a})`);
- if(r<10)return Q(`일정한 거리를 시속 ${k} km로 ${a}시간 달렸습니다. 시속 ${a} km로 같은 거리를 가면 몇 시간 걸리나요?`,`A trip takes ${a} h at ${k} km/h. Hours at ${a} km/h?`,`时速 ${k} 千米行驶 ${a} 小时，同程时速 ${a} 千米需几小时？`,k,`${k}×${a}÷${a}`);
+ if(r<9)return Q(`일정한 거리를 시속 ${k} km로 ${a}시간 달렸습니다. 시속 ${a} km로 같은 거리를 가면 몇 시간 걸리나요?`,`A trip takes ${a} h at ${k} km/h. Hours at ${a} km/h?`,`时速 ${k} 千米行驶 ${a} 小时，同程时速 ${a} 千米需几小时？`,k,`${k}×${a}÷${a}`);
  return Q(`세 경기의 평균 득점은 ${k}점이고 두 경기에서 ${k-b}점과 ${k}점을 받았습니다. 남은 경기의 득점은 얼마인가요?`,`Mean of three scores is ${k}. Two are ${k-b} and ${k}. Find the third.`,`三场平均 ${k} 分，两场 ${k-b} 和 ${k}，第三场几分？`,k+b,`3×${k}−${k-b}−${k}`);}
  case 32:{
  if(r===1)return Q(`분수 ${k*b}/${k*10}을 소수로 나타내면 소수점 아래 첫째 자리 숫자는 무엇인가요?`,`Tenths digit of ${k*b}/${k*10}?`,`${k*b}/${k*10} 的十分位数字是多少？`,b,`0.${b} ⇒ 숫자`);
  if(r<=2){const x=k+10*a%40;return Q(`0.${x}${x}${x}…을 기약분수로 나타낼 때 분자를 구하세요. 소수점 아래에서는 ${x} 두 자리가 반복됩니다.`,`Find the reduced numerator for 0.${String(x%100).padStart(2,"0")}… repeating that pair.`,`循环节为 ${String(x%100).padStart(2,"0")}，整数部分为零，求最简分数分子。`,(x%100)/gcd(x%100,99),`${x%100}÷${gcd(x%100,99)}`);}
  if(r<=5)return Q(`직사각형의 두 변이 x의 ${a}제곱과 x의 ${b}제곱입니다. 넓이를 x의 몇 제곱으로 나타낼 수 있나요?`,`Sides are x to powers ${a} and ${b}. Exponent of x in area?`,`边长为 x 的 ${a} 次方和 ${b} 次方，面积中 x 的指数是多少？`,a+b,`${a}＋${b}`);
- return r<=7?Q(`두 길이 ${a}x＋${k}, ${b}x＋1을 더한 식에서 x의 계수는 얼마인가요?`,`Find the x coefficient of (${a}x+${k})+(${b}x+1).`,`求 (${a}x+${k})+(${b}x+1) 中 x 的系数。`,a+b,`${a}＋${b}`):Q(`두 변이 ${a}x와 ${b}x＋${k}인 직사각형의 넓이를 전개하면 x의 계수는 얼마인가요?`,`Find the x coefficient in ${a}x(${b}x+${k}).`,`求 ${a}x(${b}x+${k}) 中 x 的系数。`,a*k,`${a}×${k}`);}
+ return r<=7?Q(`길이가 각각 ${a}x＋${k}, ${b}x＋1인 두 막대의 길이를 더한 식에서 x의 계수는 얼마인가요?`,`Find the x coefficient of (${a}x+${k})+(${b}x+1).`,`求 (${a}x+${k})+(${b}x+1) 中 x 的系数。`,a+b,`${a}＋${b}`):Q(`가로가 ${a}x, 세로가 ${b}x＋${k}인 직사각형의 넓이를 전개하면 x의 계수는 얼마인가요?`,`Find the x coefficient in ${a}x(${b}x+${k}).`,`求 ${a}x(${b}x+${k}) 中 x 的系数。`,a*k,`${a}×${k}`);}
  case 33:return Q(`예산이 ${k*a+b}원입니다. 배송비 ${b}원을 내고 한 개에 ${a}원인 부품을 최대 몇 개 살 수 있나요?`,`Budget ${k*a+b}, delivery ${b}, ${a} per part. Maximum quantity?`,`预算 ${k*a+b}，运费 ${b}，每件 ${a}，最多买几件？`,k,`(${k*a+b}−${b})÷${a}`);
  case 34:return r===8?Q(`서로 다른 모자 ${a}개, 상의 ${b}벌, 바지 ${m}벌 중 하나씩 고르는 방법은 몇 가지인가요?`,`Choose one each of ${a} hats, ${b} tops and ${m} pants. How many outfits?`,`${a} 顶帽子、${b} 件上衣、${m} 条裤子各选一件，有几种？`,t*m,`${a}×${b}×${m}`):Q(`물탱크의 물이 ${k} L에서 매분 ${a} L씩 늘어납니다. ${b}분 후 몇 L인가요?`,`Start with ${k} L and add ${a} L/min for ${b} minutes. Final liters?`,`原有 ${k} 升，每分钟加 ${a} 升，${b} 分钟后共几升？`,k+t,`${k}＋${a}×${b}`);
  case 35:return r===3?Q(`넓이가 ${2*k*k} cm²인 정사각형의 한 변을 a√2 cm로 나타내면 a는 얼마인가요?`,`A square of area ${2*k*k} has side a√2. Find a.`,`正方形面积 ${2*k*k}，边长 a√2，求 a。`,k,`√${2*k*k} = ${k}√2 ⇒ a`):Q(`길이가 ${a}√2 cm와 ${k}√2 cm인 끈을 이으면 x√2 cm입니다. x는 얼마인가요?`,`${a}√2 + ${k}√2 = x√2. Find x.`,`${a}√2 + ${k}√2 = x√2，求 x。`,a+k,`${a}＋${k}`);
@@ -1812,7 +1813,7 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
  if(r<=5)return Q(`직사각형의 넓이는 x²−${k*k}, 가로는 x−${k}입니다. 세로를 x＋a로 나타낼 때 a를 구하세요.`,`Area x²−${k*k}, width x−${k}, length x+a. Find a.`,`面积 x²−${k*k}，宽 x−${k}，长 x+a，求 a。`,k,`x²−${k*k} = (x−${k})(x＋${k}) ⇒ a`);
  return Q(`직사각형의 가로가 세로보다 ${b} cm 길고 넓이는 ${k*(k+b)} cm²입니다. 세로는 몇 cm인가요?`,`Width exceeds height by ${b} cm, area ${k*(k+b)} cm². Find height.`,`长比宽多 ${b} 厘米，面积 ${k*(k+b)} 平方厘米，求宽。`,k,`x(x＋${b}) = ${k*(k+b)} ⇒ x`);
  case 37:{
- if(r===1)return Q(`제동 거리 y는 속력 x에 따라 y＝${a}x²으로 정해집니다. x＝${b}일 때 y는 얼마인가요?`,`For y=${a}x² find y at x=${b}.`,`y=${a}x²，x=${b} 时求 y。`,a*b*b,`${a}×${b}²`);
+ if(r===1)return Q(`속력 x와 제동 거리 y 사이의 관계는 y＝${a}x²입니다. x＝${b}일 때 y는 얼마인가요?`,`For y=${a}x² find y at x=${b}.`,`y=${a}x²，x=${b} 时求 y。`,a*b*b,`${a}×${b}²`);
  if(r===7)return Q(`포물선 y＝ax²이 점 (${b}, ${a*b*b})을 지납니다. a의 값을 구하세요.`,`Find a if y=ax² passes through (${b}, ${a*b*b}).`,`y=ax² 过 (${b}, ${a*b*b})，求 a。`,a,`${a*b*b}÷${b}²`);
  if(r<=7)return Q(`아치의 높이가 y＝−(x−${a})²＋${k}입니다. 높이가 가장 클 때의 x좌표를 구하세요.`,`Where does y=−(x−${a})²+${k} reach its maximum?`,`y=−(x−${a})²+${k} 最大时求 x。`,a,`x−${a} = 0 ⇒ x`);
  if(r<11){const data=Array.from({length:8},(_,i)=>a+i*b).join(', ');return Q(`배달 시간(분)이 ${data}입니다. 사분위범위는 몇 분인가요?`,`Find the IQR of ${data}.`,`求 ${data} 的四分位距。`,4*b,`${a+5.5*b}−${a+1.5*b}`);}
@@ -1828,9 +1829,9 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
  }
  case 9:return div(2*k+(r===7?1:0),2);
  case 10:return div((a+3)*b+(r===1?0:1),b);
- case 11:if(r===3)return div((k+40)*b,b);return r===4?Q(`사탕 ${k*b+m%(b-1)+1}개를 ${b}개씩 봉지에 담으면 몇 개가 남을까요?`,`Pack ${k*b+m%(b-1)+1} candies in groups of ${b}. How many remain?`,`${k*b+m%(b-1)+1} 颗糖每 ${b} 颗一袋，剩几颗？`,m%(b-1)+1,`${k*b+m%(b-1)+1}−${k}×${b}`):div(k*b,k);
+ case 11:if(r===3)return div((k+40)*b,b);if(r===4){const k=R(rng,50,118);return Q(`사탕 ${k*b+m%(b-1)+1}개를 ${b}개씩 봉지에 담으면 몇 개가 남을까요?`,`Pack ${k*b+m%(b-1)+1} candies in groups of ${b}. How many remain?`,`${k*b+m%(b-1)+1} 颗糖每 ${b} 颗一袋，剩几颗？`,m%(b-1)+1,`${k*b+m%(b-1)+1}−${k}×${b}`);}return div(k*b,k);
  case 12:if(r===4)return div(k*p,p);return r===3?div(10*t,10*b):div(k*p+a,p);
- case 13:if(r===1)return div((k+10)*p*50,p);{const x=r===2?10000+k*100:k*10000000;return Q(`두 도시의 인구가 각각 ${x}명, ${x+a*1000}명입니다. 몇 명 차이일까요?`,`Populations are ${x} and ${x+a*1000}. Find the difference.`,`两市人口 ${x} 和 ${x+a*1000}，相差多少？`,a*1000,`${x+a*1000}−${x}`);}
+ case 13:if(r===1)return div((k+10)*p*50,p);{const x=r===2?10000+k*100:k*10000000;return Q(`두 지역의 인구가 각각 ${x}명, ${x+a*1000}명입니다. 몇 명 차이일까요?`,`Populations are ${x} and ${x+a*1000}. Find the difference.`,`两市人口 ${x} 和 ${x+a*1000}，相差多少？`,a*1000,`${x+a*1000}−${x}`);}
  case 14:return Q(`길이가 ${a} 3/5 m와 ${b} 2/5 m인 끈을 겹치지 않게 이어요. 모두 몇 m일까요?`,`Join cords of ${a} 3/5 m and ${b} 2/5 m. How many meters?`,`${a} 3/5 米与 ${b} 2/5 米的绳子相接，共几米？`,a+b+1,`${a}＋${b}＋1`);
  case 16:{const x=k*100+a*10,y=b*100+p,plus=r===3;
  return Q(`길이가 ${x/100} m와 ${y/100} m인 두 끈의 길이${plus?"의 합":" 차"}는 몇 cm일까요?`,`Find the ${plus?"sum":"difference"} in cm of ${x/100} m and ${y/100} m.`,`${x/100} 米和 ${y/100} 米的${plus?"和":"差"}是多少厘米？`,plus?x+y:x-y,`${x}${plus?"＋":"−"}${y}`);}
@@ -1840,7 +1841,7 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
  if(r===3)return Q(`사과 ${2*k}개와 배 ${3*k}개를 남김없이 똑같이 나누려고 해요. 한 명에게 모두 주는 경우를 포함해 가능한 인원수는 몇 가지인가요?`,`How many group sizes divide both ${2*k} and ${3*k}, including 1?`,`${2*k} 与 ${3*k} 有几个公因数？`,cnt(k),`${k}의 약수의 개수`);
  if(r===4)return Q(`사과 ${2*k}개와 배 ${3*k}개를 남김없이 나누어 각 꾸러미에 사과도 배도 같은 수씩 넣어요. 꾸러미를 최대 몇 개 만들 수 있을까요?`,`Split ${2*k} apples and ${3*k} pears into identical packs. Maximum number of packs?`,`${2*k} 个苹果和 ${3*k} 个梨最多分成几份相同的礼包？`,k,`${2*k}÷2`);
  if(r===5||r===6)return lcm();
- const x=2**a*3**b;return Q(`${x}을 소인수분해할 때 2를 몇 번 곱해야 할까요?`,`How many factors of 2 are in ${x}?`,`分解 ${x} 时因数 2 出现几次？`,a,`${x}÷${3**b} = ${2**a} ⇒ 2의 지수`);}
+ const i=a%5+1,j=b%3+1,m=pick(rng,[1,5,7]),x=2**i*3**j*m;return Q(`${x}을 소인수분해할 때 2를 몇 번 곱해야 할까요?`,`How many factors of 2 are in ${x}?`,`分解 ${x} 时因数 2 出现几次？`,i,`${x}÷${3**j*m} = ${2**i} ⇒ 2의 지수`);}
  case 18:{
  if(r===1)return Q(`구슬 ${k*(a+1)}개 중 ${k*a}개가 빨간색이에요. 빨간 구슬의 비율을 기약분수로 나타낼 때 분모는 얼마일까요?`,`Reduce ${k*a}/${k*(a+1)}. Find its denominator.`,`${k*a}/${k*(a+1)} 约分后的分母是多少？`,a+1,`${k*(a+1)}÷${k}`);
  if(r===2)return Q(`1/${2*a}과 1/${3*a}을 통분할 때 가장 작은 공통분모를 구하세요.`,`Least common denominator for 1/${2*a} and 1/${3*a}?`,`1/${2*a} 和 1/${3*a} 的最小公分母？`,6*a,`${2*a}×3`);
@@ -1880,7 +1881,8 @@ window.NM_TGEN.ap_school=function({course:c,round:r},rng){
   const sup=x=>String(x).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("");
   const a=R(rng,3,[46,47,54,64,68,72].includes(course)?48:12), b=R(rng,2,8), n=R(rng,3,7), d=a+b;
   const make=(ko,en,zh,answer,why)=>{
-    const prompt={ko,en,zh},tex='\\square',note=why+' = '+answer;
+    ko=ko.replace(/(\d+(?:\/\d+)?)(을|를|과|와|이|가)(?= |$)/g,(_,v,j)=>window.NM_RNG.koJosa(v,...('을를'.includes(j)?['을','를']:'과와'.includes(j)?['과','와']:['이','가'])));
+   const prompt={ko,en,zh},tex='\\square',note=why+' = '+answer;
     return {prompt,word:prompt,wordAsk:{ko:'',en:'',zh:''},tex,answer,answerType:'number',widget:'numpad',
       solution:[{tex,blank:answer}],answerNote:{ko:note,en:note,zh:note},wp:{kind:'high-'+course,correct:answer}};
   };
