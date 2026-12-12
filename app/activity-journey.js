@@ -190,7 +190,7 @@ export async function mount(host,uid,lang='ko',options={}){
  const controller={pick:id=>dispatch('pick',id),dispose,getState:()=>JSON.parse(JSON.stringify(state)),getView:()=>view(state),getManifest:()=>({version:1,unit:uid,graded:false,reward:0,roles:scenes(uid),invariants:['identity','quantity','operation-role','independent-transfer']}),getVisualState:()=>visual?.inspect(),dispatch};
  host.__livingLesson=controller;render(true);await persist();
  try{
-  const [T,chars,module]=await Promise.all([import('../../world-explorer/vendor/three.module.js'),import('./char3d/char3d.js?v=20261003-dot-journeys'),import('./journey-stage.js?v=20261109-touch1')]);
+  const [T,chars,module]=await Promise.all([import('../vendor/three/three.module.js'),import('./char3d/char3d.js?v=20261003-dot-journeys'),import('./journey-stage.js?v=20261109-touch1')]);
   if(disposed||!host.isConnected)return controller;
   visual=module.createStage(stage,T,chars,view(state),x=>typeof x==='object'?dispatch(x.action,x.value):dispatch('pick',x),()=>{if(!disposed){stage.dataset.renderer='fallback';$('.nm-live-render-note').hidden=false;pendingDisplay=null;busy=false;render();}},settled);
   stage.dataset.renderer='webgl';visual.sync(view(state),true);syncPickHint();

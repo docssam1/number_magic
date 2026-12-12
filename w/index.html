@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>학습지</title>
 <!-- 단문(SMS 90바이트) 문자용 짧은 링크 (2026-09-06, 원장: "단문 문자로 간단히, 비용 아끼자").
      새 수의 마법 사이트 /w/ 로 학습지를 여는 주소: 단문 90바이트 안에 링크를 넣으려면 한 글자가 아쉽다(number_magic/ 경로면 13바이트 초과).
@@ -12,14 +12,17 @@
 <style>body{font-family:system-ui,sans-serif;padding:24px;color:#444}a{color:#2f6f4e}</style>
 </head><body>
 <p id="m">학습지를 여는 중…</p>
+<p id="home-row" hidden><a href="../">새 수의 마법 홈으로</a></p>
 <script src="../app/delivery-plan.js?v=20261026-personal2"></script>
 <script>
 (async function(){
+  var el = document.getElementById('m'), homeRow=document.getElementById('home-row');
   var q = (location.search || '').replace(/^\?/, '').trim();
   var shared = new URLSearchParams(location.search).get('m');
+  function showError(message){el.textContent=message;homeRow.hidden=false;}
+  function showRedirect(url){el.innerHTML='열리지 않으면 <a href="'+url+'">여기</a>를 눌러 주세요.';location.replace(url);}
   if(shared !== null){
-    var message=document.getElementById('m');
-    if(!/^[0-9a-f]{32}$/.test(shared)){message.textContent='학습지 주소를 확인해 주세요.';return;}
+    if(!/^[0-9a-f]{32}$/.test(shared)){showError('맞춤 학습지 주소가 올바르지 않아요. 주소를 확인하거나 홈으로 이동해 주세요.');return;}
     try{
       var response=await fetch('https://fgahqumaldheqettmvqg.supabase.co/functions/v1/nm-membership',{
         method:'POST',headers:{'Content-Type':'application/json',apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZnYWhxdW1hbGRoZXFldHRtdnFnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2NjAzNDcsImV4cCI6MjA5NzIzNjM0N30.iUXLFteDc_xIp_Xj506BKTxnZRYMObmTYQ2Dgh9RAqs'},body:JSON.stringify({action:'resolve_worksheet',token:shared})
@@ -42,31 +45,32 @@
           if([0.7,0.85,1,1.25,1.5].includes(cfg.highSpeed))destination.searchParams.set('hv',String(cfg.highSpeed));
         }
       }
-      message.textContent='맞춤 학습지를 여는 중…';location.replace(destination.href);
-    }catch(e){message.textContent='학습지 링크가 만료되었거나 연결하지 못했어요. 학원에 새 링크를 요청해 주세요.';}
+      el.textContent='맞춤 학습지를 여는 중…';location.replace(destination.href);
+    }catch(e){showError('맞춤 학습지 링크가 만료되었거나 올바르지 않아요. 학원에 새 링크를 요청하거나 홈으로 이동해 주세요.');}
     return;
   }
-  var el = document.getElementById('m'), url;
+  var url;
   /* 표준 학습지(2026-10-28): YYWW.과정.회차[L] — 같은 과정·회차는 누구에게나 같은 문항, L = 양 늘린 판(1.25배).
      주차는 표지의 「몇월 몇주차」 글자에만 쓰인다. 예: 2644.C4.3 · 2644.C38.2L */
   var sr = /^(\d{2})(\d{2})\.([A-Za-z0-9]+)\.(\d{1,3})(L?)$/.exec(q);
   if(sr){
+    if(!/^C(?:[0-6]?\d|7[0-3])$/.test(sr[3])||Number(sr[2])<1||Number(sr[2])>53||Number(sr[4])<1){showError('학습지 주소의 과정, 주차 또는 회차가 올바르지 않아요. 주소를 확인하거나 홈으로 이동해 주세요.');return;}
     url = '../ws.html?w=20' + sr[1] + '-W' + sr[2] + '&c=' + encodeURIComponent(sr[3]) + '&r=' + sr[4] + (sr[5] ? '&amt=1.25' : '');
-    el.innerHTML = '열리지 않으면 <a href="' + url + '">여기</a>를 눌러 주세요.';
-    location.replace(url);
+    showRedirect(url);
     return;
   }
   var m = /^(\d{2})(\d{2})\.([A-Za-z0-9_-]+)$/.exec(q);
-  if(!m){ el.textContent = '주소가 올바르지 않아요.'; return; }
+  if(!m || Number(m[2])<1 || Number(m[2])>53){showError('학습지 주소의 주차가 올바르지 않아요. 주소를 확인하거나 홈으로 이동해 주세요.');return;}
   var week = '20' + m[1] + '-W' + m[2], part = m[3];
   if(/^[0-9a-f]{8,}$/.test(part)){
     url = 'https://fgahqumaldheqettmvqg.supabase.co/storage/v1/object/public/nm-worksheets/' + week + '/' + part + '.pdf';
   }else{
     var ck = /^(.+)-(\d)$/.exec(part); // 'C4-2' = 주 2회반 두 번째 회차
+    var course=ck?ck[1]:part;
+    if(!/^C(?:[0-6]?\d|7[0-3])$/.test(course)||(ck&&!/^[12]$/.test(ck[2]))){showError('학습지 주소의 과정이나 회차가 올바르지 않아요. 주소를 확인하거나 홈으로 이동해 주세요.');return;}
     url = '../ws.html?w=' + week + '&c=' + encodeURIComponent(ck ? ck[1] : part) + (ck ? '&k=' + ck[2] : '');
   }
-  el.innerHTML = '열리지 않으면 <a href="' + url + '">여기</a>를 눌러 주세요.';
-  location.replace(url);
+  showRedirect(url);
 })();
 </script>
 </body></html>

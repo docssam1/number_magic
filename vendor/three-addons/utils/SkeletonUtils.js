@@ -7,7 +7,7 @@ import {
 	SkeletonHelper,
 	Vector3,
 	VectorKeyframeTrack
-} from '../../../../world-explorer/vendor/three.module.js';
+} from '../../three/three.module.js';
 
 /**
  * @module SkeletonUtils

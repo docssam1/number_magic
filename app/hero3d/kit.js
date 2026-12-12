@@ -3,7 +3,7 @@
    글자는 넣지 않는다 — 숫자·수식 기호만(ko·en·zh 공용, assets/images/story 삽화와 같은 규칙).
    scripts/build-hero3d.js 가 장면마다 이 무대를 새로 만들어 assets/hero3d/<유닛>.webp 로 굽는다.
    앱에서는 app/hero3d/live.js 가 같은 장면을 직접 띄워 움직인다(opts.live — 원장 "동작도 하는거야?" → "1", 2026-09-26). */
-import * as THREE from '../../../world-explorer/vendor/three.module.js';
+import * as THREE from '../../vendor/three/three.module.js';
 export { THREE };
 
 export const W = 1600, H = 1000;

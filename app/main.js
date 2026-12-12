@@ -1692,12 +1692,12 @@ const TOWN_GATES=[
   { id:'west',  pos:'left:1.5%;top:47%', icon:'🧭',
     name:{ko:'도형 나라',en:'Geometry World',zh:'图形王国'},
     links:[
-      {name:{ko:'지오메트리 월드',en:'Geometry World',zh:'几何世界'}, url:'../geometry/', open:true}
+      {name:{ko:'지오메트리 월드',en:'Geometry World',zh:'几何世界'}, url:'https://lete-on.gfieldacademy.net/geometry/', open:true}
     ] },
   { id:'east',  pos:'left:84%;top:42%', icon:'🗺️',
     name:{ko:'탐험대 — 지도 맞히기',en:'Explorer — Map Quiz',zh:'探险队 — 认地图'},
     links:[
-      {name:{ko:'세계 지도 맞히기 게임',en:'World Map Quiz Game',zh:'世界地图问答游戏'}, url:'../world-explorer/', open:true}
+      {name:{ko:'세계 지도 맞히기 게임',en:'World Map Quiz Game',zh:'世界地图问答游戏'}, url:'https://lete-on.gfieldacademy.net/world-explorer/', open:true}
     ] },
   { id:'south', pos:'left:75%;top:83%', icon:'⛵',
     name:{ko:'바깥 세상 항구',en:'Harbor to the World',zh:'通往世界的港口'},
@@ -2195,7 +2195,7 @@ function screenRoadmap(){
     el.onclick=()=>{
       /* '../' 로 시작하면 넘버스 밖(다른 서비스)이다 — 체험 중에는 막는다.
          labs/*.html 같은 앱 안 링크는 그대로 열린다. */
-      if(externalBlocked()&&/^\.\.\//.test(el.dataset.link||'')){showGateModal();return;}
+      if(externalBlocked()&&(/^(?:\.\.\/|https?:\/\/lete-on\.gfieldacademy\.net\/(?:geometry|world-explorer)\/)/i).test(el.dataset.link||'')){showGateModal();return;}
       window.open(el.dataset.link,'_blank','noopener');
     };
   });
@@ -6951,7 +6951,7 @@ function initTownWorld(scr){
      #townWorld 맨 아래 캔버스에 그려 파도·풍차·나무가 움직인다. 시점 고정이라 이름표·걷기 좌표는 그대로.
      WebGL 이 없거나 ?live=0 이면 assets/map.jpg(같은 장면의 그림)가 그대로 보인다. */
   let liveCtl=null,liveGone=false;
-  if(!/[?&]live=0\b/.test(location.search))import('./town-live.js?v=20261108-live1').then(m=>liveGone?null:m.mountTownLive(world)).then(ctl=>{
+  if(!/[?&]live=0\b/.test(location.search))import('./town-live.js?v=20261212-split').then(m=>liveGone?null:m.mountTownLive(world)).then(ctl=>{
     if(!ctl)return;
     if(liveGone||!world.isConnected){ctl.dispose();return;}
     liveCtl=ctl;vp.classList.add('is-live-map');

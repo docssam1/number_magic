@@ -6,7 +6,7 @@ const {chromium}=require('./lib/playwright'),H=require('../data/human-avatars');
 const ROOT=path.resolve(__dirname,'../..'),OUT=path.join(ROOT,'number_magic/assets/characters/portraits');
 const preview=process.argv.includes('--preview');
 const fixture=`<!doctype html><meta charset="utf-8"><script src="/number_magic/data/human-avatars.js"></script><script type="module">
-import * as THREE from '/world-explorer/vendor/three.module.js';
+import * as THREE from '/number_magic/vendor/three/three.module.js';
 import {makeCharacter,disposeCharacterCache} from '/number_magic/app/char3d/char3d.js';
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(240,300);r.setClearColor(0,0);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.12;
 document.body.appendChild(r.domElement);const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight('#ffffff','#b9c4b0',1.5));const key=new THREE.DirectionalLight('#fff4e6',2.2);key.position.set(4,8,6);scene.add(key);const rim=new THREE.DirectionalLight('#cfe2ff',.8);rim.position.set(-5,4,-6);scene.add(rim);

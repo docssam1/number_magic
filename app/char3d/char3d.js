@@ -3,7 +3,7 @@
    마을(town3d)·타이틀(title3d)에서 평면 PNG 빌보드 대신 쓰는 "진짜 3D" 캐릭터.
 
    사용법
-     import * as THREE from '../../../world-explorer/vendor/three.module.js';
+     import * as THREE from '../../vendor/three/three.module.js';
      import { makeCharacter, NUMBER_COLORS } from './char3d/char3d.js';
      const c = makeCharacter(THREE, {
        kind  : 'boy' | 'girl' | 'elder' | 'doc' | 'buddy',

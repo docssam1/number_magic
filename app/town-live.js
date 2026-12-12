@@ -20,7 +20,7 @@
    · 성능: 그림자는 한 번만 굽고, 나무는 인스턴스로 묶고, 초당 30장, 화면에 보이는 크기만큼만 그린다.
      느리면 해상도를 줄이고, 그래도 느리면 멈춘 그림으로 둔다. 움직임 줄이기 설정이면 한 장만 그린다.
    ============================================================ */
-import * as THREE from '../../world-explorer/vendor/three.module.js';
+import * as THREE from '../vendor/three/three.module.js';
 import { GLTFLoader } from '../vendor/three-addons/loaders/GLTFLoader.js';
 import { mergeVertices } from '../vendor/three-addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from '../vendor/three-addons/geometries/RoundedBoxGeometry.js';

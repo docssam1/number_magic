@@ -16,8 +16,6 @@ const DIRS = ['app', 'engine', 'data', 'vendor', 'audio/omni',
   'assets/app-icons', 'assets/audio', 'assets/characters', 'assets/fonts', 'assets/hero3d',
   'assets/images', 'assets/magazine', 'assets/stages', 'assets/town3d'];
 const SINGLE = ['assets/favicon.png', 'assets/gfield-logo.svg', 'assets/gfield-logo.png', 'assets/map.jpg'];
-/* number_magic 밖이지만 index.html 이 부르는 것(같은 사이트라 서비스 워커가 받아 준다) */
-const OUTSIDE = ['../geometry/worksheet/render.js', '../world-explorer/vendor/three.module.js', '../world-explorer/vendor/three.core.js'];
 const EXT = /\.(js|mjs|css|json|woff2?|ttf|otf|png|webp|jpe?g|svg|gif|mp3|m4a|ogg|wav|glb)$/i;
 const SKIP = [/(^|\/)[^/]*-src(\/|$)/, /(^|\/)\./, /\.md$/i, /(^|\/)(scripts|docs|labs|promo|landing)(\/|$)/,
   /voice-(recheck|release|video)-\d+\.json$/, /review-candidates\.json$/, /(^|\/)LICENSE$/];
@@ -37,7 +35,6 @@ function build() {
   const items = [];
   for (const p of PAGES.concat(SINGLE)) walk(p, items);
   for (const d of DIRS) walk(d, items);
-  for (const o of OUTSIDE) { const abs = path.join(ROOT, o); if (fs.existsSync(abs)) items.push({ rel: o, size: fs.statSync(abs).size }); }
   const seen = new Set(), files = [];
   let bytes = 0;
   for (const it of items) { if (seen.has(it.rel)) continue; seen.add(it.rel); files.push(it.rel); bytes += it.size; }

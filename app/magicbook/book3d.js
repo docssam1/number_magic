@@ -19,7 +19,7 @@
    ctl.open() · close() · reset() · moveBead() · liftFlap() · pick(i) · setView('spread'|'left'|'right') ·
    setReduced(bool) · setSound(bool) · state · dispose()
    ============================================================ */
-import * as THREE from '../../../world-explorer/vendor/three.module.js';
+import * as THREE from '../../vendor/three/three.module.js';
 import { CONTENT, CORRECT_CHOICE } from './content.js';
 
 export function supportsWebGL(){

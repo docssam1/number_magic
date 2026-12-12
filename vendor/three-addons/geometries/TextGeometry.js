@@ -1,6 +1,6 @@
 import {
 	ExtrudeGeometry
-} from '../../../../world-explorer/vendor/three.module.js';
+} from '../../three/three.module.js';
 
 import { Font } from '../loaders/FontLoader.js';
 

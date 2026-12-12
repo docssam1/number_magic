@@ -1,5 +1,5 @@
 {"note":"수의 마법 앱 「다 받아 두기」 목록 — scripts/build-offline-list.js 가 만든다. 손으로 고치지 말 것.",
-"count":2084,"bytes":89586334,"files":["assets/favicon.png",
+"count":2084,"bytes":89595090,"files":["assets/favicon.png",
 "assets/gfield-logo.svg",
 "assets/gfield-logo.png",
 "assets/map.jpg",
@@ -533,6 +533,7 @@
 "data/units/bridge-units.js",
 "data/voice-release-20261111-numi.json",
 "data/wordable.js",
+"vendor/geometry/render.js",
 "vendor/katex/fonts/KaTeX_AMS-Regular.woff2",
 "vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
 "vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
@@ -556,6 +557,8 @@
 "vendor/katex/katex.min.css",
 "vendor/katex/katex.min.js",
 "vendor/qrcode.js",
+"vendor/three/three.core.js",
+"vendor/three/three.module.js",
 "vendor/three-addons/geometries/RoundedBoxGeometry.js",
 "vendor/three-addons/geometries/TextGeometry.js",
 "vendor/three-addons/loaders/FontLoader.js",
@@ -2079,7 +2082,4 @@
 "assets/town3d/models/windmill-3aad49.glb",
 "assets/town3d/models/wooden-bridge-9d2308.glb",
 "assets/town3d/models/wooden-crate-b9c96a.glb",
-"assets/town3d/models/wooden-fence-3d8ee7.glb",
-"../geometry/worksheet/render.js",
-"../world-explorer/vendor/three.module.js",
-"../world-explorer/vendor/three.core.js"]}
+"assets/town3d/models/wooden-fence-3d8ee7.glb"]}

@@ -2,7 +2,7 @@ import {
 	FileLoader,
 	Loader,
 	ShapePath
-} from '../../../../world-explorer/vendor/three.module.js';
+} from '../../three/three.module.js';
 
 /**
  * A loader for loading fonts.

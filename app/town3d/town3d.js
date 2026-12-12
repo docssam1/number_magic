@@ -47,7 +47,7 @@
        debug              — 검사용 내부 핸들(scene, camera, renderer, project(id))
      }
    ============================================================ */
-import * as THREE from '../../../world-explorer/vendor/three.module.js';
+import * as THREE from '../../vendor/three/three.module.js';
 import {MOVEMENT,joystickVector,moveSafely} from './movement.js';
 const TOWN_SCALE=1.35, TOWN_VERSION='wide-integrated-20261003';
 

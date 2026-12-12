@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const scriptURL = document.currentScript ? document.currentScript.src : new URL('experience.js', location.href).href;
-  const threeURL = new URL('../../world-explorer/vendor/three.module.js', scriptURL).href;
+  const threeURL = new URL('../vendor/three/three.module.js', scriptURL).href;
   let threePromise;
   const modes = ['preschool', 'elementary', 'middle', 'high'];
   const aliases = { split: 'preschool', multiply: 'elementary', reciprocal: 'middle', calculus: 'high', kinder:'preschool', primary:'elementary', secondary:'middle' };
