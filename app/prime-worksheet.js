@@ -206,11 +206,11 @@
         <p>모든 소인수의 큰 지수를 골라 ${math('최소공배수 = 2<sup>3</sup> × 3<sup>2</sup> = 72')}예요.</p></div>
       ${label('연','소인수분해로 구해요')}
       <div class="pf-practice pf-two">${[[18,30,6,90],[28,42,14,84],[48,60,12,240]].map(([a,b,g,l],i)=>`
-        <article class="pf-card nm-w2-item" ${attrs('d3-gcd-'+(i+1),[g,l])}><div class="pf-problem">${number(i+1)} ${math(a+' 과 '+b)}</div>
+        <article class="pf-card nm-w2-item" ${attrs('d3-gcd-'+(i+1),[g,l])}><div class="pf-problem">${number(i+1)} ${math(a+'과 '+b)}</div>
           <p>두 수를 소인수분해한 뒤 최대공약수와 최소공배수를 구하세요.</p>${lines(2)}
           <div class="pf-answer">최대공약수 ${blank('pf-two-digit')}　최소공배수 ${blank('pf-three-digit')}</div></article>`).join('')}</div>
       <article class="pf-exit nm-w2-item" ${attrs('d3-final',legacy?[2,4,3,1,5,1,12,240]:[18,108])}><h2>${number(4)} 파이널 체크</h2>
-        <p>${legacy?'48과 60':'36과 54'}를 소인수분해하고, 최대공약수와 최소공배수를 구하세요.</p>${lines(3)}
+        <p>${legacy?'48과 60을':'36과 54를'} 소인수분해하고, 최대공약수와 최소공배수를 구하세요.</p>${lines(3)}
         <div class="pf-answer">최대공약수 ${blank('pf-two-digit')}　최소공배수 ${blank('pf-three-digit')}</div></article>`) +
       page(7,0,'정답과 풀이','정답','소인수분해한 수를 곱해 처음 수가 되는지도 확인하세요.',`
       <p class="pf-tip"><strong>따라 풀기</strong> ${math('36 = (2 × 2) × (3 × 3) = 2<sup>2</sup> × 3<sup>2</sup>')}</p>
